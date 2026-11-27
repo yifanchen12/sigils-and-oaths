@@ -1,0 +1,306 @@
+{
+  "version": "0.65.0-dev",
+  "generated_at_utc": "2026-11-27T16:02:37Z",
+  "scope": "Four predetermined mirrored AI matches, all retained, plus one validated synthetic finishing fixture. This is targeted regression evidence, not balance evidence.",
+  "baseline": {
+    "tag": "v0.64.0-dev",
+    "commit": "7d6cd5564bec0f9107ee30581ae1b1bc4de7aefb",
+    "production_source_sha256": {
+      "scripts/opponent.gd": "e74fce69cc75b890f56864ee1ed9eb3d6fb982ba30937c566033df1be585af78",
+      "scripts/tactical_ai.gd": "2191c219ab5ba607809cee1e547cb238e07164d7762e4338dcf411405588095e",
+      "scripts/battle.gd": "fb6e20e3d0ecca129c57ae5fcc223f638226b7fc5c5fc902e11160e559eda3ea",
+      "data/cards.tres": "0c4f1f33b1597ac6e743cbea4803c07d14066af319c4199dddb826fae426791e",
+      "data/decks.tres": "de0426f2ee82b26eaf32995c5049fe8ecab5108e1f468e6e57c18800c231e1b9"
+    }
+  },
+  "candidate": {
+    "base_commit": "7d6cd5564bec0f9107ee30581ae1b1bc4de7aefb",
+    "working_tree_patch": true,
+    "production_source_sha256": {
+      "scripts/opponent.gd": "799a8ec7fe4bc9e1f25cc72c6a7f99868e99a0dd848432665a945d7dd0082a71",
+      "scripts/ai_lethal_plan.gd": "2ccd3e947f22b61d97b9a534933e53f58235ae61276b821aff41628af2655df1",
+      "scripts/tactical_ai.gd": "2191c219ab5ba607809cee1e547cb238e07164d7762e4338dcf411405588095e",
+      "scripts/battle.gd": "fb6e20e3d0ecca129c57ae5fcc223f638226b7fc5c5fc902e11160e559eda3ea",
+      "data/cards.tres": "0c4f1f33b1597ac6e743cbea4803c07d14066af319c4199dddb826fae426791e",
+      "data/decks.tres": "de0426f2ee82b26eaf32995c5049fe8ecab5108e1f468e6e57c18800c231e1b9"
+    },
+    "recorded_hashes_match_current_sources": true
+  },
+  "retained_input_sha256": {
+    "baseline_diagnostic": "956cf34b068dcb2910c0d1eaac5cbe8e06e9db7d1403df9b14d898f81ae06442",
+    "candidate_diagnostic": "35e7064bde65befc7e8a8bad70da61b76ca2b23f2ab8cc873c9ca4ebdeadbde7",
+    "comparison": "8b9f9b553fb475ed25aeaf3a5dcb7dfff680b1a809391eed406dc5728658ad28"
+  },
+  "matches": [
+    {
+      "seed": 65001,
+      "map": "greenwood",
+      "decks": [
+        "assault",
+        "balanced"
+      ],
+      "before_winner": 0,
+      "after_winner": 0,
+      "before_turn": 39,
+      "after_turn": 39,
+      "before_actions": 268,
+      "after_actions": 268,
+      "same_actions": true,
+      "before_peak_ms": 150.258,
+      "after_peak_ms": 107.762,
+      "before_median_ms": 18.5275,
+      "after_median_ms": 18.252,
+      "error": "",
+      "final_snapshot_valid": true,
+      "hero": "warden"
+    },
+    {
+      "seed": 65001,
+      "map": "greenwood",
+      "decks": [
+        "balanced",
+        "assault"
+      ],
+      "before_winner": 0,
+      "after_winner": 0,
+      "before_turn": 29,
+      "after_turn": 29,
+      "before_actions": 201,
+      "after_actions": 201,
+      "same_actions": true,
+      "before_peak_ms": 89.397,
+      "after_peak_ms": 95.839,
+      "before_median_ms": 16.913,
+      "after_median_ms": 17.362,
+      "error": "",
+      "final_snapshot_valid": true,
+      "hero": "warden"
+    },
+    {
+      "seed": 65002,
+      "map": "rivergate",
+      "decks": [
+        "frost_engine",
+        "glassroad_edict"
+      ],
+      "before_winner": 0,
+      "after_winner": 0,
+      "before_turn": 29,
+      "after_turn": 29,
+      "before_actions": 147,
+      "after_actions": 147,
+      "same_actions": true,
+      "before_peak_ms": 67.245,
+      "after_peak_ms": 69.943,
+      "before_median_ms": 12.336,
+      "after_median_ms": 12.076,
+      "error": "",
+      "final_snapshot_valid": true,
+      "hero": "warden"
+    },
+    {
+      "seed": 65002,
+      "map": "rivergate",
+      "decks": [
+        "glassroad_edict",
+        "frost_engine"
+      ],
+      "before_winner": 0,
+      "after_winner": 0,
+      "before_turn": 56,
+      "after_turn": 56,
+      "before_actions": 323,
+      "after_actions": 323,
+      "same_actions": true,
+      "before_peak_ms": 64.589,
+      "after_peak_ms": 65.088,
+      "before_median_ms": 12.507,
+      "after_median_ms": 12.811,
+      "error": "",
+      "final_snapshot_valid": true,
+      "hero": "warden"
+    }
+  ],
+  "minimal_reproduction": {
+    "kind": "Synthetic complete battle snapshot; not a state reached in one of the four normal matches.",
+    "snapshot_validated_by_real_rules": true,
+    "retained_snapshot_sha256": "863995d4c9bf41edfba8d6ca4aed6d5cde0e0accc109cd224076637d68af197e",
+    "regression_test": "tests/test_ai_lethal_plan.gd::test_original_failure",
+    "regression_test_note": "The public test recreates the essential choice conflict; its fresh-game fixture is not byte-identical to the retained turn-seven snapshot.",
+    "map": "greenwood",
+    "turn": 7,
+    "active_side": 0,
+    "weather": "clear",
+    "mana": 4,
+    "hand": [
+      {
+        "card_id": "bolt",
+        "uid": 19
+      },
+      {
+        "card_id": "bolt",
+        "uid": 20
+      }
+    ],
+    "relevant_units": [
+      {
+        "id": 31,
+        "kind": "commander",
+        "side": 0,
+        "pos": [
+          1,
+          1
+        ],
+        "hp": 20,
+        "max_hp": 20,
+        "shield": 0,
+        "moved": false,
+        "attacked": false,
+        "skill_used": false
+      },
+      {
+        "id": 62,
+        "kind": "commander",
+        "side": 1,
+        "pos": [
+          7,
+          5
+        ],
+        "hp": 8,
+        "max_hp": 20,
+        "shield": 0,
+        "moved": false,
+        "attacked": false,
+        "skill_used": false
+      },
+      {
+        "id": 64,
+        "kind": "healer",
+        "side": 0,
+        "pos": [
+          4,
+          5
+        ],
+        "hp": 3,
+        "max_hp": 5,
+        "shield": 0,
+        "moved": true,
+        "attacked": false,
+        "skill_used": false
+      }
+    ],
+    "problem": "The prior greedy choice spent one of four mana on a nonessential heal, leaving only one of two legal four-damage bolts playable against an eight-HP commander.",
+    "result": "The bounded planner reserves the four mana, plays both bolts and wins through the real action/rule implementation.",
+    "before": {
+      "chosen_actions": [
+        {
+          "type": "unit_skill",
+          "unit_id": 64,
+          "unit_kind": "healer",
+          "target": [
+            4,
+            5
+          ]
+        },
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 19,
+          "target": [
+            7,
+            5
+          ]
+        },
+        {
+          "type": "end_turn"
+        }
+      ],
+      "all_chosen_actions_legal": true,
+      "winner": -1,
+      "enemy_commander_hp_after": 4,
+      "independently_verified_winning_actions": [
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 19,
+          "target": [
+            7,
+            5
+          ]
+        },
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 20,
+          "target": [
+            7,
+            5
+          ]
+        }
+      ],
+      "alternate_winner": 0
+    },
+    "after": {
+      "chosen_actions": [
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 19,
+          "target": [
+            7,
+            5
+          ]
+        },
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 20,
+          "target": [
+            7,
+            5
+          ]
+        }
+      ],
+      "all_chosen_actions_legal": true,
+      "winner": 0,
+      "enemy_commander_hp_after": 0,
+      "independently_verified_winning_actions": [
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 19,
+          "target": [
+            7,
+            5
+          ]
+        },
+        {
+          "type": "play",
+          "card": "bolt",
+          "card_uid": 20,
+          "target": [
+            7,
+            5
+          ]
+        }
+      ],
+      "alternate_winner": 0
+    }
+  },
+  "planning_limits": {
+    "maximum_actions": 3,
+    "maximum_candidates": 22,
+    "maximum_search_nodes": 12000,
+    "information": "Public board state and the active side's current hand. No opponent hand/deck/trap identity inspection or RNG consumption.",
+    "hidden_traps": "Any opposing face-down trap causes the planner to decline certification.",
+    "supported": "Selected direct-damage and shield-breaking cards, safe non-intercepted ordinary attacks, archer/mage active skills and the firestrike commander skill; shared mana/action resources and first-spell bonuses are accounted for.",
+    "excluded": "Four-action sequences, movement/summon chains, draw/reclaim/supply/combo chains, area/formation damage, intercepted attacks and attacks whose retaliation kills the attacker.",
+    "execution": "Only the next action is selected; the AI replans after actual execution. This is a bounded certain-damage calculation, not full battle simulation."
+  },
+  "interpretation_limits": [
+    "All four normal matches retained the same actions, winners and turn counts. This narrow result does not demonstrate general AI superiority.",
+    "Two seeds, two maps, two mirrored deck pairings and one commander were sampled; this is not coverage of the full card pool or campaign.",
+    "Timings are single-run per-action observations on the development machine and include scheduling noise; mixed before/after changes do not establish a speedup.",
+    "The successful synthetic finish demonstrates the specific mana-reservation repair. It does not establish overall game balance, human enjoyment or Steam readiness."
+  ]
+}

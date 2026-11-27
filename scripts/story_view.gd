@@ -17,6 +17,7 @@ signal settings_requested
 
 const Art = preload("res://scripts/art_library.gd")
 const Cards = preload("res://data/cards.tres")
+const CardNames = preload("res://scripts/card_names.gd")
 const Difficulty = preload("res://scripts/campaign_difficulty.gd")
 const FieldView = preload("res://scripts/campaign_field_view.gd")
 const GOLD := Color("d0b579")
@@ -305,7 +306,15 @@ func _render_page() -> void:
 		illustration.hide()
 		speaker.text = "已经走过的路"
 		var paragraphs: PackedStringArray = []
-		for entry: Dictionary in history: paragraphs.append(entry.text)
+		var previous_chapter: String = ""
+		for entry: Dictionary in history:
+			var chapter: String = str(entry.get("chapter_id", entry.get("chapter", "")))
+			if not chapter.is_empty() and chapter != previous_chapter:
+				paragraphs.append("—— %s ——" % entry.get("chapter", chapter))
+				previous_chapter = chapter
+			var prose: String = CardNames.display_text(str(entry.text))
+			var author: String = str(entry.get("speaker", ""))
+			paragraphs.append("%s：\n%s" % [author, prose] if not author.is_empty() else prose)
 		text_body.text = "\n\n".join(paragraphs)
 		text_body.scroll_to_line(0)
 		backlog_button.grab_focus()
@@ -323,7 +332,7 @@ func _render_page() -> void:
 		"choice":
 			speaker.text = "由你下令"
 			for option: Dictionary in page.options:
-				actions.add_child(_button(preload("res://scripts/card_names.gd").display_text(option.text), _choose.bind(str(option.id), view_token.duplicate())))
+				actions.add_child(_button(CardNames.display_text(option.text), _choose.bind(str(option.id), view_token.duplicate())))
 		"battle":
 			speaker.text = setup.get("title", "战前军议")
 			var retry: String = ""

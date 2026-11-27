@@ -352,9 +352,10 @@ theme_override_font_sizes/font_size = 12
 text = "OBJECTIVE / 战场目标"
 
 [node name="Objective" type="Label" parent="Margin/Layout/BattleArea/RightPanel/Right"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
-text = "击败赤曜指挥官"
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
 
 [node name="EnemyHand" type="Label" parent="Margin/Layout/BattleArea/RightPanel/Right"]
 unique_name_in_owner = true
@@ -641,6 +642,39 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "查看完整立绘"
 disabled = true
+
+[node name="SearchRow" type="HBoxContainer" parent="CardsDialog/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LibrarySearch" type="LineEdit" parent="CardsDialog/Content/SearchRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "搜索牌名、兵种、效果或主动技能…"
+tooltip_text = "空格分隔多个关键词，同时匹配。Ctrl+F 定位搜索框。"
+max_length = 80
+clear_button_enabled = true
+
+[node name="LibraryKind" type="OptionButton" parent="CardsDialog/Content/SearchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="LibraryReset" type="Button" parent="CardsDialog/Content/SearchRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "清除筛选"
+
+[node name="LibraryEmpty" type="Label" parent="CardsDialog/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "没有找到卡牌\n试试缩短关键词，或清除类型、费用和来源筛选。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Scroll" type="ScrollContainer" parent="CardsDialog/Content"]
 unique_name_in_owner = true

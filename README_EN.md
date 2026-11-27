@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.64.0-dev" src="https://img.shields.io/badge/version-0.64.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.65.0-dev" src="https://img.shields.io/badge/version-0.65.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,7 +13,18 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.64.0-dev** corrects extra arms in two full illustrations and one chibi figure, adds opening-hand and in-battle draw animations, and gives the battlefield, library and cards a shared navy, paper and gold interface. All 81 troop cards receive individual portrait framing so faces remain visible in compact hands. Eight-card hands and an already-open library window now reflow when the window shrinks. [Changes and source verification](docs/release/v064.md) · [Windows downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.64.0-dev)
+**0.65.0-dev** adds card search by displayed name, effect, unit class and inherited active skill. Space-separated words must all match; searches combine with the source and mana filters. The library searches all 249 cards, while the deck editor searches the 248 collectible cards and adds an included-cards filter, clear controls and a match count. Campaign screens show the actual scenario objective. Read history across eighteen chapters retains chapter titles, speaker attribution and current card names. The opponent now prioritizes certain short finishes before spending the required mana on minor healing. [Changes and verification scope](docs/release/v065.md) · [Windows downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.65.0-dev)
+
+In the Chinese UI, search for `枪兵 援护` to find spearmen with the inherited guard skill. In the deck editor, select `仅看已编入` to inspect the current deck, then use `清除筛选` to return to all cards. Read history reorganizes pages already read; it does not unlock unchosen story branches.
+
+Current source and native UI verification completed **3,618 check executions with no failures**. Three Standard-difficulty routes were also rerun from New Campaign with the current opponent and reached the three endings: 85 battles and 21,739 legal actions, retaining all 37 defeats and retries. The dialogue and end pages actually reached contain 107,558 Chinese characters after deduplication across routes. These are source-tree runs controlled by test policies. [Source checks](docs/release/qa-v065.json) · [Current campaign routes](docs/campaign-routes-v065.json)
+
+Native package checks and shipped-resource provenance are recorded separately in Release attachments `release-verification-v065.json` and `packed-sources-v065.json`; verify downloads with `SHA256SUMS.txt`. This is a development preview, without a claim that all twenty-three presets are balanced or that the game has passed Steam review.
+
+<details>
+<summary>0.64 — anatomy corrections, draw animation and interface record</summary>
+
+**0.64.0-dev** corrects extra arms in two full illustrations and one chibi figure, adds opening-hand and in-battle draw animations, and gives the battlefield, library and cards a shared navy, paper and gold interface. All 81 troop cards receive individual portrait framing so faces remain visible in compact hands. Eight-card hands and an already-open library window now reflow when the window shrinks. [Historical changes and source verification](docs/release/v064.md) · [0.64 downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.64.0-dev)
 
 ![Opening-hand animation after starting through the normal battle menu, captured in 42 rendered frames](docs/release/draw-v064.gif)
 
@@ -25,15 +36,30 @@ All 84 adult illustrations and 84 matching chibi figures were reviewed individua
 
 Source checks and release-package checks are recorded separately. See the Release attachments `release-verification-v064.json` and `packed-sources-v064.json` for native Windows package verification and the sources of the resources actually shipped. Check downloaded files against `SHA256SUMS.txt`.
 
+</details>
+
 ## In-game screenshots
 
-These captures show the actual 0.64 rendering. The battle was advanced through 65 legal actions; the library shows the updated card framing and filters.
+These native 0.65 interface captures show name search, deck-filter controls and read history. They are not counted as new 1920×1080 Steam store screenshots.
+
+![0.65 library name search for 绯璃 returns 花烬·绯璃](docs/release/v065-library.png)
+
+![0.65 deck editor showing all 248 collectible cards and the new filter controls](docs/release/v065-deck.png)
+
+![0.65 chapter-one read history with speaker attribution in a small window at 130 percent text size](docs/release/v065-history.png)
+
+<details>
+<summary>0.64 captures — battlefield, card framing and opening draw</summary>
+
+These captures show the actual 0.64 rendering. The battle was advanced through 65 legal actions; the library shows that version's card framing and filters.
 
 ![0.64 battlefield and hand after 65 legal actions](docs/release/steam/gameplay/32-battle-ui.png)
 
 ![0.64 card library with revised portraits, mana and source filters](docs/release/steam/gameplay/33-card-library-ui.png)
 
 ![0.64 opening cards turn face up before settling into their hand slots](docs/release/steam/gameplay/34-opening-draw.png)
+
+</details>
 
 <details>
 <summary>0.63 captures — full illustration viewer and character identities</summary>
@@ -643,7 +669,7 @@ UI, forecast, map-art and skill-window checks require a graphical window. Earlie
 
 ## Current limits and artwork
 
-- Single-player development build for Windows x64. Open the MSI to install or extract the portable ZIP and keep its EXE and PCK together. [Windows downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.64.0-dev)
+- Single-player development build for Windows x64. Open the MSI to install or extract the portable ZIP and keep its EXE and PCK together. [Windows downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.65.0-dev)
 - Ranged attacks and spells currently do not check line of sight. AI diagnostics are not a substitute for competitive human playtesting.
 - One custom deck is saved locally at Godot's `user://custom_deck.json`; player data is not included in this repository.
 - One campaign autosave and a last-good backup use `user://campaign_autosave.json`. Starting over asks for in-game confirmation before replacing progress; these files are not published.

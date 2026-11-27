@@ -6,6 +6,7 @@ signal deck_saved(definition: Dictionary)
 const CATALOG = preload("res://data/cards.tres")
 const DECKS = preload("res://data/decks.tres")
 const CardControl = preload("res://scripts/card_view.gd")
+const CardSearch = preload("res://scripts/card_search.gd")
 var store: DeckStore
 var draft: Dictionary = {}
 var rows: Dictionary = {}
@@ -19,6 +20,11 @@ var grid: GridContainer
 var filter_buttons: Dictionary = {}
 var set_choice: OptionButton
 var cost_choice: OptionButton
+var search_input: LineEdit
+var included_only: CheckButton
+var clear_filters_button: Button
+var results_label: Label
+var empty_label: Label
 var selected_kind: String = "all"
 var cost_curve: CostCurve
 
@@ -46,6 +52,7 @@ func _ready() -> void:
 	get_ok_button().text = "保存套牌"
 	get_cancel_button().text = "取消"
 	confirmed.connect(_save)
+	window_input.connect(_search_shortcut)
 	size_changed.connect(_adjust_columns)
 	_build()
 	_adjust_columns()
@@ -111,6 +118,27 @@ func _build() -> void:
 	for cost: int in range(1, 11): cost_choice.add_item("%d 费" % cost, cost)
 	cost_choice.item_selected.connect(_apply_filters.unbind(1))
 	filters.add_child(cost_choice)
+	var search_row := HBoxContainer.new()
+	search_row.add_theme_constant_override("separation", 8)
+	content.add_child(search_row)
+	search_input = LineEdit.new()
+	search_input.placeholder_text = "搜索名称、效果、兵种或技能"
+	search_input.tooltip_text = "输入多个关键词可同时匹配；Ctrl+F 聚焦搜索。"
+	search_input.clear_button_enabled = true
+	search_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	search_input.text_changed.connect(_apply_filters.unbind(1))
+	search_row.add_child(search_input)
+	included_only = CheckButton.new()
+	included_only.text = "仅看已编入"
+	included_only.tooltip_text = "只显示当前军势中的卡牌，点击 − 移除。"
+	included_only.toggled.connect(_apply_filters.unbind(1))
+	search_row.add_child(included_only)
+	clear_filters_button = Button.new()
+	clear_filters_button.text = "清除筛选"
+	clear_filters_button.pressed.connect(_clear_filters)
+	search_row.add_child(clear_filters_button)
+	results_label = _label("", 13)
+	search_row.add_child(results_label)
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation", 18)
@@ -120,10 +148,17 @@ func _build() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	columns.add_child(scroll)
+	var results := VBoxContainer.new()
+	results.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(results)
+	empty_label = _label("", 15)
+	empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	empty_label.visible = false
+	results.add_child(empty_label)
 	grid = GridContainer.new()
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 12)
-	scroll.add_child(grid)
+	results.add_child(grid)
 	for card: Dictionary in CATALOG.cards:
 		if card.get("generated_only", false): continue
 		var cell := VBoxContainer.new()
@@ -201,20 +236,42 @@ func _filter(kind: String) -> void:
 func _apply_filters() -> void:
 	var set_id: String = "" if set_choice.selected == 0 else str(set_choice.get_selected_metadata())
 	var cost: int = cost_choice.get_selected_id()
+	var found: int = 0
 	for row: Dictionary in rows.values():
 		row.cell.visible = ((selected_kind == "all" or row.card.type == selected_kind)
 			and (set_id.is_empty() or row.card.get("set_id", "") == set_id)
-			and (cost == 0 or row.card.cost == cost))
+			and (cost == 0 or row.card.cost == cost)
+			and (not included_only.button_pressed or int(draft.get(row.card.id, 0)) > 0)
+			and CardSearch.matches(row.card, search_input.text))
+		if row.cell.visible: found += 1
+	results_label.text = "显示 %d / %d" % [found, rows.size()]
+	results_label.tooltip_text = "当前条件匹配 %d 种卡牌；牌库共 %d 种可编入卡牌。" % [found, rows.size()]
+	empty_label.visible = found == 0
+	empty_label.text = ("当前筛选下，没有已编入的卡牌。取消“仅看已编入”可寻找新卡，或清除筛选查看全部。"
+		if included_only.button_pressed else "没有匹配的卡牌。试试缩短关键词，或清除筛选查看全部。")
+
+func _clear_filters() -> void:
+	selected_kind = "all"
+	filter_buttons.all.button_pressed = true
+	set_choice.select(0)
+	cost_choice.select(0)
+	search_input.text = ""
+	included_only.set_pressed_no_signal(false)
+	_apply_filters()
+
+func _search_shortcut(event: InputEvent) -> void:
+	if not visible: return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F and event.ctrl_pressed:
+		search_input.grab_focus()
+		search_input.select_all()
+		set_input_as_handled()
 
 func _adjust_columns() -> void:
 	if grid != null: grid.columns = 4 if size.x >= 1060 else 3
 
 func open_deck(starting: Dictionary, notice: String = "") -> void:
 	draft = starting.cards.duplicate(true)
-	set_choice.select(0)
-	cost_choice.select(0)
-	_filter("all")
-	filter_buttons.all.button_pressed = true
+	_clear_filters()
 	for index: int in range(source_choice.item_count):
 		if source_choice.get_item_metadata(index) == starting.id: source_choice.select(index)
 	_refresh(notice if not notice.is_empty() else "修改仅在保存后生效。")
@@ -264,6 +321,7 @@ func _refresh(notice: String) -> void:
 	get_ok_button().disabled = not invalid.is_empty()
 	status.text = invalid if not invalid.is_empty() else notice
 	status.add_theme_color_override("font_color", Color("ef8c79") if not invalid.is_empty() else Color("a7c3b4"))
+	_apply_filters()
 
 func _save() -> void:
 	var result: Dictionary = store.save_deck(draft)

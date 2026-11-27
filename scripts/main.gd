@@ -3,6 +3,7 @@ extends Control
 const BattleModel = preload("res://scripts/battle.gd")
 const EnemyAI = preload("res://scripts/opponent.gd")
 const CardControl = preload("res://scripts/card_view.gd")
+const CardSearch = preload("res://scripts/card_search.gd")
 const DrawPresentation = preload("res://scripts/card_draw_presentation.gd")
 const GameTheme = preload("res://scripts/game_theme.gd")
 const Art = preload("res://scripts/art_library.gd")
@@ -334,6 +335,13 @@ func _ready() -> void:
 	for cost: int in range(11): %LibraryCost.add_item("%d 费" % cost, cost + 1)
 	%LibrarySet.item_selected.connect(_show_library_cards.unbind(1))
 	%LibraryCost.item_selected.connect(_show_library_cards.unbind(1))
+	for kind: String in ["all", "unit", "spell", "environment", "trap"]:
+		%LibraryKind.add_item({"all": "全部类型", "unit": "部队", "spell": "法术", "environment": "环境", "trap": "陷阱"}[kind])
+		%LibraryKind.set_item_metadata(%LibraryKind.item_count - 1, kind)
+	%LibraryKind.item_selected.connect(_show_library_cards.unbind(1))
+	%LibrarySearch.text_changed.connect(_show_library_cards.unbind(1))
+	%LibraryReset.pressed.connect(_reset_library_filters)
+	%CardsDialog.window_input.connect(_library_input)
 	%CardsDialog.visibility_changed.connect(_refresh)
 	%CardsDialog.size_changed.connect(_size_library_grid)
 	%RulesDialog.visibility_changed.connect(_refresh)
@@ -807,13 +815,25 @@ func _mount_campaign_encounter(result: Dictionary, opening_deal: bool = false) -
 		_run_ai(generation)
 
 func _open_library() -> void:
-	%LibrarySet.select(0)
-	%LibraryCost.select(0)
-	_show_library_cards()
+	_reset_library_filters()
 	var available: Vector2 = get_viewport_rect().size - Vector2(40, 40)
 	%CardsDialog.popup_centered(Vector2i(minf(1100, available.x), minf(820, available.y)))
 	_size_library_grid()
 	_queue_fit_card_windows()
+	%LibrarySearch.grab_focus()
+
+func _reset_library_filters() -> void:
+	%LibrarySet.select(0)
+	%LibraryCost.select(0)
+	%LibraryKind.select(0)
+	%LibrarySearch.text = ""
+	_show_library_cards()
+
+func _library_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F and event.ctrl_pressed:
+		%LibrarySearch.grab_focus()
+		%LibrarySearch.select_all()
+		%CardsDialog.set_input_as_handled()
 
 func _size_library_grid() -> void:
 	# 158 px cards, a 10 px gap and space for the vertical scrollbar.
@@ -849,6 +869,8 @@ func _show_library_cards() -> void:
 	var selected: Dictionary = _deck_definition(deck_id)
 	var set_id: String = "" if %LibrarySet.selected == 0 else str(%LibrarySet.get_selected_metadata())
 	var cost: int = %LibraryCost.get_selected_id() - 1
+	var kind: String = str(%LibraryKind.get_selected_metadata())
+	var query: String = %LibrarySearch.text
 	for child: Node in %CardGrid.get_children():
 		%CardGrid.remove_child(child)
 		child.queue_free()
@@ -858,6 +880,8 @@ func _show_library_cards() -> void:
 		if not card.get("generated_only", false): collectible_count += 1
 		if not set_id.is_empty() and card.get("set_id", "") != set_id: continue
 		if cost >= 0 and card.cost != cost: continue
+		if kind != "all" and card.type != kind: continue
+		if not CardSearch.matches(card, query): continue
 		if first.is_empty(): first = card
 		var copies: int = int(selected.cards.get(card.id, 0))
 		var view: CardView = CardControl.new()
@@ -868,17 +892,19 @@ func _show_library_cards() -> void:
 		view.mouse_entered.connect(_library_details.bind(card, copies))
 		%CardGrid.add_child(view)
 	var scope: String = "%d 种可组牌 · %d 种对局生成牌" % [collectible_count, BattleModel.CATALOG.cards.size() - collectible_count]
-	if cost >= 0 or not set_id.is_empty():
+	if cost >= 0 or not set_id.is_empty() or kind != "all" or not query.strip_edges().is_empty():
 		var group: String = str(BattleModel.CATALOG.SET_NAMES.get(set_id, "全部来源"))
-		scope = "%s · %d 张" % [group, %CardGrid.get_child_count()]
+		scope = "找到 %d 张 · %s" % [%CardGrid.get_child_count(), group]
 	%LibraryIntro.text = "%s  /  %s · %d 张  /  牌角为套牌内张数" % [scope, selected.name, BattleModel.DECKS.DECK_SIZE]
+	%LibraryEmpty.visible = first.is_empty()
+	%Scroll.visible = not first.is_empty()
 	%Scroll.set_deferred("scroll_vertical", 0)
 	if not first.is_empty(): _library_details(first, int(selected.cards.get(first.id, 0)))
 	else:
 		%LibraryPortrait.hide()
 		%LibraryArtButton.disabled = true
 		library_character_id = ""
-		%LibraryDetails.text = "当前筛选没有卡牌。"
+		%LibraryDetails.text = "没有符合全部条件的卡牌。可清空搜索词，或点击「清除筛选」。"
 
 func _deck_definition(deck_id: String) -> Dictionary:
 	return custom_deck if deck_id == "custom" and not custom_deck.is_empty() else BattleModel.DECKS.find(deck_id)
@@ -1101,6 +1127,7 @@ func _refresh() -> void:
 	%MapType.text = "%d × %d" % [battle.width, battle.height]
 	%BattleSummary.text = "你 %d/20  ·  法力 %d/%d    |    敌 %d/20    |    第%d轮 · %s · %s" % [blue_hp, player.mana, player.max_mana, red_hp, ceili(float(battle.turn) / 2), "你的回合" if battle.active_side == 0 else "敌方行动", battle.WEATHER[battle.weather].name]
 	%MapName.tooltip_text = battle.map_definition.description
+	%Objective.text = battle.objective_status() if not battle.objective.is_empty() else "击败%s。\n保护我方指挥官%s。" % [battle.hero(1).name, battle.hero(0).name]
 	if not battle.objective.is_empty():
 		var objective_label: String = "接应" if battle.ControlObjective.is_relay(battle.objective) else "驻守"
 		%MapName.text = "%s / %s %d/%d · %s" % [battle.map_definition.name, objective_label, battle.objective.streak, battle.objective.required, battle.ControlObjective.elapsed_text(battle.objective, battle.turn)]

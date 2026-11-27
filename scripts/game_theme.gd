@@ -41,6 +41,12 @@ static func apply(value: Theme) -> void:
 	value.set_color("font_color", "PrimaryButton", Color("17263a"))
 	value.set_color("font_hover_color", "PrimaryButton", Color("142237"))
 	value.set_color("font_pressed_color", "PrimaryButton", Color("142237"))
+	value.set_stylebox("normal", "LineEdit", box(Color("0e1b2d"), Color("53687c"), Vector2(12, 8)))
+	value.set_stylebox("focus", "LineEdit", box(Color(0, 0, 0, 0), GOLD, Vector2.ZERO))
+	value.set_color("font_color", "LineEdit", INK)
+	value.set_color("font_placeholder_color", "LineEdit", MUTED)
+	value.set_color("caret_color", "LineEdit", GOLD)
+	value.set_color("selection_color", "LineEdit", Color("385b71"))
 	value.set_stylebox("panel", "AcceptDialog", box(Color("142338"), GOLD, Vector2(16, 16), 8))
 	var window_panel := box(Color("142338"), GOLD, Vector2(14, 14), 8)
 	window_panel.expand_margin_top = 36

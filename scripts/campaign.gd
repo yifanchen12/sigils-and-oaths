@@ -274,14 +274,25 @@ func backlog() -> Array[Dictionary]:
 	for record: Dictionary in completed:
 		var loaded: Dictionary = _source(record.chapter_id)
 		if not loaded.ok: continue
-		for id: String in record.story.history:
-			result.append({"id": id, "text": loaded.source.strings[id], "chapter": loaded.source.title})
 		var end: Dictionary = loaded.source.nodes[record.story.node]
-		result.append({"id": end.text, "text": loaded.source.strings[end.text], "chapter": loaded.source.title})
+		var read: Array = record.story.history.duplicate()
+		read.append(end.text)
+		_append_backlog(result, loaded.source, read)
 	if story != null:
-		for id: String in story.state.history:
-			result.append({"id": id, "text": story.graph.strings[id], "chapter": story.graph.title})
+		var read: Array = story.state.history.duplicate()
 		var current: Dictionary = story.graph.nodes[story.state.node]
-		if current.type == "end":
-			result.append({"id": current.text, "text": story.graph.strings[current.text], "chapter": story.graph.title})
+		if current.type == "end": read.append(current.text)
+		_append_backlog(result, story.graph, read)
 	return result
+
+func _append_backlog(result: Array[Dictionary], source: Dictionary, line_ids: Array) -> void:
+	# Speaker labels are derived from the authored graph, never inferred from prose
+	# or written into the save. Choice and ending entries have no dialogue speaker.
+	var speakers: Dictionary = {}
+	for node: Dictionary in source.nodes.values():
+		if node.type != "dialogue": continue
+		for line: Dictionary in node.lines: speakers[line.id] = line.speaker
+	for id: String in line_ids:
+		var speaker_id: String = str(speakers.get(id, ""))
+		result.append({"id": id, "text": source.strings[id], "chapter": source.title,
+			"chapter_id": source.id, "speaker_id": speaker_id, "speaker": source.speakers.get(speaker_id, "")})

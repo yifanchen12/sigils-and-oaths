@@ -626,7 +626,7 @@ func test_decks_and_library() -> void:
 	expansion_filter.item_selected.emit(expansion_filter.selected)
 	await settle()
 	var grid: GridContainer = game.get_node("%CardGrid")
-	check(grid.get_child_count() == 24 and game.get_node("%LibraryIntro").text.contains("前线扩牌 · 24 张"), "real library filter shows the previous expansion")
+	check(grid.get_child_count() == 24 and grid.get_children().all(func(view: CardView) -> bool: return view.card.get("set_id", "") == "warfront") and game.get_node("%LibraryIntro").text.contains("前线扩牌") and game.get_node("%LibraryIntro").text.contains("24 张"), "real library filter shows the previous expansion and its result count")
 	var capstone: CardView
 	for card: CardView in grid.get_children():
 		if card.card.id == "last_hearth": capstone = card; break

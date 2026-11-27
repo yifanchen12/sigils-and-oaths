@@ -1,4 +1,6 @@
 extends Control
+
+const CardNames = preload("res://scripts/card_names.gd")
 ## Chapter selection and the status of the independently saved branch.
 
 signal start_requested(chapter_id: String)
@@ -202,13 +204,13 @@ func _select(index: int) -> void:
 		detail.push_color(GOLD)
 		detail.add_text("主线抉择")
 		detail.pop()
-		for choice: String in choices: detail.add_text("\n· "+choice)
+		for choice: String in choices: detail.add_text("\n· "+CardNames.display_text(choice))
 		detail.add_text("\n\n")
 	detail.push_color(GOLD)
 	detail.add_text(entry.get("end_title","章末"))
 	if entry.get("sorties",0) > 0: detail.add_text("  ·  出征 %d 次" % entry.sorties)
 	detail.pop()
-	detail.add_text("\n"+str(entry.get("end_text","")))
+	detail.add_text("\n"+CardNames.display_text(str(entry.get("end_text",""))))
 	detail.scroll_to_line(0)
 	covenant_button.visible = entry.get("can_revise_covenant",false)
 	start_button.disabled = chapters.is_item_disabled(index)

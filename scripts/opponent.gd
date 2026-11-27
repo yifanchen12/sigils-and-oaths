@@ -3,8 +3,11 @@ extends RefCounted
 ## A small deterministic heuristic, using only its own cards and the public board.
 const ObjectiveAI = preload("res://scripts/objective_ai.gd")
 const TacticalAI = preload("res://scripts/tactical_ai.gd")
+const LethalPlan = preload("res://scripts/ai_lethal_plan.gd")
 
 static func choose(battle: Battle) -> Dictionary:
+	var finish: Dictionary = LethalPlan.find_plan(battle)
+	if not finish.actions.is_empty(): return finish.actions[0]
 	var best: Dictionary = {"type": "end_turn"}
 	var fields: Dictionary = {}
 	var threats: Dictionary = TacticalAI.prepare(battle)
