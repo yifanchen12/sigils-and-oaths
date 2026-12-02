@@ -223,7 +223,7 @@ func begin_battle(expected: Dictionary) -> Dictionary:
 	result = save()
 	if not result.ok: return result
 	var setup: Dictionary = campaign.scenario()
-	result = create_encounter(setup, campaign.requisition, campaign.armory, campaign.difficulty)
+	result = create_encounter(setup, campaign.requisition, campaign.armory, campaign.difficulty, true)
 	if not result.ok: return result
 	encounter = result.battle
 	encounter_revision = int(current().revision)
@@ -256,9 +256,9 @@ func inspect_field(expected: Dictionary, previous: bool) -> Dictionary:
 		field["scenario"] = setup
 	return field
 
-static func create_encounter(setup: Dictionary, requisition: String = "", armory: Dictionary = {}, mode: String = Difficulty.STANDARD) -> Dictionary:
+static func create_encounter(setup: Dictionary, requisition: String = "", armory: Dictionary = {}, mode: String = Difficulty.STANDARD, prepare_opening: bool = false) -> Dictionary:
 	if not Difficulty.is_valid(mode): return {"ok": false, "message": "战役难度无效。"}
-	var result: Dictionary = Campaign.Armory.prepare(setup, requisition, armory)
+	var result: Dictionary = Campaign.Armory.prepare(setup, requisition, armory, prepare_opening)
 	if not result.ok: return result
 	var battle: Battle = result.battle
 	battle.set_commander_identity(1, setup.enemy_name, setup.enemy_portrait)

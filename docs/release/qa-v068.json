@@ -1,0 +1,220 @@
+{
+  "version": "0.68.0-dev",
+  "status": "selected_checks_passed",
+  "scope": "Source selected rules, actual UI and independent-process persistence checks. Assertion counts include exhaustive armory combinations and are not playtester or quality scores. Packaged verification is separate.",
+  "checks": 66335,
+  "failures": 0,
+  "suites": [
+    {
+      "script": "tests/test_opening_flow.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 107,
+      "failures": 0,
+      "log_sha256": "d4a0b868d6f9829d3c8cd9d8fe2e542e4fd0607f7993c0efd25b7249acda717a"
+    },
+    {
+      "script": "tests/test_opening_hand_view.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 291,
+      "failures": 0,
+      "log_sha256": "3321fc0b8ae321d205960a3d677c6e5123d6f8fc3fb8689430c9289dc4b66891"
+    },
+    {
+      "script": "tests/test_card_draw_ui.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 169,
+      "failures": 0,
+      "log_sha256": "d416e9e55d5e88b0cbccbd55bdc726656a665ccd43efc67ec7ae8e4a189fbb60"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 592,
+      "failures": 0,
+      "log_sha256": "553c69ad36592fcd5e5d7bdf4ef6ada8d12b9f60aaccfab791cefa86e1a7a564"
+    },
+    {
+      "script": "tests/test_home_journey.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 153,
+      "failures": 0,
+      "log_sha256": "1f3126d0e5fbf6f4196b98cc9fc7fc545695f683d3fefd6279f4881b440ace74"
+    },
+    {
+      "script": "tests/test_onboarding_ui.gd",
+      "mode": "",
+      "renderer": "Windows OpenGL 1440x1000",
+      "checks": 107,
+      "failures": 0,
+      "log_sha256": "68a9fc27230fa4f02f2deaf10c469b49707367a8d71ad1f67d844428395ea0a8"
+    },
+    {
+      "script": "tests/test_opening_hand.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 463,
+      "failures": 0,
+      "log_sha256": "256e14b5b13f3a936f61b19edcb90d3bc504cec385d200886cccb217d399f222"
+    },
+    {
+      "script": "tests/test_battle_snapshot.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 841,
+      "failures": 0,
+      "log_sha256": "7af9b9ca4c5612b9dbc76c6fd3e53463fc07cfd2eda001243a0bffbbbce72a2b"
+    },
+    {
+      "script": "tests/test_battle.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 76,
+      "failures": 0,
+      "log_sha256": "790f7384f083a727eb10d6d389412e571ae5cae3042ddf1e7fcc4f03ff9a8bee"
+    },
+    {
+      "script": "tests/test_opening_match.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 2301,
+      "failures": 0,
+      "log_sha256": "c8fe11305463f2c96eb5b186be9aa2fdf8c90c2f15e586f77c98b7df485e49ba"
+    },
+    {
+      "script": "tests/test_campaign_session.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 218,
+      "failures": 0,
+      "log_sha256": "695715bc37a64b88fc7fd1e62eb566145185e7a8ef9212eae74d5c6c0d15e7aa"
+    },
+    {
+      "script": "tests/test_battle_save.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 44,
+      "failures": 0,
+      "log_sha256": "9521153484f87731589c543c061623ebbec42cfda1ced435b6b7486c000c5f91"
+    },
+    {
+      "script": "tests/test_campaign_armory.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 59983,
+      "failures": 0,
+      "log_sha256": "2eafb931afc8e2d643b1d457dc098d48216e9ce418fbad754ecc2c411fda6e21"
+    },
+    {
+      "script": "tests/test_campaign_requisition.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 453,
+      "failures": 0,
+      "log_sha256": "f8a251748c26664df78616eca273374c1c726b44c8a2cf076fb89fa0703f4109"
+    },
+    {
+      "script": "tests/test_campaign_difficulty.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 333,
+      "failures": 0,
+      "log_sha256": "52e469b9925880aeac69ed3225d6d4e76b97aef48e1f3d6be428f0e0ee6a177c"
+    },
+    {
+      "script": "tests/test_campaign_field.gd",
+      "mode": "",
+      "renderer": "headless",
+      "checks": 34,
+      "failures": 0,
+      "log_sha256": "d8d2c5fc5fec91ad69029cd8a4ecc63d8b3295c0617d1c66a417934c123e8447"
+    },
+    {
+      "script": "tests/test_battle_save.gd",
+      "mode": "write",
+      "renderer": "headless",
+      "checks": 2,
+      "failures": 0,
+      "log_sha256": "9f8bc6f67809be7d9cf5797d900aa6919a373303f049d67d52bacc2ff36ffe77"
+    },
+    {
+      "script": "tests/test_battle_save.gd",
+      "mode": "read",
+      "renderer": "headless",
+      "checks": 17,
+      "failures": 0,
+      "log_sha256": "af546075f7186877c17a5751d4aa97dbe7416500cbdea97d827d3c5d7eba1758"
+    },
+    {
+      "script": "tests/test_opening_persistence.gd",
+      "mode": "seed",
+      "renderer": "headless",
+      "checks": 36,
+      "failures": 0,
+      "log_sha256": "f3eaa240bd819f5b83b645aaa35df824cea7933939a865c6d710c52e5bb70926"
+    },
+    {
+      "script": "tests/test_opening_persistence.gd",
+      "mode": "partial",
+      "renderer": "headless",
+      "checks": 19,
+      "failures": 0,
+      "log_sha256": "93ca3cd6b97b5823b2293deb7a23c51dd72cd65e36abf1f5b52da9bf3c67d3dd"
+    },
+    {
+      "script": "tests/test_opening_persistence.gd",
+      "mode": "complete",
+      "renderer": "headless",
+      "checks": 20,
+      "failures": 0,
+      "log_sha256": "0c4e48b4573a304ffff0fae50d2684c48139e1843a2db03e2368f35d1249ee06"
+    },
+    {
+      "script": "tests/test_opening_persistence.gd",
+      "mode": "verify",
+      "renderer": "headless",
+      "checks": 19,
+      "failures": 0,
+      "log_sha256": "2fec5ce03215a30188c2c8a968e5e0e67c74a85e0a1459fb752ed87690e1bf06"
+    },
+    {
+      "script": "tests/test_opening_persistence.gd",
+      "mode": "main-retry",
+      "renderer": "headless",
+      "checks": 57,
+      "failures": 0,
+      "log_sha256": "f6e02db273ee3f7a6e3c5d8f0bf8fe327ae2dc1efc50a5e3377b94af27ac12e5"
+    }
+  ],
+  "retained_failed_configurations": [
+    {
+      "suite": "test_ui",
+      "renderer": "headless",
+      "attempts": 2,
+      "failures_each": 6,
+      "details": "Five existing gutter inspection assumptions plus deck-editor viewport geometry."
+    },
+    {
+      "suite": "test_ui",
+      "renderer": "native 1920x1080 without isolated profile",
+      "checks": 592,
+      "failures": 5,
+      "details": "Gutter geometry assertions failed. Standard isolated 1440x1000 run passes; this configuration is not claimed fixed."
+    },
+    {
+      "suite": "test_onboarding_ui",
+      "result": "first native attempt failed",
+      "resolution": "The fixture tried to click Restart underneath the new preparation modal. Added the same real confirmation helper used by the full UI suite; all original checks retained."
+    }
+  ],
+  "limitations": [
+    "Independent opening Control geometry and screenshots cover 1008x700,1440x1000,1920x1080; this is not full-game multi-resolution acceptance.",
+    "No new narrative prose or permanent recruitment.",
+    "Automated complete AI matches verify resolver/save continuity, not long-term balance or human playability.",
+    "MSI installation and Steam submission are not claimed."
+  ]
+}

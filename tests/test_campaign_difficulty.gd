@@ -100,6 +100,7 @@ func test_loading_and_retry() -> void:
 	var expected: Dictionary = old.encounter.battle.duplicate(true)
 	expected.version = float(Snapshot.VERSION)
 	expected.rules = Snapshot.rules_signature()
+	expected["opening"] = {}
 	for unit: Dictionary in expected.units:
 		var card_id: String = unit.get("card", {}).get("card_id", "")
 		if preload("res://scripts/card_names.gd").PREVIOUS.get(card_id, "") == unit.name:
@@ -120,6 +121,8 @@ func test_loading_and_retry() -> void:
 	var loaded = Session.new(save_path)
 	if not check(loaded.load_campaign().ok and loaded.campaign.difficulty == Difficulty.STORY and loaded.encounter == null, "restart keeps the pre-battle choice"): return
 	if not check(loaded.begin_battle(loaded.token()).ok and loaded.encounter.objective.round_limit == 0, "normal launch applies the alternative goal"): return
+	for side: int in range(2):
+		if not check(loaded.encounter.confirm_opening(side, []).ok, "keep both authored story difficulty starting hands"): return
 	loaded.encounter.advance_clock(8.25)
 	var active: Dictionary = Snapshot.capture(loaded.encounter)
 	if not check(loaded.leave_battle().ok and not loaded.choose_difficulty(Difficulty.STANDARD, loaded.token()).ok, "parked battle rejects difficulty changes"): return

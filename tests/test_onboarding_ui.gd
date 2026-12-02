@@ -179,6 +179,7 @@ func run() -> void:
 	await settle()
 	await click(game.council.skirmish_tab.get_global_rect().get_center())
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	await click(game.get_node("%Restart").get_global_rect().get_center())
 	var campaign_digest: String = FileAccess.get_sha256(CAMPAIGN_PATH)
 	var course_entry_token: Dictionary = game.campaign_session.token()

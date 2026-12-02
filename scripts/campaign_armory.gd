@@ -37,8 +37,8 @@ static func validate(picks: Variant, completed: int) -> String:
 			return "所选卡牌不属于「%s」。" % slot.name
 	return "" if recognized == picks.size() else "军备包含未知的补给位。"
 
-static func prepare(setup: Dictionary, requisition: String, picks: Dictionary) -> Dictionary:
-	var battle := Model.new(int(setup.seed), setup.map, setup.hero, setup.enemy_class, setup.deck, setup.enemy_deck, 90)
+static func prepare(setup: Dictionary, requisition: String, picks: Dictionary, prepare_opening: bool = false) -> Dictionary:
+	var battle := Model.new(int(setup.seed), setup.map, setup.hero, setup.enemy_class, setup.deck, setup.enemy_deck, 90, {}, prepare_opening)
 	var requisitioned: Dictionary = Requisition.apply(battle, setup, requisition)
 	if not requisitioned.ok: return requisitioned
 	if picks.is_empty(): return {"ok": true, "battle": battle, "swaps": {}}
@@ -69,6 +69,8 @@ static func prepare(setup: Dictionary, requisition: String, picks: Dictionary) -
 	# each later insertion preserves every earlier slot's final position.
 	for reserve: Dictionary in reserved:
 		remaining.insert(remaining.size() + 1 - int(reserve.draw), reserve.instance)
+		if prepare_opening:
+			battle.opening.reserved_draws[0].append({"uid": int(reserve.instance.uid), "draw": int(reserve.draw)})
 	player.deck = remaining
 	player.deck_id = "custom"
 	player.deck_definition = {"id": "custom", "name": "自定义军势", "description": "本关战役军备。", "cards": Model.DECKS.canonical_counts(counts, Model.CATALOG.cards)}

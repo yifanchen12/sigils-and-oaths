@@ -52,7 +52,12 @@ func bridge() -> void:
 	check(opening.difficulty == "story" and opening.battle.objective.cells.size() == 2, "story retry uses the chosen two-point objective")
 	var before := Snap.capture(opening.battle)
 	var launched: Dictionary = session.begin_battle(session.token())
-	check(launched.ok and Snap.capture(launched.battle) == before and session.last_attempt.is_empty(), "deploying uses exactly the displayed field, including hand, clock and mana")
+	if not check(launched.ok, "launch the displayed field"): return
+	var deployed := Snap.capture(launched.battle)
+	# The read-only preview has no preparation phase; all original battle fields must match.
+	before.erase("opening")
+	deployed.erase("opening")
+	check(deployed == before and session.last_attempt.is_empty(), "deploying uses exactly the displayed field, including hand, clock and mana")
 	check(not session.inspect_field(session.token(),true).ok, "a live battle cannot open a previous defeat")
 
 func channel() -> void:

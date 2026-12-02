@@ -172,6 +172,8 @@ func test_preset_revision() -> bool:
 	raw.version = normalized.version
 	check(normalized.pending_orders.is_empty(), "no pending order is introduced in a real old battle")
 	raw["pending_orders"] = []
+	check(battle.opening.is_empty(), "legacy migration never grants opening preparation")
+	raw["opening"] = {}
 	check(raw == legacy_display(normalized), "legacy migration copies all gameplay state while refreshing card names")
 	check(battle.deck(0).cards.sword == 3 and battle.deck(1).cards.shore_medic == 3, "old public preset compositions survive migration")
 	var new_battle := Model.new(43161, "rivergate", "warden", "warden", "frost_engine", "lantern_convoy")
@@ -249,6 +251,8 @@ func check_archived_decisions(battle: Battle, proof: Dictionary) -> bool:
 	var after: Dictionary = JSON.parse_string(JSON.stringify(legacy_display(Snapshot.capture(battle)), "", true, true))
 	after.erase("version")
 	after.erase("rules")
+	check(battle.opening.is_empty(), "archived release continues without opening preparation")
+	after.erase("opening")
 	check(JSON.stringify(after, "", true, true).sha256_text() == proof.after_sha256, "continued state including RNG and every card matches " + str(proof.release))
 	return true
 

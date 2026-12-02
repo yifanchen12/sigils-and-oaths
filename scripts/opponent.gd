@@ -5,6 +5,24 @@ const ObjectiveAI = preload("res://scripts/objective_ai.gd")
 const TacticalAI = preload("res://scripts/tactical_ai.gd")
 const LethalPlan = preload("res://scripts/ai_lethal_plan.gd")
 
+static func choose_opening(battle: Battle, side: int = 1) -> Array[int]:
+	# Only the side's own eligible hand is consulted; never inspect either deck.
+	var replacements: Array[int] = []
+	if not battle.opening_pending() or side not in [0, 1]: return replacements
+	var cheap_units: int = 0
+	for instance: Dictionary in battle.opening_eligible(side):
+		var card: Dictionary = battle.definition(instance.card_id)
+		if card.type == "unit" and int(card.cost) <= 3: cheap_units += 1
+	var kept_utility: bool = false
+	for instance: Dictionary in battle.opening_eligible(side):
+		var card: Dictionary = battle.definition(instance.card_id)
+		var keep: bool = card.type == "unit" and int(card.cost) <= 3
+		if not keep and cheap_units > 0 and not kept_utility and int(card.cost) <= 2:
+			keep = true
+			kept_utility = true
+		if not keep: replacements.append(int(instance.uid))
+	return replacements
+
 static func choose(battle: Battle) -> Dictionary:
 	var finish: Dictionary = LethalPlan.find_plan(battle)
 	if not finish.actions.is_empty(): return finish.actions[0]

@@ -65,6 +65,11 @@ func test_store_and_retry() -> void:
 	check(expected.rules == Snapshot.v048_rules_signature(), "fixture keeps the published battle signature")
 	expected.version = float(Snapshot.VERSION)
 	expected.rules = Snapshot.rules_signature()
+	expected["opening"] = {}
+	for unit: Dictionary in expected.units:
+		var card_id: String = unit.get("card", {}).get("card_id", "")
+		if preload("res://scripts/card_names.gd").PREVIOUS.get(card_id, "") == unit.name:
+			unit.name = Snapshot.Model.CATALOG.find(card_id).name
 	check(old == expected and prior.campaign.requisition.is_empty(), "original deck, exact clock, identity and board restored without a swap")
 	var model := Store.new(slot_path)
 	if not check(model.save_progress(legacy.progress).ok, "restore the earned briefing to a per-test slot"): return
@@ -83,6 +88,8 @@ func test_store_and_retry() -> void:
 	wrong.requisition = "floodline_warning"
 	check(not model.save_progress(wrong, {"scenario": "c06_court", "revision": session.current().revision, "battle": opening}).ok, "saved selection must match exact deployed deck")
 	check(not session.choose_requisition("floodline_warning", session.token()).ok, "cannot switch supplies after deployment")
+	for side: int in range(2):
+		if not check(session.encounter.confirm_opening(side, []).ok, "keep both authored requisition starting hands"): return
 	session.encounter.advance_clock(11.25)
 	var active: Dictionary = Snapshot.capture(session.encounter)
 	check(session.save().ok, "save an active encounter with swapped card")

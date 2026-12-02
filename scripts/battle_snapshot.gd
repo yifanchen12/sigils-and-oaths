@@ -3,7 +3,7 @@ extends RefCounted
 
 const Model = preload("res://scripts/battle.gd")
 const CosmeticNames = preload("res://scripts/card_names.gd")
-const VERSION: int = 14
+const VERSION: int = 15
 const PILGRIM_SET: String = "pilgrim"
 const NEW_SET: String = "glassroad"
 const EXPANSION_CARDS: Array[String] = ["shatter_bolt", "rally_heal", "cleanse_root", "reveal_traps", "seedwood", "anchor_snare", "ember_mine", "oath_ward"]
@@ -184,6 +184,7 @@ static func normalize_legacy(data: Dictionary) -> Dictionary:
 	if int(result.version) == 1: result["objective"] = {}
 	if int(result.version) < 3: result["traps"] = []
 	if int(result.version) < 9: result["pending_orders"] = []
+	if int(result.version) < 15: result["opening"] = {}
 	return result
 
 static func _whole(value: Variant, minimum: int = 0, maximum: int = 1000000) -> bool:
@@ -206,6 +207,7 @@ static func capture(battle: RefCounted) -> Dictionary:
 	# An absent marker keeps the choices of a game started before 0.57, including after a resave.
 	if battle.tactics_revision != 1: data["tactics_revision"] = battle.tactics_revision
 	if battle.hand_played_this_turn: data["hand_played_this_turn"] = true
+	data["opening"] = battle.opening.duplicate(true)
 	data["objective"] = battle.objective.duplicate(true)
 	data["traps"] = []
 	for trap: Dictionary in battle.traps:
@@ -275,6 +277,7 @@ static func validate(data: Variant) -> Dictionary:
 		return {"ok": false, "message": "旧版战斗不支持接力任务。"}
 	if int(data.version) < 3 and data.get("traps", []) != []: return {"ok": false, "message": "旧版战斗不能包含伏设区。"}
 	if int(data.version) < 9 and data.get("pending_orders", []) != []: return {"ok": false, "message": "旧版战斗不能包含待结算军令。"}
+	if int(data.version) < 15 and data.get("opening", {}) != {}: return {"ok": false, "message": "旧版战斗已经开战，不能补领起手换牌。"}
 	data = normalize_legacy(data)
 	var problem: String = _validate(data)
 	return {"ok": true} if problem.is_empty() else {"ok": false, "message": problem}
@@ -444,6 +447,73 @@ static func _validate(data: Dictionary) -> String:
 		var delivered: bool = not escort.is_empty() and commanders == [1, 1] and Model.ControlObjective.position(escort.pos) == Model.ControlObjective.position(data.objective.cells[0])
 		if int(data.objective.streak) != int(delivered): return "担架队送达状态无效。"
 	if data.winner != actual_winner: return "指挥官状态与战果不一致。"
+	var opening_problem: String = _opening_problem(data)
+	if not opening_problem.is_empty(): return opening_problem
+	return ""
+
+static func _opening_problem(data: Dictionary) -> String:
+	var opening: Variant = data.get("opening")
+	if not opening is Dictionary: return "起手准备记录缺失或无效。"
+	if opening.is_empty(): return ""
+	if opening.size() != 4 or opening.get("phase") not in ["pending", "complete"]:
+		return "起手准备阶段无效。"
+	if not opening.get("confirmed") is Array or opening.confirmed.size() != 2:
+		return "双方起手确认记录无效。"
+	for confirmed: Variant in opening.confirmed:
+		if not confirmed is bool: return "起手确认标志无效。"
+	var complete: bool = opening.confirmed[0] and opening.confirmed[1]
+	if (opening.phase == "complete") != complete: return "起手阶段与双方确认记录不一致。"
+	if not opening.get("eligible_uids") is Array or opening.eligible_uids.size() != 2:
+		return "原始起手牌名单无效。"
+	if not opening.get("reserved_draws") is Array or opening.reserved_draws.size() != 2:
+		return "军备预约记录无效。"
+	var seen: Dictionary = {}
+	for side: int in range(2):
+		var eligible: Variant = opening.eligible_uids[side]
+		if not eligible is Array or eligible.size() != 5: return "原始起手牌须记录每方五张实体。"
+		var owned: Dictionary = {}
+		var hand: Dictionary = {}
+		for zone: String in ["hand", "deck", "discard"]:
+			for card: Dictionary in data.players[side][zone]:
+				owned[int(card.uid)] = card
+				if zone == "hand": hand[int(card.uid)] = true
+		for unit: Dictionary in data.units:
+			if unit.side == side and unit.has("card"): owned[int(unit.card.uid)] = unit.card
+		for trap: Dictionary in data.traps:
+			if trap.side == side: owned[int(trap.card.uid)] = trap.card
+		for order: Dictionary in data.pending_orders:
+			if order.side == side: owned[int(order.card.uid)] = order.card
+		for uid: Variant in eligible:
+			if not _whole(uid, 1, int(data.next_id) - 1) or seen.has(int(uid)) or not owned.has(int(uid)):
+				return "原始起手牌编号重复或归属错误。"
+			seen[int(uid)] = true
+			if Model.CATALOG.find(owned[int(uid)].card_id).get("generated_only", false): return "生成专属牌不能列入换牌资格。"
+			if not opening.confirmed[side] and not hand.has(int(uid)): return "未确认方的原始起手牌不在手牌中。"
+		var reservations: Variant = opening.reserved_draws[side]
+		if not reservations is Array or reservations.size() > Model.DECKS.DECK_SIZE: return "军备预约数量无效。"
+		var reserved_ids: Dictionary = {}
+		var reserved_slots: Dictionary = {}
+		for reservation: Variant in reservations:
+			if not reservation is Dictionary or reservation.size() != 2 or not _whole(reservation.get("uid"), 1, int(data.next_id) - 1) or not _whole(reservation.get("draw"), 1, Model.DECKS.DECK_SIZE):
+				return "军备预约编号或抽位无效。"
+			var uid: int = int(reservation.uid)
+			var draw: int = int(reservation.draw)
+			if reserved_ids.has(uid) or reserved_slots.has(draw) or seen.has(uid) or not owned.has(uid): return "军备预约重复或归属错误。"
+			reserved_ids[uid] = true
+			reserved_slots[draw] = true
+			if opening.phase == "pending":
+				var deck: Array = data.players[side].deck
+				if draw > deck.size() or int(deck[deck.size() - draw].uid) != uid: return "军备预约与实际抽位不一致。"
+	if opening.phase == "pending":
+		if data.turn != 1 or data.active_side != 0 or data.winner != -1 or data.time_remaining != data.turn_time_limit or data.get("hand_played_this_turn", false):
+			return "已经行动的战斗不能重新准备起手牌。"
+		if not data.traps.is_empty() or not data.pending_orders.is_empty(): return "起手准备阶段不能已有伏设或军令。"
+		for player: Dictionary in data.players:
+			if player.fatigue != 0 or player.skill_cooldown != 0 or player.spell_boost_used:
+				return "起手准备阶段的行动资源记录无效。"
+		for unit: Dictionary in data.units:
+			if unit.attacked or unit.skill_used or unit.guarding or unit.last_move_distance > 0:
+				return "已经行动的部队不能重新准备起手牌。"
 	return ""
 
 static func restore(data: Variant) -> Dictionary:
@@ -461,6 +531,14 @@ static func restore(data: Variant) -> Dictionary:
 		battle.set(key, data[key] if key in ["weather", "turn_time_limit", "time_remaining"] else int(data[key]))
 	battle.tactics_revision = int(data.get("tactics_revision", 1))
 	battle.hand_played_this_turn = data.get("hand_played_this_turn", false)
+	battle.opening = data.opening.duplicate(true)
+	if not battle.opening.is_empty():
+		for side: int in range(2):
+			for index: int in range(battle.opening.eligible_uids[side].size()):
+				battle.opening.eligible_uids[side][index] = int(battle.opening.eligible_uids[side][index])
+			for reservation: Dictionary in battle.opening.reserved_draws[side]:
+				reservation.uid = int(reservation.uid)
+				reservation.draw = int(reservation.draw)
 	battle.players.clear()
 	for raw: Dictionary in data.players:
 		var player: Dictionary = {}

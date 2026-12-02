@@ -99,6 +99,11 @@ func test_running_save() -> void:
 	var expected: Dictionary = raw.encounter.battle.duplicate(true)
 	expected.version = float(Snapshot.VERSION)
 	expected.rules = Snapshot.rules_signature()
+	expected["opening"] = {}
+	for unit: Dictionary in expected.units:
+		var card_id: String = unit.get("card", {}).get("card_id", "")
+		if preload("res://scripts/card_names.gd").PREVIOUS.get(card_id, "") == unit.name:
+			unit.name = Snapshot.Model.CATALOG.find(card_id).name
 	check(previous.campaign.armory.is_empty() and normalized == expected and FileAccess.get_sha256(ACTIVE) == old_digest, "legacy board, timer, decks and bytes remain exact")
 	var session = Session.new(slot_path)
 	if not check(session.store.save_progress(raw.progress).ok and session.load_campaign().ok, "old earned court briefing loads with unlocked tiers"): return
@@ -121,6 +126,8 @@ func test_running_save() -> void:
 	var attempted: Dictionary = {"scenario": fresh.current().scenario, "revision": fresh.current().revision, "battle": opening}
 	check(not fresh.store.save_progress(forged, attempted).ok and FileAccess.get_sha256(slot_path) == digest, "forged campaign choices cannot claim the equipped combat deck")
 	var battle: Battle = fresh.encounter
+	for side: int in range(2):
+		if not check(battle.confirm_opening(side, []).ok, "keep both authored armory starting hands"): return
 	battle.advance_clock(12.25)
 	var in_progress: Dictionary = Snapshot.capture(battle)
 	check(fresh.save().ok and fresh.load_campaign().ok and fresh.campaign.armory == picks and Snapshot.capture(fresh.encounter) == in_progress, "active equipment, RNG and fractional timer reload exactly")

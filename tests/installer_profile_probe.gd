@@ -49,6 +49,10 @@ func seed_campaign() -> bool:
 			"battle":
 				if not session.choose_difficulty("story", session.token()).ok or not session.begin_battle(session.token()).ok: return false
 				var battle: Battle = session.encounter
+				# The probe also seeds older published packs, before opening preparation existed.
+				if battle.has_method("opening_pending") and battle.call("opening_pending"):
+					for side: int in range(2):
+						if not battle.call("confirm_opening", side, []).ok: return false
 				for action: int in range(100):
 					if battle.active_side == 0 and battle.hand_played_this_turn:
 						battle.advance_clock(90.0 - EXPECTED_TIME)

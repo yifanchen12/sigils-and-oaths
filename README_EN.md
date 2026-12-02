@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.67.0-dev" src="https://img.shields.io/badge/version-0.67.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.68.0-dev" src="https://img.shields.io/badge/version-0.68.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,11 +13,22 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
+**0.68.0-dev** adds opening-hand preparation. Inspect your real cards, mark replacements or keep everything, then confirm once for free. Campaign supplies stay fixed and armory reservations keep their promised draw positions. The confirmed hand flies into play with a skip option; preparation and the opening deal do not consume the 90-second action timer. [Release details](docs/release/v068.md) · [0.68 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.68.0-dev)
+
+Campaign saves retain hands, confirmation and RNG, including partially confirmed openings. Failed writes can be retried without rerolling. Older battles resume as already started and tutorials retain their scripted hands. The illustrated camp lobby and Character Memories remain available. Personal chapters, free recruitment and independent playtesting are still outstanding. [Development directive](docs/development-directive.md) · [Content disclosure](docs/release/steam/content-disclosure.md)
+
+![0.68 opening preparation with card selection, rules and confirmation](docs/release/v068-opening.png)
+
+<details>
+<summary>0.67 — Illustrated Camp Lobby</summary>
+
 **0.67.0-dev** rebuilds the home as a camp lobby: a panoramic riverside castle terrace, a full commander illustration and a chapter action panel. Character Memories, Card Library, Deck Preparation and Skirmish sit along the lower edge, each with a distinct crest and angled frame. Tutorials, settings and battle return move to the header. The chapter panel still reads the actual main save; changing the displayed commander updates the matching name and portrait. [Release details](docs/release/v067.md) · [0.67 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.67.0-dev)
 
 The new environment was made during development with the native image-generation tool. It is combined with existing original character art and live Godot text, crests, buttons, hover states and keyboard focus. The design studies the sense of place and navigation hierarchy of established games; no commercial game images are included. Card rules, AI, narrative prose and save formats remain unchanged. Mulligan, personal character chapters and out-of-battle recruitment remain future work. [Development directive](docs/development-directive.md) · [Content disclosure](docs/release/steam/content-disclosure.md)
 
 ![0.67 camp lobby with a riverside terrace, commander and campaign entry](docs/release/v067-home.png)
+
+</details>
 
 <details>
 <summary>0.66 — campaign home and character memories</summary>

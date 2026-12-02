@@ -49,6 +49,16 @@ func click(point: Vector2, button: int = MOUSE_BUTTON_LEFT) -> void:
 func screenshots_enabled() -> bool:
 	return DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().has("--no-screenshots")
 
+func accept_opening() -> void:
+	await settle()
+	check(game.battle.opening_pending() and game.opening_view.visible, "new production match requires visible opening confirmation")
+	check(not game.draw_presentation.is_presenting() and not game._player_can_act(), "pending opening has no deal animation or battle input")
+	await click(game.opening_view.confirm_button.get_global_rect().get_center())
+	check(not game.battle.opening_pending() and game.battle.opening.confirmed == [true, true], "confirm button resolves both sides once")
+	check(game.opening_reveal_active and game.skip_deal_button.visible, "confirmed hand enters actual deal presentation")
+	await click(game.skip_deal_button.get_global_rect().get_center())
+	check(not game._opening_blocks_play(), "shipped skip button releases deal gate")
+
 func capture(filename: String, viewport: Viewport = null) -> void:
 	var warfront_only: bool = filename.begins_with("v041-warfront-") and OS.get_cmdline_user_args().has("--warfront-screens") and DisplayServer.get_name() != "headless"
 	var afterglow_only: bool = filename.begins_with("v043-afterglow-") and OS.get_cmdline_user_args().has("--afterglow-screens") and DisplayServer.get_name() != "headless"
@@ -95,6 +105,7 @@ func run() -> void:
 	await click(game.council.map_buttons[0].get_global_rect().get_center())
 	await capture("war-council.png")
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(not game.council.visible and game.has_started, "start button enters battle")
 	check(game.expanded_battlefield, "large battlefield opens expanded by default")
 	await click(game.get_node("%ExpandBoard").get_global_rect().get_center())
@@ -198,10 +209,12 @@ func run() -> void:
 	await settle()
 	check(game.get_node("%ResultOverlay").visible, "victory overlay displayed")
 	await click(game.get_node("%PlayAgain").get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.winner == -1 and not game.get_node("%ResultOverlay").visible, "result restart works")
 	game._end_turn()
 	game._restart()
 	var fresh_seed: int = game.battle.match_seed
+	await accept_opening()
 	await create_timer(0.8).timeout
 	check(game.battle.turn == 1 and game.battle.match_seed == fresh_seed and not game.ai_running, "stale AI cannot modify restarted game")
 	await test_evolution_ui()
@@ -259,6 +272,7 @@ func test_custom_deck_ui() -> void:
 	var loaded: Dictionary = Store.new(DECK_TEST_PATH).load_deck()
 	check(loaded.ok and loaded.definition.cards.mage == 4, "UI saved actual local counts")
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.deck(0).id == "custom" and game.battle.deck(0).cards.mage == 4 and game.battle.deck(1).id == "balanced", "next battle uses custom snapshot against balanced opponent")
 	game._open_council()
 	await settle()
@@ -331,6 +345,7 @@ func test_selected_opponent() -> void:
 	opponent.select(option_index(opponent, "hearth_compact"))
 	opponent.item_selected.emit(opponent.selected)
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.deck(0).id == "relay_watch" and game.battle.deck(1).id == "hearth_compact", "new presets selected independently at actual match start")
 	await capture("v043-afterglow-match.png")
 	game._open_council()
@@ -353,6 +368,7 @@ func test_warfront_cast() -> void:
 	deck_choice.select(index)
 	deck_choice.item_selected.emit(index)
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.deck(0).id == "frost_engine", "council starts a match with all thirty selected cards")
 	if not game.expanded_battlefield: game._toggle_battlefield()
 	var center := Vector2i(5, 6)
@@ -396,6 +412,7 @@ func test_tidegate_cast() -> void:
 	choice.select(index)
 	choice.item_selected.emit(index)
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.deck(0).id == "reserve_company", "council starts the actual reserve deck")
 	if not game.expanded_battlefield: game._toggle_battlefield()
 	var center := Vector2i(5, 6)
@@ -432,6 +449,7 @@ func test_evolution_ui() -> void:
 	var map_choice: OptionButton = game.get_node("%MapChoice")
 	map_choice.select(1)
 	map_choice.item_selected.emit(1)
+	await accept_opening()
 	await settle()
 	check(game.battle.map_definition.id == "rivergate", "map selector starts selected map")
 	check(game.battle.ground(Vector2i(0, 4)) == "water", "selected map terrain is live")
@@ -439,6 +457,7 @@ func test_evolution_ui() -> void:
 	for index: int in range(3):
 		hero_choice.select(index)
 		hero_choice.item_selected.emit(index)
+		await accept_opening()
 		await settle()
 		var hero: Dictionary = game.battle.hero(0)
 		if hero.effect == "firestrike": game.battle.commander(1).pos = game.battle.commander(0).pos + Vector2i.UP * 3
@@ -479,6 +498,7 @@ func test_evolution_ui() -> void:
 	await capture("river-snow.png")
 	map_choice.select(2)
 	map_choice.item_selected.emit(2)
+	await accept_opening()
 	await settle()
 	check(game.battle.map_definition.id == "sunspire", "third map selector works")
 	await capture("sunspire.png")
@@ -486,6 +506,7 @@ func test_evolution_ui() -> void:
 	for index: int in range(3, 6):
 		map_choice.select(index)
 		map_choice.item_selected.emit(index)
+		await accept_opening()
 		await settle()
 		check(game.battle.map_definition.id == additional_maps[index - 3], "map selector skips campaign only maps")
 		await capture(game.battle.map_definition.id + ".png")
@@ -504,6 +525,7 @@ func test_large_map_views() -> void:
 	var choice: OptionButton = game.get_node("%MapChoice")
 	choice.select(5)
 	choice.item_selected.emit(5)
+	await accept_opening()
 	await settle()
 	check(game.battle.width == 12 and game.battle.height == 10, "production map has 120 cells")
 	var board: BoardView = game.board
@@ -572,6 +594,7 @@ func test_large_map_views() -> void:
 	check(not game.expanded_battlefield and game.get_node("%HandPanel").visible, "restoring panels preserves normal hand")
 	board.zoom_at(board.size / 2, 2.0)
 	game._restart()
+	await accept_opening()
 	check(is_equal_approx(board.zoom, 1.0) and board.pan.is_zero_approx(), "new match resets camera")
 
 func test_turn_clock_ui() -> void:
@@ -669,11 +692,13 @@ func test_decks_and_library() -> void:
 	game.get_node("%CardsDialog").hide()
 	await settle()
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	check(game.battle.deck(0).id == "assault" and not game.council.visible, "menu starts assault preset")
 	check(game.battle.deck_size == 30, "preset keeps deck size")
 	var deck_choice: OptionButton = game.get_node("%DeckChoice")
 	deck_choice.select(2)
 	deck_choice.item_selected.emit(2)
+	await accept_opening()
 	await settle()
 	check(game.battle.deck(0).id == "bastion", "in-battle deck selector starts bastion preset")
 	game._end_turn()

@@ -20,12 +20,20 @@ func arrive_at_battle(session: RefCounted, route: String = "river") -> void:
 	session.choose(route, session.token())
 	while session.current().type == "dialogue": session.advance(session.token())
 
+func keep_opening(battle: RefCounted) -> void:
+	if not battle.opening_pending(): return
+	for side: int in range(2):
+		if not battle.opening.confirmed[side]:
+			check(battle.confirm_opening(side, []).ok, "fixture keeps the authored starting hand")
+
 func defeat_commander(battle: RefCounted, side: int) -> void:
+	keep_opening(battle)
 	battle.commander(side).hp = 0
 	battle._cleanup()
 	battle._check_winner()
 
 func win_with_rules(battle: RefCounted) -> void:
+	keep_opening(battle)
 	# Fixture positions shorten the battle; the actual attack resolver decides victory.
 	var own: Dictionary = battle.commander(0)
 	var enemy: Dictionary = battle.commander(1)

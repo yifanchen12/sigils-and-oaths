@@ -62,6 +62,8 @@ var time_remaining: float = 90.0
 var objective: Dictionary = {}
 var traps: Array[Dictionary] = []
 var pending_orders: Array[Dictionary] = []
+# Created only by the constructor. An empty record is an immediate-start/legacy match.
+var opening: Dictionary = {}
 # Transient resolved feedback, never used to choose actions or stored in saves.
 var last_trap_events: Array[Dictionary] = []
 var last_order_event: Dictionary = {}
@@ -148,7 +150,7 @@ func objective_status() -> String:
 		return "接力路线 %s\n已接应 %d/%d 处 · 下一站 %s · 已过 %d/%d 轮。己方回合开始时，当前接力点有友军即记一处，已接应的位置可离开。击败敌指挥官也可获胜。" % [" → ".join(cells), objective.streak, objective.required, next, (turn - 1) / 2, objective.round_limit]
 	return "守住 %s\n己方回合开始时两格均有友军，连续 %d/%d 次；%s。击败敌指挥官也可获胜。" % ["、".join(cells), objective.streak, objective.required, ControlObjective.elapsed_text(objective, turn)]
 
-func _init(seed_value: int = 42, map_id: String = "greenwood", blue_hero: String = "warden", red_hero: String = "pyromancer", blue_deck: String = "balanced", red_deck: String = "balanced", seconds_per_turn: float = 90.0, blue_custom: Dictionary = {}) -> void:
+func _init(seed_value: int = 42, map_id: String = "greenwood", blue_hero: String = "warden", red_hero: String = "pyromancer", blue_deck: String = "balanced", red_deck: String = "balanced", seconds_per_turn: float = 90.0, blue_custom: Dictionary = {}, prepare_opening: bool = false) -> void:
 	match_seed = seed_value
 	turn_time_limit = maxf(1.0, seconds_per_turn)
 	rng.seed = seed_value
@@ -190,7 +192,78 @@ func _init(seed_value: int = 42, map_id: String = "greenwood", blue_hero: String
 		_draw(side, 4 if side == 0 else 5)
 		if side == 1: add_generated_card(side, "initiative")
 	_start_turn()
+	if prepare_opening:
+		opening = {"phase": "pending", "confirmed": [false, false], "eligible_uids": [[], []], "reserved_draws": [[], []]}
+		for side: int in range(2):
+			for instance: Dictionary in players[side].hand:
+				if not definition(instance.card_id).get("generated_only", false):
+					opening.eligible_uids[side].append(instance.uid)
 	_record("战斗开始：推进部队，即可向前延伸部署范围。")
+
+func opening_pending() -> bool:
+	return opening.get("phase", "") == "pending"
+
+func opening_eligible(side: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not opening_pending() or side not in [0, 1] or opening.confirmed[side]: return result
+	for instance: Dictionary in players[side].hand:
+		if opening.eligible_uids[side].has(instance.uid) and not definition(instance.card_id).get("generated_only", false):
+			result.append(instance.duplicate(true))
+	return result
+
+func confirm_opening(side: int, replaced_uids: Array) -> Dictionary:
+	if not opening_pending() or side not in [0, 1]: return _error("当前不能调整起手牌。")
+	if opening.confirmed[side]: return _error("本方已确认起手牌，每局只能调整一次。")
+	var selected: Dictionary = {}
+	var eligible: Dictionary = {}
+	for instance: Dictionary in opening_eligible(side): eligible[int(instance.uid)] = true
+	for value: Variant in replaced_uids:
+		if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or float(value) != floorf(float(value)) or value < 1 or value >= next_id:
+			return _error("起手牌实例编号无效。")
+		var uid: int = int(value)
+		if selected.has(uid): return _error("同一张起手牌不能重复选择。")
+		if not eligible.has(uid): return _error("只能更换本方原始起手牌；先机和额外增援牌不能更换。")
+		selected[uid] = true
+	var player: Dictionary = players[side]
+	var reserves: Array = opening.reserved_draws[side].duplicate(true)
+	var reserved_ids: Dictionary = {}
+	var reserved_slots: Dictionary = {}
+	for reservation: Dictionary in reserves:
+		var draw: int = int(reservation.get("draw", 0))
+		var uid: int = int(reservation.get("uid", -1))
+		if draw < 1 or draw > player.deck.size() or reserved_ids.has(uid) or reserved_slots.has(draw) or int(player.deck[player.deck.size() - draw].uid) != uid:
+			return _error("军备预约抽位无效，无法调整起手牌。")
+		reserved_ids[uid] = player.deck[player.deck.size() - draw]
+		reserved_slots[draw] = true
+	if selected.size() > player.deck.size() - reserves.size(): return _error("牌库非预约余牌不足，无法完成所选换牌。")
+	# Validate everything before touching zones, the seeded RNG, logs or confirmation.
+	var returned: Array[Dictionary] = []
+	var drawn_uids: Array[int] = []
+	if not selected.is_empty():
+		player.deck = player.deck.filter(func(instance: Dictionary) -> bool: return not reserved_ids.has(int(instance.uid)))
+	for index: int in range(player.hand.size()):
+		if not selected.has(int(player.hand[index].uid)): continue
+		returned.append(player.hand[index])
+		player.hand[index] = player.deck.pop_back()
+		drawn_uids.append(int(player.hand[index].uid))
+	# Replacement comes from the original deck. Only then can returned entities rejoin it.
+	if not returned.is_empty():
+		player.deck.append_array(returned)
+		for index: int in range(player.deck.size() - 1, 0, -1):
+			var other: int = rng.randi_range(0, index)
+			var saved: Dictionary = player.deck[index]
+			player.deck[index] = player.deck[other]
+			player.deck[other] = saved
+		reserves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.draw) < int(b.draw))
+		for reservation: Dictionary in reserves:
+			player.deck.insert(player.deck.size() + 1 - int(reservation.draw), reserved_ids[int(reservation.uid)])
+	opening.confirmed[side] = true
+	_record("%s确认起手牌，换回 %d 张。" % [side_name(side), returned.size()])
+	if opening.confirmed[0] and opening.confirmed[1]:
+		opening.phase = "complete"
+		time_remaining = turn_time_limit
+	changed.emit()
+	return {"ok": true, "message": log_lines.back(), "replaced_count": returned.size(), "drawn_uids": drawn_uids}
 
 func _id() -> int:
 	var value: int = next_id
@@ -703,7 +776,7 @@ func hero_targets(side: int) -> Array[Vector2i]:
 
 func get_legal_actions(side: int) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if winner != -1 or side != active_side:
+	if opening_pending() or winner != -1 or side != active_side:
 		return result
 	for instance: Dictionary in players[side].hand:
 		var card: Dictionary = definition(instance.card_id)
@@ -725,6 +798,7 @@ func get_legal_actions(side: int) -> Array[Dictionary]:
 	return result
 
 func apply_action(action: Dictionary) -> Dictionary:
+	if opening_pending(): return _error("双方确认起手牌后才能行动。")
 	last_trap_events.clear(); last_movement_path.clear(); last_combat.clear()
 	last_order_event.clear()
 	if winner != -1:
@@ -797,6 +871,7 @@ func apply_action(action: Dictionary) -> Dictionary:
 	return {"ok": true, "message": log_lines.back()}
 
 func end_turn() -> Dictionary:
+	if opening_pending(): return _error("双方确认起手牌后才能结束回合。")
 	if winner != -1:
 		return _error("对局已经结束。")
 	last_trap_events.clear(); last_movement_path.clear(); last_combat.clear()
@@ -808,7 +883,7 @@ func end_turn() -> Dictionary:
 	return {"ok": true, "message": log_lines.back() if winner != -1 else "%s的回合" % side_name(active_side)}
 
 func advance_clock(seconds: float) -> bool:
-	if winner != -1 or seconds <= 0 or not is_finite(seconds): return false
+	if opening_pending() or winner != -1 or seconds <= 0 or not is_finite(seconds): return false
 	time_remaining = maxf(0, time_remaining - seconds)
 	if time_remaining > 0: return false
 	_record("%s行动时间用尽，自动结束回合。" % side_name(active_side))

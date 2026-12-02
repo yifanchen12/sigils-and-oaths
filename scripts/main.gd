@@ -5,6 +5,7 @@ const EnemyAI = preload("res://scripts/opponent.gd")
 const CardControl = preload("res://scripts/card_view.gd")
 const CardSearch = preload("res://scripts/card_search.gd")
 const DrawPresentation = preload("res://scripts/card_draw_presentation.gd")
+const OpeningHandView = preload("res://scripts/opening_hand_view.gd")
 const GameTheme = preload("res://scripts/game_theme.gd")
 const Art = preload("res://scripts/art_library.gd")
 const PeekControl = preload("res://scripts/battle_peek.gd")
@@ -89,14 +90,20 @@ var training: RefCounted
 var training_panel: PanelContainer
 var training_return: Dictionary = {}
 var draw_presentation: Control
+var opening_view: Control
+var opening_view_battle: Battle
+var opening_save_blocked_for: Battle
+var opening_reveal_active := false
+var skip_deal_button: Button
 var fitting_card_windows: bool = false
 
 func _process(delta: float) -> void:
 	if battle == null: return
 	_position_battle_peek()
 	if _draw_presentation_blocked() and draw_presentation.is_presenting(): draw_presentation.reset()
+	if opening_reveal_active and not draw_presentation.is_presenting(): _finish_opening_reveal()
 	_sync_draw_anchors()
-	var paused: bool = not has_started or _modal_open()
+	var paused: bool = not has_started or _modal_open() or _opening_blocks_play()
 	if paused or battle.winner != -1 or training != null:
 		if paused and board.is_presenting(): board.reset_effects()
 		if battle.winner != -1 and not paused and not board.is_presenting() and not %ResultOverlay.visible: _refresh()
@@ -130,6 +137,10 @@ func _process(delta: float) -> void:
 	_update_clock_ui(false)
 
 func _update_clock_ui(paused: bool = false) -> void:
+	if _opening_blocks_play():
+		%TurnClock.text = "发牌中 · 计时暂停" if opening_reveal_active else "准备起手 · 计时暂停"
+		%TurnClock.add_theme_color_override("font_color", TEAL)
+		return
 	if training != null:
 		%TurnClock.text = "练习不限时"
 		%TurnClock.add_theme_color_override("font_color", TEAL)
@@ -264,6 +275,24 @@ func _ready() -> void:
 	draw_presentation = DrawPresentation.new()
 	draw_presentation.name = "CardDrawPresentation"
 	add_child(draw_presentation)
+	opening_view = OpeningHandView.new()
+	opening_view.theme = theme
+	opening_view.name = "OpeningHand"
+	opening_view.z_index = 90
+	add_child(opening_view)
+	opening_view.confirm_requested.connect(_confirm_opening_hand)
+	opening_view.back_requested.connect(_open_council)
+	skip_deal_button = Button.new()
+	skip_deal_button.text = "跳过发牌 · Space"
+	skip_deal_button.z_index = 90
+	skip_deal_button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	skip_deal_button.offset_left = -110
+	skip_deal_button.offset_right = 110
+	skip_deal_button.offset_top = -210
+	skip_deal_button.offset_bottom = -168
+	add_child(skip_deal_button)
+	skip_deal_button.hide()
+	skip_deal_button.pressed.connect(_finish_opening_reveal)
 	options = SettingsDialog.new()
 	options.theme = theme
 	add_child(options)
@@ -427,6 +456,8 @@ func _open_character_archive() -> void:
 	_refresh()
 
 func _open_council(save_active: bool = true) -> void:
+	opening_view.hide()
+	_finish_opening_reveal()
 	if training != null:
 		_leave_training()
 		return
@@ -447,6 +478,7 @@ func _resume_battle() -> void:
 	council.hide()
 	_refresh()
 	board.grab_focus()
+	_show_opening_preparation.call_deferred(generation)
 
 func _start_from_council(map_id: String, hero_id: String, deck_id: String, opponent_id: String = "") -> void:
 	if deck_id == "custom" and (custom_deck.is_empty() or not BattleModel.DECKS.validate_counts(custom_deck.get("cards"), BattleModel.CATALOG.cards).is_empty()):
@@ -477,7 +509,7 @@ func _start_from_council(map_id: String, hero_id: String, deck_id: String, oppon
 	board.grab_focus()
 
 func _modal_open() -> bool:
-	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible
+	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
 
 func _open_settings() -> void:
 	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or quit_confirmation.visible: return
@@ -501,6 +533,8 @@ func _apply_settings() -> void:
 	story_view.set_reading_size(values.reading_size)
 	replay_view.set_reading_size(values.reading_size)
 	character_archive.set_reading_size(values.reading_size)
+	opening_view.set_reading_size(values.reading_size)
+	opening_view.set_reduced_motion(values.reduce_motion)
 	board.set_reduced_motion(values.reduce_motion)
 	council.set_reduced_motion(values.reduce_motion)
 	if draw_presentation != null: draw_presentation.set_reduced_motion(values.reduce_motion)
@@ -509,9 +543,12 @@ func _apply_settings() -> void:
 func _settings_visibility_changed() -> void:
 	story_view.set_process_unhandled_key_input(not options.visible)
 	character_archive.set_process_input(not options.visible)
+	opening_view.set_interaction_enabled(not options.visible)
 	_refresh()
 	if not options.visible and is_instance_valid(settings_focus) and settings_focus.is_visible_in_tree():
 		settings_focus.grab_focus.call_deferred()
+	if not options.visible and not opening_view.visible and battle != null and (battle.opening_pending() or battle == opening_save_blocked_for):
+		_show_opening_preparation.call_deferred(generation)
 
 func _start_training() -> void:
 	character_archive.hide()
@@ -755,6 +792,8 @@ func _open_active_campaign() -> void:
 	else: _show_story()
 
 func _show_story(focus_requisition: bool = false) -> void:
+	opening_view.hide()
+	_finish_opening_reveal()
 	generation += 1
 	ai_running = false
 	has_started = false
@@ -1098,6 +1137,8 @@ func _restart() -> void:
 	board.grab_focus()
 
 func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = false) -> void:
+	opening_view.hide()
+	_finish_opening_reveal()
 	draw_presentation.reset()
 	using_unit_skill = false
 	generation += 1
@@ -1114,7 +1155,7 @@ func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = f
 	var enemy_id: String = BattleModel.HEROES.heroes[(hero_index + 1) % BattleModel.HEROES.heroes.size()].id
 	var enemy_deck: String = "balanced" if current_deck == "custom" else current_deck
 	if not current_opponent.is_empty(): enemy_deck = current_opponent
-	battle = prepared if prepared != null else BattleModel.new(seed_value, current_map, current_hero, enemy_id, current_deck, enemy_deck, 90, custom_deck)
+	battle = prepared if prepared != null else BattleModel.new(seed_value, current_map, current_hero, enemy_id, current_deck, enemy_deck, 90, custom_deck, opening_deal)
 	board.battle = battle
 	battle.changed.connect(_on_battle_changed)
 	board.fit_map()
@@ -1125,11 +1166,79 @@ func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = f
 	message = "选择部队牌，再点击己方部队身旁的青色格部署。"
 	error_message = false
 	_refresh()
-	if opening_deal: _present_opening_hand.call_deferred(generation)
+	if battle.opening_pending() or battle == opening_save_blocked_for:
+		_show_opening_preparation.call_deferred(generation)
+	elif opening_deal: _present_opening_hand.call_deferred(generation)
+
+func _opening_blocks_play() -> bool:
+	return battle != null and (battle.opening_pending() or battle == opening_save_blocked_for or opening_reveal_active)
+
+func _show_opening_preparation(token: int) -> void:
+	if token != generation or battle == null or not has_started or exiting or training != null: return
+	if not battle.opening_pending() and battle != opening_save_blocked_for: return
+	if council.visible or story_view.visible or options.visible: return
+	var selected: Array = opening_view.selected_uids.duplicate() if opening_view_battle == battle else []
+	opening_view_battle = battle
+	var eligible: Dictionary = {}
+	for instance: Dictionary in battle.opening_eligible(0): eligible[int(instance.uid)] = true
+	var cards: Array[Dictionary] = []
+	for instance: Dictionary in battle.players[0].hand:
+		var card: Dictionary = battle.definition(instance.card_id)
+		cards.append({"uid": int(instance.uid), "definition": card, "exchangeable": eligible.has(int(instance.uid)),
+			"lock_reason": "起手已确认" if battle.opening.confirmed[0] else ("后手优势" if card.id == "initiative" else "关卡增援")})
+	var context: String = "%s · %s · 每方可免费换牌一次；同名的另一张牌仍可能被抽到。" % [battle.map_definition.name, battle.hero(0).name]
+	if campaign_active and not battle.opening.reserved_draws[0].is_empty(): context += " 军备仍按原定抽牌次序到达。"
+	opening_view.open({"cards": cards, "context": context, "seconds": battle.turn_time_limit,
+		"confirmed": bool(battle.opening.confirmed[0]), "notice": campaign_session.notice if battle == opening_save_blocked_for else ""}, selected)
+	_refresh()
+
+func _confirm_opening_hand(uids: Array) -> void:
+	if opening_view_battle != battle or not opening_view.visible or options.visible or exiting: return
+	# Changed signals may save either side independently. Keep the gate closed
+	# until the exact resolved hand and RNG have successfully reached disk.
+	opening_save_blocked_for = battle
+	if not battle.opening.confirmed[0]:
+		var own_result: Dictionary = battle.confirm_opening(0, uids)
+		if not own_result.ok:
+			opening_save_blocked_for = null
+			opening_view.set_error(own_result.message)
+			return
+	if campaign_active and campaign_session.encounter == battle:
+		if not campaign_session.save().ok:
+			_show_opening_preparation(generation)
+			opening_view.set_error(campaign_session.notice + " 你的起手已锁定，重试不会再次更换你的手牌。")
+			return
+	if not battle.opening.confirmed[1]:
+		var enemy_result: Dictionary = battle.confirm_opening(1, EnemyAI.choose_opening(battle))
+		if not enemy_result.ok:
+			_show_opening_preparation(generation)
+			opening_view.set_error(enemy_result.message)
+			return
+	if campaign_active and campaign_session.encounter == battle:
+		if not campaign_session.save().ok:
+			_show_opening_preparation(generation)
+			opening_view.set_error(campaign_session.notice + " 双方起手已锁定，重试只保存，不会再次换牌。")
+			return
+	opening_save_blocked_for = null
+	opening_view.hide()
+	message = "起手已确认。发牌结束后开始 %d 秒行动回合。" % battle.turn_time_limit
+	error_message = false
+	_refresh()
+	_present_opening_hand(generation)
+	board.grab_focus()
+
+func _finish_opening_reveal() -> void:
+	if not opening_reveal_active: return
+	opening_reveal_active = false
+	draw_presentation.reset()
+	skip_deal_button.hide()
+	_refresh()
 
 func _present_opening_hand(token: int) -> void:
-	if token != generation or _draw_presentation_blocked(): return
+	if token != generation or _draw_presentation_blocked() or battle.opening_pending() or battle == opening_save_blocked_for: return
+	opening_reveal_active = true
 	draw_presentation.enqueue(DrawPresentation.opening_hand(battle.players))
+	skip_deal_button.show()
 	_sync_draw_anchors()
 
 func _present_draws(before: Array[Dictionary]) -> void:
@@ -1352,7 +1461,7 @@ func _refresh_compact_hand() -> void:
 		%CompactHand.add_child(button)
 
 func _player_can_act() -> bool:
-	return not exiting and battle != null and battle.active_side == 0 and battle.winner == -1 and not ai_running and not _modal_open() and (training == null or (not training.resolving and not training.complete()))
+	return not exiting and battle != null and battle.active_side == 0 and battle.winner == -1 and not ai_running and not _modal_open() and not _opening_blocks_play() and (training == null or (not training.resolving and not training.complete()))
 
 func _update_board() -> void:
 	var step: Dictionary = training.current() if training != null else {}
@@ -1941,7 +2050,7 @@ func _run_ai(token: int) -> void:
 	await get_tree().create_timer(0.35).timeout
 	var actions: int = 0
 	while token == generation and battle.winner == -1 and battle.active_side == 1 and actions < 64:
-		if _modal_open():
+		if _modal_open() or _opening_blocks_play():
 			await get_tree().create_timer(0.1).timeout
 			continue
 		var action: Dictionary = EnemyAI.choose(battle)
@@ -1967,6 +2076,10 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if event.keycode == KEY_F10:
 		_open_settings()
+		get_viewport().set_input_as_handled()
+		return
+	if opening_reveal_active and not _modal_open() and event.keycode in [KEY_SPACE, KEY_ESCAPE]:
+		_finish_opening_reveal()
 		get_viewport().set_input_as_handled()
 		return
 	if council == null or _modal_open(): return
