@@ -417,7 +417,7 @@ func _refresh_home_campaign() -> void:
 		"detail":detail, "completed":completed, "background":page.get("background", "menu"),
 		"at_ending":page.type == "end" and home_campaign.next_chapter().is_empty(),
 		"notice":"有尚未保存的进度，请先处理保存提示。" if primary.unsaved else notice,
-		"branch":"你正在独立分支中；上方继续按钮返回主线。可在「章节重走」继续分支。" if parked_main_campaign != null else ""})
+		"branch":"你正在独立分支中；选择「继续主线」返回主线。可在「章节重走」继续分支。" if parked_main_campaign != null else ""})
 	council.resume_button.text = "返回当前分支战斗" if campaign_active and parked_main_campaign != null else "返回当前战斗"
 
 func _open_character_archive() -> void:

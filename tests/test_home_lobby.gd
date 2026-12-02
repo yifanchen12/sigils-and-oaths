@@ -95,7 +95,14 @@ func home_buttons() -> Array:
 func label_problems(node: Node, viewport: Rect2, problems: Array[String]) -> void:
 	if node is Control and not node.is_visible_in_tree(): return
 	if node is Label and not node.text.is_empty():
-		if not viewport.grow(1).encloses(node.get_global_rect()): problems.append("outside viewport: " + node.text)
+		var ancestor := node.get_parent()
+		var in_scroll := false
+		while ancestor != null:
+			in_scroll = in_scroll or ancestor is ScrollContainer
+			ancestor = ancestor.get_parent()
+		# Offscreen text is intentional inside a scroll viewport. Its last line is
+		# checked separately by scrolling with real input, without shrinking it.
+		if not in_scroll and not viewport.grow(1).encloses(node.get_global_rect()): problems.append("outside viewport: " + node.text)
 		if node.size.y + 1 < node.get_minimum_size().y: problems.append("clipped vertically: " + node.text)
 	for child: Node in node.get_children(): label_problems(child, viewport, problems)
 
@@ -120,6 +127,11 @@ func geometry(label: String) -> void:
 	label_problems(game.council, viewport, clipped)
 	check(clipped.is_empty(), label + " visible labels fit vertically and within viewport", clipped)
 	check(game.council.home_showcase.is_visible_in_tree() and viewport.grow(1).encloses(game.council.home_showcase.get_global_rect()), label + " home full character stage fits")
+	var sheet: Control = game.council.campaign_frame
+	var secondary: Control = game.council.lore_button.get_parent()
+	var dock: Control = game.council.character_stories_button.get_parent()
+	check(not sheet.get_global_rect().grow(-1).intersects(secondary.get_global_rect().grow(-1)), label + " campaign sheet does not cover secondary navigation", {"sheet":str(sheet.get_global_rect()),"secondary":str(secondary.get_global_rect())})
+	check(not sheet.get_global_rect().grow(-1).intersects(dock.get_global_rect().grow(-1)), label + " campaign sheet does not cover destination dock", {"sheet":str(sheet.get_global_rect()),"dock":str(dock.get_global_rect())})
 
 func browse_entry(entry: String, keyboard: bool) -> void:
 	var council: Control = game.council
@@ -179,6 +191,68 @@ func native_sizes() -> void:
 		await click(game.character_archive.close_button)
 	check(stable_state() == before, "resizing and native browsing preserve saves and live state")
 
+func longest_campaign_layout() -> void:
+	# Exercise the real longest authored objective, not a fabricated lorem-ipsum string.
+	# A main save paused at chapter 14 can coexist with an independent earlier replay.
+	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign.json"))
+	var scenario: Dictionary = index.scenarios.c14_upstream_channel
+	var longest := true
+	for candidate: Dictionary in index.scenarios.values():
+		longest = longest and str(candidate.objective).length() <= str(scenario.objective).length()
+	check(longest, "layout stress fixture is a longest currently authored objective", {"scenario":"c14_upstream_channel","characters":str(scenario.objective).length()})
+	var chapter: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/narrative/chapters/chapter_14.json"))
+	var previous: Dictionary = game.council.campaign_summary.duplicate(true)
+	var before := stable_state()
+	game.council.set_campaign_summary({"available":true,"completed":13,"chapter":chapter.title,
+		"phase":"战斗进行中  ·  标准难度  ·  已完成 13/18 章",
+		"detail":str(scenario.title) + "\n" + str(scenario.objective),"background":chapter.nodes.gate_brief.background,
+		"notice":"有尚未保存的进度，请先处理保存提示。",
+		"branch":"你正在独立分支中；选择「继续主线」返回主线。可在「章节重走」继续分支。"})
+	for screen: Vector2i in [Vector2i(1008,700),Vector2i(1440,1000),Vector2i(1920,1080),Vector2i(2560,1080)]:
+		if DisplayServer.get_name() == "headless": root.size = screen
+		else: DisplayServer.window_set_size(screen)
+		await settle()
+		await settle()
+		var label := "long-objective-%dx%d" % [screen.x,screen.y]
+		game.council.campaign_scroll.scroll_vertical = 0
+		await settle()
+		geometry(label)
+		await screenshot(label)
+		var scroll: ScrollContainer = game.council.campaign_scroll
+		var original_cta: Rect2 = game.council.campaign_button.get_global_rect()
+		var scrollbar: VScrollBar = scroll.get_v_scroll_bar()
+		if scrollbar.max_value > scrollbar.page:
+			scroll.grab_focus()
+			await key(KEY_END)
+			check(scroll.scroll_vertical > 0 and scroll.get_global_rect().grow(1).encloses(game.council.branch_notice.get_global_rect()), label + " keyboard reaches final branch notice without moving primary action")
+			scroll.scroll_vertical = 0
+			await settle()
+			var point: Vector2 = scroll.get_global_rect().get_center()
+			var hover := InputEventMouseMotion.new()
+			hover.position = point
+			hover.global_position = point
+			root.push_input(hover, true)
+			for step: int in range(30):
+				var wheel := InputEventMouseButton.new()
+				wheel.position = point
+				wheel.global_position = point
+				wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+				wheel.pressed = true
+				root.push_input(wheel, true)
+				wheel = wheel.duplicate()
+				wheel.pressed = false
+				root.push_input(wheel, true)
+			await settle()
+			check(scroll.scroll_vertical > 0 and scroll.get_global_rect().grow(1).encloses(game.council.branch_notice.get_global_rect()), label + " mouse wheel reaches final branch notice")
+			check(game.council.campaign_button.get_global_rect() == original_cta, label + " primary campaign action stays fixed while reading")
+			await screenshot(label + "-scrolled")
+			scroll.scroll_vertical = 0
+			await settle()
+	game.council.set_campaign_summary(previous)
+	game.council.campaign_scroll.scroll_vertical = 0
+	await settle()
+	check(stable_state() == before, "long-objective layout preview does not mount or alter any save")
+
 func run() -> void:
 	root.gui_embed_subwindows = true
 	root.size = Vector2i(1440,1000)
@@ -199,6 +273,7 @@ func run() -> void:
 	if game.council.has_method("set_reduced_motion"): game.council.set_reduced_motion(true)
 	check(game.council.campaign_progress.value == 18, "real main-slot preview supplies completed progress")
 	await native_sizes()
+	await longest_campaign_layout()
 	if DisplayServer.get_name() == "headless": root.size = Vector2i(1440,1000)
 	else: DisplayServer.window_set_size(Vector2i(1440,1000))
 	await settle()

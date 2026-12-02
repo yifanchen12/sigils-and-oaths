@@ -65,6 +65,8 @@ var campaign_phase: Label
 var campaign_detail: Label
 var campaign_progress: ProgressBar
 var campaign_art: TextureRect
+var campaign_frame: PanelContainer
+var campaign_scroll: ScrollContainer
 var home_library_button: Button
 var home_editor_button: Button
 var character_stories_button: Button
@@ -388,6 +390,7 @@ func _build_home() -> void:
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		_inset(button,3).add_child(portrait)
 	var sheet := Lobby.ChapterFrame.new()
+	campaign_frame=sheet
 	_anchor(sheet,home_page,Rect2(.655,.16,.30,.60))
 	var paper := _style(Color("0d2632eb"),Color("bda87365"))
 	paper.set_corner_radius_all(0)
@@ -403,17 +406,31 @@ func _build_home() -> void:
 	caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	heading.add_child(caption)
 	heading.add_child(_label("主线",12,MUTED))
+	# Keep all variable-length campaign copy inside a bounded reading area.
+	# The continue/new-campaign controls remain visible even for long objectives.
+	campaign_scroll=Lobby.CampaignScroll.new()
+	campaign_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	campaign_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	campaign_scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	campaign_scroll.focus_mode=Control.FOCUS_ALL
+	campaign_scroll.follow_focus=true
+	card.add_child(campaign_scroll)
+	var reading := VBoxContainer.new()
+	reading.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	reading.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	reading.add_theme_constant_override("separation",12)
+	campaign_scroll.add_child(reading)
 	campaign_art = TextureRect.new()
 	campaign_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	campaign_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	campaign_art.custom_minimum_size.y=160
 	campaign_art.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	campaign_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	card.add_child(campaign_art)
+	reading.add_child(campaign_art)
 	campaign_heading=_label("河门来信",27,Color("fff2d7"),true)
-	card.add_child(campaign_heading)
+	reading.add_child(campaign_heading)
 	campaign_phase=_label("尚未开始 · 从第一章出发",14,GOLD,true)
-	card.add_child(campaign_phase)
+	reading.add_child(campaign_phase)
 	campaign_progress=ProgressBar.new()
 	campaign_progress.show_percentage=false
 	campaign_progress.max_value=18
@@ -421,10 +438,10 @@ func _build_home() -> void:
 	campaign_progress.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	campaign_progress.add_theme_stylebox_override("background",_style(Color("3b5057"),Color.TRANSPARENT))
 	campaign_progress.add_theme_stylebox_override("fill",_style(Color("dec38b"),Color.TRANSPARENT))
-	card.add_child(campaign_progress)
+	reading.add_child(campaign_progress)
 	campaign_detail=_label("",16,Color("d0dadd"),true)
 	campaign_detail.custom_minimum_size.y=46
-	card.add_child(campaign_detail)
+	reading.add_child(campaign_detail)
 	campaign_button=_action("开始战役  →",_activate_campaign,true)
 	campaign_button.custom_minimum_size.y=60
 	campaign_button.add_theme_font_size_override("font_size",23)
@@ -434,11 +451,12 @@ func _build_home() -> void:
 	campaign_button.add_theme_color_override("font_pressed_color",Color("122533"))
 	card.add_child(campaign_button)
 	var footer := HBoxContainer.new()
+	footer.alignment=BoxContainer.ALIGNMENT_END
 	footer.add_theme_constant_override("separation",8)
 	card.add_child(footer)
 	campaign_notice=_label("",12,MUTED,true)
 	campaign_notice.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	footer.add_child(campaign_notice)
+	reading.add_child(campaign_notice)
 	new_campaign_button=_action("另开新战役",new_campaign_requested.emit)
 	new_campaign_button.size_flags_horizontal=Control.SIZE_SHRINK_END
 	new_campaign_button.custom_minimum_size.y=32
@@ -446,7 +464,7 @@ func _build_home() -> void:
 	_quiet(new_campaign_button)
 	footer.add_child(new_campaign_button)
 	branch_notice=_label("",13,GOLD,true)
-	card.add_child(branch_notice)
+	reading.add_child(branch_notice)
 	var secondary := HBoxContainer.new()
 	secondary.add_theme_constant_override("separation",12)
 	_anchor(secondary,home_page,Rect2(.655,.78,.30,0),Vector4(0,0,0,44))
@@ -485,6 +503,7 @@ func _activate_campaign() -> void:
 
 func set_campaign_summary(summary: Dictionary) -> void:
 	campaign_summary = summary.duplicate(true)
+	if campaign_scroll != null: campaign_scroll.scroll_vertical=0
 	if campaign_heading == null: return
 	var available: bool = summary.get("available", false)
 	var blocked: bool = summary.get("blocked", false)

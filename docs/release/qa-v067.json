@@ -2,15 +2,15 @@
   "version": "0.67.0-dev",
   "status": "passed",
   "scope": "Source-tree selected home/GUI regression. Counts are assertions, not quality scores or distinct journeys. Native source/PCK verification is attached separately to the release.",
-  "checks": 802,
+  "checks": 860,
   "failures": 0,
   "suites": [
     {
       "script": "tests/test_home_lobby.gd",
       "renderer": "Windows OpenGL",
-      "checks": 126,
+      "checks": 184,
       "failures": 0,
-      "log_sha256": "a901cfce08bc7cc1353c1cbf8c9f24352dfdd35d6c9dcafe649e6066001e7d6d"
+      "log_sha256": "0d14579b4663fc58ed3cf7790e90281946c51845308f2fa825e242c7cc5aad80"
     },
     {
       "script": "tests/test_home_journey.gd",

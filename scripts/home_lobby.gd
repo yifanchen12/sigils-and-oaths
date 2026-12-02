@@ -2,6 +2,22 @@ extends RefCounted
 ## Presentation-only lobby pieces. No campaign state, RNG or rewards live here.
 const GOLD := Color("ddc28c")
 
+class CampaignScroll extends ScrollContainer:
+	func _gui_input(event: InputEvent) -> void:
+		# Native wheel/drag behavior remains intact; these keys make the clipped
+		# objective and notices reachable without moving focus off the lobby.
+		if not has_focus() or not event is InputEventKey or not event.pressed: return
+		var bar := get_v_scroll_bar()
+		match event.keycode:
+			KEY_HOME: scroll_vertical=0
+			KEY_END: scroll_vertical=int(bar.max_value)
+			KEY_PAGEUP: scroll_vertical-=maxi(1,int(bar.page*.9))
+			KEY_PAGEDOWN: scroll_vertical+=maxi(1,int(bar.page*.9))
+			KEY_UP: scroll_vertical-=32
+			KEY_DOWN: scroll_vertical+=32
+			_: return
+		accept_event()
+
 class Veil extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
