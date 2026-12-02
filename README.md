@@ -7,7 +7,7 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.67.0-dev 开发预览。** 首页重做为全幅绘景营地、大幅成年人物、真实章节行动卡和底部四个纹章入口；长目标支持滚动，继续按钮保持可见。保留已读人物记忆、牌库、组牌和自由对战。起手换牌、人物专章与战外招募仍在开发计划中。 [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.67.0-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.67.0-dev/docs/release/v067.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.67.0-dev/README.md)
+**试玩 0.68.0-dev 开发预览。** 新战进入起手筹划：查看卡面，免费一次更换或保留手牌，确认后发牌；准备与动效暂停90秒计时。增援固定保留、军备预约抽位不变，战役支持准备中与部分确认后的存档恢复，保存失败重试不重抽。保留绘景营地大厅和已读人物记忆；人物专章与战外免费招募仍待开发。 [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.68.0-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.68.0-dev/docs/release/v068.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.68.0-dev/README.md)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
