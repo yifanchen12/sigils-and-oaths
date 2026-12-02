@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "id": "personal_lorn_01",
+  "title": "人物篇 · 屋檐下的球门",
+  "start": "door",
+  "inherits": [
+    "camp_company",
+    "harbor_shelter",
+    "covenant"
+  ],
+  "defaults": {
+    "camp_company": "none",
+    "harbor_shelter": "none",
+    "covenant": "none",
+    "roof_plan": "none",
+    "staying": "none"
+  },
+  "speakers": {
+    "narrator": "旁白",
+    "sword": "洛恩",
+    "spear": "芙蕾",
+    "qiong": "阿琼",
+    "gandou": "甘豆",
+    "carpenter": "梁嫂"
+  },
+  "nodes": {
+    "door": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.door.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.door.02",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.door.03",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.door.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.door.05",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.door.06",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.door.07",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.door.08",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.door.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.door.10",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "joint"
+          }
+        },
+        {
+          "id": "pl01.door.11",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "split"
+          }
+        },
+        {
+          "id": "pl01.door.12",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "hold"
+          }
+        },
+        {
+          "id": "pl01.door.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.door.14",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.door.15",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.door.16",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.door.17",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.door.18",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "clinic"
+          }
+        },
+        {
+          "id": "pl01.door.19",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "watch"
+          }
+        },
+        {
+          "id": "pl01.door.20",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "survey"
+    },
+    "survey": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.survey.01",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "warehouse"
+          }
+        },
+        {
+          "id": "pl01.survey.02",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "households"
+          }
+        },
+        {
+          "id": "pl01.survey.03",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.04",
+          "speaker": "carpenter"
+        },
+        {
+          "id": "pl01.survey.05",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.survey.06",
+          "speaker": "carpenter"
+        },
+        {
+          "id": "pl01.survey.07",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.08",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.survey.09",
+          "speaker": "carpenter"
+        },
+        {
+          "id": "pl01.survey.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.11",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.survey.12",
+          "speaker": "spear"
+        },
+        {
+          "id": "pl01.survey.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.14",
+          "speaker": "spear"
+        },
+        {
+          "id": "pl01.survey.15",
+          "speaker": "carpenter"
+        },
+        {
+          "id": "pl01.survey.16",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.17",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.survey.18",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.survey.19",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.survey.20",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.survey.21",
+          "speaker": "sword"
+        }
+      ],
+      "next": "roof"
+    },
+    "roof": {
+      "type": "choice",
+      "background": "scene_personal_lorn_shed",
+      "prompt": "pl01.roof.prompt",
+      "options": [
+        {
+          "id": "full",
+          "text": "pl01.roof.full",
+          "set": {
+            "roof_plan": "full"
+          },
+          "next": "full_roof"
+        },
+        {
+          "id": "low",
+          "text": "pl01.roof.low",
+          "set": {
+            "roof_plan": "low"
+          },
+          "next": "low_roof"
+        }
+      ]
+    },
+    "full_roof": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.full_roof.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.full_roof.02",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.full_roof.03",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.full_roof.04",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.full_roof.05",
+          "speaker": "sword",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.full_roof.06",
+          "speaker": "spear",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.full_roof.07",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.full_roof.08",
+          "speaker": "carpenter"
+        },
+        {
+          "id": "pl01.full_roof.09",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.full_roof.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.full_roof.11",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "warehouse"
+          }
+        },
+        {
+          "id": "pl01.full_roof.12",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "households"
+          }
+        }
+      ],
+      "next": "opening"
+    },
+    "low_roof": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.low_roof.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.low_roof.02",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.low_roof.03",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.low_roof.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.low_roof.05",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.low_roof.06",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.low_roof.07",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "warehouse"
+          }
+        },
+        {
+          "id": "pl01.low_roof.08",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "households"
+          }
+        },
+        {
+          "id": "pl01.low_roof.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.low_roof.10",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.low_roof.11",
+          "speaker": "spear",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.low_roof.12",
+          "speaker": "sword",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pl01.low_roof.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.low_roof.14",
+          "speaker": "gandou"
+        }
+      ],
+      "next": "opening"
+    },
+    "opening": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.opening.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.02",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.03",
+          "speaker": "spear"
+        },
+        {
+          "id": "pl01.opening.04",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.05",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.06",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.07",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.opening.08",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.09",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.opening.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.11",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.opening.12",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.13",
+          "speaker": "gandou"
+        },
+        {
+          "id": "pl01.opening.14",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.15",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.opening.16",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.17",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.18",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.19",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.20",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "warehouse"
+          }
+        },
+        {
+          "id": "pl01.opening.21",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "households"
+          }
+        },
+        {
+          "id": "pl01.opening.22",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "full"
+          }
+        },
+        {
+          "id": "pl01.opening.23",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "low"
+          }
+        },
+        {
+          "id": "pl01.opening.24",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.opening.25",
+          "speaker": "spear"
+        },
+        {
+          "id": "pl01.opening.26",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.opening.27",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "time"
+    },
+    "time": {
+      "type": "choice",
+      "background": "scene_personal_lorn_shed",
+      "prompt": "pl01.time.prompt",
+      "options": [
+        {
+          "id": "stay",
+          "text": "pl01.time.stay",
+          "set": {
+            "staying": "stay"
+          },
+          "next": "staying"
+        },
+        {
+          "id": "return",
+          "text": "pl01.time.return",
+          "set": {
+            "staying": "return"
+          },
+          "next": "returning"
+        }
+      ]
+    },
+    "staying": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.staying.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.staying.02",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.staying.03",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.staying.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.staying.05",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "full"
+          }
+        },
+        {
+          "id": "pl01.staying.06",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "low"
+          }
+        },
+        {
+          "id": "pl01.staying.07",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge",
+            "roof_plan": "low"
+          }
+        },
+        {
+          "id": "pl01.staying.07_full",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge",
+            "roof_plan": "full"
+          }
+        },
+        {
+          "id": "pl01.staying.08",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.staying.09",
+          "speaker": "sword"
+        }
+      ],
+      "next": "stay_end"
+    },
+    "returning": {
+      "type": "dialogue",
+      "background": "scene_personal_lorn_shed",
+      "lines": [
+        {
+          "id": "pl01.returning.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.returning.02",
+          "speaker": "qiong"
+        },
+        {
+          "id": "pl01.returning.03",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.returning.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.returning.05",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "full"
+          }
+        },
+        {
+          "id": "pl01.returning.06",
+          "speaker": "narrator",
+          "when": {
+            "roof_plan": "low"
+          }
+        },
+        {
+          "id": "pl01.returning.07",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge",
+            "roof_plan": "low"
+          }
+        },
+        {
+          "id": "pl01.returning.07_full",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge",
+            "roof_plan": "full"
+          }
+        },
+        {
+          "id": "pl01.returning.08",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pl01.returning.09",
+          "speaker": "sword"
+        },
+        {
+          "id": "pl01.returning.10",
+          "speaker": "spear"
+        },
+        {
+          "id": "pl01.returning.11",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "return_end"
+    },
+    "stay_end": {
+      "type": "end",
+      "background": "scene_personal_lorn_shed",
+      "ending": "lorn_keeps_the_door",
+      "title": "人物篇完成 · 门里的这一个月",
+      "text": "pl01.stay_end.text"
+    },
+    "return_end": {
+      "type": "end",
+      "background": "scene_personal_lorn_shed",
+      "ending": "lorn_leaves_a_key",
+      "title": "人物篇完成 · 门外也有归路",
+      "text": "pl01.return_end.text"
+    }
+  },
+  "strings": {
+    "pl01.door.01": "球先回了家。它擦过洛恩的耳朵，撞在盾上，掉进门口的面粉袋里。他举着那把从日陨一路带回来的旧钥匙，半天没有放下。锁孔比钥匙细了一圈。",
+    "pl01.door.02": "换锁也不等我。现在进自己答应修的棚，还得先攻城？",
+    "pl01.door.03": "先把球捡出来。那袋粉还要用。",
+    "pl01.door.04": "阿琼从面包铺探出半个身子，围裙上别着一根银针。洛恩弯腰时扯到手背旧伤，换了只手才捏住球。他认得那道歪针脚，球皮还是自己出征前补的；追球过来的少年却比记忆里高了一头。",
+    "pl01.door.05": "甘豆？你把腿借给谁了，长这么快。",
+    "pl01.door.06": "没借。裤子短了。",
+    "pl01.door.07": "少年把球在衣襟上蹭了两下，抱进铺子。洛恩还想问那个总跟着他的妹妹，一只裹着油纸的空筐已经被塞过来。甘豆指指街角，转身去抬另一筐。",
+    "pl01.door.08": "送船上的。你要站在门口，帮我让一点。",
+    "pl01.door.09": "洛恩结束日陨的留守，赶上了回碧潮港的货船。一路他想过把盾挂在哪面墙上，也想过第一脚该让给哪个孩子。如今两筐面包横在脚边，他先把盾靠到墙根，给送货的少年挪了路。",
+    "pl01.door.10": "船上有日陨轮值工人的家属，临下船还问下月的班何时换。洛恩答不上，只能把寄信处指给他。高街接上了限时的水，等车的巷子还没全空。",
+    "pl01.door.11": "跟船来的管匠把工具装成两包，说下次去日陨还得分东西两段修。主塔仍封着，他怕年轻学徒走错门，特地把两包绳头系成了不同颜色。",
+    "pl01.door.12": "船舱里多了几个暂时歇工的日陨伙计。有人要在港口找一季活，给高街的家里寄钱；洛恩帮他抬箱子时，看见箱底仍垫着从旧作坊带出的炉灰布。",
+    "pl01.door.13": "阿琼把新钥匙搁到面粉袋上。洛恩伸手，她用两根指头压住钥匙圈。",
+    "pl01.door.14": "我辰钟开炉，午后备第二炉，傍晚还得数明天的面。你那棚开不开门，别照着我这扇窗算。",
+    "pl01.door.15": "我又没说——",
+    "pl01.door.16": "还没说出口，我先告诉你。铺子一天离不了人，你别把钥匙当托盘似的往我手里塞。",
+    "pl01.door.17": "阿琼从搁面板的抽屉里找出洛恩在日陨寄来的那封信。修半边的事她问过木匠，也回过信说钱还差着；至于看球，她在末尾写了自己开炉的时刻。洛恩摸着折痕，把那一行重读了一遍。",
+    "pl01.door.18": "她找出的是洛恩还在港外时寄来的旧信。信上画着两根球门柱，没有写谁来开门。洛恩看着画歪的横梁，没再说自己只是随口一问。",
+    "pl01.door.19": "洛恩从抽屉里认出了出征后第一封家信。那时他给孩子们画了整片棚，连球会滚向哪面墙都画了箭头，唯独没给阿琼留走去铺子的路。",
+    "pl01.door.20": "他把钥匙接过来。这回阿琼没有再压。新锁上还粘着木屑，锁舌推出去，里面有人先喊了一声，问是不是送瓦的来了。",
+    "pl01.survey.01": "住人的侧间还在。门外晒着两双小鞋，隔帘后有人咳嗽。上夜工的人刚睡下，洛恩招呼孩子的声音降了一半。他的第一只球若沿旧墙滚过去，仍会撞上那家人的碗架。",
+    "pl01.survey.02": "货棚已经空出来，地上的床脚印还没磨平。洛恩认出靠南墙的三处凹痕，没有叫人用土盖掉；新球门若还摆在那里，柱脚正好一高一低。",
+    "pl01.survey.03": "梁嫂蹲在长凳上，用一把钝凿子拨开梁皮。木头比干面包还酥，整片落下来，砸进洛恩伸出去的帽子里。她下凳，拿回自己的凿子。",
+    "pl01.survey.04": "补瓦的钱我收不了。你这边梁挂不住，补完一阵风又得掉。想用半边高顶，就把这一截换了。",
+    "pl01.survey.05": "另一半呢？",
+    "pl01.survey.06": "先封住。拿绳子围好，我去拿撑木。今天谁也别往那边钻。",
+    "pl01.survey.07": "洛恩解开钱袋。袋口分出两道结，一道给棚，一道给新房押金；房东许他把那间晒船布的屋子看到收工时。梁嫂看完第一摞钱，报出的数恰好要解开第二道结。",
+    "pl01.survey.08": "那房子墙厚。球撞上去，隔壁听不见。",
+    "pl01.survey.09": "你要拿房钱修棚，先去跟房东说。别把钱摊在我这儿，等他晚上找我要。",
+    "pl01.survey.10": "芙蕾在门外把行李放下。她已在断脊住过一周，返队前到港口取寄存的枪袋，顺路来看这个被洛恩说了许多次的棚。洛恩下意识要替她搬，见她把包放稳，才指了指屋梁。",
+    "pl01.survey.11": "你来得巧，正好看我买两回同一场雨。",
+    "pl01.survey.12": "哪块能站？",
+    "pl01.survey.13": "梁嫂用凿柄敲了敲脚下。芙蕾站过去，先试了墙边那只凳子，再把行李搁上。她右手仍抬不高，左腕上的布也没拆，洛恩没把梁上的绳头递给她。",
+    "pl01.survey.14": "我能在下面量。上梯子的活另找人。",
+    "pl01.survey.15": "还有个省钱的做法。不借那根梁，用四根短柱立个矮内棚，顶面斜着，雨从侧沟走。人站得直，球不能往高处踢。场地得再收窄一步。",
+    "pl01.survey.16": "梁嫂用脚尖划出柱脚。甘豆送完一趟货回来，蹲着比了比两条线。他的膝盖几乎抵到新线外，抬头看了一眼洛恩，没有先说哪个好。",
+    "pl01.survey.17": "小的也能踢。球要软一点，妹妹不会躲。",
+    "pl01.survey.18": "她以前最爱朝我脸踢。",
+    "pl01.survey.19": "以前她不到你腰。",
+    "pl01.survey.20": "洛恩捏了捏那只旧球。皮硬了，两块补丁翘着，拿它给小孩子玩得重新拆线。他忽然发现自己一直没问妹妹现在喜欢什么，只在盘算怎样把从前的球场装回去。",
+    "pl01.survey.21": "先不管旧球。梁嫂，你把两种做法的钱再说一遍，我记清。",
+    "pl01.roof.prompt": "钱足够修出一个能开门的球场，但不够同时保住高棚顶和新房押金。洛恩要先做哪一种？",
+    "pl01.roof.full": "换梁修半边高顶。花掉新房押金，保留较宽、可以踢高球的场地。",
+    "pl01.roof.low": "另立矮内棚。留下房租押金，但球场缩小，只能用软球贴地踢。",
+    "pl01.full_roof.01": "洛恩解开第二道结，把两摞钱合在一起。旧窄屋这一月的租钱已经付过，他又数出回营船费，放回贴身的内袋，才将剩下的修棚钱与新房押金推到梁嫂面前。",
+    "pl01.full_roof.02": "换梁。我去退那间房的口头约，天黑前回来。你先别让孩子帮着拆。",
+    "pl01.full_roof.03": "房东正在晾最后一幅船布，听见不租，把腾空的墙边又搭上一根杆。他问洛恩是否还要原来那间窄屋；洛恩说要，摸出旧收据，纸上的字有两行已经泡没了。",
+    "pl01.full_roof.04": "芙蕾没有跟进门，等他出来才看了一眼那张收据。洛恩把新房未写完的租条折了半折，留着窗边的那一格。",
+    "pl01.full_roof.05": "窗没租成。你那一半，我没填。",
+    "pl01.full_roof.06": "看见了。我先住枪卫宿舍。等真有屋子，再带我去看。",
+    "pl01.full_roof.07": "换梁用了三天。第一天洛恩搬下两袋碎瓦，右手便捏不住水杯。梁嫂把第三袋移给请来的帮工，叫他去地上拆球。他抱着球坐了半日，拆出里面一团结硬的旧布。",
+    "pl01.full_roof.08": "我收过抬梁的钱。你抢他们的活，肩坏了，我还得找人把你抬出去。",
+    "pl01.full_roof.09": "那得另算。我比这梁重。",
+    "pl01.full_roof.10": "他说完没有伸手去抢。软布从袋里一条条剪下来，芙蕾用膝盖压住一端，洛恩把翘皮缝回去。两个人都缝得慢，甘豆路过时停下来帮他们穿了一次针。",
+    "pl01.full_roof.11": "住在侧间的母亲隔着帘子要求加一道软挡。洛恩起初量的是木板，听见夜班那人翻身，又拆了一床旧棉垫来包。球试着撞上去，只剩闷闷一声，母亲才让孩子过来看。",
+    "pl01.full_roof.12": "旧床脚的坑被填平，废半边围好木栏。洛恩把两根球门柱挪离南墙，给捡球的人留出转身的地方；甘豆来量门宽，拿自己破裤子的布条打了第一个结。",
+    "pl01.low_roof.01": "洛恩把给房租的钱重新扎好。梁嫂蹲下来重划四个柱脚，甘豆依着新线跑了两步，故意把胳膊伸长；到了边上，指尖差一点就摸到墙。",
+    "pl01.low_roof.02": "别踢到柱子上。我还没看见你妹妹，先看见你少颗牙，可交不了差。",
+    "pl01.low_roof.03": "你把柱子包厚一点。她踢得比我狠。",
+    "pl01.low_roof.04": "内棚不靠旧梁，连四根斜撑也各有落点。洛恩照梁嫂的意思封好上方危险的半边，再从地上抬进最后一根短柱。右手一滑，柱尾砸出一小块泥，他没硬接，叫帮工先停住。",
+    "pl01.low_roof.05": "我换左边。你数，我跟着抬。",
+    "pl01.low_roof.06": "柱子稳了，梁嫂把要钉的位置给他看，只让他扶到腰高。芙蕾在另一头报尺寸，没去够头上的绳结。挂下来的量绳擦过她发梢，她向旁边让了一步。",
+    "pl01.low_roof.07": "侧间门口留下的道没有缩。住户出来试着搬一只盆，盆沿碰不到球门，才把晒鞋的绳子抬高，让给孩子们走。洛恩沿隔帘另包软挡，把能踢的范围又收了半掌。",
+    "pl01.low_roof.08": "甘豆想把门往空出的半边再挪些，梁嫂用凿柄一拦，指了指上头没换的腐梁。他放下柱子，拿布条把能跑的边界系在内棚自己的撑脚上。",
+    "pl01.low_roof.09": "房东收了新屋押金，当着洛恩的面取下最后一幅船布。洛恩没急着把盾挂上去，先把窗推开，闻见晒过的麻绳味，旧收据终于可以压在桌上，不必塞回盾里。",
+    "pl01.low_roof.10": "芙蕾站在门口，选了靠窗的那面墙。她没有在旧条上添名字，拿来自己的空纸，写过住进来的日子和要付的那一份，才让洛恩把两张并排压好。",
+    "pl01.low_roof.11": "我的枪架靠门。窗前得留出来，我不想每天绕你的盾。",
+    "pl01.low_roof.12": "盾挪。它没付钱。",
+    "pl01.low_roof.13": "新球填了软布，落地不再弹过人头。洛恩试第一脚，球滚得太慢，半途停下。他忍不住说像一只吃饱了的海蟹，甘豆蹲下把缝口转过来，叫他重踢。",
+    "pl01.low_roof.14": "从这面推。它有一边扁了。",
+    "pl01.opening.01": "开门那天下午，洛恩把新球放在门槛上，等到面包铺第二次出炉。芙蕾坐在门旁的短凳上，记下谁接走了工具。来的都是更小的孩子，甘豆没来。",
+    "pl01.opening.02": "他前天还来量门。",
+    "pl01.opening.03": "铺子里亮着火。",
+    "pl01.opening.04": "我看见了。",
+    "pl01.opening.05": "洛恩走到面包铺后窗。甘豆正在刷烤盘，手背贴着一块被油熏黄的布。阿琼把第三摞盘推过去，少年没抬头，只说球门右柱的布结别拆，他妹妹认得。",
+    "pl01.opening.06": "就一会儿。第一球总该让他——",
+    "pl01.opening.07": "那一会儿的活谁来？",
+    "pl01.opening.08": "我来。",
+    "pl01.opening.09": "你会从炉里卸盘，还是能叫下一船的人晚吃饭？",
+    "pl01.opening.10": "他把手伸向最上面一只盘，盘还烫，指头立刻缩了回来。甘豆拿垫布递给他，又把盘接回自己手里。洛恩的旧伤蹭到布边，疼得他连那句预备好的笑话都没说出来。",
+    "pl01.opening.11": "师父说我今天能自己看一炉。你们先踢，我想看它出来。",
+    "pl01.opening.12": "你不是嫌这活热？",
+    "pl01.opening.13": "热。做坏了还得赔。可我不想每回来人都叫我去玩。",
+    "pl01.opening.14": "后院风把窗台上的面粉吹开一道。洛恩想起从前甘豆跑去码头找他，大人总叫少年站开，只有他会停下给孩子看自己怎样抬石料。现在他站在窗口，竟又把人叫回了门外。",
+    "pl01.opening.15": "不是我扣着他。你要真肯帮，洗后头那两只冷盆，别碰热的。",
+    "pl01.opening.16": "洛恩去提冷水。盆底黏着一圈面，泡了许久才刮下来，外头传来小孩叫他名字的声音。他朝门口应了一声，让芙蕾先送最小的两个回家，说自己过一会儿再开门。",
+    "pl01.opening.17": "那一炉面包出得晚，最上层有三只烤焦了边。甘豆掰一块塞给洛恩，自己先尝了另一边。阿琼没有替他把焦的藏到筐底，让他明天早些来，重新看火。",
+    "pl01.opening.18": "明天我也早些来。这只先算我的，别给我挑好的。",
+    "pl01.opening.19": "铺门关到半扇时，雨落下来。洛恩以为这晚又踢不成了，听见甘豆问棚里有没有灯，才把钥匙从湿衣里摸出来。",
+    "pl01.opening.20": "两人先到侧间敲门。上夜工的人醒了，正系鞋带；他说出门前能看半刻球，回来要睡，不许把开场拖到夜深。洛恩把灯放在帘外，答应人一回来便收。",
+    "pl01.opening.21": "阿琼锁铺时从空棚边走过，把自己门边那盏灯借了出来。她只坐到沙漏走完，说明早开炉不能迟；洛恩把灯摆在够得着的矮台上，没有再请她多留一会儿。",
+    "pl01.opening.22": "甘豆第一脚踢高了，软球撞上新横梁，又落回两人之间。洛恩抬头看那片瓦，雨水沿边滑进沟里，没有掉在球上。他笑出一声，抢先伸脚，差点绊着自己。",
+    "pl01.opening.23": "甘豆脚背往上一扬，撞到低顶的球弹回怀里。他想了一下，把球放平，贴地一推，钻过洛恩两腿之间。洛恩低头找球，回身时甘豆已经倚着柱子笑。",
+    "pl01.opening.24": "再来。刚才我看灯去了。",
+    "pl01.opening.25": "我没看见你看灯。",
+    "pl01.opening.26": "芙蕾只在门外站了片刻，便去取自己寄存的枪袋。洛恩把球停在脚下，问明早她几点走。她说辰钟后，要是他还打算提前回去，可以一同乘船。",
+    "pl01.opening.27": "他的休整还有一个月。来港前，他曾想修好棚就回营，替新兵队赶上换班；出发的日期只是自己算过，还没寄信答应。如今棚门旁挂着领回的工具，钥匙只有一把，收工的孩子却不会每天都在同一刻来。",
+    "pl01.time.prompt": "棚顶修好了，开门的日子还要有人过。洛恩如何安排自己的这一月？",
+    "pl01.time.stay": "留港休整满一个月，和愿意帮忙的人轮流开门；先把日子真正过起来。",
+    "pl01.time.return": "照自己先前的打算提前回营，先把钥匙与开门安排交接清楚；下个休息日再回来。",
+    "pl01.staying.01": "洛恩把要寄的回营信压回桌上，另写了休整结束的日期。他没把面包铺的名字填进开门的人里，等阿琼自己走过来，指着空出来的晚间问可不可以借棚学缝衣。",
+    "pl01.staying.02": "球收了就借。针得数，我光脚踩过一回。",
+    "pl01.staying.03": "甘豆和我轮着拿钥匙。他收工带孩子来，我缝完最后一件关门。你留着也别天天坐着等，会叫人烦。",
+    "pl01.staying.04": "第一周，洛恩真的有两天没等到人。第二天他去码头替人分拣了半日轻软的旧帆布，回来把磨烂的军靴补好，再站到球门里。孩子们这次故意把球踢向他没补过的一只脚。",
+    "pl01.staying.05": "旧窄屋的墙放不下盾和球，他把盾挂高，球压在床脚。新房又晾上了船布，路过时他仍会往窗里看一眼。下一月存够钱之前，他得把屋里那张桌子横着过门。",
+    "pl01.staying.06": "新屋能摊开补球的布。洛恩给球多填一层，第二天踢出去，球还没到门就停住了。他把结成团的填布拆开，另留一小块，包上孩子总撞着的那根柱脚。",
+    "pl01.staying.07": "芙蕾离港前来过一次，站在球门边接走自己的行李。洛恩问她下回哪天回那间窗边的屋子，她说等轮值定下来就寄信，别先去接船。她自己的那份租条已经收好，洛恩只替她把纸袋口压平。",
+    "pl01.staying.08": "甘豆的妹妹终于肯踢第一脚时，洛恩把腿岔得太大，球从旁边慢悠悠地滚过去。女孩没庆祝，指着门柱说他站偏了。甘豆笑到弯腰，又教妹妹重来一次。",
+    "pl01.staying.09": "这回站正。你们别一起踢，球还是我缝的呢。",
+    "pl01.returning.01": "洛恩去面包铺找甘豆，没有把钥匙往他手里塞。他问少年哪天真的有空。甘豆算了一会儿，说收工后能带妹妹来两日，再多要问师父，自己还得学看火。",
+    "pl01.returning.02": "那两日我正好不赶夜炉，可以过来收尾。别把整周写满。轮到我没空，他就不带小的来。",
+    "pl01.returning.03": "两日先两日。我下个休息日回来，船晚了就别等门。",
+    "pl01.returning.04": "钥匙先交到阿琼手里，她试过锁，把甘豆叫到身旁，指清灯放哪儿、关门前要看哪里。少年把棚中最后一只球抱出来，忽然又放回去，说这样洛恩下回就有理由来找。",
+    "pl01.returning.05": "洛恩把没带走的行李放回旧窄屋，本月的租期还没到，又将盾内侧的旧收据折回口袋。钱袋里只剩回营船费，他没给孩子们许新球，走前把针线包放在球旁，拆开给甘豆看哪根针能穿过厚皮。",
+    "pl01.returning.06": "他把新屋窗闩压紧，留住那笔已付的押金，将桌上的旧收据折回口袋。矮内棚只能贴地踢，甘豆在门里写了句歪歪的提醒，不让后来的孩子拿硬球砸低顶。洛恩自己试读一遍，把漏掉的那个字补上。",
+    "pl01.returning.07": "芙蕾在码头看见他手里的租条，问要不要先放进防雨袋。洛恩把两个人各自留下的那份分开装好，递还她的，没有把自己的归队日涂成她的归期。",
+    "pl01.returning.08": "船离岸时，甘豆还在铺里。洛恩站了一会儿，想起昨夜少年说今早要自己看火，便没有隔着街叫人。芙蕾让他把盾往里挪，给搬行李的船工留条路。",
+    "pl01.returning.09": "下回我带一双球鞋。自己的，不给他买，小孩长得没道理。",
+    "pl01.returning.10": "先等他把今天那炉烤完。",
+    "pl01.returning.11": "洛恩把船票塞进盾带里，摸了一下口袋里的旧收据。港口缩成一排矮屋，新棚顶还辨得出。门口没挂军旗，只有那只补过许多回的球，被人从里面推出来，又捡了回去。",
+    "pl01.stay_end.text": "洛恩留港休整，和阿琼、甘豆约好各自能来的日子。写着月底归队日期的信已经寄出，今日的钥匙还挂在他腰上。阿琼从窗里喊他把球先收好，她带来了缝衣的篮子。",
+    "pl01.return_end.text": "洛恩提前回营，去接新兵队的下一班。阿琼与甘豆接下每周两日的开门安排，其余日子暂时关门。船上，他把下个休息日记在票背面，留出一行，等港口的人回信。",
+    "pl01.staying.07_full": "芙蕾离港前来过一次，把枪卫宿舍的钥匙还给值守人。洛恩没有再说那间未租成的窗边屋，问她船上够不够放行李。她让他只拿那只轻袋，重的等船工来搬。",
+    "pl01.returning.07_full": "芙蕾已退了枪卫宿舍，把行李放在码头。洛恩把那张没填她名字的新房租条也收进口袋，没有把没租到的屋子算进下一次归期。她让他只拿轻袋，重的留给船工。"
+  }
+}

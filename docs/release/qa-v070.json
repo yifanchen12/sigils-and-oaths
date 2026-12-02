@@ -1,0 +1,129 @@
+{
+  "version": "0.70.0-dev",
+  "scope": "Lorn personal chapter, narrative branching, frozen origin, independent persistence, native profile/choice/navigation, and existing home/opening regression. Tests use the released completed-main fixture; no new full tactical campaign playthrough is claimed.",
+  "native_checks": 947,
+  "native_suites": [
+    {
+      "script": "tests/test_personal_chapter_ui.gd",
+      "checks": 72,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "script_sha256": "1c672226ff594117cab8891915074541d3d19a85968422e9a3a78c98d39cfd63",
+      "log_sha256": "619994f9122fe2c4bd80e8a2b319c4e7ba3945b48fa84ea5b6ea3517831cfc26"
+    },
+    {
+      "script": "tests/test_home_lobby.gd",
+      "checks": 176,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "script_sha256": "a3d3919fc928cbc292aee957a4ba64c2838dedabc0e84b4a1cc04f375b915794",
+      "log_sha256": "d9ece8c3533407121b1c78b43e54a727097ebbd59cf7b164eb475bb8b89c80cd"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "checks": 592,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "script_sha256": "ebec7b72306edac7e50f62d3d2f4985aa2c976ab3bcbd0a876a63ee6f03675a2",
+      "log_sha256": "553c69ad36592fcd5e5d7bdf4ef6ada8d12b9f60aaccfab791cefa86e1a7a564"
+    },
+    {
+      "script": "tests/test_opening_flow.gd",
+      "checks": 107,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "script_sha256": "55b940ad863ab0eb0721f25f49e40269016bbdb7e02eba1d380e3631bc3560e2",
+      "log_sha256": "d4a0b868d6f9829d3c8cd9d8fe2e542e4fd0607f7993c0efd25b7249acda717a"
+    }
+  ],
+  "headless_checks": 1706,
+  "headless_suites": [
+    {
+      "suite": "test_personal_campaign",
+      "checks": 1323,
+      "failures": 0,
+      "log_sha256": "fae411083a26d49dc715439dca0f51412c244033f85d9b70c075e4a2b29b7691"
+    },
+    {
+      "suite": "test_campaign_store",
+      "checks": 63,
+      "failures": 0,
+      "log_sha256": "7956755eff1f357893809e3a5a90401dd70b14f954a1cf58297554f0dce8dd56"
+    },
+    {
+      "suite": "test_campaign_session",
+      "checks": 218,
+      "failures": 0,
+      "log_sha256": "870737fc0c01c548f4e65a0b7e08e534a9a561e3cf833f5a1f3a2ab5f322e779"
+    },
+    {
+      "suite": "test_personal_resume/write",
+      "checks": 82,
+      "failures": 0,
+      "log_sha256": "d0d29cbdcf4c9ee435050b6b53c7e33eaee0bf94dcc2fd149c7a6df72a4c05fd"
+    },
+    {
+      "suite": "test_personal_resume/read",
+      "checks": 20,
+      "failures": 0,
+      "log_sha256": "a16617b7e09e49653e4cf5789ed88ff3bf2f945500a9490d17d50c95dab663e1"
+    }
+  ],
+  "narrative": {
+    "source_sha256": "700a837b7933225fde4c2685fbfe76e4239871c292dde4a0beaea03e40a87465",
+    "personal_totals": {
+      "chapters": 1,
+      "body_paragraphs": 118,
+      "authored_unique_characters": 4835,
+      "graph_reachable_unique_characters": 4835
+    },
+    "contexts": 18,
+    "local_choice_routes": 4,
+    "context_route_combinations": 72,
+    "shortest_route_han": 2834,
+    "longest_route_han": 3143,
+    "main_existing_statistics_unchanged": true
+  },
+  "editorial": {
+    "mode": "Serial design and authored runtime text, independent agent review, root revision, independent recheck",
+    "blocking_findings_remaining": 0,
+    "external_human_reader": "NOT_RUN"
+  },
+  "cross_process": {
+    "distinct_os_processes": true,
+    "writer_checks": 82,
+    "reader_checks": 20,
+    "exact_semantic_snapshot": true,
+    "main_and_replay_file_hashes_preserved": true,
+    "first_run_failure": "Raw dictionary comparison rejected JSON floats that were restored as ints. Recursive diagnosis found 54 equal-value numeric representation differences and zero other differences. Reader assertion now checks every field/array value and records numeric conversions; production save model unchanged.",
+    "completion_phase": "read_complete"
+  },
+  "known_baseline_failures": [
+    {
+      "suite": "test_campaign_replays.gd",
+      "checks": 3203,
+      "failures": 8,
+      "finding": "Historical battle snapshot differences reproduced with original HEAD Campaign; not repaired or included in pass totals."
+    },
+    {
+      "suite": "test_campaign_replay.gd",
+      "checks": 594,
+      "failures": 1,
+      "finding": "AI action rule failure also reproduced with original HEAD Campaign/Session/Store; battle logic unchanged and issue not claimed fixed."
+    }
+  ],
+  "art": {
+    "asset": "assets/art/narrative/personal-lorn-shed-v070.png",
+    "sha256": "c5abd717de5ea3e62ea190c603ea77aed890371c2ffbc7218a0d4207c658c76b",
+    "method": "native image_gen, model name not exposed, original PNG copied unchanged",
+    "native_visual_review": "Source image, Lorn portrait dialogue, minimum-window choice and ending inspected."
+  },
+  "limitations": [
+    "Geometric and scripted native checks are not independent human art or story acceptance.",
+    "Only the first personal chapter is implemented; free recruitment and other personal chapters remain incomplete.",
+    "No paid recruitment, platform submission, long-term balancing or fresh full-campaign playthrough was performed.",
+    "PCK and local executable checks follow this source report in Release attachments.",
+    "MSI installation and uninstallation are NOT_RUN."
+  ],
+  "build_gate_correction": "First export was rejected because Windows file properties retained 0.69.0.0 after project version moved to 0.70.0-dev. Export preset file/product versions corrected before rebuilding; failed output not published."
+}

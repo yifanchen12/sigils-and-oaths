@@ -2,15 +2,21 @@ extends RefCounted
 ## Versioned plain JSON with last-good backup. Player saves never load script objects.
 
 const Campaign = preload("res://scripts/campaign.gd")
+const PersonalCampaign = preload("res://scripts/personal_campaign.gd")
 const Story = preload("res://scripts/story_runner.gd")
 const Snapshot = preload("res://scripts/battle_snapshot.gd")
 const Difficulty = preload("res://scripts/campaign_difficulty.gd")
 const VERSION: int = 7
 const MAX_BYTES: int = 1048576
 var path: String
+var personal_id: String = ""
 
-func _init(save_path: String = "user://campaign_autosave.json") -> void:
+func _init(save_path: String = "user://campaign_autosave.json", chapter_id: String = "") -> void:
 	path = save_path
+	personal_id = chapter_id
+
+func _new_campaign() -> RefCounted:
+	return Campaign.new() if personal_id.is_empty() else PersonalCampaign.new(personal_id)
 
 func _read_path(source: String) -> Dictionary:
 	if not FileAccess.file_exists(source): return {"ok": false, "missing": true, "message": "尚无战役进度。"}
@@ -48,7 +54,9 @@ static func _has_progress_field(progress: Variant, key: String) -> bool:
 	return progress.has(key) or (records is Array and records.any(func(record: Variant) -> bool: return record is Dictionary and record.has(key)))
 
 func _validate(progress: Variant, encounter: Variant, last_attempt: Variant = {}) -> Dictionary:
-	var campaign: RefCounted = Campaign.new()
+	if not personal_id.is_empty() and not path.get_file().ends_with("_" + PersonalCampaign.ID + ".json"):
+		return {"ok": false, "protected": true, "message": "人物篇章必须使用独立存档。"}
+	var campaign: RefCounted = _new_campaign()
 	var restored: Dictionary = campaign.restore(progress)
 	if not restored.ok: return restored
 	if not encounter is Dictionary or not last_attempt is Dictionary or (not encounter.is_empty() and not last_attempt.is_empty()):
@@ -67,7 +75,7 @@ func _validate(progress: Variant, encounter: Variant, last_attempt: Variant = {}
 	var picks: Variant = last_attempt.get("armory", {})
 	if not Difficulty.is_valid(mode) or not requisition is String or not Campaign.Requisition.allows(campaign.scenario(), requisition):
 		return {"ok": false, "message": "复盘的难度或军需无效。"}
-	var issue: String = Campaign.Armory.validate(picks, campaign.completed.size())
+	var issue: String = Campaign.Armory.validate(picks, campaign.armory_progress())
 	if not issue.is_empty(): return {"ok": false, "message": issue}
 	var archived := _field(campaign, last_attempt, mode, requisition, picks, int(page.revision) - 1)
 	if not archived.ok: return archived
@@ -124,6 +132,7 @@ func load_progress() -> Dictionary:
 		backup["recovered"] = true
 		backup["message"] = "已从上次有效备份恢复战役进度。"
 		return backup
+	if not personal_id.is_empty() and primary.get("missing", false) and not backup.get("missing", false): return backup
 	return primary
 
 func _protected(result: Dictionary) -> bool:
@@ -136,6 +145,8 @@ func save_progress(progress: Variant, encounter: Dictionary = {}, last_attempt: 
 	var backup: Dictionary = _read_path(path + ".bak")
 	if _protected(primary): return primary
 	if _protected(backup): return backup
+	if not personal_id.is_empty() and not primary.ok and not backup.ok and (not primary.get("missing", false) or not backup.get("missing", false)):
+		return {"ok": false, "protected": true, "message": "人物篇章存档损坏且没有有效备份，原文件已保留。"}
 	var envelope := {"version": VERSION, "progress": validated.progress, "encounter": validated.encounter}
 	if not validated.last_attempt.is_empty(): envelope["last_attempt"] = validated.last_attempt
 	var encoded: String = JSON.stringify(envelope, "\t", true, true)

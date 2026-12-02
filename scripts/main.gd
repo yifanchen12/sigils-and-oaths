@@ -71,6 +71,10 @@ var character_archive: Control
 var home_campaign: RefCounted
 var campaign_session: RefCounted = CampaignSession.new()
 var parked_main_campaign: RefCounted
+var campaign_mode := "main"
+var personal_session: RefCounted
+var personal_confirmation: ConfirmationDialog
+var personal_origin := "lore"
 var campaign_active: bool = false
 var story_view: Control
 var replay_view: Control
@@ -233,10 +237,16 @@ func _ready() -> void:
 	lore_book = LoreBook.new()
 	lore_book.theme = theme
 	add_child(lore_book)
-	lore_book.closed.connect(func() -> void: council.lore_button.grab_focus())
+	lore_book.closed.connect(func() -> void:
+		council.set_process_unhandled_key_input(true)
+		council.lore_button.grab_focus())
+	lore_book.personal_requested.connect(_request_personal_chapter.bind("lore"))
+	lore_book.personal_restart_requested.connect(_request_personal_restart.bind("lore"))
 	character_archive = CharacterArchiveView.new()
 	character_archive.theme = theme
 	add_child(character_archive)
+	character_archive.personal_requested.connect(_request_personal_chapter.bind("archive"))
+	character_archive.personal_restart_requested.connect(_request_personal_restart.bind("archive"))
 	character_archive.closed.connect(func() -> void:
 		council.set_process_unhandled_key_input(true)
 		council.character_stories_button.grab_focus()
@@ -317,6 +327,19 @@ func _ready() -> void:
 		pending_replay_covenant = false
 		replay_view.start_button.grab_focus())
 	add_child(replay_confirmation)
+	personal_confirmation=ConfirmationDialog.new()
+	personal_confirmation.title="重读洛恩人物篇"
+	personal_confirmation.dialog_text="从「屋檐下的球门」开头重读，将替换这一个人物篇的进度和选择。主线和章节重走进度保留。"
+	personal_confirmation.ok_button_text="重新读这一篇"
+	personal_confirmation.cancel_button_text="保留当前人物篇"
+	personal_confirmation.confirmed.connect(_confirm_personal_restart)
+	personal_confirmation.visibility_changed.connect(func() -> void:
+		lore_book.set_process_input(not personal_confirmation.visible)
+		character_archive.set_process_input(not personal_confirmation.visible)
+		if not personal_confirmation.visible:
+			var origin: Control = lore_book if personal_origin == "lore" else character_archive
+			if origin.visible: origin.personal_button.grab_focus.call_deferred())
+	add_child(personal_confirmation)
 	quit_confirmation = ConfirmationDialog.new()
 	quit_confirmation.title = "战役进度尚未保存"
 	quit_confirmation.ok_button_text = "仍然退出"
@@ -395,7 +418,7 @@ func _ready() -> void:
 	council.resume_requested.connect(_resume_battle)
 	council.library_requested.connect(_open_library)
 	council.deck_editor_requested.connect(_open_deck_editor)
-	council.lore_requested.connect(func() -> void: lore_book.open(council.selected_hero))
+	council.lore_requested.connect(_open_lore_book)
 	council.character_stories_requested.connect(_open_character_archive)
 	council.new_campaign_requested.connect(_request_new_campaign)
 	council.continue_campaign_requested.connect(_continue_campaign)
@@ -446,16 +469,31 @@ func _refresh_home_campaign() -> void:
 		"detail":detail, "completed":completed, "background":page.get("background", "menu"),
 		"at_ending":page.type == "end" and home_campaign.next_chapter().is_empty(),
 		"notice":"有尚未保存的进度，请先处理保存提示。" if primary.unsaved else notice,
-		"branch":"你正在独立分支中；选择「继续主线」返回主线。可在「章节重走」继续分支。" if parked_main_campaign != null else ""})
-	council.resume_button.text = "返回当前分支战斗" if campaign_active and parked_main_campaign != null else "返回当前战斗"
+		"branch":"你正在独立分支中；选择「继续主线」返回主线。可在「章节重走」继续分支。" if campaign_mode == "replay" else ""})
+	council.resume_button.text = "返回当前分支战斗" if campaign_active and campaign_mode == "replay" else "返回当前战斗"
+
+func _open_lore_book(entry_id: String = "") -> void:
+	_refresh_personal_entry()
+	council.set_process_unhandled_key_input(false)
+	lore_book.open(council.selected_hero if entry_id.is_empty() else entry_id)
+
+func _refresh_personal_entry() -> Dictionary:
+	var entry: Dictionary = CampaignSession.personal_entry(_main_campaign_session())
+	lore_book.set_personal_entry(entry)
+	character_archive.set_personal_entry(entry)
+	return entry
 
 func _open_character_archive() -> void:
 	_refresh_home_campaign()
+	_refresh_personal_entry()
 	council.set_process_unhandled_key_input(false)
 	character_archive.open(home_campaign, council.selected_hero, "主线记忆")
 	_refresh()
 
 func _open_council(save_active: bool = true) -> void:
+	if campaign_mode == "personal":
+		_return_from_personal(false)
+		return
 	opening_view.hide()
 	_finish_opening_reveal()
 	if training != null:
@@ -463,7 +501,7 @@ func _open_council(save_active: bool = true) -> void:
 		return
 	if campaign_session.campaign.story != null:
 		if save_active: campaign_session.save()
-		council.campaign_notice.text = ("分支 · " if parked_main_campaign != null else "") + campaign_session.notice
+		council.campaign_notice.text = ("分支 · " if campaign_mode == "replay" else "") + campaign_session.notice
 	story_view.hide()
 	armory_view.hide()
 	character_archive.hide()
@@ -512,7 +550,7 @@ func _modal_open() -> bool:
 	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
 
 func _open_settings() -> void:
-	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or quit_confirmation.visible: return
+	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or quit_confirmation.visible or (personal_confirmation != null and personal_confirmation.visible): return
 	settings_focus = get_viewport().gui_get_focus_owner()
 	options.open_preferences(settings.values, settings.notice, settings.writable)
 
@@ -674,9 +712,76 @@ func _continue_campaign() -> void:
 	_open_active_campaign()
 
 func _activate_main_campaign(primary: RefCounted) -> void:
+	campaign_mode="main"
 	if campaign_session != primary: campaign_session.epoch += 1
 	campaign_session = primary
 	parked_main_campaign = null
+
+func _story_session() -> RefCounted:
+	return personal_session if campaign_mode == "personal" else campaign_session
+
+func _request_personal_chapter(origin: String) -> void:
+	var view: Control = lore_book if origin == "lore" else character_archive
+	if not view.visible or view.selected_id != "sword" or personal_confirmation.visible: return
+	personal_origin=origin
+	var entry: Dictionary = _refresh_personal_entry()
+	if not entry.get("resumable",false) and (not entry.get("unlocked",false) or entry.get("exists",false)): return
+	_start_personal_chapter(false)
+
+func _request_personal_restart(origin: String) -> void:
+	var view: Control = lore_book if origin == "lore" else character_archive
+	if not view.visible or view.selected_id != "sword" or personal_confirmation.visible: return
+	personal_origin=origin
+	var entry: Dictionary = _refresh_personal_entry()
+	if entry.get("completed",false) and entry.get("unlocked",false) and entry.get("resumable",false): personal_confirmation.popup_centered()
+
+func _confirm_personal_restart() -> void:
+	var view: Control = lore_book if personal_origin == "lore" else character_archive
+	if not view.visible or view.selected_id != "sword": return
+	_start_personal_chapter(true)
+
+func _start_personal_chapter(restart: bool) -> void:
+	var view: Control = lore_book if personal_origin == "lore" else character_archive
+	var entry: Dictionary = _refresh_personal_entry()
+	if restart and (not entry.get("unlocked",false) or not entry.get("completed",false)): return
+	if not restart and not entry.get("resumable",false) and (not entry.get("unlocked",false) or entry.get("exists",false)): return
+	if not _flush_campaign_for_switch():
+		view.set_personal_status(campaign_session.notice)
+		return
+	var primary: RefCounted = _main_campaign_session()
+	var candidate: RefCounted = CampaignSession.new(CampaignSession.personal_path(primary.store.path),"personal_lorn_01")
+	var result: Dictionary = candidate.start_from(primary) if restart or not entry.get("exists",false) else candidate.load_campaign()
+	if not result.ok:
+		view.set_personal_status(result.message)
+		return
+	_activate_main_campaign(primary)
+	personal_session=candidate
+	campaign_mode="personal"
+	campaign_active=false
+	lore_book.hide()
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
+	_show_story()
+
+func _return_from_personal(to_archive: bool) -> void:
+	if campaign_mode != "personal": return
+	var result: Dictionary = personal_session.save()
+	if not result.ok:
+		story_view.set_status(personal_session.notice,true)
+		return
+	personal_session.epoch+=1
+	campaign_mode="main"
+	campaign_active=false
+	story_view.hide()
+	_open_council(false)
+	if to_archive:
+		if personal_origin == "archive":
+			_open_character_archive()
+			character_archive.select_character("sword")
+			character_archive.personal_button.grab_focus()
+		else:
+			_open_lore_book("sword")
+			lore_book.personal_button.grab_focus()
 
 func _main_campaign_session() -> RefCounted:
 	return parked_main_campaign if parked_main_campaign != null else campaign_session
@@ -693,6 +798,9 @@ func _flush_campaign_for_switch() -> bool:
 	return false
 
 func _replay_from_ending() -> void:
+	if campaign_mode == "personal":
+		_return_from_personal(true)
+		return
 	if not _flush_campaign_for_switch():
 		story_view.set_status(campaign_session.notice, true)
 		return
@@ -759,7 +867,7 @@ func _start_replay_branch(chapter_id: String, at_covenant: bool = false) -> void
 
 func _continue_replay_branch() -> void:
 	if not _flush_campaign_for_switch(): return
-	if parked_main_campaign != null:
+	if campaign_mode == "replay" and parked_main_campaign != null:
 		replay_view.hide()
 		_open_active_campaign()
 		return
@@ -772,6 +880,7 @@ func _continue_replay_branch() -> void:
 	_activate_replay_branch(primary, branch)
 
 func _activate_replay_branch(primary: RefCounted, branch: RefCounted) -> void:
+	campaign_mode="replay"
 	campaign_session.epoch += 1
 	parked_main_campaign = primary
 	campaign_session = branch
@@ -801,7 +910,8 @@ func _show_story(focus_requisition: bool = false) -> void:
 	draw_presentation.reset()
 	%ResultOverlay.hide()
 	council.hide()
-	var setup: Dictionary = campaign_session.campaign.scenario()
+	var shown_session: RefCounted = _story_session()
+	var setup: Dictionary = {} if campaign_mode == "personal" else campaign_session.campaign.scenario()
 	if not setup.is_empty():
 		setup["selected_requisition"] = campaign_session.campaign.requisition
 		setup["difficulty"] = campaign_session.campaign.difficulty
@@ -810,9 +920,10 @@ func _show_story(focus_requisition: bool = false) -> void:
 		if not campaign_session.last_attempt.is_empty():
 			var replay: Dictionary = campaign_session.inspect_field(campaign_session.token(), true)
 			if replay.ok: setup["last_summary"] = replay.battle.result_reason()
-	var page: Dictionary = campaign_session.current()
-	if parked_main_campaign != null: page["chapter"] = "分支 · " + str(page.get("chapter", "战役"))
-	story_view.open(page, campaign_session.token(), setup, campaign_session.backlog(), campaign_session.notice, campaign_session.unsaved)
+	var page: Dictionary = shown_session.current()
+	if campaign_mode == "replay": page["chapter"] = "分支 · " + str(page.get("chapter", "战役"))
+	if campaign_mode == "personal": page["context_kind"] = "personal"
+	story_view.open(page, shown_session.token(), setup, shown_session.backlog(), shown_session.notice, shown_session.unsaved)
 	if focus_requisition and story_view.requisition_panel.visible: story_view.requisition_choice.grab_focus()
 	_refresh()
 
@@ -862,12 +973,12 @@ func _next_story_chapter(expected: Dictionary) -> void:
 	else: story_view.set_status(result.message, true)
 
 func _advance_story(expected: Dictionary) -> void:
-	var result: Dictionary = campaign_session.advance(expected)
+	var result: Dictionary = _story_session().advance(expected)
 	if result.ok: _show_story()
 	else: story_view.set_status(result.message, true)
 
 func _choose_story(option_id: String, expected: Dictionary) -> void:
-	var result: Dictionary = campaign_session.choose(option_id, expected)
+	var result: Dictionary = _story_session().choose(option_id, expected)
 	if result.ok: _show_story()
 	else: story_view.set_status(result.message, true)
 
@@ -877,11 +988,21 @@ func _retreat_from_campaign_battle(expected: Dictionary) -> void:
 	else: story_view.set_status(result.message, true)
 
 func _save_campaign() -> void:
-	campaign_session.save()
-	story_view.set_status(campaign_session.notice, campaign_session.unsaved)
+	var active: RefCounted = _story_session()
+	active.save()
+	story_view.set_status(active.notice,active.unsaved)
 
 func _request_exit() -> void:
 	if exiting: return
+	if campaign_mode == "personal":
+		var saved_personal: Dictionary = personal_session.save()
+		if saved_personal.ok:
+			_quit_game()
+		else:
+			story_view.set_status(personal_session.notice,true)
+			quit_confirmation.dialog_text=personal_session.notice+"\n人物篇尚未保存。可返回游戏重试，或放弃未保存的进度退出。"
+			quit_confirmation.popup_centered()
+		return
 	if campaign_session.campaign.story == null:
 		_quit_game()
 		return
@@ -1248,7 +1369,7 @@ func _present_draws(before: Array[Dictionary]) -> void:
 
 func _draw_presentation_blocked() -> bool:
 	if exiting or battle == null or not has_started or battle.winner != -1 or _modal_open() or %ResultOverlay.visible: return true
-	for dialog: Window in [campaign_confirmation, quit_confirmation, replay_confirmation]:
+	for dialog: Window in [campaign_confirmation, quit_confirmation, replay_confirmation, personal_confirmation]:
 		if dialog != null and dialog.visible: return true
 	return false
 
@@ -1301,7 +1422,7 @@ func _refresh() -> void:
 	var player: Dictionary = battle.players[0]
 	var enemy: Dictionary = battle.players[1]
 	%MapName.get_parent().battle = battle
-	%MapName.get_parent().replay_active = campaign_active and parked_main_campaign != null
+	%MapName.get_parent().replay_active = campaign_active and campaign_mode == "replay"
 	var story_difficulty: bool = campaign_active and campaign_session.encounter == battle and campaign_session.campaign.difficulty == CampaignSession.Difficulty.STORY
 	%MapName.get_parent().story_difficulty = story_difficulty
 	%MapName.get_parent().queue_redraw()
@@ -1327,7 +1448,7 @@ func _refresh() -> void:
 			%MapName.text = "%s / 护送至 %s · %d/%d 轮" % [battle.map_definition.name, battle.cell_name(exit_cell), (battle.turn - 1) / 2, battle.objective.round_limit]
 		%MapName.tooltip_text = battle.objective_status()
 	if story_difficulty: %MapName.text = "剧情 · " + %MapName.text
-	if campaign_active and parked_main_campaign != null: %MapName.text = "分支 · " + %MapName.text
+	if campaign_active and campaign_mode == "replay": %MapName.text = "分支 · " + %MapName.text
 	%WeatherStatus.text = battle.WEATHER[battle.weather].name + (" · 剩余 %d 行动回合" % battle.weather_remaining if battle.weather_remaining > 0 else " · 无环境修正")
 	%WeatherStatus.tooltip_text = battle.WEATHER[battle.weather].description
 	%WeatherStatus.text += " · 伏设 我%d / 敌%d" % [battle.Traps.count(battle, 0), battle.Traps.count(battle, 1)]

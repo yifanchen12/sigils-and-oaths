@@ -1,5 +1,7 @@
 # 内容披露与来源清单
 
+0.70新增独立洛恩人物篇正文和一张原创货棚／面包铺背景。正文经AI辅助串行创作、独立代理编辑与修订复查；人类整篇阅读反馈尚未完成。背景用会话原生image_gen制作，模型名称未由运行时暴露，原始PNG直接复制入工程，没有运行时生成服务。[生成提示](../../../assets/art/narrative/personal-lorn-prompt-v070.txt) · [制作清单](../../../assets/art/manifest.json) · [编辑记录](../../narrative/personal-lorn-plan.md)
+
 0.69新增一张由会话原生image_gen在开发期间生成的夕照要塞背景，具体模型名称未暴露；原图直接进入工程。现有原创角色与场景插画组成新首页，文字/图标/控件由Godot绘制。新增未修改的Adobe思源宋体CN SemiBold 2.003（SIL OFL 1.1），字体与许可本地随包提供；没有运行时生成服务。[设计来源](../home-design-v069.md) · [图片提示词](../../../assets/art/prompt-home-sanctuary-v069.txt) · [字体来源及SHA](../../../assets/fonts/sources.json)
 
 0.68起手准备界面沿用已有卡牌立绘、军械营地背景与原生Godot控件。本轮没有新生成图片、增加叙事正文或加入运行时生成服务；只新增换牌、保存与界面逻辑。[本版说明](../v068.md)

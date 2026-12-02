@@ -15,6 +15,32 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = "assets/art/manifest.json"
 EXPANSION = "assets/art/expansion/sources.json"
 TERRACE = "assets/art/narrative/chapter09-sources.json"
+PERSONAL_INDEX = "data/personal_chapters.json"
+
+
+def registered_personal_resources(paths, blob):
+    """Use committed registrations as requirements, not only discovered pack files."""
+    if PERSONAL_INDEX not in paths:
+        return {}
+    index = json.loads(blob(PERSONAL_INDEX))
+    if index.get("version") != 1 or not index.get("chapters") or index.get("scenarios") != {}:
+        raise ValueError("Invalid committed personal-chapter index")
+    required = {PERSONAL_INDEX: {"scope":"personal-index"}}
+    ids = set()
+    for entry in index["chapters"]:
+        name = entry["id"]
+        resource = entry["path"]
+        path = resource.removeprefix("res://")
+        if (not name.startswith("personal_") or name in ids
+                or not resource.startswith("res://data/narrative/chapters/personal_")
+                or ".." in PurePosixPath(path).parts or path in required or path not in paths):
+            raise ValueError(f"Invalid committed personal registration: {name}")
+        graph = json.loads(blob(path))
+        if graph.get("id") != name or graph.get("version") != 1:
+            raise ValueError(f"Personal source identity mismatch: {path}")
+        required[path] = {"scope":"personal-body", "chapter_id":name, "character_id":entry["character_id"]}
+        ids.add(name)
+    return required
 
 
 def file_hash(path):
@@ -78,6 +104,14 @@ def audit(build, godot):
             source["json_bytes"] = b64decode(item["json_base64"],validate=True)
         if "font_data_sha256" in item:
             source["font_data_sha256"] = item["font_data_sha256"]
+    personal_required = registered_personal_resources(paths, blob)
+    missing_personal = set(personal_required) - sources.keys()
+    if missing_personal:
+        raise ValueError(f"Registered personal content missing from actual PCK: {sorted(missing_personal)}")
+    for path in personal_required:
+        raw = sources[path].get("json_bytes")
+        if raw is None or json.loads(raw) != json.loads(blob(path)):
+            raise ValueError(f"Personal runtime JSON differs from the committed source: {path}")
     records = []
     for path, item in sorted(sources.items()):
         digest = source_hash(path)
@@ -142,7 +176,7 @@ def audit(build, godot):
         elif path.startswith("data/narrative/"):
             entry["method"] = "fixed narrative text, development-time AI assistance disclosed"
             refs.extend(["docs/narrative/writing-bible.md","docs/narrative/writing-plan.json"])
-        elif path in ("data/campaign.json","data/cards.tres","data/heroes.tres","data/maps.tres","data/decks.tres"):
+        elif path in ("data/campaign.json",PERSONAL_INDEX,"data/cards.tres","data/heroes.tres","data/maps.tres","data/decks.tres"):
             entry["method"] = "project game data"
             refs.append(path)
         else:
@@ -160,6 +194,8 @@ def audit(build, godot):
             if ref not in paths:
                 raise ValueError(f"Missing production record for {path}: {ref}")
         entry["evidence"] = list(dict.fromkeys(refs))
+        if path in personal_required:
+            entry["narrative_registration"] = personal_required[path]
         records.append(entry)
     if not records:
         raise ValueError("Empty resource inventory.")
@@ -174,6 +210,8 @@ def audit(build, godot):
             "counts":dict(sorted(Counter(row["method"] for row in records).items())),
             "authoring_references_in_pack":sum(bool(row.get("authoring_reference")) for row in records),
             "standalone_font_files_in_pack":observed["fonts"],
+            "registered_personal_content_in_pack":[{"source":path, **metadata}
+                                                   for path,metadata in sorted(personal_required.items())],
             "distributed_notices":[{"component":name,"file":path,"sha256":file_hash(payload/path)}
                                    for name,path in copyright_files.items()], "resources":records}
 

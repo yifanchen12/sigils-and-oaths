@@ -32,6 +32,7 @@ var stage: Control
 var dialogue_panel: PanelContainer
 var backlog_button: Button
 var settings_button: Button
+var menu_button: Button
 var requisition_panel: PanelContainer
 var requisition_choice: OptionButton
 var requisition_art: TextureRect
@@ -110,7 +111,8 @@ func _build() -> void:
 	header.add_child(backlog_button)
 	settings_button = _button("设置", settings_requested.emit, false)
 	header.add_child(settings_button)
-	header.add_child(_button("返回战前页  Esc", func() -> void: menu_requested.emit(), false))
+	menu_button = _button("返回战前页  Esc", func() -> void: menu_requested.emit(), false)
+	header.add_child(menu_button)
 	stage = Control.new()
 	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stage.custom_minimum_size.y = 120
@@ -261,6 +263,7 @@ func open(current_page: Dictionary, expected: Dictionary, scenario: Dictionary, 
 	background_id = str(page.get("background", "menu"))
 	if background_id.is_empty(): background_id = "menu"
 	heading.text = page.get("chapter", "战役")
+	menu_button.text = "返回营地  Esc" if page.get("context_kind", "") == "personal" else "返回战前页  Esc"
 	set_status(save_notice, save_failed)
 	show()
 	_render_page()
@@ -330,7 +333,7 @@ func _render_page() -> void:
 		"dialogue":
 			actions.add_child(_button("继续  ·  Space / Enter", _advance.bind(view_token.duplicate())))
 		"choice":
-			speaker.text = "由你下令"
+			speaker.text = "洛恩的抉择" if page.get("context_kind", "") == "personal" else "由你下令"
 			for option: Dictionary in page.options:
 				actions.add_child(_button(CardNames.display_text(option.text), _choose.bind(str(option.id), view_token.duplicate())))
 		"battle":
@@ -352,8 +355,8 @@ func _render_page() -> void:
 			if not page.get("next_chapter", {}).is_empty():
 				actions.add_child(_button("进入" + page.next_chapter.title, _next_chapter.bind(view_token.duplicate())))
 			else:
-				actions.add_child(_button("章节重走", replay_requested.emit))
-			actions.add_child(_button("返回战前页", func() -> void: menu_requested.emit()))
+				actions.add_child(_button("返回洛恩档案" if page.get("context_kind", "") == "personal" else "章节重走", replay_requested.emit))
+			actions.add_child(_button("返回营地" if page.get("context_kind", "") == "personal" else "返回战前页", func() -> void: menu_requested.emit()))
 	if actions.get_child_count() > 0: actions.get_child(0).grab_focus()
 
 func _advance(expected: Dictionary) -> void: advance_requested.emit(expected)

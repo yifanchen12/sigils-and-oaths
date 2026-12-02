@@ -1,6 +1,8 @@
 extends Control
 ## Character-first navigation over already-read scenes; never changes a save.
 signal closed
+signal personal_requested
+signal personal_restart_requested
 const Memories = preload("res://scripts/character_archive.gd")
 const Art = preload("res://scripts/art_library.gd")
 const GOLD := Color("d0b579")
@@ -11,6 +13,11 @@ var selected_scene := ""
 var reading_size := 100
 var origin_focus: Control
 var close_button: Button
+var personal_entry: Dictionary = {}
+var personal_button: Button
+var personal_restart_button: Button
+var personal_status: Label
+var personal_section: VBoxContainer
 var roster: VBoxContainer
 var roster_buttons: Dictionary = {}
 var context: Label
@@ -113,6 +120,7 @@ func _build() -> void:
 	latest_button.size_flags_horizontal = SIZE_SHRINK_BEGIN
 	latest_button.pressed.connect(_latest)
 	details.add_child(latest_button)
+	_build_personal_entry(details)
 	right.add_child(HSeparator.new())
 	var reading := HBoxContainer.new()
 	reading.size_flags_vertical = SIZE_EXPAND_FILL
@@ -176,6 +184,7 @@ func open(campaign: RefCounted, preferred_id: String = "warden", context_label: 
 
 func _empty() -> void:
 	selected_id = ""
+	_refresh_personal_entry()
 	selected_scene = ""
 	heading.text = "旅程中的第一次相遇"
 	subtitle.text = "尚未留下人物记忆"
@@ -191,6 +200,7 @@ func select_character(id: String) -> void:
 	var person: Dictionary = Memories.profile(data, id)
 	if not person.get("unlocked", false): return
 	selected_id = id
+	_refresh_personal_entry()
 	heading.text = person.title
 	subtitle.text = person.subtitle
 	portrait.texture = Art.get_narrative_portrait(str(person.portrait))
@@ -235,6 +245,49 @@ func set_reading_size(percent: int) -> void:
 	reading_size = clampi(percent, 80, 150)
 	if reader != null: reader.add_theme_font_size_override("normal_font_size", roundi(20.0 * reading_size / 100.0))
 	if memory != null: memory.add_theme_font_size_override("font_size", roundi(20.0 * reading_size / 100.0))
+
+
+func _build_personal_entry(parent: Control) -> void:
+	personal_section=VBoxContainer.new()
+	personal_section.add_theme_constant_override("separation",6)
+	parent.add_child(personal_section)
+	var actions := HBoxContainer.new()
+	personal_section.add_child(actions)
+	personal_button=Button.new()
+	personal_button.size_flags_horizontal=SIZE_EXPAND_FILL
+	personal_button.custom_minimum_size.y=44
+	personal_button.add_theme_font_size_override("font_size",18)
+	personal_button.pressed.connect(func() -> void: personal_requested.emit())
+	actions.add_child(personal_button)
+	personal_restart_button=Button.new()
+	personal_restart_button.text="重读人物篇"
+	personal_restart_button.custom_minimum_size.y=44
+	personal_restart_button.pressed.connect(func() -> void: personal_restart_requested.emit())
+	actions.add_child(personal_restart_button)
+	personal_status=Label.new()
+	personal_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	personal_status.add_theme_font_size_override("font_size",14)
+	personal_status.add_theme_color_override("font_color",Color("c7b598"))
+	personal_section.add_child(personal_status)
+	_refresh_personal_entry()
+
+func set_personal_entry(entry: Dictionary) -> void:
+	personal_entry=entry.duplicate(true)
+	_refresh_personal_entry()
+
+func _refresh_personal_entry() -> void:
+	if personal_section == null: return
+	personal_section.visible=selected_id == "sword"
+	var completed: bool=personal_entry.get("completed",false)
+	var resumable: bool=personal_entry.get("resumable",false)
+	personal_button.text=("回看结尾" if completed else ("继续人物篇" if resumable else "人物篇"))+" · 屋檐下的球门"
+	personal_button.disabled=not resumable and (not personal_entry.get("unlocked",false) or personal_entry.get("exists",false))
+	personal_restart_button.visible=completed
+	personal_restart_button.disabled=not personal_entry.get("unlocked",false)
+	personal_status.text=personal_entry.get("message","完成主线终章并保存后解锁。")
+
+func set_personal_status(message: String) -> void:
+	personal_status.text=message
 
 func close() -> void:
 	hide()

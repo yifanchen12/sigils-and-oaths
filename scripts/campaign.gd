@@ -121,6 +121,9 @@ func advance_chapter() -> Dictionary:
 func completed_chapter_count() -> int:
 	return completed.size() + int(story != null and story.current().type == "end")
 
+func armory_progress() -> int:
+	return completed.size()
+
 func replay_chapters() -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	var unlocked: int = completed_chapter_count()

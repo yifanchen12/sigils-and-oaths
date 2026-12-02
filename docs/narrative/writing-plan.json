@@ -198,5 +198,24 @@
       "wordCount": 6743,
       "wordCountPass": false
     }
+  ],
+  "personalChapters": [
+    {
+      "id": "personal_lorn_01",
+      "title": "屋檐下的球门",
+      "status": "implemented_editorially_reviewed_pending_external_reader",
+      "revision": "0.70.0-dev",
+      "bodyUniqueHan": 4835,
+      "shortestRouteHan": 2834,
+      "longestRouteHan": 3143,
+      "inherits": [
+        "camp_company",
+        "harbor_shelter",
+        "covenant"
+      ],
+      "mainChapterSequence": false,
+      "editorialReview": "independent agent review followed by revision recheck; not human acceptance",
+      "externalReader": "NOT_RUN"
+    }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "personal_lorn_01",
+      "character_id": "sword",
+      "title": "人物篇 · 屋檐下的球门",
+      "path": "res://data/narrative/chapters/personal_lorn_01.json"
+    }
+  ],
+  "scenarios": {}
+}

@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$GodotPath,
     [switch]$DownloadTemplates,
@@ -85,6 +85,7 @@ $AuditLog = Join-Path $OutputRoot 'pack-audit.log'
 extends SceneTree
 var entries: Array[String] = []
 var problems: Array[String] = []
+var personal_content: Array[Dictionary] = []
 
 func walk(path: String) -> void:
     for filename in DirAccess.get_files_at(path):
@@ -119,6 +120,44 @@ func _initialize() -> void:
         var channel = campaign.scenarios.get("c14_upstream_channel", {}).get("story_control", {})
         if bridge.get("cells", []).size() != 2 or bridge.get("round_limit", -1) != 0 or channel.get("round_limit", 0) != 25:
             problems.append("campaign difficulty data unavailable")
+    var personal_path := "res://data/personal_chapters.json"
+    var personal = JSON.parse_string(FileAccess.get_file_as_string(personal_path))
+    if not personal is Dictionary or personal.get("version") != 1 or not personal.get("chapters") is Array or personal.get("chapters", []).is_empty() or personal.get("scenarios") != {}:
+        problems.append("personal chapter index unavailable or invalid")
+    else:
+        personal_content.append({"path":personal_path, "sha256":FileAccess.get_sha256(personal_path), "scope":"personal-index"})
+        var personal_ids: Array[String] = []
+        var personal_paths: Array[String] = []
+        var runner = load("res://scripts/story_runner.gd")
+        for entry in personal.chapters:
+            if not entry is Dictionary:
+                problems.append("invalid personal registration")
+                continue
+            var chapter_id: String = entry.get("id", "")
+            var source_path: String = entry.get("path", "")
+            if not chapter_id.begins_with("personal_") or chapter_id in personal_ids or source_path in personal_paths or not source_path.begins_with("res://data/narrative/chapters/personal_") or source_path.contains(".."):
+                problems.append("invalid or duplicate personal registration: " + chapter_id)
+                continue
+            personal_ids.append(chapter_id)
+            personal_paths.append(source_path)
+            var graph = JSON.parse_string(FileAccess.get_file_as_string(source_path))
+            if not graph is Dictionary or graph.get("id") != chapter_id:
+                problems.append("missing or mismatched personal body: " + source_path)
+                continue
+            var invalid: String = runner.validate(graph)
+            if not invalid.is_empty(): problems.append("invalid personal graph: " + invalid)
+            for node in graph.get("nodes", {}).values():
+                if node.get("type") not in ["dialogue", "choice", "end"]:
+                    problems.append("unexpected tactical battle in narrative personal chapter: " + chapter_id)
+            if chapter_id == "personal_lorn_01" and entry.get("character_id") != "sword":
+                problems.append("Lorn personal chapter must belong to the sword character")
+            if campaign is Dictionary:
+                for main_entry in campaign.chapters:
+                    if main_entry.id == chapter_id or main_entry.path == source_path:
+                        problems.append("personal content was mixed into main campaign registration")
+            personal_content.append({"path":source_path, "sha256":FileAccess.get_sha256(source_path), "scope":"personal-body", "chapter_id":chapter_id})
+        if not personal_ids.has("personal_lorn_01"):
+            problems.append("Lorn personal chapter registration unavailable")
     var required_resources = ["res://scenes/main.tscn", "res://data/cards.tres", "res://data/decks.tres",
         "res://assets/art/expansion/spells-v1.png", "res://assets/art/expansion/traps-forest-v1.png",
         "res://assets/art/expansion/warfront-units-v1.png", "res://assets/art/expansion/warfront-effects-v1.png",
@@ -143,7 +182,9 @@ func _initialize() -> void:
         "res://scripts/settings_dialog.gd", "res://scripts/training.gd", "res://scripts/game_audio.gd", "res://assets/audio/evening.ogg",
         "res://assets/audio/angevin.ogg", "res://assets/audio/trap.wav", "res://assets/audio/hammer.wav",
         "res://assets/art/actions/hollow-hammer-v1.png", "res://assets/audio/victory.wav",
-        "res://assets/art/home-sanctuary-v069.png", "res://assets/fonts/SourceHanSerifCN-SemiBold.otf"]
+        "res://assets/art/narrative/personal-lorn-shed-v070.png",
+        "res://assets/art/home-sanctuary-v069.png", "res://assets/fonts/SourceHanSerifCN-SemiBold.otf",
+        "res://scripts/personal_campaign.gd"]
     var display_font = load("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
     if not display_font is FontFile or not display_font.has_char("誓".unicode_at(0)):
         problems.append("bundled lobby display font cannot render Chinese")
@@ -196,7 +237,7 @@ func _initialize() -> void:
     if armory == null or armory.unlocked_count(7) != 3 or not armory.validate({"vanguard": "petal_signal", "company": "roadside_muster", "reserve": "glass_treaty"}, 7).is_empty():
         problems.append("campaign armory unavailable")
     var report = FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
-    report.store_string(JSON.stringify({"count": entries.size(), "entries": entries, "problems": problems, "ok": problems.is_empty()}, "\t"))
+    report.store_string(JSON.stringify({"count": entries.size(), "entries": entries, "personal_content":personal_content, "problems": problems, "ok": problems.is_empty()}, "\t"))
     report.close()
     print("PACK_AUDIT count=", entries.size(), " errors=", problems.size())
     quit(0 if problems.is_empty() else 1)

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002ebef]")
 
 
-def chapter_audit(ids, text_seen, errors):
+def chapter_audit(ids, text_seen, errors, retained_facts=()):
     index = json.loads((ROOT / "data/campaign.json").read_text(encoding="utf-8"))
     evidence_path = ROOT / "docs/narrative-native-ui.json"
     evidence = json.loads(evidence_path.read_text(encoding="utf-8")) if evidence_path.exists() else {}
@@ -26,7 +26,7 @@ def chapter_audit(ids, text_seen, errors):
     future_conditions = []
     for entry in index["chapters"]:
         source = json.loads((ROOT / entry["path"].removeprefix("res://")).read_text(encoding="utf-8"))
-        future_conditions.append({key for node in source["nodes"].values()
+        future_conditions.append(set(retained_facts) | {key for node in source["nodes"].values()
                                   for row in node.get("lines", []) + node.get("options", [])
                                   for key in row.get("when", {})})
     for position in range(len(future_conditions) - 2, -1, -1):
@@ -157,7 +157,128 @@ def chapter_audit(ids, text_seen, errors):
         "shortest_campaign_route_han": min(shortest for _, _, shortest, _ in previous_endings),
         "longest_campaign_route_han": max(longest for _, _, _, longest in previous_endings),
     }
-    return reports, route_lengths
+    return reports, route_lengths, previous_endings
+
+
+def personal_audit(ids, text_seen, errors):
+    """Count post-campaign stories separately, seeded only by reachable main endings."""
+    path = ROOT / "data/personal_chapters.json"
+    if not path.exists():
+        return []
+    index = json.loads(path.read_text(encoding="utf-8"))
+    if index.get("version") != 1 or not index.get("chapters") or index.get("scenarios") != {}:
+        raise ValueError("Personal chapter index must register nonempty narrative-only chapters")
+    definitions, retained = [], set()
+    registered_ids, registered_paths = set(), set()
+    main_index = json.loads((ROOT / "data/campaign.json").read_text(encoding="utf-8"))
+    main_ids = {entry["id"] for entry in main_index["chapters"]}
+    people = {entry["id"] for entry in json.loads((ROOT / "data/narrative/codex.json").read_text(encoding="utf-8"))["entries"] if entry["category"] == "人物"}
+    for entry in index["chapters"]:
+        chapter_id, resource = entry["id"], entry["path"]
+        source = (ROOT / resource.removeprefix("res://")).resolve()
+        if (not chapter_id.startswith("personal_") or chapter_id in main_ids or chapter_id in registered_ids
+                or not resource.startswith("res://data/narrative/chapters/personal_")
+                or not source.is_relative_to(ROOT / "data/narrative/chapters") or resource in registered_paths):
+            raise ValueError(f"Invalid or duplicate personal registration: {chapter_id}")
+        if entry.get("character_id") not in people or not entry.get("title"):
+            raise ValueError(f"Personal registration needs an established character and title: {chapter_id}")
+        graph = json.loads(source.read_text(encoding="utf-8"))
+        if graph.get("version") != 1 or graph.get("id") != chapter_id:
+            raise ValueError(f"Personal source identity mismatch: {chapter_id}")
+        frozen = set(graph.get("inherits", [])) | set(graph.get("optional_inherits", []))
+        if not frozen or not frozen.issubset(graph["defaults"]):
+            raise ValueError(f"Personal source has no valid frozen main facts: {chapter_id}")
+        retained |= frozen
+        definitions.append((entry, graph, source, frozen))
+        registered_ids.add(chapter_id)
+        registered_paths.add(resource)
+    orphans = {"res://" + p.relative_to(ROOT).as_posix() for p in (ROOT / "data/narrative/chapters").glob("personal_*.json")} - registered_paths
+    if orphans:
+        errors.append(f"Unregistered personal chapter sources: {sorted(orphans)}")
+    # Do not change or reuse the main-report compression: a fact irrelevant to
+    # chapter 18 can still be needed by a personal epilogue (e.g. harbor_shelter).
+    # This second traversal preserves those facts and their actual correlations.
+    _, _, terminal_states = chapter_audit(set(), {}, [], retained_facts=retained)
+    reports = []
+    for entry, graph, source, frozen in definitions:
+        chapter_id = entry["id"]
+        nodes, strings, defaults = graph["nodes"], graph["strings"], graph["defaults"]
+        if any(node["type"] not in {"dialogue", "choice", "end"} for node in nodes.values()):
+            raise ValueError(f"Personal chapter must contain only narrative choices: {chapter_id}")
+        body = {line["id"] for node in nodes.values() if node["type"] == "dialogue" for line in node["lines"]}
+        body.update(node["text"] for node in nodes.values() if node["type"] == "end")
+        weights = {}
+        for line_id in sorted(body):
+            if line_id in ids:
+                errors.append(f"Duplicate personal body ID: {line_id}")
+            ids.add(line_id)
+            normalized = "".join(HAN.findall(strings[line_id]))
+            if not normalized:
+                errors.append(f"Empty personal prose: {line_id}")
+            if normalized in text_seen:
+                errors.append(f"Repeated personal prose: {line_id} / {text_seen[normalized]}")
+                weights[line_id] = 0
+            else:
+                text_seen[normalized] = line_id
+                weights[line_id] = len(normalized)
+        contexts = {}
+        for flags, _, _, _ in terminal_states:
+            frozen_values = {key: flags[key] for key in sorted(frozen)}
+            if any(type(frozen_values[key]) is not type(defaults[key]) for key in frozen):
+                raise ValueError(f"Mistyped frozen main fact in {chapter_id}")
+            contexts[json.dumps(frozen_values, sort_keys=True)] = frozen_values
+        reached, read_lines, endings, lengths, choice_routes = set(), set(), set(), [], set()
+
+        def matches(condition, flags):
+            if not set(condition).issubset(flags):
+                raise ValueError(f"Unknown personal condition fact: {chapter_id}")
+            return all(type(flags[key]) is type(value) and flags[key] == value for key, value in condition.items())
+
+        def walk(node_id, flags, lines, chain, choices):
+            if node_id in chain:
+                raise ValueError(f"Personal chapter cycle: {chapter_id}/{node_id}")
+            node = nodes[node_id]
+            reached.add(node_id)
+            chain = chain | {node_id}
+            if node["type"] == "dialogue":
+                visible = {line["id"] for line in node["lines"] if matches(line.get("when", {}), flags)}
+                read_lines.update(visible)
+                walk(node["next"], flags, lines | visible, chain, choices)
+            elif node["type"] == "choice":
+                available = [option for option in node["options"] if matches(option.get("when", {}), flags)]
+                if not available:
+                    raise ValueError(f"No available personal choice: {chapter_id}/{node_id}")
+                for option in available:
+                    updates = option.get("set", {})
+                    if set(updates) & frozen:
+                        raise ValueError(f"Personal choice rewrites frozen main facts: {chapter_id}/{node_id}")
+                    if any(key not in defaults or type(value) is not type(defaults[key]) for key, value in updates.items()):
+                        raise ValueError(f"Invalid personal choice facts: {chapter_id}/{node_id}")
+                    walk(option["next"], flags | updates, lines, chain, choices + ((node_id, option["id"]),))
+            else:
+                read_lines.add(node["text"])
+                endings.add(node_id)
+                lengths.append(sum(weights[line] for line in lines | {node["text"]}))
+                choice_routes.add(choices)
+
+        for context in contexts.values():
+            walk(graph["start"], defaults | context, set(), set(), ())
+        if read_lines != body:
+            errors.append(f"Unreachable personal body {chapter_id}: {sorted(body - read_lines)}")
+        if reached != nodes.keys():
+            errors.append(f"Unreachable personal nodes {chapter_id}: {sorted(nodes.keys() - reached)}")
+        reports.append({"id":chapter_id, "character_id":entry["character_id"], "source":entry["path"],
+                        "source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
+                        "body_paragraphs":len(body), "all_string_entries":len(strings), "nodes":len(nodes),
+                        "authored_unique_characters":sum(weights.values()),
+                        "graph_reachable_unique_characters":sum(weights[line] for line in read_lines),
+                        "frozen_main_facts":sorted(frozen), "reachable_main_context_count":len(contexts),
+                        "reachable_main_contexts":[contexts[key] for key in sorted(contexts)],
+                        "context_and_local_route_count":len(lengths), "distinct_local_choice_routes":len(choice_routes),
+                        "reachable_ending_nodes":sorted(endings), "shortest_personal_route_han":min(lengths),
+                        "longest_personal_route_han":max(lengths),
+                        "status":"Graph reachability from main-ending facts only. Unlock UI, runtime save isolation, native rendering and editorial quality require separate evidence."})
+    return reports
 
 
 def audit():
@@ -198,11 +319,12 @@ def audit():
     required_people = {"warden", "pyromancer", "grove", "sword", "spear", "cavalry", "archer", "mage", "healer"}
     if not required_people.issubset({e["id"] for e in entries if e["category"] == "人物"}):
         errors.append("Missing established character profile")
-    chapters, route_lengths = chapter_audit(ids, text_seen, errors)
+    chapters, route_lengths, _ = chapter_audit(ids, text_seen, errors)
+    personal = personal_audit(ids, text_seen, errors)
     candidate = sum(chapter["graph_reachable_unique_characters"] for chapter in chapters)
     rendered = sum(chapter["graph_reachable_unique_characters"] for chapter in chapters if chapter["native_rendered_source_matches"])
     return {
-        "scope": "All registered chapter graphs, including the three endings, and the separately readable archive. Native source hashes identify rendered page catalogues.",
+        "scope": "Main campaign graphs and separately readable archive; personal post-campaign chapters are reported separately and excluded from the main campaign lengths and release-target counts. Native source hashes identify rendered main page catalogues.",
         "counting_method": "Counts distinct Han characters in authored body paragraphs, excluding punctuation, summaries, headings, UI, plans and prompts. Equivalent inherited facts retain route multiplicity and the shortest and longest prefixes. Campaign route lengths include chapter endings and exclude the archive.",
         "entries": len(entries), "paragraphs": paragraphs,
         "unique_chinese_characters": count, "by_category": by_category,
@@ -212,6 +334,11 @@ def audit():
         "authored_total_characters": count + candidate,
         "native_rendered_chapter_characters": rendered,
         "pending_ui_verification_characters": candidate - rendered,
+        "personal_chapters": personal,
+        "personal_totals": {"chapters":len(personal),
+                            "body_paragraphs":sum(chapter["body_paragraphs"] for chapter in personal),
+                            "authored_unique_characters":sum(chapter["authored_unique_characters"] for chapter in personal),
+                            "graph_reachable_unique_characters":sum(chapter["graph_reachable_unique_characters"] for chapter in personal)},
         "limitations": "Graph enumeration counts authored text after choices, victories, and allowed withdrawals. Separate runtime playthroughs use legal actions to earn campaign endings. Human editorial review, difficulty, and a single route with 100,000 Han characters remain open.",
         "errors": errors,
     }

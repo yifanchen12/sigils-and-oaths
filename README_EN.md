@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.69.0-dev" src="https://img.shields.io/badge/version-0.69.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.70.0-dev" src="https://img.shields.io/badge/version-0.70.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,11 +13,22 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
+**0.70.0-dev** adds Lorn's first playable personal chapter, *A Goal beneath the Eaves*. Returning to repair a cargo shed becomes two consequential choices: a high roof or a room deposit, then staying to help or returning to his unit early. It adds 4,835 Chinese narrative characters and a dedicated shed background, with dialogue and aftermath inherited from the actual campaign ending, harbor accommodation and companion choices. [Release details](docs/release/v070.md) · [0.70 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.70.0-dev)
+
+After completing and saving the main ending, choose Lorn in Profiles or Character Memories. This chapter uses a separate save with mid-chapter continuation, ending review and confirmed rereading. Persistence, separate-process resume and native UI flows were checked; main and replay saves remain independent. Other personal chapters, free recruitment, external reading feedback and long-term balance remain outstanding. [Validation and known limits](docs/release/qa-v070.json)
+
+![0.70 Lorn's chapter and the roof decision](docs/release/v070-choice.png)
+
+<details>
+<summary>0.69 — Oathbound Camp</summary>
+
 **0.69.0-dev** rebuilds the home composition and hierarchy: a sunset camp and full commander illustration occupy the left, while a light paper campaign order leads the right-side illustrated destinations. The campaign panel is reduced from 60% to 30% of screen height. Bundled Source Han Serif display type and consistent plum/bronze button states complete the new presentation. [Release details](docs/release/v069.md) · [0.69 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.69.0-dev)
 
 Real saves still determine Start, Continue and Ending Review. Long objectives scroll while the main action stays fixed. Native checks cover the 1008×672 minimum, ultrawide, all three commanders, real Tab navigation, reduced motion and returning to opening-hand preparation. The previous mulligan flow remains; personal chapters and free recruitment are still outstanding. [Design references and production](docs/release/home-design-v069.md) · [Source checks](docs/release/qa-v069.json)
 
 ![0.69 Oathbound Camp with character stage and illustrated destinations](docs/release/v069-home.png)
+
+</details>
 
 <details>
 <summary>0.68 — Opening Hand Preparation</summary>

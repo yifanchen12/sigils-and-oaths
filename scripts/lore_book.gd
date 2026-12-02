@@ -2,6 +2,8 @@ extends Control
 ## Player-readable world and character archive. Text stays separate from presentation.
 
 signal closed
+signal personal_requested
+signal personal_restart_requested
 
 const Art = preload("res://scripts/art_library.gd")
 const SOURCE: String = "res://data/narrative/codex.json"
@@ -17,6 +19,11 @@ var paragraphs: VBoxContainer
 var scroll: ScrollContainer
 var portrait: Control
 var close_button: Button
+var personal_entry: Dictionary = {}
+var personal_button: Button
+var personal_restart_button: Button
+var personal_status: Label
+var personal_section: VBoxContainer
 var origin_focus: Control
 
 class Illustration extends Control:
@@ -123,6 +130,7 @@ func _build() -> void:
 	reading.add_child(heading)
 	reading.add_child(subtitle)
 	reading.add_child(summary)
+	_build_personal_entry(reading)
 	reading.add_child(HSeparator.new())
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -154,6 +162,7 @@ func select_entry(entry_id: String) -> void:
 	for entry: Dictionary in entries:
 		if entry.id != entry_id: continue
 		selected_id = entry_id
+		_refresh_personal_entry()
 		heading.text = entry.title
 		subtitle.text = entry.subtitle
 		summary.text = entry.summary
@@ -171,6 +180,49 @@ func select_entry(entry_id: String) -> void:
 		scroll.scroll_vertical = 0
 		for id: String in entry_buttons: entry_buttons[id].set_pressed_no_signal(id == entry_id)
 		return
+
+
+func _build_personal_entry(parent: Control) -> void:
+	personal_section=VBoxContainer.new()
+	personal_section.add_theme_constant_override("separation",6)
+	parent.add_child(personal_section)
+	var actions := HBoxContainer.new()
+	personal_section.add_child(actions)
+	personal_button=Button.new()
+	personal_button.size_flags_horizontal=SIZE_EXPAND_FILL
+	personal_button.custom_minimum_size.y=44
+	personal_button.add_theme_font_size_override("font_size",18)
+	personal_button.pressed.connect(func() -> void: personal_requested.emit())
+	actions.add_child(personal_button)
+	personal_restart_button=Button.new()
+	personal_restart_button.text="重读人物篇"
+	personal_restart_button.custom_minimum_size.y=44
+	personal_restart_button.pressed.connect(func() -> void: personal_restart_requested.emit())
+	actions.add_child(personal_restart_button)
+	personal_status=Label.new()
+	personal_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	personal_status.add_theme_font_size_override("font_size",14)
+	personal_status.add_theme_color_override("font_color",Color("c7b598"))
+	personal_section.add_child(personal_status)
+	_refresh_personal_entry()
+
+func set_personal_entry(entry: Dictionary) -> void:
+	personal_entry=entry.duplicate(true)
+	_refresh_personal_entry()
+
+func _refresh_personal_entry() -> void:
+	if personal_section == null: return
+	personal_section.visible=selected_id == "sword"
+	var completed: bool=personal_entry.get("completed",false)
+	var resumable: bool=personal_entry.get("resumable",false)
+	personal_button.text=("回看结尾" if completed else ("继续人物篇" if resumable else "人物篇"))+" · 屋檐下的球门"
+	personal_button.disabled=not resumable and (not personal_entry.get("unlocked",false) or personal_entry.get("exists",false))
+	personal_restart_button.visible=completed
+	personal_restart_button.disabled=not personal_entry.get("unlocked",false)
+	personal_status.text=personal_entry.get("message","完成主线终章并保存后解锁。")
+
+func set_personal_status(message: String) -> void:
+	personal_status.text=message
 
 func close() -> void:
 	hide()

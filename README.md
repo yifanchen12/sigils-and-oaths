@@ -5,7 +5,7 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.69.0-dev" src="https://img.shields.io/badge/version-0.69.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.70.0-dev" src="https://img.shields.io/badge/version-0.70.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
@@ -13,11 +13,22 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
+**0.70.0-dev** 加入首个可实际游玩的洛恩人物篇《屋檐下的球门》。回港修货棚的承诺，变成两次选择：高顶与新房押金如何取舍，留下休整还是提前回营。新增4835字独立正文与专用货棚场景，主线结局、港口住户和既有陪伴关系会进入对白与收尾。 [本版说明](docs/release/v070.md) · [0.70 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.70.0-dev)
+
+完成并保存主线终章后，从「人物档案」或「人物记忆」选择洛恩进入。人物篇独立保存，支持中途退出续读；结尾回看与确认重读分开。源码完成存档、跨进程与原生界面验证，主线和原章节重走保持独立。其余人物篇、免费招募、外部审读及长期平衡仍待完成。 [验证与已知边界](docs/release/qa-v070.json)
+
+![0.70 洛恩人物篇：修棚的选择](docs/release/v070-choice.png)
+
+<details>
+<summary>0.69 · 誓书营地</summary>
+
 **0.69.0-dev** 重做首页的构图与视觉层次：夕照营地与完整指挥官占据左侧，右侧浅色军令突出当前主线，人物记忆、牌库、军势和自由对战使用各自的插画入口。主线卡由旧版60%屏高缩到30%，标题使用随包思源宋体，按钮各状态统一酒灰与暖金。 [本版说明](docs/release/v069.md) · [0.69 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.69.0-dev)
 
 真实存档仍决定开始、继续和回看结局；长目标可滚动，主行动固定。新增最小1008×672、超宽、三位角色、真实Tab导航、减少动态、起手准备往返大厅的验收。上一版起手筹划保留；人物特色章节和战外免费招募尚待开发。 [布局参考与制作依据](docs/release/home-design-v069.md) · [源码验证](docs/release/qa-v069.json)
 
 ![0.69 誓书营地：人物舞台、浅色主线军令与插画入口](docs/release/v069-home.png)
+
+</details>
 
 <details>
 <summary>0.68 · 起手筹划</summary>

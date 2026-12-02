@@ -3,6 +3,7 @@ extends RefCounted
 
 const Campaign = preload("res://scripts/campaign.gd")
 const Store = preload("res://scripts/campaign_store.gd")
+const PersonalCampaign = preload("res://scripts/personal_campaign.gd")
 const Snapshot = preload("res://scripts/battle_snapshot.gd")
 const Difficulty = preload("res://scripts/campaign_difficulty.gd")
 const AUTOSAVE_INTERVAL: float = 5.0
@@ -16,9 +17,17 @@ var notice: String = ""
 var unsaved: bool = false
 var suspended: bool = false
 var autosave_elapsed: float = 0.0
+var mode: String = "main"
+var personal_id: String = ""
 
-func _init(save_path: String = "user://campaign_autosave.json") -> void:
-	store = Store.new(save_path)
+func _init(save_path: String = "user://campaign_autosave.json", chapter_id: String = "") -> void:
+	personal_id = chapter_id
+	mode = "main" if personal_id.is_empty() else "personal"
+	campaign = _new_campaign()
+	store = Store.new(save_path, personal_id)
+
+func _new_campaign() -> RefCounted:
+	return Campaign.new() if personal_id.is_empty() else PersonalCampaign.new(personal_id)
 
 func current() -> Dictionary:
 	if campaign.story == null: return {"ok": false, "message": "尚未开始战役。"}
@@ -35,7 +44,7 @@ func _guard(expected: Dictionary) -> Dictionary:
 	return {"ok": true}
 
 func new_campaign() -> Dictionary:
-	var candidate: RefCounted = Campaign.new()
+	var candidate: RefCounted = _new_campaign()
 	var result: Dictionary = candidate.start()
 	if not result.ok: return result
 	return _start_saved_campaign(candidate, "新战役已保存。")
@@ -43,7 +52,57 @@ func new_campaign() -> Dictionary:
 static func replay_path(primary_path: String) -> String:
 	return primary_path.get_basename() + "_branch.json"
 
+static func personal_path(primary_path: String) -> String:
+	return primary_path.get_basename() + "_" + PersonalCampaign.ID + ".json"
+
+static func _personal_source(primary: RefCounted) -> Dictionary:
+	if primary.mode == "personal" or primary.store.path.get_file().get_basename().ends_with("_branch"):
+		return {"ok": false, "message": "人物篇章只能从主线存档开启。"}
+	var saved: Dictionary = primary.store.load_progress()
+	if not saved.ok: return saved
+	var validated: Dictionary = PersonalCampaign.validate_origin(saved.progress)
+	if not validated.ok: return validated
+	validated["progress"] = validated.campaign.snapshot()
+	return validated
+
+static func personal_entry(primary: RefCounted) -> Dictionary:
+	var path: String = personal_path(primary.store.path)
+	var source: Dictionary = _personal_source(primary)
+	var entry: Dictionary = {"ok": true, "id": PersonalCampaign.ID, "character_id": "sword", "title": "人物篇 · 屋檐下的球门",
+		"unlocked": source.ok, "exists": FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"),
+		"resumable": false, "completed": false, "path": path, "origin_ending": "", "choices": {},
+		"message": "可从当前主线结局开启。" if source.ok else "完成并保存主线终章后解锁。"}
+	if not source.ok and not source.get("missing", false): entry.message = source.message
+	var saved: Dictionary = Store.new(path, PersonalCampaign.ID).load_progress()
+	if saved.ok:
+		var personal := PersonalCampaign.new()
+		var restored: Dictionary = personal.restore(saved.progress)
+		if restored.ok:
+			entry.resumable = true
+			entry.completed = personal.story.current().type == "end"
+			entry.origin_ending = PersonalCampaign.validate_origin(personal.origin).ending
+			entry.choices = personal.story.state.decisions.duplicate()
+			entry.message = saved.get("message", "已完成，可回看结尾或从当前主线结局重走。" if entry.completed else "已有独立人物篇章进度，可继续阅读。")
+	elif not saved.get("missing", false):
+		entry.ok = false
+		entry.message = saved.message
+	return entry
+
+func start_from(primary: RefCounted) -> Dictionary:
+	if mode != "personal" or personal_id != PersonalCampaign.ID:
+		return {"ok": false, "message": "请使用独立的人物篇章会话。"}
+	var expected_path: String = ProjectSettings.globalize_path(personal_path(primary.store.path)).simplify_path()
+	if ProjectSettings.globalize_path(store.path).simplify_path().nocasecmp_to(expected_path) != 0:
+		return {"ok": false, "message": "人物篇章必须保存到主线旁的独立文件。"}
+	var source: Dictionary = _personal_source(primary)
+	if not source.ok: return source
+	var candidate: RefCounted = _new_campaign()
+	var started: Dictionary = candidate.start_from(source.progress)
+	if not started.ok: return started
+	return _start_saved_campaign(candidate, "人物篇章已独立保存，主线结局保持原样。")
+
 func start_replay_from(primary: RefCounted, chapter_id: String, at_covenant: bool = false) -> Dictionary:
+	if mode == "personal" or primary.mode == "personal": return {"ok": false, "message": "人物篇章不能作为主线重走。"}
 	if ProjectSettings.globalize_path(store.path).simplify_path().nocasecmp_to(ProjectSettings.globalize_path(primary.store.path).simplify_path()) == 0:
 		return {"ok": false, "message": "请为重走章节选择独立的分支存档。"}
 	var saved: Dictionary = primary.store.load_progress()
@@ -73,7 +132,7 @@ func _start_saved_campaign(candidate: RefCounted, saved_notice: String) -> Dicti
 func load_campaign() -> Dictionary:
 	var loaded: Dictionary = store.load_progress()
 	if not loaded.ok: return loaded
-	var candidate: RefCounted = Campaign.new()
+	var candidate: RefCounted = _new_campaign()
 	var result: Dictionary = candidate.restore(loaded.progress)
 	if not result.ok: return result
 	var loaded_battle: RefCounted = null
@@ -167,7 +226,7 @@ func configure_armory(picks: Dictionary, expected: Dictionary) -> Dictionary:
 	var result: Dictionary = _guard(expected)
 	if not result.ok: return result
 	if current().type != "battle": return {"ok": false, "message": "请在出征前编成军备。"}
-	var issue: String = Campaign.Armory.validate(picks, campaign.completed.size())
+	var issue: String = Campaign.Armory.validate(picks, campaign.armory_progress())
 	if not issue.is_empty(): return {"ok": false, "message": issue}
 	if picks == campaign.armory: return {"ok": true}
 	var prepared: Dictionary = Campaign.Armory.prepare(campaign.scenario(), campaign.requisition, picks)
@@ -196,7 +255,7 @@ func retreat(expected: Dictionary) -> Dictionary:
 func next_chapter(expected: Dictionary) -> Dictionary:
 	var result: Dictionary = _guard(expected)
 	if not result.ok: return result
-	var candidate: RefCounted = Campaign.new()
+	var candidate: RefCounted = _new_campaign()
 	result = candidate.restore(campaign.snapshot())
 	if not result.ok: return result
 	result = candidate.advance_chapter()

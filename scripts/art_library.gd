@@ -7,6 +7,7 @@ const Redrawn = preload("res://scripts/character_art.gd")
 const UNIT_ORDER: Array[String] = ["sword", "spear", "cavalry", "archer", "mage", "healer"]
 const HERO_ORDER: Array[String] = ["warden", "pyromancer", "grove"]
 const NARRATIVE_SCENES: Dictionary = {
+	"scene_personal_lorn_shed": "personal-lorn-shed-v070",
 	"scene_harbor_locked": "harbor-locked-v1", "scene_harbor_open": "harbor-open-v1",
 	"scene_clinic_day": "clinic-day-v1", "scene_clinic_night": "clinic-night-v1",
 	"scene_foundry": "foundry-night-v1", "scene_pump_closed": "pump-closed-v1", "scene_pump_open": "pump-open-v1",
