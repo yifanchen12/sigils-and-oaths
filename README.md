@@ -7,7 +7,7 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.69.0-dev 开发预览。** 首页重新构图：夕照营地与完整指挥官居左，右侧浅色主线军令和不等宽插画入口取代深蓝巨框与整排底栏。标题使用随包思源宋体，按钮状态统一酒灰暖金；保留真实主线进度、长任务滚动、人物记忆及起手换牌。已完成最小窗口、超宽、键盘导航和起手回程检查；人物专章与战外招募仍待开发。 [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.69.0-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.69.0-dev/docs/release/v069.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.69.0-dev/README.md)
+**试玩 0.70.0-dev 开发预览。** 新增首个可实际游玩的洛恩人物篇《屋檐下的球门》：4835字独立正文、专用货棚场景，两次选择决定场地、住房与生活安排。完成并保存主线终章后，从洛恩人物档案或人物记忆进入；独立保存、续读、回看与确认重读均已接入，主线和章节重走保留。其余人物篇、免费招募、外部审读及完整发行验收继续开发。 [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.70.0-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.70.0-dev/docs/release/v070.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.70.0-dev/README.md)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
