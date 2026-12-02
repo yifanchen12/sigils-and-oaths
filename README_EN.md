@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.68.0-dev" src="https://img.shields.io/badge/version-0.68.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.69.0-dev" src="https://img.shields.io/badge/version-0.69.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,11 +13,22 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
+**0.69.0-dev** rebuilds the home composition and hierarchy: a sunset camp and full commander illustration occupy the left, while a light paper campaign order leads the right-side illustrated destinations. The campaign panel is reduced from 60% to 30% of screen height. Bundled Source Han Serif display type and consistent plum/bronze button states complete the new presentation. [Release details](docs/release/v069.md) · [0.69 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.69.0-dev)
+
+Real saves still determine Start, Continue and Ending Review. Long objectives scroll while the main action stays fixed. Native checks cover the 1008×672 minimum, ultrawide, all three commanders, real Tab navigation, reduced motion and returning to opening-hand preparation. The previous mulligan flow remains; personal chapters and free recruitment are still outstanding. [Design references and production](docs/release/home-design-v069.md) · [Source checks](docs/release/qa-v069.json)
+
+![0.69 Oathbound Camp with character stage and illustrated destinations](docs/release/v069-home.png)
+
+<details>
+<summary>0.68 — Opening Hand Preparation</summary>
+
 **0.68.0-dev** adds opening-hand preparation. Inspect your real cards, mark replacements or keep everything, then confirm once for free. Campaign supplies stay fixed and armory reservations keep their promised draw positions. The confirmed hand flies into play with a skip option; preparation and the opening deal do not consume the 90-second action timer. [Release details](docs/release/v068.md) · [0.68 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.68.0-dev)
 
 Campaign saves retain hands, confirmation and RNG, including partially confirmed openings. Failed writes can be retried without rerolling. Older battles resume as already started and tutorials retain their scripted hands. The illustrated camp lobby and Character Memories remain available. Personal chapters, free recruitment and independent playtesting are still outstanding. [Development directive](docs/development-directive.md) · [Content disclosure](docs/release/steam/content-disclosure.md)
 
 ![0.68 opening preparation with card selection, rules and confirmation](docs/release/v068-opening.png)
+
+</details>
 
 <details>
 <summary>0.67 — Illustrated Camp Lobby</summary>

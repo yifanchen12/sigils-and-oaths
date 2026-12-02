@@ -4848,6 +4848,22 @@
       "prompt": "assets/art/prompt-home-camp-v067.txt",
       "processing": "Original output copied without pixel edits; cover crop in Godot.",
       "status": "Generated; native visual and interaction acceptance recorded with v067 release QA."
+    },
+    {
+      "id": "home_sanctuary_v069",
+      "path": "assets/art/home-sanctuary-v069.png",
+      "source_filename": "exec-f77d4c2a-7170-432c-9bf1-33fb8a0af36a.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "339a15c31a8a16d9a9938368000aa7fb5ff3755001bfdca63b7b095532f87982",
+      "role": "Purpose-composed sunset terrace with left character stage and quiet shaded right navigation area.",
+      "tool": "native image_gen",
+      "model": "not exposed by runtime",
+      "prompt_file": "assets/art/prompt-home-sanctuary-v069.txt",
+      "processing": "Original output copied without pixel edits; runtime Godot cover crop.",
+      "status": "Generated for v069; actual native screenshot acceptance recorded separately."
     }
   ]
 }

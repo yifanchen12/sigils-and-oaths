@@ -41,6 +41,13 @@
                              Type="integer" Value="1" KeyPath="yes" />
             </Component>
             <?endif?>
+            <?if $(var.WithFontCredits) = "1" ?>
+            <Component Id="FontNotices" Guid="74E2C627-A97B-4BE5-96B4-B76A9D0D2F53" Bitness="always64">
+              <File Id="FontCredits" Source="$(var.GamePayload)\licenses\SourceHanSerif-LICENSE.txt" />
+              <RegistryValue Root="HKCU" Key="Software\SigilsAndOaths" Name="FontCredits"
+                             Type="integer" Value="1" KeyPath="yes" />
+            </Component>
+            <?endif?>
           </Directory>
         </Directory>
       </Directory>
@@ -63,6 +70,9 @@
       <ComponentRef Id="MusicNotices" />
       <?endif?>
       <ComponentRef Id="GameShortcut" />
+      <?if $(var.WithFontCredits) = "1" ?>
+      <ComponentRef Id="FontNotices" />
+      <?endif?>
     </Feature>
 
     <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />

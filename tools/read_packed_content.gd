@@ -26,7 +26,17 @@ func walk(directory: String) -> void:
 				if key == "path" or key.begins_with("path."):
 					payload.append(fingerprint(imported.get_value("remap",key)))
 			if payload.is_empty(): errors.append("No imported bytes: " + full)
-			content.append({"source":source.trim_prefix("res://"), "payload":payload})
+			var record := {"source":source.trim_prefix("res://"), "payload":payload}
+			if source.get_extension().to_lower() in ["otf","ttf"]:
+				var font = load(source)
+				if not font is FontFile:
+					errors.append("Invalid font resource: " + source)
+				else:
+					var context := HashingContext.new()
+					context.start(HashingContext.HASH_SHA256)
+					context.update(font.data)
+					record["font_data_sha256"] = context.finish().hex_encode()
+			content.append(record)
 		elif full.begins_with("res://data/") and full.ends_with(".remap"):
 			var remap := ConfigFile.new()
 			if remap.load(full) != OK:

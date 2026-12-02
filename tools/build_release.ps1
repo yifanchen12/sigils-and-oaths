@@ -142,7 +142,13 @@ func _initialize() -> void:
         "res://scripts/campaign_difficulty.gd",
         "res://scripts/settings_dialog.gd", "res://scripts/training.gd", "res://scripts/game_audio.gd", "res://assets/audio/evening.ogg",
         "res://assets/audio/angevin.ogg", "res://assets/audio/trap.wav", "res://assets/audio/hammer.wav",
-        "res://assets/art/actions/hollow-hammer-v1.png", "res://assets/audio/victory.wav"]
+        "res://assets/art/actions/hollow-hammer-v1.png", "res://assets/audio/victory.wav",
+        "res://assets/art/home-sanctuary-v069.png", "res://assets/fonts/SourceHanSerifCN-SemiBold.otf"]
+    var display_font = load("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
+    if not display_font is FontFile or not display_font.has_char("誓".unicode_at(0)):
+        problems.append("bundled lobby display font cannot render Chinese")
+    if not FileAccess.file_exists("res://assets/fonts/SourceHanSerif-LICENSE.txt"):
+        problems.append("bundled display font license missing")
     var credits := FileAccess.get_file_as_string("res://assets/audio/MUSIC-CREDITS.txt")
     if not (credits.contains("USUAN2300002") and credits.contains("USUAN1200110") and credits.contains("creativecommons.org/licenses/by/4.0/")):
         problems.append("music attribution missing from the player settings")
@@ -224,6 +230,7 @@ Copy-Item -LiteralPath (Join-Path $ProjectRoot 'LICENSE') -Destination (Join-Pat
 $LicenseOutput = New-Item -ItemType Directory -Path (Join-Path $PackageDir 'licenses')
 Copy-Item -LiteralPath (Join-Path $LicenseCache 'Godot-LICENSE.txt'), (Join-Path $LicenseCache 'Godot-COPYRIGHT.txt') -Destination $LicenseOutput.FullName
 Copy-Item -LiteralPath (Join-Path $ProjectRoot 'assets/audio/MUSIC-CREDITS.txt') -Destination $LicenseOutput.FullName
+Copy-Item -LiteralPath (Join-Path $ProjectRoot 'assets/fonts/SourceHanSerif-LICENSE.txt') -Destination $LicenseOutput.FullName
 $SourceCommit = (& git -C $ProjectRoot rev-parse HEAD | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Unable to determine source commit.' }
 $StatusLines = @(& git -C $ProjectRoot status --porcelain --untracked-files=all)

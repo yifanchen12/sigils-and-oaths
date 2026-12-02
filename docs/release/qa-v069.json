@@ -1,0 +1,92 @@
+{
+  "version": "0.69.0-dev",
+  "scope": "Source native home, menu navigation, settings, actual opening return flow and unchanged main save; geometric checks separate from visual judgment.",
+  "native_checks": 1174,
+  "native_suites": [
+    {
+      "script": "tests/test_home_lobby.gd",
+      "checks": 176,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "log_sha256": "d9ece8c3533407121b1c78b43e54a727097ebbd59cf7b164eb475bb8b89c80cd",
+      "script_sha256": "a3d3919fc928cbc292aee957a4ba64c2838dedabc0e84b4a1cc04f375b915794"
+    },
+    {
+      "script": "tests/test_home_presentation.gd",
+      "checks": 144,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "log_sha256": "40352f74a6fb6650eeda2e18c769cca7f3494f4d9d9dad99ec9d3d173f584c42",
+      "script_sha256": "73695d3f9adfb9d410aebaa15f4dd8f41667b6ab32a48be778bffb6df6457380"
+    },
+    {
+      "script": "tests/test_home_journey.gd",
+      "checks": 153,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "log_sha256": "1f3126d0e5fbf6f4196b98cc9fc7fc545695f683d3fefd6279f4881b440ace74",
+      "script_sha256": "bfada892a31d792ee447a63a89eac1d2e0c319eec4092dbd4a24271740f64b1c"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "checks": 594,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "log_sha256": "1569ccc22ed246763c9a340653825fdf35044945f3d28a33b212d0c6a4cbe2c2",
+      "script_sha256": "ebec7b72306edac7e50f62d3d2f4985aa2c976ab3bcbd0a876a63ee6f03675a2"
+    },
+    {
+      "script": "tests/test_opening_flow.gd",
+      "checks": 107,
+      "failures": 0,
+      "renderer": "Windows native OpenGL",
+      "log_sha256": "d4a0b868d6f9829d3c8cd9d8fe2e542e4fd0607f7993c0efd25b7249acda717a",
+      "script_sha256": "55b940ad863ab0eb0721f25f49e40269016bbdb7e02eba1d380e3631bc3560e2"
+    }
+  ],
+  "headless": {
+    "script": "tests/test_council_home.gd",
+    "checks": 26,
+    "failures": 0,
+    "renderer": "headless",
+    "log_sha256": "78115578aeb2fb599154ccc30ed7b413e5aecfb3769c58bcc52bfbb733b394ac"
+  },
+  "home_resolutions": [
+    "1008x672",
+    "1008x700",
+    "1440x1000",
+    "1920x1080",
+    "2560x1080"
+  ],
+  "visual_review": {
+    "status": "reviewed by implementation agent",
+    "observations": [
+      "Whole adult commander silhouette and name correspond on all three selections",
+      "Warm paper campaign action contrasts with plum/bronze secondary surfaces",
+      "No full-width bottom destination dock; asymmetric illustrated right navigation",
+      "Real long objective and notices remain readable by scrolling without moving the main action"
+    ],
+    "independent_human_acceptance": "not_run"
+  },
+  "limits": [
+    "Minimum-window secondary text remains physically smaller than the full-HD presentation.",
+    "No new narrative, card, character chapter or recruitment system in this increment.",
+    "MSI installation and uninstallation not run in this increment; package files are checked separately.",
+    "Native checks do not establish artistic quality, long-term balance or Steam acceptance."
+  ],
+  "package_validation": "separate release verification attachment",
+  "screenshots": [
+    {
+      "file": "docs/release/v069-home.png",
+      "sha256": "2f54cc233fcafd5687ae35fe3070e373940340396e7fddd7eaae9bd7a3b477a9"
+    },
+    {
+      "file": "docs/release/v069-small.png",
+      "sha256": "b6e6164ac7104bd27b170a5463cc0c0a89ef24ccf2dd6c2666ca962c9134c254"
+    },
+    {
+      "file": "docs/release/v069-grove.png",
+      "sha256": "fd7ad22900a4d0ca9a5ff47f795e10ec85d0edf1cad576d8dfa778b234d091b0"
+    }
+  ]
+}

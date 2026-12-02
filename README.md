@@ -5,7 +5,7 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.68.0-dev" src="https://img.shields.io/badge/version-0.68.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.69.0-dev" src="https://img.shields.io/badge/version-0.69.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
@@ -13,11 +13,22 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
+**0.69.0-dev** 重做首页的构图与视觉层次：夕照营地与完整指挥官占据左侧，右侧浅色军令突出当前主线，人物记忆、牌库、军势和自由对战使用各自的插画入口。主线卡由旧版60%屏高缩到30%，标题使用随包思源宋体，按钮各状态统一酒灰与暖金。 [本版说明](docs/release/v069.md) · [0.69 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.69.0-dev)
+
+真实存档仍决定开始、继续和回看结局；长目标可滚动，主行动固定。新增最小1008×672、超宽、三位角色、真实Tab导航、减少动态、起手准备往返大厅的验收。上一版起手筹划保留；人物特色章节和战外免费招募尚待开发。 [布局参考与制作依据](docs/release/home-design-v069.md) · [源码验证](docs/release/qa-v069.json)
+
+![0.69 誓书营地：人物舞台、浅色主线军令与插画入口](docs/release/v069-home.png)
+
+<details>
+<summary>0.68 · 起手筹划</summary>
+
 **0.68.0-dev** 增加出征前的起手筹划：查看实际手牌，点选更换或全部保留，双方各免费确认一次。剧情增援固定保留，战役军备继续按约定抽位到达。确认后的发牌可跳过，准备与动效都不消耗90秒行动时间。 [本版说明](docs/release/v068.md) · [0.68 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.68.0-dev)
 
 战役保存起手与随机状态，支持准备中、单方确认后和开战后续战；写入失败可重试，不重新抽牌。旧战局直接恢复，教程维持原手牌。保留上一版的绘景营地大厅与人物记忆入口；人物特色章节、战外免费招募和独立试玩仍待完成。 [持续开发指令](docs/development-directive.md) · [内容披露](docs/release/steam/content-disclosure.md)
 
 ![0.68 起手筹划：逐张选择、卡牌规则与确认开战](docs/release/v068-opening.png)
+
+</details>
 
 <details>
 <summary>0.67 · 河谷营地大厅</summary>

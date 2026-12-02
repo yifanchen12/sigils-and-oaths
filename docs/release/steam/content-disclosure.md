@@ -1,8 +1,10 @@
 # 内容披露与来源清单
 
+0.69新增一张由会话原生image_gen在开发期间生成的夕照要塞背景，具体模型名称未暴露；原图直接进入工程。现有原创角色与场景插画组成新首页，文字/图标/控件由Godot绘制。新增未修改的Adobe思源宋体CN SemiBold 2.003（SIL OFL 1.1），字体与许可本地随包提供；没有运行时生成服务。[设计来源](../home-design-v069.md) · [图片提示词](../../../assets/art/prompt-home-sanctuary-v069.txt) · [字体来源及SHA](../../../assets/fonts/sources.json)
+
 0.68起手准备界面沿用已有卡牌立绘、军械营地背景与原生Godot控件。本轮没有新生成图片、增加叙事正文或加入运行时生成服务；只新增换牌、保存与界面逻辑。[本版说明](../v068.md)
 
-面向 Windows 0.68.0-dev，保留历版制作记录。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
+面向 Windows 0.69.0-dev，保留历版制作记录。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
 
 0.67 为营地大厅新增一张原创河谷城堡露台背景，使用会话可用的原生图片生成工具在开发期间生成，工具没有向会话暴露具体模型名称。1672×941输出原图直接保存到工程，Godot运行时按窗口比例裁切覆盖；背景不包含菜单文字或人物。大厅将已有成年指挥官立绘与该背景组合，章节状态、文字、切角导航、原创线形图标、悬停和键盘焦点由Godot代码绘制，不使用运行时生成服务。Fire Emblem Heroes、Hearthstone与Langrisser的官方资料仅用于研究布局和表现原则，第三方商业游戏图片未加入资源。[本版改动与参考](../v067.md) · [完整背景提示词](../../../assets/art/prompt-home-camp-v067.txt) · [原图文件](../../../assets/art/home-camp-v067.png) · [来源文件名、尺寸与SHA-256](../../../assets/art/manifest.json) · [原生界面绘制](../../../scripts/home_lobby.gd)
 

@@ -128,10 +128,12 @@ func geometry(label: String) -> void:
 	check(clipped.is_empty(), label + " visible labels fit vertically and within viewport", clipped)
 	check(game.council.home_showcase.is_visible_in_tree() and viewport.grow(1).encloses(game.council.home_showcase.get_global_rect()), label + " home full character stage fits")
 	var sheet: Control = game.council.campaign_frame
-	var secondary: Control = game.council.lore_button.get_parent()
-	var dock: Control = game.council.character_stories_button.get_parent()
-	check(not sheet.get_global_rect().grow(-1).intersects(secondary.get_global_rect().grow(-1)), label + " campaign sheet does not cover secondary navigation", {"sheet":str(sheet.get_global_rect()),"secondary":str(secondary.get_global_rect())})
-	check(not sheet.get_global_rect().grow(-1).intersects(dock.get_global_rect().grow(-1)), label + " campaign sheet does not cover destination dock", {"sheet":str(sheet.get_global_rect()),"dock":str(dock.get_global_rect())})
+	var covered: Array[String] = []
+	for target: Button in [game.council.lore_button,game.council.replay_button,game.council.character_stories_button,
+		game.council.home_library_button,game.council.home_editor_button,game.council.skirmish_tab]:
+		if target.is_visible_in_tree() and sheet.get_global_rect().grow(-1).intersects(target.get_global_rect().grow(-1)):
+			covered.append(target.text if not target.text.is_empty() else target.tooltip_text)
+	check(covered.is_empty(),label + " campaign sheet does not cover other clickable navigation",{"sheet":str(sheet.get_global_rect()),"covered":covered})
 
 func browse_entry(entry: String, keyboard: bool) -> void:
 	var council: Control = game.council

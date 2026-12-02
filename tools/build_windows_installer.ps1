@@ -18,6 +18,10 @@ if ($Manifest.platform -ne 'windows-x64' -or $Manifest.source_dirty -ne $false -
 }
 $ProductVersion = [version]$Matches[1]
 $WithMusicCredits = [int]($ProductVersion -ge [version]'0.60.0')
+$WithFontCredits = [int]($ProductVersion -ge [version]'0.69.0')
+if ($WithFontCredits -and -not (Test-Path -LiteralPath (Join-Path $SourceRoot 'licenses/SourceHanSerif-LICENSE.txt'))) {
+    throw 'The bundled display font requires its SIL OFL notice.'
+}
 if ($WithMusicCredits -and -not (Test-Path -LiteralPath (Join-Path $SourceRoot 'licenses/MUSIC-CREDITS.txt'))) {
     throw 'The packaged licensed recordings require the corresponding music credits file.'
 }
@@ -69,7 +73,7 @@ try {
     $TemporaryMsi = Join-Path $Scratch $FileName
     & $Compiler build -nologo -arch x64 -culture zh-CN -ext $UiExtension -pdbtype none `
         -d "ProductVersion=$ProductVersion" -d "GamePayload=$SourceRoot" -d "GameIcon=$GameIcon" `
-        -d "LicenseRtf=$LicenseRtf" -d "WithMusicCredits=$WithMusicCredits" -o $TemporaryMsi (Join-Path $PSScriptRoot 'windows_installer.wxs') *> $LogPath
+        -d "LicenseRtf=$LicenseRtf" -d "WithMusicCredits=$WithMusicCredits" -d "WithFontCredits=$WithFontCredits" -o $TemporaryMsi (Join-Path $PSScriptRoot 'windows_installer.wxs') *> $LogPath
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $TemporaryMsi)) {
         throw "Windows Installer build failed. See $LogPath"
     }

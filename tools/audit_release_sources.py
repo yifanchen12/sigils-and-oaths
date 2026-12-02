@@ -76,6 +76,8 @@ def audit(build, godot):
         source["payload"].extend(item["payload"])
         if "json_base64" in item:
             source["json_bytes"] = b64decode(item["json_base64"],validate=True)
+        if "font_data_sha256" in item:
+            source["font_data_sha256"] = item["font_data_sha256"]
     records = []
     for path, item in sorted(sources.items()):
         digest = source_hash(path)
@@ -118,6 +120,22 @@ def audit(build, godot):
         elif path == "assets/audio/MUSIC-CREDITS.txt":
             entry["method"] = "music attribution and recording sources"
             refs.append(path)
+        elif path == "assets/fonts/SourceHanSerifCN-SemiBold.otf":
+            entry["method"] = "licensed font, Adobe Source Han Serif, SIL OFL 1.1"
+            font_record = json.loads(blob("assets/fonts/sources.json"))
+            if font_record["sha256"] != digest:
+                raise ValueError("Bundled font differs from its source record")
+            if item.get("font_data_sha256") != digest:
+                raise ValueError("Imported font bytes differ from their source record")
+            if source_hash(font_record["notice"]) != font_record["license_sha256"]:
+                raise ValueError("Font notice differs from its source record")
+            if file_hash(payload / "licenses/SourceHanSerif-LICENSE.txt") != font_record["license_sha256"]:
+                raise ValueError("Distributed font notice differs from its source record")
+            entry["font_data_sha256"] = item["font_data_sha256"]
+            refs.extend(["assets/fonts/sources.json", "assets/fonts/SourceHanSerif-LICENSE.txt"])
+        elif path == "assets/fonts/SourceHanSerif-LICENSE.txt":
+            entry["method"] = "font copyright and SIL OFL 1.1 notice"
+            refs.append(path)
         elif path.startswith("assets/audio/") and path.endswith((".wav",".ogg")):
             entry["method"] = "synthesized music" if path.endswith(".ogg") else "synthesized sound effect"
             refs.append("tools/compose_audio.py")
@@ -149,6 +167,8 @@ def audit(build, godot):
                        "Godot and bundled third parties":"licenses/Godot-COPYRIGHT.txt"}
     if "assets/audio/MUSIC-CREDITS.txt" in sources:
         copyright_files["music by Kevin MacLeod, CC BY 4.0"] = "licenses/MUSIC-CREDITS.txt"
+    if "assets/fonts/SourceHanSerifCN-SemiBold.otf" in sources:
+        copyright_files["Adobe Source Han Serif, SIL OFL 1.1"] = "licenses/SourceHanSerif-LICENSE.txt"
     return {"version":release["version"], "commit":commit, "release_payload_sha256":packed_hashes,
             "scope":"Resources found in the Windows PCK, matched to source at the release commit. Packed hashes cover the actual imported bytes. Production records describe creation; commercial authorization and platform review remain with the publisher.",
             "counts":dict(sorted(Counter(row["method"] for row in records).items())),

@@ -25,10 +25,18 @@ class Veil extends Control:
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y
-		# Gradients preserve the scenery in the middle, with readable edge furniture.
-		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(w,0), Vector2(w,h*.25), Vector2(0,h*.25)]), PackedColorArray([Color("081521dd"),Color("081521c0"),Color("08152100"),Color("08152100")]))
-		draw_polygon(PackedVector2Array([Vector2(0,h*.53), Vector2(w,h*.53), Vector2(w,h), Vector2(0,h)]), PackedColorArray([Color("08152100"),Color("08152100"),Color("081521fa"),Color("081521fa")]))
-		draw_line(Vector2(36, h-31), Vector2(w-36,h-31), Color("bca77760"), 1)
+		draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(w,0),Vector2(w,h*.22),Vector2(0,h*.22)]),PackedColorArray([Color("241d2bb8"),Color("241d2bd9"),Color("241d2b00"),Color("241d2b00")]))
+		draw_polygon(PackedVector2Array([Vector2(0,h*.64),Vector2(w,h*.64),Vector2(w,h),Vector2(0,h)]),PackedColorArray([Color("231d2800"),Color("231d2800"),Color("231d28f5"),Color("231d28df")]))
+		draw_line(Vector2(40,h-100),Vector2(w-40,h-100),Color("c5a57455"),1)
+		for x: float in [42,w-42]:
+			draw_colored_polygon(PackedVector2Array([Vector2(x,h-104),Vector2(x+4,h-100),Vector2(x,h-96),Vector2(x-4,h-100)]),Color("d3b381"))
+
+class BannerShade extends Control:
+	func _ready() -> void:
+		mouse_filter=Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+	func _draw() -> void:
+		draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x,0),size,Vector2(0,size.y)]),PackedColorArray([Color("29242b20"),Color("29242b20"),Color("29242bf0"),Color("29242bf0")]))
 
 class Crest extends Control:
 	var kind := "banner"
@@ -53,7 +61,7 @@ class Crest extends Control:
 					draw_line(Vector2(38,y+2),Vector2(49,y),Color(color,.7),1.2)
 			"swords":
 				for flip: float in [1,-1]:
-					draw_set_transform(Vector2(32,32),flip*.72,Vector2.ONE*extent/64.0)
+					draw_set_transform(size*.5,flip*.72,Vector2.ONE*extent/64.0)
 					draw_colored_polygon(PackedVector2Array([Vector2(-3,-19),Vector2(0,-28),Vector2(3,-19),Vector2(3,8),Vector2(-3,8)]),color)
 					draw_line(Vector2(-10,9),Vector2(10,9),color,3)
 					draw_line(Vector2(0,9),Vector2(0,22),color,3)
@@ -64,36 +72,42 @@ class Crest extends Control:
 				draw_circle(Vector2(32,29),5,color)
 
 class Destination extends Button:
+	const Art = preload("res://scripts/art_library.gd")
 	var ornament := "banner"
 	var subtitle := ""
 	var caption := ""
+	var artwork: Texture2D
+	var focus_point := Vector2(.5,.5)
+	var display_font: Font
+	var emphasized := false
 	func _ready() -> void:
-		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		custom_minimum_size = Vector2(0,108)
-		size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for state: String in ["normal","hover","pressed","focus"]:
+		mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		custom_minimum_size=Vector2(0,140)
+		size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		size_flags_vertical=Control.SIZE_EXPAND_FILL
+		clip_contents=true
+		for state: String in ["normal","hover","pressed","focus","disabled"]:
 			add_theme_stylebox_override(state,StyleBoxEmpty.new())
-		var row := HBoxContainer.new()
-		add_child(row)
-		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		row.offset_left=20; row.offset_right=-16
-		row.add_theme_constant_override("separation",14)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var icon := Crest.new()
 		icon.kind=ornament
-		icon.custom_minimum_size = Vector2(52,52)
-		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(icon)
+		icon.color=Color("ebd8ac")
+		add_child(icon)
+		icon.position=Vector2(13,12)
+		icon.size=Vector2(34,34)
 		var copy := VBoxContainer.new()
-		copy.alignment=BoxContainer.ALIGNMENT_CENTER
-		copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		add_child(copy)
+		copy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		copy.offset_left=18; copy.offset_right=-32
+		copy.offset_top=54; copy.offset_bottom=-13
+		copy.alignment=BoxContainer.ALIGNMENT_END
+		copy.add_theme_constant_override("separation",4)
 		copy.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		row.add_child(copy)
-		for spec: Array in [[caption,21,Color("fff2d7")],[subtitle,12,Color("bac8c8")]]:
+		for spec: Array in [[caption,24,Color("fff2dc")],[subtitle,13,Color("d7cec7")]]:
 			var label := Label.new()
 			label.text=spec[0]
 			label.add_theme_font_size_override("font_size",spec[1])
 			label.add_theme_color_override("font_color",spec[2])
+			if spec[1] == 24 and display_font != null: label.add_theme_font_override("font",display_font)
 			label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 			copy.add_child(label)
 		mouse_entered.connect(queue_redraw)
@@ -103,19 +117,23 @@ class Destination extends Button:
 		resized.connect(queue_redraw)
 	func _draw() -> void:
 		var active := is_hovered() or has_focus()
-		var p := PackedVector2Array([Vector2(0,8),Vector2(size.x-16,8),Vector2(size.x,24),Vector2(size.x,size.y-8),Vector2(16,size.y-8),Vector2(0,size.y-24),Vector2(0,8)])
-		draw_colored_polygon(p,Color("243e4eea") if active else Color("102735df"))
-		draw_polyline(p,Color("f3dcaa") if active else Color("aa95658c"),2 if active else 1,true)
-		draw_line(Vector2(20,11),Vector2(74,11),Color("e7c88f"),3,true)
-		draw_line(Vector2(size.x-35,size.y-20),Vector2(size.x-20,size.y-20),Color("cfb47c"),1.4)
-		draw_line(Vector2(size.x-25,size.y-25),Vector2(size.x-20,size.y-20),Color("cfb47c"),1.4)
-		draw_line(Vector2(size.x-25,size.y-15),Vector2(size.x-20,size.y-20),Color("cfb47c"),1.4)
+		if artwork != null: Art.draw_cover(self,artwork,Rect2(Vector2.ZERO,size),focus_point)
+		draw_rect(Rect2(Vector2.ZERO,size),Color("34253620") if active else (Color("34253635") if emphasized else Color("34253679")))
+		draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x,0),size,Vector2(0,size.y)]),PackedColorArray([Color("211c2830"),Color("211c2810"),Color("211c28ef"),Color("211c28f8")]))
+		draw_rect(Rect2(Vector2(1,1),size-Vector2(2,2)),Color("f2d3a1") if active else (Color("d3b186c0") if emphasized else Color("a68b6990")),false,2 if active else 1)
+		draw_rect(Rect2(8,8,44,44),Color("251e2bda"))
+		draw_rect(Rect2(8,8,44,44),Color("b58a63b0"),false,1)
+		draw_line(Vector2(18,size.y-7),Vector2(62,size.y-7),Color("dcc395"),2)
+		var arrow := Vector2(size.x-19,size.y-29)
+		draw_line(arrow-Vector2(10,0),arrow+Vector2(2,0),Color("f4dcaf"),1.4)
+		draw_line(arrow-Vector2(4,5),arrow+Vector2(2,0),Color("f4dcaf"),1.4)
+		draw_line(arrow-Vector2(4,-5),arrow+Vector2(2,0),Color("f4dcaf"),1.4)
 
 class ChapterFrame extends PanelContainer:
 	func _draw() -> void:
-		var c := Color("e0c792")
-		for point: Vector2 in [Vector2(0,0),Vector2(size.x,0),Vector2(0,size.y),size]:
-			var dx := 1 if point.x == 0 else -1
-			var dy := 1 if point.y == 0 else -1
-			draw_line(point,point+Vector2(28*dx,0),c,2,true)
-			draw_line(point,point+Vector2(0,28*dy),c,2,true)
+		var border := Color("8d69475c")
+		draw_rect(Rect2(Vector2(5,5),size-Vector2(10,10)),border,false,1)
+		for x: float in [0,size.x]:
+			var direction := 1 if x == 0 else -1
+			draw_line(Vector2(x,20),Vector2(x+direction*18,2),Color("d6b586"),2,true)
+			draw_line(Vector2(x,size.y-20),Vector2(x+direction*18,size.y-2),Color("d6b586"),2,true)
