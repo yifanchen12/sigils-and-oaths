@@ -5,13 +5,22 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.65.0-dev" src="https://img.shields.io/badge/version-0.65.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.66.0-dev" src="https://img.shields.io/badge/version-0.66.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
 卡牌决定你手里有什么，棋盘决定它们能做什么。新部队可以部署在任意友军的上下左右相邻格，包括刚召唤的部队。你可以沿着阵线连续增援，抢桥、占领高地，也要防止突进过深，让对手找到反击的空隙。
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
+
+**0.66.0-dev** 把主界面整理为战役首页和自由对战：根据真实主线存档显示当前章节、任务与下一步行动，整备和人物故事有独立入口。“同行者的记忆”可按九位主要人物回看已经读过的登场场景、原话和同场人物；首页改用成年完整立绘。 [本版说明](docs/release/v066.md) · [Windows下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.66.0-dev)
+
+这是主界面与人物故事导航的第一轮改进。人物特色章节、起手换牌与战外招募仍在后续开发中，不把已有正文的索引算作新增章节。[持续开发指令](docs/development-directive.md)记录后续优先级与验收标准；[源码检查](docs/release/qa-v066.json)分别说明自动验证和实际体验的边界。
+
+![战役首页](docs/release/v066-home.png)
+
+<details>
+<summary>0.65 · 牌库检索与战役修订记录</summary>
 
 **0.65.0-dev** 可以按牌名、效果、兵种和继承的主动技能搜索卡牌；输入多个词时同时匹配，也可叠加来源和费用筛选。牌库搜索全部 249 张牌，组牌搜索其中 248 种可编入牌，新增「仅看已编入」、清除筛选和命中数量。战役显示当前关卡的实际目标，十八章已读回看保留章名、说话人和当前牌名。电脑也会优先执行有把握的短连招，避免把本可取胜的法力花在小额治疗上。 [本版改动与验证边界](docs/release/v065.md) · [Windows 下载与发行附件](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.65.0-dev)
 
@@ -20,6 +29,8 @@
 本轮源码与原生界面完成 **3,618 项检查执行，0 失败**。三条标准难度路线也从新战役按当前 AI 重新运行，分别到达三个结局：85 场战斗、21,739 次合法行动，全部37次败局与重试保留。实际到达的对白和章末页跨路线去重后为107,558个汉字；这些是源码自动策略运行记录。 [源码检查](docs/release/qa-v065.json) · [三条当前路线](docs/campaign-routes-v065.json)
 
 发行包原生复验与实际资源来源分别见 Release 附件 `release-verification-v065.json`、`packed-sources-v065.json`，下载文件可用 `SHA256SUMS.txt` 核对。本项目仍为开发预览，未宣称二十三套预组已平衡或已通过 Steam 审核。
+
+</details>
 
 <details>
 <summary>0.64 · 立绘修正、抽牌演出与界面记录</summary>

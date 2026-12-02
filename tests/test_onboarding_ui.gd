@@ -41,6 +41,11 @@ func select_hand(card_id: String) -> void:
 func cell(at: Vector2i) -> void:
 	await click(game.board.global_position + game.board.cell_center(at))
 
+func wait_audio_clock(seconds: float) -> void:
+	# Audio decoding follows the real mixer clock, even during --fixed-fps tests.
+	var deadline: int = Time.get_ticks_msec() + int(seconds * 1000.0)
+	while Time.get_ticks_msec() < deadline: await process_frame
+
 func check_music_playback(player: AudioStreamPlayer) -> void:
 	if DisplayServer.get_name() == "headless": return
 	var bus := AudioServer.get_bus_index("Music")
@@ -50,13 +55,13 @@ func check_music_playback(player: AudioStreamPlayer) -> void:
 	AudioServer.add_bus_effect(bus, recorder)
 	var original := player.get_playback_position()
 	player.seek(36.0)
-	await create_timer(0.45).timeout
+	await wait_audio_clock(0.45)
 	var peak := 0.0
 	for sample: Vector2 in recorder.get_buffer(recorder.get_frames_available()):
 		peak = maxf(peak,maxf(absf(sample.x),absf(sample.y)))
 	check(peak > 0.001 and peak < 1.0, "native Music bus produces an unclipped audible passage of " + player.stream.resource_path.get_file())
 	player.seek(player.stream.get_length()-0.25)
-	await create_timer(0.54).timeout
+	await wait_audio_clock(0.54)
 	check(player.playing and player.get_playback_position() < 1.4, "the actual music stream wraps to its beginning")
 	player.seek(original)
 	AudioServer.remove_bus_effect(bus,slot)
@@ -172,6 +177,7 @@ func run() -> void:
 	await click_window(game.options, game.options.get_cancel_button().get_global_rect().get_center())
 	game._open_council()
 	await settle()
+	await click(game.council.skirmish_tab.get_global_rect().get_center())
 	await click(game.council.start_button.get_global_rect().get_center())
 	await click(game.get_node("%Restart").get_global_rect().get_center())
 	var campaign_digest: String = FileAccess.get_sha256(CAMPAIGN_PATH)

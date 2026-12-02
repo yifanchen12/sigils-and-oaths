@@ -6,6 +6,7 @@ signal resume_requested
 signal library_requested
 signal deck_editor_requested
 signal lore_requested
+signal character_stories_requested
 signal new_campaign_requested
 signal continue_campaign_requested
 signal chapter_replay_requested
@@ -44,6 +45,23 @@ var hero_title: Label
 var hero_lore: Label
 var shown_hero: String = ""
 var hero_fade: Tween
+var page_id := "home"
+var home_page: VBoxContainer
+var skirmish_page: VBoxContainer
+var home_tab: Button
+var skirmish_tab: Button
+var campaign_button: Button
+var new_campaign_button: Button
+var campaign_heading: Label
+var campaign_phase: Label
+var campaign_detail: Label
+var campaign_progress: ProgressBar
+var campaign_art: TextureRect
+var home_library_button: Button
+var home_editor_button: Button
+var character_stories_button: Button
+var branch_notice: Label
+var campaign_summary: Dictionary = {}
 
 class HeroPortrait extends Control:
 	var texture: Texture2D
@@ -136,46 +154,6 @@ func _build() -> void:
 	left.add_child(hero_title)
 	left.add_child(hero_name)
 	left.add_child(hero_lore)
-	lore_button = Button.new()
-	lore_button.text = "共誓档案  ·  人物与世界"
-	lore_button.custom_minimum_size.y = 40
-	lore_button.pressed.connect(func() -> void: lore_requested.emit())
-	left.add_child(lore_button)
-	var campaign_row := HBoxContainer.new()
-	campaign_row.add_theme_constant_override("separation", 10)
-	left.add_child(campaign_row)
-	var new_campaign := Button.new()
-	new_campaign.text = "新战役 · 河门来信"
-	new_campaign.custom_minimum_size.y = 44
-	new_campaign.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	new_campaign.pressed.connect(func() -> void: new_campaign_requested.emit())
-	campaign_row.add_child(new_campaign)
-	var continue_campaign := Button.new()
-	continue_campaign.text = "继续战役"
-	continue_campaign.custom_minimum_size.y = 44
-	continue_campaign.pressed.connect(func() -> void: continue_campaign_requested.emit())
-	campaign_row.add_child(continue_campaign)
-	replay_button = Button.new()
-	replay_button.text = "章节重走"
-	replay_button.custom_minimum_size.y = 44
-	replay_button.pressed.connect(chapter_replay_requested.emit)
-	campaign_row.add_child(replay_button)
-	campaign_notice = _label("十八章战役 · 剧情选择与战斗进度自动保存", 13, MUTED, true)
-	left.add_child(campaign_notice)
-	var practice_row := HBoxContainer.new()
-	practice_row.add_theme_constant_override("separation", 10)
-	left.add_child(practice_row)
-	training_button = Button.new()
-	training_button.text = "实战教程"
-	training_button.tooltip_text = "可自选不限时练习，随时退出并返回原来的进度。"
-	training_button.custom_minimum_size.y = 39
-	training_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	training_button.pressed.connect(training_requested.emit)
-	practice_row.add_child(training_button)
-	settings_button = Button.new()
-	settings_button.text = "设置 F10"
-	settings_button.pressed.connect(settings_requested.emit)
-	practice_row.add_child(settings_button)
 	var heroes_row := HBoxContainer.new()
 	heroes_row.add_theme_constant_override("separation", 10)
 	left.add_child(heroes_row)
@@ -208,9 +186,26 @@ func _build() -> void:
 	paper.content_margin_top = 24
 	paper.content_margin_bottom = 24
 	sheet.add_theme_stylebox_override("panel", paper)
-	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 12)
-	sheet.add_child(layout)
+	var pages := VBoxContainer.new()
+	pages.add_theme_constant_override("separation", 16)
+	sheet.add_child(pages)
+	var navigation := HBoxContainer.new()
+	navigation.add_theme_constant_override("separation", 12)
+	pages.add_child(navigation)
+	home_tab = _action("战役首页", func() -> void: show_page("home"))
+	skirmish_tab = _action("自由对战", func() -> void: show_page("skirmish"))
+	navigation.add_child(home_tab)
+	navigation.add_child(skirmish_tab)
+	home_page = VBoxContainer.new()
+	home_page.add_theme_constant_override("separation", 16)
+	home_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pages.add_child(home_page)
+	_build_home()
+	skirmish_page = VBoxContainer.new()
+	skirmish_page.add_theme_constant_override("separation", 12)
+	skirmish_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pages.add_child(skirmish_page)
+	var layout := skirmish_page
 	layout.add_child(_label("作 战 准 备", 28, INK))
 	layout.add_child(_label("WAR COUNCIL     /     自由对战", 12, GOLD))
 	layout.add_child(HSeparator.new())
@@ -293,11 +288,131 @@ func _build() -> void:
 	start_button.add_theme_stylebox_override("normal", _style(Color("365a71"), GOLD))
 	start_button.pressed.connect(func() -> void: start_requested.emit(selected_map, selected_hero, selected_deck, selected_opponent))
 	layout.add_child(start_button)
-	resume_button = Button.new()
-	resume_button.custom_minimum_size.y = 38
-	resume_button.text = "返回当前战斗"
-	resume_button.pressed.connect(func() -> void: resume_requested.emit())
-	layout.add_child(resume_button)
+	var utilities := HBoxContainer.new()
+	utilities.add_theme_constant_override("separation", 10)
+	left.add_child(utilities)
+	training_button = _action("实战教程", training_requested.emit)
+	training_button.tooltip_text = "不限时练习，退出后返回原来的进度。"
+	settings_button = _action("设置 F10", settings_requested.emit)
+	utilities.add_child(training_button)
+	utilities.add_child(settings_button)
+	resume_button = _action("返回当前战斗", resume_requested.emit)
+	left.add_child(resume_button)
+	show_page("home", false)
+
+func _action(value: String, callback: Callable, primary: bool = false) -> Button:
+	var button := Button.new()
+	button.text = value
+	button.custom_minimum_size.y = 44
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.pressed.connect(callback)
+	if primary: button.theme_type_variation = "PrimaryButton"
+	return button
+
+func _home_card(parent: Control, title: String, subtitle: String) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	box.add_child(_label(title, 22, INK))
+	box.add_child(_label(subtitle, 14, MUTED, true))
+	return box
+
+func _build_home() -> void:
+	home_page.add_child(_label("让故事从这里继续", 28, INK))
+	home_page.add_child(_label("CAMPAIGN   /   军势、同伴与未完的誓约", 12, GOLD))
+	var card := _home_card(home_page, "当前主线", "十八章战役 · 剧情与战斗自动保存")
+	campaign_art = TextureRect.new()
+	campaign_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	campaign_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	campaign_art.custom_minimum_size.y = 126
+	campaign_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(campaign_art)
+	campaign_heading = _label("河门来信", 27, INK, true)
+	card.add_child(campaign_heading)
+	campaign_phase = _label("尚未开始 · 从第一章出发", 14, GOLD, true)
+	card.add_child(campaign_phase)
+	campaign_progress = ProgressBar.new()
+	campaign_progress.show_percentage = false
+	campaign_progress.max_value = 18
+	campaign_progress.custom_minimum_size.y = 5
+	campaign_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(campaign_progress)
+	campaign_detail = _label("用卡牌集结军势，在战场上决定同伴与两岸的命运。", 16, INK, true)
+	campaign_detail.custom_minimum_size.y = 44
+	card.add_child(campaign_detail)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 12)
+	card.add_child(actions)
+	campaign_button = _action("开始战役  →", _activate_campaign, true)
+	campaign_button.custom_minimum_size.y = 52
+	campaign_button.add_theme_font_size_override("font_size", 20)
+	actions.add_child(campaign_button)
+	new_campaign_button = _action("另开新战役", new_campaign_requested.emit)
+	actions.add_child(new_campaign_button)
+	campaign_notice = _label("", 13, MUTED, true)
+	card.add_child(campaign_notice)
+	branch_notice = _label("", 13, GOLD, true)
+	home_page.add_child(branch_notice)
+	var destinations := HBoxContainer.new()
+	destinations.add_theme_constant_override("separation", 14)
+	home_page.add_child(destinations)
+	var armory := _home_card(destinations, "军势整备", "查找卡牌，调整你的三十张军势。")
+	home_library_button = _action("军团牌库  ·  249张", library_requested.emit)
+	home_editor_button = _action("编辑军势", deck_editor_requested.emit)
+	armory.add_child(home_library_button)
+	armory.add_child(home_editor_button)
+	var characters := _home_card(destinations, "人物与世界", "回望同伴的言语，重走已经历的章节。")
+	character_stories_button = _action("人物故事  ·  主线记忆", character_stories_requested.emit)
+	characters.add_child(character_stories_button)
+	var secondary := HBoxContainer.new()
+	secondary.add_theme_constant_override("separation", 8)
+	characters.add_child(secondary)
+	lore_button = _action("人物档案", lore_requested.emit)
+	replay_button = _action("章节重走", chapter_replay_requested.emit)
+	secondary.add_child(lore_button)
+	secondary.add_child(replay_button)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	home_page.add_child(spacer)
+	home_page.add_child(_label("自由对战可选择六张战场与预组军势；实战教程可随时退出。", 13, MUTED, true))
+	set_campaign_summary({})
+
+func _activate_campaign() -> void:
+	if campaign_summary.get("available", false): continue_campaign_requested.emit()
+	else: new_campaign_requested.emit()
+
+func set_campaign_summary(summary: Dictionary) -> void:
+	campaign_summary = summary.duplicate(true)
+	if campaign_heading == null: return
+	var available: bool = summary.get("available", false)
+	var blocked: bool = summary.get("blocked", false)
+	campaign_heading.text = summary.get("chapter", "河门来信")
+	campaign_phase.text = summary.get("phase", "尚未开始 · 从第一章出发")
+	campaign_detail.text = summary.get("detail", "用卡牌集结军势，在战场上决定同伴与两岸的命运。")
+	campaign_progress.value = summary.get("completed", 0)
+	campaign_art.texture = Art.get_texture(str(summary.get("background", "menu")))
+	campaign_button.text = "回看结局  →" if available and summary.get("at_ending", false) else ("继续主线  →" if available else "开始战役  →")
+	campaign_button.disabled = blocked
+	new_campaign_button.visible = available or blocked
+	campaign_notice.text = summary.get("notice", "")
+	branch_notice.text = summary.get("branch", "")
+	branch_notice.visible = not branch_notice.text.is_empty()
+	replay_button.disabled = not available or int(summary.get("completed", 0)) == 0
+
+func show_page(value: String, focus: bool = true) -> void:
+	page_id = "skirmish" if value == "skirmish" else "home"
+	home_page.visible = page_id == "home"
+	skirmish_page.visible = page_id == "skirmish"
+	for pair: Array in [[home_tab, "home"], [skirmish_tab, "skirmish"]]:
+		pair[0].add_theme_stylebox_override("normal", _style(Color("36516a") if pair[1] == page_id else Color("15263a"), GOLD if pair[1] == page_id else Color("42546a")))
+	if focus:
+		if page_id == "skirmish": start_button.grab_focus()
+		elif campaign_button.disabled: new_campaign_button.grab_focus()
+		else: campaign_button.grab_focus()
 
 func open(map_id: String, hero_id: String, can_resume: bool, deck_id: String = "balanced", opponent_id: String = "") -> void:
 	selected_map = map_id
@@ -313,7 +428,7 @@ func open(map_id: String, hero_id: String, can_resume: bool, deck_id: String = "
 	resume_button.visible = can_resume
 	_refresh_selection()
 	show()
-	start_button.grab_focus()
+	show_page(page_id)
 
 func _deck_description() -> String:
 	var description: String = custom_definition.description if selected_deck == "custom" and not custom_definition.is_empty() else BattleModel.DECKS.find(selected_deck).description
@@ -354,7 +469,7 @@ func _refresh_selection() -> void:
 				hero_fade = create_tween()
 				hero_fade.tween_property(hero_showcase, "modulate:a", 1.0, 0.18)
 			shown_hero = selected_hero
-			hero_showcase.texture = Art.get_texture("sprite_" + str(hero.id))
+			hero_showcase.texture = Art.get_narrative_portrait(str(hero.id))
 			hero_showcase.queue_redraw()
 			hero_name.text = hero.name
 			hero_title.text = hero.title + "  /  COMMANDER"
@@ -411,6 +526,8 @@ func _emblem_texture(color: Color) -> Texture2D:
 	return ImageTexture.create_from_image(image)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and resume_button.visible:
-		resume_requested.emit()
+	if visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		if page_id == "skirmish": show_page("home")
+		elif resume_button.visible: resume_requested.emit()
+		else: return
 		get_viewport().set_input_as_handled()

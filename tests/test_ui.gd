@@ -79,6 +79,7 @@ func run() -> void:
 	current_scene = game
 	await settle()
 	check(game.council.visible, "war council opens on first launch")
+	await click(game.council.skirmish_tab.get_global_rect().get_center())
 	for button: Button in game.council.map_buttons + game.council.hero_buttons:
 		check(game.get_global_rect().encloses(button.get_global_rect()), "war council choice within viewport")
 	for index: int in range(game.council.hero_buttons.size()):

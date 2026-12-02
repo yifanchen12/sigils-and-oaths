@@ -5,13 +5,22 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.65.0-dev" src="https://img.shields.io/badge/version-0.65.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.66.0-dev" src="https://img.shields.io/badge/version-0.66.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.66.0-dev** reorganizes the campaign home around the actual main-save chapter, objective and next action, with a separate skirmish page. Character Memories follows the nine principal characters through scenes you have already read, preserving speaker attribution and revealing no unvisited branches. The home now uses full character illustrations. [Release details](docs/release/v066.md) · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.66.0-dev)
+
+This is the first home-and-story navigation increment. Personal character chapters, mulligan and recruitment are still subsequent work. The [continuing development directive](docs/development-directive.md) records priorities and acceptance criteria; [source checks](docs/release/qa-v066.json) distinguish automated evidence from player experience.
+
+![Campaign home](docs/release/v066-home.png)
+
+<details>
+<summary>0.65 — card search and campaign refinements</summary>
 
 **0.65.0-dev** adds card search by displayed name, effect, unit class and inherited active skill. Space-separated words must all match; searches combine with the source and mana filters. The library searches all 249 cards, while the deck editor searches the 248 collectible cards and adds an included-cards filter, clear controls and a match count. Campaign screens show the actual scenario objective. Read history across eighteen chapters retains chapter titles, speaker attribution and current card names. The opponent now prioritizes certain short finishes before spending the required mana on minor healing. [Changes and verification scope](docs/release/v065.md) · [Windows downloads and release files](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.65.0-dev)
 
@@ -20,6 +29,8 @@ In the Chinese UI, search for `枪兵 援护` to find spearmen with the inherite
 Current source and native UI verification completed **3,618 check executions with no failures**. Three Standard-difficulty routes were also rerun from New Campaign with the current opponent and reached the three endings: 85 battles and 21,739 legal actions, retaining all 37 defeats and retries. The dialogue and end pages actually reached contain 107,558 Chinese characters after deduplication across routes. These are source-tree runs controlled by test policies. [Source checks](docs/release/qa-v065.json) · [Current campaign routes](docs/campaign-routes-v065.json)
 
 Native package checks and shipped-resource provenance are recorded separately in Release attachments `release-verification-v065.json` and `packed-sources-v065.json`; verify downloads with `SHA256SUMS.txt`. This is a development preview, without a claim that all twenty-three presets are balanced or that the game has passed Steam review.
+
+</details>
 
 <details>
 <summary>0.64 — anatomy corrections, draw animation and interface record</summary>

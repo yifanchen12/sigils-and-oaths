@@ -1,0 +1,72 @@
+{
+  "version": "0.66.0-dev",
+  "date": "2026-12-02",
+  "status": "passed",
+  "source_check_executions": 8805,
+  "source_failures": 0,
+  "checks": [
+    {
+      "script": "tests/test_character_archive.gd",
+      "scope": "Read-line provenance and unlock rules",
+      "renderer": "headless",
+      "checks": 8330,
+      "failures": 0,
+      "log_sha256": "08500d65aed87280702ca76a7875eeaa0ea20e8a00f8ed30516b4fa51993887d",
+      "source_sha256_at_aggregation": "4de1b5bc6f7de4aa548384c92ed0880aa54b474d88ed6c601089b5ebad1952e8"
+    },
+    {
+      "script": "tests/test_council_home.gd",
+      "scope": "Main-slot preview and navigation state",
+      "renderer": "headless",
+      "checks": 26,
+      "failures": 0,
+      "log_sha256": "78115578aeb2fb599154ccc30ed7b413e5aecfb3769c58bcc52bfbb733b394ac",
+      "source_sha256_at_aggregation": "e40e93ced0a764971640216b1de77579ed56c1b7792f21fc68e4d8e8b9ef06eb"
+    },
+    {
+      "script": "tests/test_home_journey.gd",
+      "scope": "Actual navigation, save separation and native resizing",
+      "renderer": "Windows OpenGL",
+      "checks": 153,
+      "failures": 0,
+      "log_sha256": "1f3126d0e5fbf6f4196b98cc9fc7fc545695f683d3fefd6279f4881b440ace74",
+      "source_sha256_at_aggregation": "bfada892a31d792ee447a63a89eac1d2e0c319eec4092dbd4a24271740f64b1c"
+    },
+    {
+      "script": "tests/test_character_archive_ui.gd",
+      "scope": "Character memory navigation and 130 percent text",
+      "renderer": "Windows OpenGL",
+      "checks": 56,
+      "failures": 0,
+      "log_sha256": "f2aeee600d8b7fa969a17ba7bb79db887578895a8a066b5cf5c20d810e3bfb85",
+      "source_sha256_at_aggregation": "be24391cb9d72a53ea58cf96cb150eb1c11dab1747518459917fb2cbb9a4899c"
+    },
+    {
+      "script": "tests/test_onboarding_ui.gd",
+      "scope": "Tutorial, settings, audio bus and loop verification",
+      "renderer": "Windows OpenGL",
+      "checks": 102,
+      "failures": 0,
+      "log_sha256": "d55d73d22b673bbbc70dc13850a6a94f01ec3972c550cf5cd32507a5db3bba93",
+      "source_sha256_at_aggregation": "5581d58442c88eca4a73cb86092d693c2e54ee7e7a34845ebf1fde1570ef1234"
+    },
+    {
+      "script": "tests/test_card_draw_ui.gd",
+      "scope": "Draw events, privacy and modal interruption; native screenshot regression not completed",
+      "renderer": "headless",
+      "checks": 138,
+      "failures": 0,
+      "log_sha256": "ac6f7b6ec1ce5928475e8c1554bc55a3f59876a1e14ea978b7a666e7e067b3da",
+      "source_sha256_at_aggregation": "acbf0cb731770a8cf0cfb99721b488764791cdcd73ac22f15234c904ebb242c5"
+    }
+  ],
+  "count_semantics": "Assertions, including repeated per-read-line provenance checks, not distinct player journeys or an editorial score.",
+  "scope_limits": [
+    "No new character chapters, mulligan or recruitment rules in this increment.",
+    "No new full-campaign route run; previous complete-route evidence belongs to v0.65.",
+    "Exported PCK native verification is recorded separately.",
+    "Legacy full native UI and draw screenshot suites exceeded the runner timeout. They are not counted as passed. The legacy headless UI layout run had six geometry assertions fail and is not a native-layout substitute.",
+    "Audio-loop regression waits for the real mixer clock; engine fixed-fps affects SceneTree timers but not audio. No production audio change."
+  ],
+  "source_hash_provenance": "Source hashes sampled at aggregation; log hashes identify actual executions."
+}

@@ -12,6 +12,7 @@ const Store = preload("res://scripts/deck_store.gd")
 const DeckEditorControl = preload("res://scripts/deck_editor.gd")
 const Effects = preload("res://scripts/effect_forecast.gd")
 const LoreBook = preload("res://scripts/lore_book.gd")
+const CharacterArchiveView = preload("res://scripts/character_archive_view.gd")
 const CampaignSession = preload("res://scripts/campaign_session.gd")
 const ChapterReplay = preload("res://scripts/chapter_replay_view.gd")
 const ArmoryView = preload("res://scripts/campaign_armory_view.gd")
@@ -65,6 +66,8 @@ var unit_skill_button: Button
 var unit_action_label: Label
 var using_unit_skill: bool = false
 var lore_book: Control
+var character_archive: Control
+var home_campaign: RefCounted
 var campaign_session: RefCounted = CampaignSession.new()
 var parked_main_campaign: RefCounted
 var campaign_active: bool = false
@@ -213,9 +216,20 @@ func _ready() -> void:
 	add_child(deck_editor)
 	deck_editor.deck_saved.connect(_on_deck_saved)
 	deck_editor.visibility_changed.connect(_refresh)
+	deck_editor.visibility_changed.connect(func() -> void:
+		if not deck_editor.visible and council.visible:
+			(council.home_editor_button if council.page_id == "home" else council.editor_button).grab_focus())
 	lore_book = LoreBook.new()
 	lore_book.theme = theme
 	add_child(lore_book)
+	lore_book.closed.connect(func() -> void: council.lore_button.grab_focus())
+	character_archive = CharacterArchiveView.new()
+	character_archive.theme = theme
+	add_child(character_archive)
+	character_archive.closed.connect(func() -> void:
+		council.set_process_unhandled_key_input(true)
+		council.character_stories_button.grab_focus()
+		_refresh())
 	story_view = StoryView.new()
 	story_view.theme = theme
 	add_child(story_view)
@@ -343,6 +357,9 @@ func _ready() -> void:
 	%LibraryReset.pressed.connect(_reset_library_filters)
 	%CardsDialog.window_input.connect(_library_input)
 	%CardsDialog.visibility_changed.connect(_refresh)
+	%CardsDialog.visibility_changed.connect(func() -> void:
+		if not %CardsDialog.visible and council.visible:
+			(council.home_library_button if council.page_id == "home" else council.library_button).grab_focus())
 	%CardsDialog.size_changed.connect(_size_library_grid)
 	%RulesDialog.visibility_changed.connect(_refresh)
 	council.start_requested.connect(_start_from_council)
@@ -350,13 +367,64 @@ func _ready() -> void:
 	council.library_requested.connect(_open_library)
 	council.deck_editor_requested.connect(_open_deck_editor)
 	council.lore_requested.connect(func() -> void: lore_book.open(council.selected_hero))
+	council.character_stories_requested.connect(_open_character_archive)
 	council.new_campaign_requested.connect(_request_new_campaign)
 	council.continue_campaign_requested.connect(_continue_campaign)
 	council.chapter_replay_requested.connect(_open_chapter_replay)
 	council.training_requested.connect(_start_training)
 	council.settings_requested.connect(_open_settings)
 	_new_match(1)
+	_refresh_home_campaign()
 	council.open(current_map, current_hero, false, current_deck, current_opponent)
+
+func _refresh_home_campaign() -> void:
+	# A read-only preview of the MAIN slot; never mount, advance or save it.
+	var primary: RefCounted = _main_campaign_session()
+	home_campaign = primary.campaign
+	var encounter_present: bool = primary.encounter != null
+	var notice: String = primary.notice
+	if home_campaign.story == null:
+		var loaded: Dictionary = primary.store.load_progress()
+		if not loaded.ok:
+			var missing: bool = loaded.get("missing", false)
+			var summary := {"blocked":not missing, "notice":"" if missing else loaded.message}
+			if not missing:
+				summary.merge({"chapter":"主线进度暂不可读", "phase":"无法载入进度", "detail":"现有存档保持原状。可查看下方原因，或使用其它入口。"})
+			council.set_campaign_summary(summary)
+			return
+		var preview: RefCounted = CampaignSession.Campaign.new()
+		var restored: Dictionary = preview.restore(loaded.progress)
+		if not restored.ok:
+			council.set_campaign_summary({"blocked": true, "notice": restored.message})
+			return
+		home_campaign = preview
+		encounter_present = not loaded.encounter.is_empty()
+		notice = loaded.get("message", "主线进度已保存，可随时继续。")
+	var page: Dictionary = home_campaign.story.current()
+	var phase: String = {"dialogue":"剧情进行中", "choice":"等待你的抉择", "battle":"等待出征", "end":"本章已完成"}.get(page.type, "继续旅程")
+	var detail := "继续已经保存的故事与选择。"
+	var completed: int = home_campaign.completed.size()
+	if page.type == "battle":
+		var scenario: Dictionary = home_campaign.scenario()
+		phase = "战斗进行中" if encounter_present else "等待出征"
+		detail = scenario.get("title", "") + "\n" + CampaignSession.Difficulty.objective_for(scenario, home_campaign.difficulty)
+	elif page.type == "end" and home_campaign.next_chapter().is_empty():
+		phase = "已抵达结局"
+		completed = 18
+		detail = page.get("ending_title", "终章 · 已抵达故事结尾")
+	council.set_campaign_summary({"available":true, "chapter":page.get("chapter", home_campaign.story.graph.title),
+		"phase":"%s  ·  %s难度  ·  已完成 %d/18 章" % [phase, "剧情" if home_campaign.difficulty == "story" else "标准", completed],
+		"detail":detail, "completed":completed, "background":page.get("background", "menu"),
+		"at_ending":page.type == "end" and home_campaign.next_chapter().is_empty(),
+		"notice":"有尚未保存的进度，请先处理保存提示。" if primary.unsaved else notice,
+		"branch":"你正在独立分支中；上方继续按钮返回主线。可在「章节重走」继续分支。" if parked_main_campaign != null else ""})
+	council.resume_button.text = "返回当前分支战斗" if campaign_active and parked_main_campaign != null else "返回当前战斗"
+
+func _open_character_archive() -> void:
+	_refresh_home_campaign()
+	council.set_process_unhandled_key_input(false)
+	character_archive.open(home_campaign, council.selected_hero, "主线记忆")
+	_refresh()
 
 func _open_council(save_active: bool = true) -> void:
 	if training != null:
@@ -367,10 +435,15 @@ func _open_council(save_active: bool = true) -> void:
 		council.campaign_notice.text = ("分支 · " if parked_main_campaign != null else "") + campaign_session.notice
 	story_view.hide()
 	armory_view.hide()
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
+	_refresh_home_campaign()
 	council.open(current_map, current_hero, has_started and battle.winner == -1, current_deck, current_opponent)
 	_refresh()
 
 func _resume_battle() -> void:
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
 	council.hide()
 	_refresh()
 	board.grab_focus()
@@ -404,7 +477,7 @@ func _start_from_council(map_id: String, hero_id: String, deck_id: String, oppon
 	board.grab_focus()
 
 func _modal_open() -> bool:
-	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible
+	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible
 
 func _open_settings() -> void:
 	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or quit_confirmation.visible: return
@@ -427,17 +500,21 @@ func _apply_settings() -> void:
 		elif get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]: get_window().mode = Window.MODE_WINDOWED
 	story_view.set_reading_size(values.reading_size)
 	replay_view.set_reading_size(values.reading_size)
+	character_archive.set_reading_size(values.reading_size)
 	board.set_reduced_motion(values.reduce_motion)
 	if draw_presentation != null: draw_presentation.set_reduced_motion(values.reduce_motion)
 	audio.set_levels(values.music, values.effects)
 
 func _settings_visibility_changed() -> void:
 	story_view.set_process_unhandled_key_input(not options.visible)
+	character_archive.set_process_input(not options.visible)
 	_refresh()
 	if not options.visible and is_instance_valid(settings_focus) and settings_focus.is_visible_in_tree():
 		settings_focus.grab_focus.call_deferred()
 
 func _start_training() -> void:
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
 	if training != null: return
 	training_return = {"battle": battle, "started": has_started, "campaign": campaign_active,
 		"expanded": expanded_battlefield, "zoom":board.zoom, "pan":board.pan, "enemy_reach": board.enemy_reach_visible}
@@ -526,12 +603,16 @@ func _wait_training_presentation(token: int) -> bool:
 	return token == generation and not exiting
 
 func _request_new_campaign() -> void:
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
 	var primary: RefCounted = _main_campaign_session()
 	if primary.campaign.story != null or _has_campaign_file(primary.store.path):
 		campaign_confirmation.popup_centered()
 	else: _new_campaign()
 
 func _new_campaign() -> void:
+	character_archive.hide()
+	council.set_process_unhandled_key_input(true)
 	if parked_main_campaign != null and not _flush_campaign_for_switch(): return
 	var primary: RefCounted = _main_campaign_session()
 	var result: Dictionary = primary.new_campaign()
