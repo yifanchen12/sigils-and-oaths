@@ -5,7 +5,7 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.66.0-dev" src="https://img.shields.io/badge/version-0.66.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.67.0-dev" src="https://img.shields.io/badge/version-0.67.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
@@ -13,11 +13,22 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.66.0-dev** 把主界面整理为战役首页和自由对战：根据真实主线存档显示当前章节、任务与下一步行动，整备和人物故事有独立入口。“同行者的记忆”可按九位主要人物回看已经读过的登场场景、原话和同场人物；首页改用成年完整立绘。 [本版说明](docs/release/v066.md) · [Windows下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.66.0-dev)
+**0.67.0-dev** 重做营地大厅：全幅河谷城堡露台、成年指挥官立绘与章节行动卡组成主画面，人物记忆、军团牌库、军势整备和自由对战沿底部展开。四个入口使用独立纹章和切角边框；教程、设置与战中返回移到顶栏。主线卡继续读取真实存档，人物切换同步显示对应名字与立绘。 [本版说明](docs/release/v067.md) · [0.67 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.67.0-dev)
+
+新场景在开发期间通过原生图片生成工具制作；人物沿用本项目已有原创立绘，文字、纹章、按钮、悬停和键盘焦点由 Godot 实时绘制。首页视觉参考主流游戏的场所感与入口层次，商业游戏图片未加入资源。卡牌规则、AI、剧情正文与存档格式保持原样；起手换牌、人物特色章节和战外招募仍待开发。 [持续开发指令](docs/development-directive.md) · [内容披露](docs/release/steam/content-disclosure.md)
+
+![0.67 营地大厅：河谷露台、指挥官与战役入口](docs/release/v067-home.png)
+
+<details>
+<summary>0.66 · 战役首页与人物记忆记录</summary>
+
+**0.66.0-dev** 把主界面整理为战役首页和自由对战：根据真实主线存档显示当前章节、任务与下一步行动，整备和人物故事有独立入口。“同行者的记忆”可按九位主要人物回看已经读过的登场场景、原话和同场人物；首页改用成年完整立绘。 [本版说明](docs/release/v066.md) · [历史版本下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.66.0-dev)
 
 这是主界面与人物故事导航的第一轮改进。人物特色章节、起手换牌与战外招募仍在后续开发中，不把已有正文的索引算作新增章节。[持续开发指令](docs/development-directive.md)记录后续优先级与验收标准；[源码检查](docs/release/qa-v066.json)分别说明自动验证和实际体验的边界。
 
 ![战役首页](docs/release/v066-home.png)
+
+</details>
 
 <details>
 <summary>0.65 · 牌库检索与战役修订记录</summary>

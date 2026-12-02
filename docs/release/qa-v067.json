@@ -1,0 +1,49 @@
+{
+  "version": "0.67.0-dev",
+  "status": "passed",
+  "scope": "Source-tree selected home/GUI regression. Counts are assertions, not quality scores or distinct journeys. Native source/PCK verification is attached separately to the release.",
+  "checks": 802,
+  "failures": 0,
+  "suites": [
+    {
+      "script": "tests/test_home_lobby.gd",
+      "renderer": "Windows OpenGL",
+      "checks": 126,
+      "failures": 0,
+      "log_sha256": "a901cfce08bc7cc1353c1cbf8c9f24352dfdd35d6c9dcafe649e6066001e7d6d"
+    },
+    {
+      "script": "tests/test_home_journey.gd",
+      "renderer": "Windows OpenGL",
+      "checks": 153,
+      "failures": 0,
+      "log_sha256": "1f3126d0e5fbf6f4196b98cc9fc7fc545695f683d3fefd6279f4881b440ace74"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "renderer": "Windows OpenGL",
+      "checks": 497,
+      "failures": 0,
+      "log_sha256": "b235ba48c9b7154ad2db5a8e2b7cba948af1e3d8350884a7afb24123cd2f6f03"
+    },
+    {
+      "script": "tests/test_council_home.gd",
+      "renderer": "headless",
+      "checks": 26,
+      "failures": 0,
+      "log_sha256": "78115578aeb2fb599154ccc30ed7b413e5aecfb3769c58bcc52bfbb733b394ac"
+    }
+  ],
+  "screens": [
+    "1008x700",
+    "1440x1000",
+    "1920x1080",
+    "2560x1080"
+  ],
+  "limitations": [
+    "No new campaign playthrough, balance proof, new story, mulligan or recruitment in this UI change.",
+    "Small auxiliary text at the minimum window remains a readability limitation.",
+    "Native test_ui passes on this Windows machine; the older headless geometry failures are not claimed fixed.",
+    "Display font uses installed Chinese system fonts and fallback, not an embedded font."
+  ]
+}

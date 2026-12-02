@@ -502,6 +502,7 @@ func _apply_settings() -> void:
 	replay_view.set_reading_size(values.reading_size)
 	character_archive.set_reading_size(values.reading_size)
 	board.set_reduced_motion(values.reduce_motion)
+	council.set_reduced_motion(values.reduce_motion)
 	if draw_presentation != null: draw_presentation.set_reduced_motion(values.reduce_motion)
 	audio.set_levels(values.music, values.effects)
 

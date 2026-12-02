@@ -1,6 +1,8 @@
 # 内容披露与来源清单
 
-面向 Windows 0.64.0-dev。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
+面向 Windows 0.67.0-dev，保留历版制作记录。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
+
+0.67 为营地大厅新增一张原创河谷城堡露台背景，使用会话可用的原生图片生成工具在开发期间生成，工具没有向会话暴露具体模型名称。1672×941输出原图直接保存到工程，Godot运行时按窗口比例裁切覆盖；背景不包含菜单文字或人物。大厅将已有成年指挥官立绘与该背景组合，章节状态、文字、切角导航、原创线形图标、悬停和键盘焦点由Godot代码绘制，不使用运行时生成服务。Fire Emblem Heroes、Hearthstone与Langrisser的官方资料仅用于研究布局和表现原则，第三方商业游戏图片未加入资源。[本版改动与参考](../v067.md) · [完整背景提示词](../../../assets/art/prompt-home-camp-v067.txt) · [原图文件](../../../assets/art/home-camp-v067.png) · [来源文件名、尺寸与SHA-256](../../../assets/art/manifest.json) · [原生界面绘制](../../../scripts/home_lobby.gd)
 
 0.64 对 84 张成年角色立绘及 84 个 Q 版棋子进行多余肢体目视检查，使用内置图片生成工具修正「拾灯·露弥」「靛门判官·泽恩」的完整立绘与「续命灯·芮莎」的 Q 版人物。修正图在开发期间生成，随本地资源载入。资源准备脚本同时清理完全透明像素中的残留颜色；其余 82 张完整立绘的可见像素保持一致。单张修正源图、提示词、文件名与 SHA-256 已追加到角色制作记录。 [0.64 改动](../v064.md) · [逐图检查](../anatomy-v064.json) · [修正前后](../anatomy-v064.webp) · [本版全部角色](../cast-v064.webp) · [制作记录](../../../assets/art/characters/v3/production.json)
 
@@ -26,6 +28,7 @@
 
 | 内容 | 本版使用情况 | 来源及待核对事项 |
 | --- | --- | --- |
+| 0.67 营地大厅背景与导航 | 一张开发期原生生成的河谷城堡露台背景，与已有原创成年立绘组合；文字、章节状态、线形图标和交互由Godot绘制 | 背景提示词、原生输出文件名和SHA-256已记录。该图随本地资源载入，无运行时图像生成。[背景提示词](../../../assets/art/prompt-home-camp-v067.txt) · [工程美术清单](../../../assets/art/manifest.json) · [本版说明](../v067.md) |
 | Godot 引擎与内含依赖 | 官方 Windows x64 导出模板。游戏包附带引擎许可及第三方版权汇总 | 以保留的 `licenses/Godot-LICENSE.txt` 和 `licenses/Godot-COPYRIGHT.txt` 为准。 [Godot 项目许可证](https://github.com/godotengine/godot/blob/4.7.2-stable/LICENSE.txt) |
 | 游戏源码与构建 | 游戏仓库含项目许可证和源码 | 出版者须确认其发行授权覆盖游戏包、美术和叙事。 [项目许可证](../../../LICENSE) |
 | 0.64 角色修正 | 两张完整立绘与一个 Q 版棋子经过开发期图像重绘；同一编号的卡面与棋盘形象继续对应 | 保留逐图制作记录和当前文件校验值。 [角色制作记录](../../../assets/art/characters/v3/production.json) · [本版说明](../v064.md) |

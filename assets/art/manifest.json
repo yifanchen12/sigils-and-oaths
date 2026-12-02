@@ -4832,6 +4832,22 @@
       "prompt_file": "assets/art/characters/v3/production.json",
       "processing": "Native image generation; deterministic alpha cleanup, component separation and atlas packing with tools/prepare_character_redraw.py. Full-body and chibi designs generated separately.",
       "status": "Active in Windows 0.64.0-dev"
+    },
+    {
+      "id": "home_camp_v067",
+      "path": "assets/art/home-camp-v067.png",
+      "source_filename": "exec-b7724ab2-6882-4631-9934-a01dee156ca5.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "e55b4bb7db6541ae276999846c60b3d6651b6783ceb231c9a0031ad78167e115",
+      "role": "Full-screen illustrated home lobby environment, composited with existing original characters and native interactive controls.",
+      "tool": "native image_gen",
+      "model": "not exposed by runtime",
+      "prompt": "assets/art/prompt-home-camp-v067.txt",
+      "processing": "Original output copied without pixel edits; cover crop in Godot.",
+      "status": "Generated; native visual and interaction acceptance recorded with v067 release QA."
     }
   ]
 }
