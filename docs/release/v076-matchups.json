@@ -1,0 +1,4190 @@
+{
+  "scope": "Default balanced decks. AI controls both sides. No human win-rate estimate.",
+  "pair_order": [
+    "before",
+    "after"
+  ],
+  "seeds": [
+    307,
+    619,
+    1289,
+    2027,
+    2857,
+    3331
+  ],
+  "fatigue_indicator": "Final three log lines show fatigue damage, a unit down and victory.",
+  "before": {
+    "version": "0.75.0-dev",
+    "runtime": "e96721846c4e6ad75c49f4aeb74ff8bced6125b6",
+    "pck_sha256": "ec4185db5f350502a2e51f6162d87c5359778e58337ffe7631b3c62748bff45b",
+    "input_sha256": [
+      "f8b006691cee88c4b2b3b66248cbafbab244d9c4a283eae7a4353c15fd855bfb"
+    ],
+    "summary": {
+      "matches": 216,
+      "blue_wins": 96,
+      "draws": 0,
+      "median_final_turn": 49.0,
+      "actions": 66184,
+      "turn60_or_later": 17,
+      "fatigue_finish_log": 102
+    },
+    "heroes": {
+      "warden": {
+        "games": 144,
+        "wins": 109,
+        "first_wins": 53,
+        "second_wins": 56,
+        "hero_skills": 808,
+        "fatigue_losses": 9
+      },
+      "pyromancer": {
+        "games": 144,
+        "wins": 76,
+        "first_wins": 34,
+        "second_wins": 42,
+        "hero_skills": 337,
+        "fatigue_losses": 20
+      },
+      "grove": {
+        "games": 144,
+        "wins": 31,
+        "first_wins": 9,
+        "second_wins": 22,
+        "hero_skills": 551,
+        "fatigue_losses": 73
+      }
+    },
+    "maps": {
+      "greenwood": {
+        "matches": 36,
+        "blue_wins": 14,
+        "draws": 0,
+        "median_final_turn": 40.5,
+        "actions": 9774,
+        "turn60_or_later": 1,
+        "fatigue_finish_log": 10
+      },
+      "rivergate": {
+        "matches": 36,
+        "blue_wins": 20,
+        "draws": 0,
+        "median_final_turn": 53.0,
+        "actions": 13032,
+        "turn60_or_later": 5,
+        "fatigue_finish_log": 27
+      },
+      "sunspire": {
+        "matches": 36,
+        "blue_wins": 17,
+        "draws": 0,
+        "median_final_turn": 36.0,
+        "actions": 9122,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 6
+      },
+      "ridgepass": {
+        "matches": 36,
+        "blue_wins": 20,
+        "draws": 0,
+        "median_final_turn": 52.0,
+        "actions": 12598,
+        "turn60_or_later": 6,
+        "fatigue_finish_log": 30
+      },
+      "citadel": {
+        "matches": 36,
+        "blue_wins": 13,
+        "draws": 0,
+        "median_final_turn": 42.0,
+        "actions": 9837,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 6
+      },
+      "harbor": {
+        "matches": 36,
+        "blue_wins": 12,
+        "draws": 0,
+        "median_final_turn": 49.5,
+        "actions": 11821,
+        "turn60_or_later": 5,
+        "fatigue_finish_log": 23
+      }
+    },
+    "pairs": {
+      "warden_vs_pyromancer": {
+        "matches": 72,
+        "blue_wins": 37,
+        "draws": 0,
+        "median_final_turn": 54.5,
+        "actions": 22943,
+        "turn60_or_later": 17,
+        "fatigue_finish_log": 29,
+        "wins": {
+          "warden": 51,
+          "pyromancer": 21
+        }
+      },
+      "warden_vs_grove": {
+        "matches": 72,
+        "blue_wins": 32,
+        "draws": 0,
+        "median_final_turn": 46.5,
+        "actions": 21468,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 33,
+        "wins": {
+          "warden": 58,
+          "grove": 14
+        }
+      },
+      "pyromancer_vs_grove": {
+        "matches": 72,
+        "blue_wins": 27,
+        "draws": 0,
+        "median_final_turn": 50.0,
+        "actions": 21773,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 40,
+        "wins": {
+          "pyromancer": 55,
+          "grove": 17
+        }
+      }
+    }
+  },
+  "after": {
+    "version": "0.76.0-dev",
+    "rules": "1a218d1a00c3094798981ca68599816f2adb63193f838d22ee0ca92894a37bb3",
+    "runtime": "470faf4e7423279ba7ba788d057de3af7b1d4207",
+    "pck_sha256": "a31cb48aadb87bca498b75d51b801dd26dd8dab07ad0a5240d29c95f9830ba36",
+    "input_sha256": [
+      "066935242d7c77c0958e993c25fbba0d897a17c0de641e44896fa4428d846702"
+    ],
+    "summary": {
+      "matches": 216,
+      "blue_wins": 94,
+      "draws": 0,
+      "median_final_turn": 45.0,
+      "actions": 65762,
+      "turn60_or_later": 35,
+      "fatigue_finish_log": 65
+    },
+    "heroes": {
+      "warden": {
+        "games": 144,
+        "wins": 68,
+        "first_wins": 29,
+        "second_wins": 39,
+        "hero_skills": 739,
+        "fatigue_losses": 18
+      },
+      "pyromancer": {
+        "games": 144,
+        "wins": 60,
+        "first_wins": 26,
+        "second_wins": 34,
+        "hero_skills": 331,
+        "fatigue_losses": 28
+      },
+      "grove": {
+        "games": 144,
+        "wins": 88,
+        "first_wins": 39,
+        "second_wins": 49,
+        "hero_skills": 700,
+        "fatigue_losses": 19
+      }
+    },
+    "maps": {
+      "greenwood": {
+        "matches": 36,
+        "blue_wins": 15,
+        "draws": 0,
+        "median_final_turn": 37.5,
+        "actions": 9780,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 2
+      },
+      "rivergate": {
+        "matches": 36,
+        "blue_wins": 21,
+        "draws": 0,
+        "median_final_turn": 60.0,
+        "actions": 13565,
+        "turn60_or_later": 19,
+        "fatigue_finish_log": 25
+      },
+      "sunspire": {
+        "matches": 36,
+        "blue_wins": 14,
+        "draws": 0,
+        "median_final_turn": 34.5,
+        "actions": 8750,
+        "turn60_or_later": 1,
+        "fatigue_finish_log": 2
+      },
+      "ridgepass": {
+        "matches": 36,
+        "blue_wins": 18,
+        "draws": 0,
+        "median_final_turn": 56.5,
+        "actions": 13281,
+        "turn60_or_later": 12,
+        "fatigue_finish_log": 22
+      },
+      "citadel": {
+        "matches": 36,
+        "blue_wins": 14,
+        "draws": 0,
+        "median_final_turn": 41.5,
+        "actions": 10386,
+        "turn60_or_later": 2,
+        "fatigue_finish_log": 7
+      },
+      "harbor": {
+        "matches": 36,
+        "blue_wins": 12,
+        "draws": 0,
+        "median_final_turn": 41.0,
+        "actions": 10000,
+        "turn60_or_later": 1,
+        "fatigue_finish_log": 7
+      }
+    },
+    "pairs": {
+      "warden_vs_pyromancer": {
+        "matches": 72,
+        "blue_wins": 32,
+        "draws": 0,
+        "median_final_turn": 44.0,
+        "actions": 21048,
+        "turn60_or_later": 10,
+        "fatigue_finish_log": 24,
+        "wins": {
+          "warden": 40,
+          "pyromancer": 32
+        }
+      },
+      "warden_vs_grove": {
+        "matches": 72,
+        "blue_wins": 30,
+        "draws": 0,
+        "median_final_turn": 45.5,
+        "actions": 22729,
+        "turn60_or_later": 12,
+        "fatigue_finish_log": 20,
+        "wins": {
+          "warden": 28,
+          "grove": 44
+        }
+      },
+      "pyromancer_vs_grove": {
+        "matches": 72,
+        "blue_wins": 32,
+        "draws": 0,
+        "median_final_turn": 44.5,
+        "actions": 21985,
+        "turn60_or_later": 13,
+        "fatigue_finish_log": 21,
+        "wins": {
+          "pyromancer": 28,
+          "grove": 44
+        }
+      }
+    }
+  },
+  "winner_changed": 102,
+  "fatigue_removed": 57,
+  "fatigue_added": 20,
+  "games": [
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        49,
+        42
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        51,
+        47
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "pyromancer"
+      ],
+      "turns": [
+        38,
+        47
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        53,
+        31
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        23,
+        55
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        58,
+        59
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        35,
+        32
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        38,
+        33
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        50,
+        51
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        22,
+        22
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        33,
+        60
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        56,
+        29
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        50,
+        28
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        50,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        28,
+        55
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        32,
+        40
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        32,
+        32
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        56,
+        44
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        42,
+        53
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "grove",
+        "warden"
+      ],
+      "turns": [
+        41,
+        27
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        48,
+        44
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        35,
+        37
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        23,
+        57
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        26,
+        28
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        51,
+        50
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        44,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        44
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        42,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        44,
+        30
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        55,
+        42
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        40,
+        41
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        43,
+        45
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        32,
+        36
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        49,
+        60
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "warden"
+      ],
+      "turns": [
+        28,
+        39
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "citadel",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        28,
+        44
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        51,
+        49
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        40,
+        46
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "pyromancer"
+      ],
+      "turns": [
+        32,
+        31
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        38,
+        32
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        37,
+        51
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        58,
+        51
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        51,
+        35
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        53,
+        37
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        58
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        57,
+        59
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        49,
+        36
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        63,
+        41
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        42,
+        36
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        22,
+        22
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        26,
+        30
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        30,
+        32
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        26,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        36,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        37,
+        39
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "grove",
+        "warden"
+      ],
+      "turns": [
+        39,
+        38
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        50,
+        40
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        22,
+        41
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        44,
+        37
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        39,
+        45
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        29,
+        22
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        26,
+        43
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        34,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        26,
+        51
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        34,
+        40
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        41,
+        28
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        51,
+        33
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        45,
+        43
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        50,
+        51
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        50,
+        57
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        50,
+        35
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "greenwood",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        58,
+        35
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        49,
+        28
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        55,
+        34
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        32,
+        57
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        55,
+        49
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        49,
+        52
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        56,
+        55
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        47,
+        36
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        49,
+        50
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "pyromancer"
+      ],
+      "turns": [
+        42,
+        35
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        59,
+        62
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        52,
+        33
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        57,
+        51
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        30,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        45,
+        28
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        44
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        61,
+        46
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        28,
+        28
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        40,
+        38
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        43,
+        35
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        52,
+        53
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        50,
+        57
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        59,
+        40
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        50,
+        54
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        53,
+        54
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        28,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        45,
+        58
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        48,
+        32
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        62,
+        32
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        34,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        60,
+        42
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        34,
+        49
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        49,
+        52
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        46,
+        38
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        61,
+        37
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        52,
+        56
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "harbor",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        60,
+        32
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        57,
+        51
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        46,
+        55
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        56,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        62,
+        57
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        52,
+        49
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        60,
+        54
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        53,
+        55
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        53,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        46,
+        37
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        62,
+        58
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        48,
+        63
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        33,
+        58
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        55,
+        57
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        51,
+        56
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        38,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        36,
+        51
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        54,
+        42
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        58,
+        44
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        55,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        53,
+        59
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        65,
+        54
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        48,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        47,
+        33
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        51,
+        56
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        51,
+        53
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        52,
+        41
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        59,
+        57
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        52,
+        63
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        59,
+        52
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        47,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        47,
+        66
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        48,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        62,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        44,
+        52
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "ridgepass",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        60,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        53,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        51,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        42
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        57,
+        42
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        56,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        60,
+        58
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        55,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        53,
+        55
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        52,
+        58
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        49,
+        25
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        35,
+        60
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        49,
+        63
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        53,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        52,
+        62
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        52,
+        48
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        42,
+        53
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        56,
+        44
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        60,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        57,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        53,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        54,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        60,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "warden"
+      ],
+      "turns": [
+        34,
+        45
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        41,
+        57
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        53,
+        55
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        57,
+        59
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        58,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        62,
+        61
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        46,
+        58
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "warden"
+      ],
+      "turns": [
+        55,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        51,
+        47
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        47,
+        49
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        52,
+        60
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        61,
+        59
+      ],
+      "fatigue": [
+        true,
+        true
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        52,
+        62
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "rivergate",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        59,
+        60
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        22,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        32,
+        46
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        50,
+        36
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        40,
+        43
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        50,
+        30
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 307,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        35,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        53,
+        28
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        18,
+        17
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        19,
+        18
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        19,
+        17
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        19,
+        18
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 619,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        34,
+        36
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        52,
+        34
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        28,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        50,
+        45
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        54,
+        29
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        29,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 1289,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        44,
+        38
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        35,
+        51
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        37,
+        35
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        48,
+        50
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        35,
+        47
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        35,
+        52
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2027,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        39,
+        37
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        34,
+        30
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        49,
+        34
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        24,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        30,
+        24
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "grove"
+      ],
+      "turns": [
+        30,
+        42
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 2857,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "pyromancer"
+      ],
+      "turns": [
+        55,
+        29
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "pyromancer",
+      "winners": [
+        "pyromancer",
+        "grove"
+      ],
+      "turns": [
+        56,
+        55
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "grove",
+      "red": "warden",
+      "winners": [
+        "warden",
+        "grove"
+      ],
+      "turns": [
+        50,
+        37
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "grove",
+      "winners": [
+        "grove",
+        "pyromancer"
+      ],
+      "turns": [
+        32,
+        60
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "pyromancer",
+      "red": "warden",
+      "winners": [
+        "pyromancer",
+        "pyromancer"
+      ],
+      "turns": [
+        43,
+        56
+      ],
+      "fatigue": [
+        false,
+        true
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "grove",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        52,
+        34
+      ],
+      "fatigue": [
+        true,
+        false
+      ]
+    },
+    {
+      "map": "sunspire",
+      "seed": 3331,
+      "blue": "warden",
+      "red": "pyromancer",
+      "winners": [
+        "warden",
+        "warden"
+      ],
+      "turns": [
+        51,
+        41
+      ],
+      "fatigue": [
+        false,
+        false
+      ]
+    }
+  ]
+}

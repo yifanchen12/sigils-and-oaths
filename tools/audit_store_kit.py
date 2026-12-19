@@ -22,6 +22,8 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "49-renewal.png": "0.76.0 Windows PCK, Rivergate at side turn 59 after 426 actions, seed 83. Opening the commander preview shows the wounded commander and the fallen spear card that will return to hand.",
+    "50-blessing.png": "0.76.0 Windows PCK, Greenwood at side turn 17 after 93 actions, seed 307. Hovering a friendly unit previews two points each of healing and shield.",
     "47-miri-archive.png": "0.75.0 Windows PCK, an isolated completed campaign and a partly read Lorn chapter. The player has opened Miri's profile.",
     "48-blue-tide.png": "0.75.0 Windows PCK, Miri's night boat route after the boatwoman calls. Dialogue pm01.boat.13 with animated water.",
     "45-east-bank.png": "0.74.0 Windows PCK, standard c04_dock, seed 4317. After 50 legal actions, a lancer can deploy on I3 from H3.",

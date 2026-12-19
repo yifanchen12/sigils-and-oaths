@@ -1,0 +1,423 @@
+{
+  "status": "passed",
+  "version": "0.76.0-dev",
+  "source_commit": "470faf4e7423279ba7ba788d057de3af7b1d4207",
+  "pck_sha256": "a31cb48aadb87bca498b75d51b801dd26dd8dab07ad0a5240d29c95f9830ba36",
+  "windows": {
+    "zip": {
+      "file": "sigils-and-oaths-0.76.0-dev-windows-x64.zip",
+      "bytes": 430199211,
+      "sha256": "c86cad88146608dcbe102d4f9ff1ecb0a98d8ed2568e0be32f4507f41c08b3cd"
+    },
+    "msi": {
+      "file": "sigils-and-oaths-0.76.0-dev-windows-x64.msi",
+      "bytes": 422985728,
+      "sha256": "251de2dc603cddf3e1a3aa4814a79544e268e0b919de85fbb2dc796abc212af4"
+    }
+  },
+  "packaged_startup": "passed",
+  "desktop_startup": "passed",
+  "matched_payload_files": 8,
+  "steam_local_staging_files": 8,
+  "steam_submission": false,
+  "msi_lifecycle": {
+    "previous": "0.75.0-dev",
+    "current": "0.76.0-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "packaged_sources": {
+    "Blender render with project materials": 7,
+    "fixed narrative text, development-time AI assistance disclosed": 21,
+    "font copyright and SIL OFL 1.1 notice": 1,
+    "licensed font, Adobe Source Han Serif, SIL OFL 1.1": 1,
+    "licensed recording, Kevin MacLeod, CC BY 4.0": 2,
+    "music attribution and recording sources": 1,
+    "pre-generated illustration": 278,
+    "project game data": 6,
+    "project-drawn lantern icon": 2,
+    "synthesized sound effect": 25
+  },
+  "packed_tests": {
+    "test_ai_lethal_plan": "AI LETHAL PLAN CHECKS: 109 | FAILURES: 0",
+    "test_battle": "CHECKS: 79 | FAILURES: 0 | COMPLETE AI MATCHES: 12",
+    "test_battle_save": "FULL BATTLE SAVE CHECKS: 45 | FAILURES: 0 | DISPLAY: headless",
+    "test_battle_snapshot": "BATTLE SNAPSHOT CHECKS: 877 | FAILURES: 0 | DISPLAY: headless",
+    "test_casting_clock": "CASTING/CLOCK CHECKS: 29 | FAILURES: 0",
+    "test_control_objective": "CONTROL OBJECTIVE CHECKS: 43 | FAILURES: 0 | DISPLAY: headless",
+    "test_effect_forecast": "EFFECT FORECAST CHECKS: 171 | FAILURES: 0",
+    "test_evolution": "EVOLUTION CHECKS: 115 | FAILURES: 0 | MAP/HERO MATCHES: 18",
+    "test_forecast": "FORECAST CHECKS: 109 | FAILURES: 0",
+    "test_opening_hand": "OPENING HAND: 463 checks, 0 failures",
+    "test_opening_match": "OPENING MATCH: 1897 checks, 0 failures | matches 4 | unfinished 0 | turn_limit 120 | action_limit 2000 | fixed-fixture regression, not balance evidenc",
+    "test_opening_persistence": "OPENING PERSISTENCE main-retry | 57 CHECKS | 0 FAILURES | DISPLAY: headless",
+    "test_opponent": "OPPONENT CHECKS: 28 | FAILURES: 0",
+    "test_tactical_ai": "TACTICAL AI CHECKS: 182 | FAILURES: 0",
+    "test_unit_skills": "UNIT SKILL CHECKS: 54 | FAILURES: 0"
+  },
+  "isolated_test_notes": "The packaged test harness writes temporary deck and save fixtures to user:// in an isolated profile. The legacy earned-reading run uses completed 0.75 campaign saves.",
+  "windows_native_checks": {
+    "card_draw_ui": 204,
+    "ui": 598,
+    "home_lobby": 176,
+    "home_journey": 156,
+    "settings_dialog": 29,
+    "earned_reading_ui": 9850,
+    "personal_archive": 223,
+    "campaign_conflicts": 44
+  },
+  "legacy_075": {
+    "mode": "pack",
+    "sha256": "a31cb48aadb87bca498b75d51b801dd26dd8dab07ad0a5240d29c95f9830ba36",
+    "evidence": [
+      "RESUME legacy_main 赛菈 · 月祷 against 交接所桥路督卫 hand 8 revision 2",
+      "RESUME legacy_replay 赛菈 · 月祷 against 交接所桥路督卫 hand 8 revision 2",
+      "CONTINUE LEGACY 61 checks 0 failures"
+    ],
+    "source_save_sha256": "384d127c0345d499038b035fe92e23c4d532853528bc68946a4e4649e1587441",
+    "captures": {
+      "legacy_main-1296.png": "d9493f326129c99933abeb37f40869fef0142e4a2d2020fb9d0339b864a28421",
+      "legacy_main-1440.png": "357ac5d8dda4ca1aaeb3689f1f63070a8651b7ce0c6c8a35aada7a3fdb3fa7d4",
+      "legacy_main-1600.png": "94b3dfa4592fb508137c1f6a384800486315411d8d97f023b3641a6d6f79c15a",
+      "legacy_replay-1296.png": "3bb95cfe73ea18f4d42e16ea8c065390eb871a9d7093d51be26ef504f15eefd0",
+      "legacy_replay-1440.png": "7e896188811228e9c179e87e2c1ff8a179aae330ff359c63714516404284031f",
+      "legacy_replay-1600.png": "a01ee2f6ede47acfb2c04ceea42f276285569aa742246d3375c3b48685e89c95"
+    }
+  },
+  "legacy_075_replay": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 58 | ACTIONS 14446 | RELOADS 58 | WINS 48 | LOSSES 10 | DRAWS 0 | LEGACY HEADERS 0",
+  "historic_017_028_source": {
+    "files": 18,
+    "checks": 52992,
+    "actions": 26121,
+    "games": 110
+  },
+  "preview_checks": 31,
+  "skirmish": {
+    "before": {
+      "matches": 216,
+      "blue_wins": 96,
+      "draws": 0,
+      "median_final_turn": 49.0,
+      "actions": 66184,
+      "turn60_or_later": 17,
+      "fatigue_finish_log": 102,
+      "wins": {
+        "warden": 109,
+        "pyromancer": 76,
+        "grove": 31
+      }
+    },
+    "after": {
+      "matches": 216,
+      "blue_wins": 94,
+      "draws": 0,
+      "median_final_turn": 45.0,
+      "actions": 65762,
+      "turn60_or_later": 35,
+      "fatigue_finish_log": 65,
+      "wins": {
+        "warden": 68,
+        "pyromancer": 60,
+        "grove": 88
+      }
+    }
+  },
+  "reserved_seeds": {
+    "before": {
+      "matches": 144,
+      "blue_wins": 63,
+      "draws": 0,
+      "median_final_turn": 48.0,
+      "actions": 44099,
+      "turn60_or_later": 12,
+      "fatigue_finish_log": 66,
+      "wins": {
+        "warden": 68,
+        "pyromancer": 51,
+        "grove": 25
+      }
+    },
+    "after": {
+      "matches": 144,
+      "blue_wins": 58,
+      "draws": 0,
+      "median_final_turn": 44.0,
+      "actions": 44055,
+      "turn60_or_later": 24,
+      "fatigue_finish_log": 42,
+      "wins": {
+        "warden": 43,
+        "pyromancer": 39,
+        "grove": 62
+      }
+    }
+  },
+  "standard_campaign": {
+    "routes": {
+      "hold": {
+        "label": "hold-complete",
+        "chapters": 18,
+        "choices": 25,
+        "dialogue_steps": 1551,
+        "battle_stats": {
+          "wins": 16,
+          "losses": 7,
+          "games": 23,
+          "reloads": 23,
+          "actions": 6019
+        },
+        "defeats_by_scenario": {
+          "c01_bridge": 1,
+          "c02_seed_bridge": 1,
+          "c02_dispatch": 2,
+          "c03_ridge": 1,
+          "c06_court": 1,
+          "c16_bridge": 1
+        },
+        "report_sha256": "5733890e0e4f6261a4f9a55a4199fa7670bea576d78a4cd38eae1743b0ee54ec",
+        "save_sha256": "799f46c8687ab5efb0a7927e8ae9bb6ca59047303f8f95b47531b5e2367d4555"
+      },
+      "joint": {
+        "label": "standard-joint",
+        "chapters": 18,
+        "choices": 25,
+        "dialogue_steps": 1550,
+        "battle_stats": {
+          "wins": 16,
+          "losses": 12,
+          "games": 28,
+          "reloads": 28,
+          "actions": 5624
+        },
+        "defeats_by_scenario": {
+          "c01_road": 3,
+          "c01_bridge": 1,
+          "c02_relief_bridge": 4,
+          "c02_dispatch": 2,
+          "c06_court": 1,
+          "c16_bridge": 1
+        },
+        "report_sha256": "5de268609499d6081839c6b2edf65ff1166f154091940c14ba46366e262264d0",
+        "save_sha256": "aa5af258b71e2803c415dc41e052d3e7172a939b4705a74b5fbb695d175eeadb"
+      },
+      "split": {
+        "label": "standard-split",
+        "chapters": 18,
+        "choices": 25,
+        "dialogue_steps": 1561,
+        "battle_stats": {
+          "wins": 16,
+          "losses": 14,
+          "games": 30,
+          "reloads": 30,
+          "actions": 6371
+        },
+        "defeats_by_scenario": {
+          "c01_bridge": 1,
+          "c02_relief_bridge": 4,
+          "c02_dispatch": 2,
+          "c06_court": 1,
+          "c10_gate": 1,
+          "c16_bridge": 1,
+          "c17_screen": 4
+        },
+        "report_sha256": "0032ee4c3d78f94ca7262820d2f00373701fa07c77ecf36c356319d4416bb8b9",
+        "save_sha256": "7c6084cc365e991317dcc910e635a537c600c26bdbc2fec31215df7d7c518504"
+      }
+    },
+    "combined": {
+      "wins": 48,
+      "losses": 33,
+      "games": 81,
+      "reloads": 81,
+      "actions": 18014
+    },
+    "strict": "REPORTS 3 | GAMES 81 | ACTIONS 18014 | RELOADS 81 | WINS 48 | LOSSES 33 | DRAWS 0 | LEGACY HEADERS 0",
+    "tempo": {
+      "raw": {
+        "battles": 81,
+        "median_last_turn": 30,
+        "turn_60_or_later": 9,
+        "fatigue_finish_log": 13,
+        "player_losses": 33
+      },
+      "distinct": {
+        "battles": 44,
+        "median_last_turn": 26.5,
+        "turn_60_or_later": 4,
+        "fatigue_finish_log": 6,
+        "player_losses": 16
+      }
+    }
+  },
+  "earned_reading": {
+    "checks": 9850,
+    "failures": 0,
+    "routes": [
+      {
+        "ending": "c18.hold_end.text",
+        "han": 87481,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5541,
+            "percent": 100,
+            "shown_entries": 1569,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6309,
+            "percent": 130,
+            "shown_entries": 1569,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1569,
+        "save_sha256": "799f46c8687ab5efb0a7927e8ae9bb6ca59047303f8f95b47531b5e2367d4555"
+      },
+      {
+        "ending": "c18.joint_end.text",
+        "han": 87276,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5531,
+            "percent": 100,
+            "shown_entries": 1568,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6295,
+            "percent": 130,
+            "shown_entries": 1568,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1568,
+        "save_sha256": "aa5af258b71e2803c415dc41e052d3e7172a939b4705a74b5fbb695d175eeadb"
+      },
+      {
+        "ending": "c18.split_end.text",
+        "han": 87994,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5581,
+            "percent": 100,
+            "shown_entries": 1579,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6340,
+            "percent": 130,
+            "shown_entries": 1579,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1579,
+        "save_sha256": "7c6084cc365e991317dcc910e635a537c600c26bdbc2fec31215df7d7c518504"
+      }
+    ],
+    "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+    "sentence_han": 107291,
+    "unique_han": 107558,
+    "unique_paragraphs": 1920,
+    "unique_sentences": 6077
+  },
+  "campaign_preview_checks": 31,
+  "optional_armory_run": {
+    "excluded_from_main_totals": true,
+    "same_first_25_games": true,
+    "scenario": "c17_screen",
+    "attempts": [
+      5,
+      1
+    ],
+    "replay": "CONTINUOUS REPLAY | REPORTS 1 | GAMES 26 | ACTIONS 5494 | RELOADS 26 | WINS 16 | LOSSES 10 | DRAWS 0 | LEGACY HEADERS 0",
+    "sha256": "0603896dd896709bc2e40b101bf5b7c1dd63c9de87e8a69974729639129dbe5c"
+  },
+  "bridge_walkthrough": {
+    "checks": 314,
+    "failures": 0,
+    "actions": 41,
+    "player_inputs": [
+      "1 e",
+      "3 p spear F2",
+      "3 e",
+      "5 p cavalry F3",
+      "5 m F2 E3",
+      "5 e",
+      "7 m F3 I4",
+      "7 q I4 I5",
+      "7 m E3 D4",
+      "7 p spear D5",
+      "7 p ward I5",
+      "7 e",
+      "9 m I5 I4",
+      "9 p healer I5",
+      "9 e"
+    ],
+    "story_after": "c02.bridge_after.01",
+    "comparison": "All 41 game state changes compared to legal replay snapshots including RNG and logs, excluding time_remaining only."
+  },
+  "source_grid": {
+    "checks": 483,
+    "failures": 0,
+    "summary": {
+      "games": 414,
+      "blue_wins": 214,
+      "red_wins": 200,
+      "draws": 0,
+      "unfinished": 0,
+      "over_limit": 0,
+      "total_actions": 97599,
+      "max_actions": 522,
+      "median_actions": 226.5,
+      "max_turn": 70,
+      "median_turn": 34.0,
+      "turn60_plus": 25,
+      "fatigue_finishes": 93
+    },
+    "qualification": "Source build. Includes all maps, including campaign-only and classic maps, without campaign objectives. One seed, fixed heroes and sides, no human play.",
+    "method": "tests/test_tactics.gd, no change to game setup (seed 319, Warden vs Grove with identical decks), AI, rules or result checks. Six isolated headless Godot processes take disjoint match indices modulo six. Shard zero also runs all non-grid checks once. 1200-action cap per match."
+  },
+  "limits": [
+    "Scripted campaign attempts include repeat traces and defeats. The reading count is the union of the three earned histories, with Han-only exact sentence deduplication.",
+    "Skirmish measures a single default deck, AI against AI. The source grid tests execution, not competitive balance. No independent playtest or minimum-spec benchmark is implied.",
+    "Windows prerelease. No upload to Steam, final rights clearance or review."
+  ],
+  "playtests": {
+    "file": "SigilsAndOaths-0.76.0-dev-Playtests.zip",
+    "bytes": 11282466,
+    "sha256": "481599a5b46223681f1dbc4113bd2061c87d3fb53c0698b6f5ce051870631364",
+    "files": 52
+  }
+}

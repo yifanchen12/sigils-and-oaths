@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.75.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.76.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -48,7 +48,7 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 47 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 49 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
 
@@ -63,6 +63,8 @@ Game interface and story text are in Simplified Chinese.
 第九至十二张记录断脊隘口、日陨遗城、古堡棋庭和星火箭命中的瞬间。第十三张记录双桥河谷第九轮在 I6 部署守桥老枪，接应 I5 的芦汊巡弓。第十四张截自日陨遗城，维洛施放烈焰裁决后的半秒。 [桥头实机](gameplay/13-frost-front.png) · [裁决命中](gameplay/14-river-signatures.png) · [0.57 实战演示](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.57.0-dev/SigilsAndOaths-0.57.0-dev-River-Signatures.mp4)
 
 ## 通关后的两篇人物故事
+
+[双桥河谷的月华回响](gameplay/49-renewal.png)拍在赛菈只剩 3 点生命的时候。手牌有空位，玩家能在支付法力前看到折锋·芙蕾的牌面。[暮林边境的圣盾赐福](gameplay/50-blessing.png)则同时显示治疗和护盾的实际增量。两张图来自 0.76.0 Windows PCK，分别在自由对战第 426 和第 93 个动作后打开预览，点击确认后核对数值。画面保留原始界面。[本版说明](../v076.md)
 
 [共誓档案](gameplay/47-miri-archive.png)显示人物篇各自的进度。洛恩在面包铺隔壁修货棚，米芮替乔师傅演灯影戏。选择夜航时，船娘喊他们回头，[蓝潮才从船尾亮起来](gameplay/48-blue-tide.png)。两个画面均从 0.75.0 Windows 发行包加载，演示进度来自隔离通关存档。水面使用游戏内实时渲染，截图保留原界面。[本版说明](../v075.md)
 

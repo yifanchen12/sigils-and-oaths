@@ -1,5 +1,5 @@
 {
-  "version": "0.75.0-dev",
+  "version": "0.76.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,30 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/49-renewal.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1270740,
+      "sha256": "c59b8d9152f1440b249fb6a9f5b04ce5446db625a885c96dc6dbb8e173ff411c",
+      "capture": "0.76.0 Windows PCK, Rivergate at side turn 59 after 426 actions, seed 83. Opening the commander preview shows the wounded commander and the fallen spear card that will return to hand."
+    },
+    {
+      "path": "gameplay/50-blessing.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1456448,
+      "sha256": "faddb1efe2cd6949868c296865e48e9db87cdeede6ab4b663d84387cd9b7ea13",
+      "capture": "0.76.0 Windows PCK, Greenwood at side turn 17 after 93 actions, seed 307. Hovering a friendly unit previews two points each of healing and shield."
     },
     {
       "path": "gameplay/47-miri-archive.png",
@@ -687,6 +711,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 47,
+  "viewport_screenshots": 49,
   "store_and_library_graphics_including_icons": 10
 }

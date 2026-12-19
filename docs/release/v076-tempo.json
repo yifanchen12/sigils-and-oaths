@@ -1,0 +1,187 @@
+{
+  "scope": "Scripted standard play with retries. No player population or playtime estimate.",
+  "identity": "Scenario, complete state after opening and ordered trace. Same identity requires identical final state.",
+  "fatigue_indicator": "Chinese event log ends with fatigue damage, unit down and victory, in that order. Excludes objective results.",
+  "input_sha256_by_ending": {
+    "hold": "5733890e0e4f6261a4f9a55a4199fa7670bea576d78a4cd38eae1743b0ee54ec",
+    "joint": "5de268609499d6081839c6b2edf65ff1166f154091940c14ba46366e262264d0",
+    "split": "0032ee4c3d78f94ca7262820d2f00373701fa07c77ecf36c356319d4416bb8b9"
+  },
+  "raw": {
+    "battles": 81,
+    "median_last_turn": 30,
+    "turn_60_or_later": 9,
+    "fatigue_finish_log": 13,
+    "player_losses": 33
+  },
+  "distinct": {
+    "battles": 44,
+    "median_last_turn": 26.5,
+    "turn_60_or_later": 4,
+    "fatigue_finish_log": 6,
+    "player_losses": 16
+  },
+  "distinct_by_scenario": {
+    "c01_bridge": {
+      "battles": 2,
+      "median_last_turn": 45.0,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 1,
+      "player_losses": 1
+    },
+    "c01_river": {
+      "battles": 1,
+      "median_last_turn": 62,
+      "turn_60_or_later": 1,
+      "fatigue_finish_log": 1,
+      "player_losses": 0
+    },
+    "c01_road": {
+      "battles": 3,
+      "median_last_turn": 26,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 2
+    },
+    "c02_dispatch": {
+      "battles": 3,
+      "median_last_turn": 40,
+      "turn_60_or_later": 1,
+      "fatigue_finish_log": 1,
+      "player_losses": 2
+    },
+    "c02_relief_bridge": {
+      "battles": 4,
+      "median_last_turn": 25.0,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 3
+    },
+    "c02_seed_bridge": {
+      "battles": 2,
+      "median_last_turn": 24.0,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 1
+    },
+    "c03_ridge": {
+      "battles": 2,
+      "median_last_turn": 58.5,
+      "turn_60_or_later": 1,
+      "fatigue_finish_log": 2,
+      "player_losses": 1
+    },
+    "c03_vent": {
+      "battles": 1,
+      "median_last_turn": 11,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c04_dock": {
+      "battles": 1,
+      "median_last_turn": 66,
+      "turn_60_or_later": 1,
+      "fatigue_finish_log": 1,
+      "player_losses": 0
+    },
+    "c04_pump": {
+      "battles": 1,
+      "median_last_turn": 43,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c05_channel": {
+      "battles": 1,
+      "median_last_turn": 23,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c05_nursery": {
+      "battles": 1,
+      "median_last_turn": 15,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c06_court": {
+      "battles": 2,
+      "median_last_turn": 33.5,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 1
+    },
+    "c07_saltlane_kiln": {
+      "battles": 1,
+      "median_last_turn": 13,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c07_saltlane_school": {
+      "battles": 1,
+      "median_last_turn": 7,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c08_buffer": {
+      "battles": 1,
+      "median_last_turn": 35,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c08_isolate": {
+      "battles": 1,
+      "median_last_turn": 21,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c10_gate": {
+      "battles": 4,
+      "median_last_turn": 25.0,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 1
+    },
+    "c12_depot": {
+      "battles": 3,
+      "median_last_turn": 25,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c14_channel": {
+      "battles": 2,
+      "median_last_turn": 26.0,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c16_bridge": {
+      "battles": 2,
+      "median_last_turn": 38.5,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 1
+    },
+    "c17_runner": {
+      "battles": 1,
+      "median_last_turn": 19,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 0
+    },
+    "c17_screen": {
+      "battles": 4,
+      "median_last_turn": 32.5,
+      "turn_60_or_later": 0,
+      "fatigue_finish_log": 0,
+      "player_losses": 3
+    }
+  }
+}

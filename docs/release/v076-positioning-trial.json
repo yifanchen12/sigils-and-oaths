@@ -1,0 +1,5860 @@
+{
+  "manifest": {
+    "version": "0.76.0-dev",
+    "rules": "1a218d1a00c3094798981ca68599816f2adb63193f838d22ee0ca92894a37bb3",
+    "runtime": "470faf4e7423279ba7ba788d057de3af7b1d4207",
+    "pck_sha256": "a31cb48aadb87bca498b75d51b801dd26dd8dab07ad0a5240d29c95f9830ba36",
+    "candidate_sha256": "75e6877eee0705c2e86f3bc146775ea82351f132df98868568be8dd79a2a5c9c",
+    "runner_sha256": "596fb6385157c703ce819f8051fae35a044e9edd96cf16f813837b3816e25f4d",
+    "games": [
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 4021,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 4021,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 5059,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 5059,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 6073,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 6073,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 7211,
+        "map": "rivergate",
+        "blue": "grove",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "pyromancer"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "warden",
+        "red": "grove"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "warden"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "pyromancer",
+        "red": "grove"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "warden"
+      },
+      {
+        "seed": 7211,
+        "map": "ridgepass",
+        "blue": "grove",
+        "red": "pyromancer"
+      }
+    ]
+  },
+  "results": {
+    "all": {
+      "base": {
+        "n": 48,
+        "average_turns": 46.646,
+        "median_turns": 51.5,
+        "long": 11,
+        "fatigue": 18,
+        "actions": 14821,
+        "blue_wins": 40,
+        "hero_wins": {
+          "warden": 13,
+          "pyromancer": 18,
+          "grove": 17
+        },
+        "hit_by_36": 36,
+        "no_hits_before_fatigue": 7,
+        "late_deploy": 740,
+        "far_deploy": 276,
+        "window_deploy": 462,
+        "window_far_deploy": 179,
+        "window_dist": 3591,
+        "late_moves": 3525,
+        "missing_paths": 1469,
+        "aba": 231,
+        "moves": 5256,
+        "medic_hp": 204,
+        "medic_hp_fatigue": 143,
+        "dmg": 900
+      },
+      "forward": {
+        "n": 48,
+        "average_turns": 45.833,
+        "median_turns": 49.0,
+        "long": 12,
+        "fatigue": 18,
+        "actions": 14735,
+        "blue_wins": 39,
+        "hero_wins": {
+          "warden": 16,
+          "pyromancer": 14,
+          "grove": 18
+        },
+        "hit_by_36": 33,
+        "no_hits_before_fatigue": 9,
+        "late_deploy": 743,
+        "far_deploy": 225,
+        "window_deploy": 465,
+        "window_far_deploy": 151,
+        "window_dist": 3382,
+        "late_moves": 3444,
+        "missing_paths": 1403,
+        "aba": 221,
+        "moves": 5175,
+        "medic_hp": 248,
+        "medic_hp_fatigue": 143,
+        "dmg": 1137
+      },
+      "shorter": 16,
+      "same": 16,
+      "longer": 16,
+      "flips": 13,
+      "new_long": 6,
+      "lost_long": 5,
+      "new_fatigue": 5,
+      "lost_fatigue": 5
+    },
+    "rivergate": {
+      "base": {
+        "n": 24,
+        "average_turns": 52.167,
+        "median_turns": 56.0,
+        "long": 7,
+        "fatigue": 11,
+        "actions": 8489,
+        "blue_wins": 20,
+        "hero_wins": {
+          "warden": 5,
+          "pyromancer": 10,
+          "grove": 9
+        },
+        "hit_by_36": 14,
+        "no_hits_before_fatigue": 5,
+        "late_deploy": 440,
+        "far_deploy": 123,
+        "window_deploy": 272,
+        "window_far_deploy": 89,
+        "window_dist": 2105,
+        "late_moves": 2169,
+        "missing_paths": 1047,
+        "aba": 151,
+        "moves": 3096,
+        "medic_hp": 88,
+        "medic_hp_fatigue": 67,
+        "dmg": 318
+      },
+      "forward": {
+        "n": 24,
+        "average_turns": 52.083,
+        "median_turns": 55.5,
+        "long": 10,
+        "fatigue": 13,
+        "actions": 8556,
+        "blue_wins": 18,
+        "hero_wins": {
+          "warden": 6,
+          "pyromancer": 8,
+          "grove": 10
+        },
+        "hit_by_36": 12,
+        "no_hits_before_fatigue": 9,
+        "late_deploy": 451,
+        "far_deploy": 100,
+        "window_deploy": 272,
+        "window_far_deploy": 68,
+        "window_dist": 1973,
+        "late_moves": 2160,
+        "missing_paths": 1012,
+        "aba": 149,
+        "moves": 3087,
+        "medic_hp": 99,
+        "medic_hp_fatigue": 82,
+        "dmg": 462
+      },
+      "shorter": 9,
+      "same": 4,
+      "longer": 11,
+      "flips": 8,
+      "new_long": 6,
+      "lost_long": 3,
+      "new_fatigue": 3,
+      "lost_fatigue": 1
+    },
+    "ridgepass": {
+      "base": {
+        "n": 24,
+        "average_turns": 41.125,
+        "median_turns": 41.0,
+        "long": 4,
+        "fatigue": 7,
+        "actions": 6332,
+        "blue_wins": 20,
+        "hero_wins": {
+          "warden": 8,
+          "pyromancer": 8,
+          "grove": 8
+        },
+        "hit_by_36": 22,
+        "no_hits_before_fatigue": 2,
+        "late_deploy": 300,
+        "far_deploy": 153,
+        "window_deploy": 190,
+        "window_far_deploy": 90,
+        "window_dist": 1486,
+        "late_moves": 1356,
+        "missing_paths": 422,
+        "aba": 80,
+        "moves": 2160,
+        "medic_hp": 116,
+        "medic_hp_fatigue": 76,
+        "dmg": 582
+      },
+      "forward": {
+        "n": 24,
+        "average_turns": 39.583,
+        "median_turns": 37.5,
+        "long": 2,
+        "fatigue": 5,
+        "actions": 6179,
+        "blue_wins": 21,
+        "hero_wins": {
+          "warden": 10,
+          "pyromancer": 6,
+          "grove": 8
+        },
+        "hit_by_36": 21,
+        "no_hits_before_fatigue": 0,
+        "late_deploy": 292,
+        "far_deploy": 125,
+        "window_deploy": 193,
+        "window_far_deploy": 83,
+        "window_dist": 1409,
+        "late_moves": 1284,
+        "missing_paths": 391,
+        "aba": 72,
+        "moves": 2088,
+        "medic_hp": 149,
+        "medic_hp_fatigue": 61,
+        "dmg": 675
+      },
+      "shorter": 7,
+      "same": 12,
+      "longer": 5,
+      "flips": 5,
+      "new_long": 0,
+      "lost_long": 2,
+      "new_fatigue": 2,
+      "lost_fatigue": 4
+    },
+    "4021": {
+      "base": {
+        "n": 12,
+        "average_turns": 53.333,
+        "median_turns": 58.5,
+        "long": 5,
+        "fatigue": 9,
+        "actions": 4355,
+        "blue_wins": 10,
+        "hero_wins": {
+          "warden": 5,
+          "pyromancer": 4,
+          "grove": 3
+        },
+        "hit_by_36": 9,
+        "no_hits_before_fatigue": 3,
+        "late_deploy": 206,
+        "far_deploy": 72,
+        "window_deploy": 117,
+        "window_far_deploy": 44,
+        "window_dist": 877,
+        "late_moves": 1033,
+        "missing_paths": 489,
+        "aba": 76,
+        "moves": 1494,
+        "medic_hp": 65,
+        "medic_hp_fatigue": 58,
+        "dmg": 112
+      },
+      "forward": {
+        "n": 12,
+        "average_turns": 52.167,
+        "median_turns": 59.0,
+        "long": 6,
+        "fatigue": 8,
+        "actions": 4280,
+        "blue_wins": 8,
+        "hero_wins": {
+          "warden": 5,
+          "pyromancer": 1,
+          "grove": 6
+        },
+        "hit_by_36": 6,
+        "no_hits_before_fatigue": 5,
+        "late_deploy": 194,
+        "far_deploy": 59,
+        "window_deploy": 117,
+        "window_far_deploy": 36,
+        "window_dist": 843,
+        "late_moves": 1032,
+        "missing_paths": 495,
+        "aba": 74,
+        "moves": 1493,
+        "medic_hp": 105,
+        "medic_hp_fatigue": 96,
+        "dmg": 167
+      },
+      "shorter": 3,
+      "same": 4,
+      "longer": 5,
+      "flips": 4,
+      "new_long": 3,
+      "lost_long": 2,
+      "new_fatigue": 1,
+      "lost_fatigue": 2
+    },
+    "5059": {
+      "base": {
+        "n": 12,
+        "average_turns": 44.417,
+        "median_turns": 41.0,
+        "long": 0,
+        "fatigue": 2,
+        "actions": 3551,
+        "blue_wins": 11,
+        "hero_wins": {
+          "warden": 3,
+          "pyromancer": 4,
+          "grove": 5
+        },
+        "hit_by_36": 11,
+        "no_hits_before_fatigue": 0,
+        "late_deploy": 208,
+        "far_deploy": 92,
+        "window_deploy": 148,
+        "window_far_deploy": 67,
+        "window_dist": 1159,
+        "late_moves": 849,
+        "missing_paths": 268,
+        "aba": 47,
+        "moves": 1255,
+        "medic_hp": 31,
+        "medic_hp_fatigue": 0,
+        "dmg": 347
+      },
+      "forward": {
+        "n": 12,
+        "average_turns": 42.333,
+        "median_turns": 40.5,
+        "long": 0,
+        "fatigue": 1,
+        "actions": 3454,
+        "blue_wins": 10,
+        "hero_wins": {
+          "warden": 4,
+          "pyromancer": 5,
+          "grove": 3
+        },
+        "hit_by_36": 11,
+        "no_hits_before_fatigue": 0,
+        "late_deploy": 205,
+        "far_deploy": 76,
+        "window_deploy": 145,
+        "window_far_deploy": 59,
+        "window_dist": 1063,
+        "late_moves": 779,
+        "missing_paths": 229,
+        "aba": 34,
+        "moves": 1185,
+        "medic_hp": 48,
+        "medic_hp_fatigue": 0,
+        "dmg": 467
+      },
+      "shorter": 6,
+      "same": 3,
+      "longer": 3,
+      "flips": 3,
+      "new_long": 0,
+      "lost_long": 0,
+      "new_fatigue": 0,
+      "lost_fatigue": 1
+    },
+    "6073": {
+      "base": {
+        "n": 12,
+        "average_turns": 34.083,
+        "median_turns": 30.5,
+        "long": 1,
+        "fatigue": 1,
+        "actions": 2467,
+        "blue_wins": 12,
+        "hero_wins": {
+          "warden": 4,
+          "pyromancer": 4,
+          "grove": 4
+        },
+        "hit_by_36": 9,
+        "no_hits_before_fatigue": 1,
+        "late_deploy": 116,
+        "far_deploy": 41,
+        "window_deploy": 73,
+        "window_far_deploy": 30,
+        "window_dist": 603,
+        "late_moves": 550,
+        "missing_paths": 219,
+        "aba": 29,
+        "moves": 915,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 297
+      },
+      "forward": {
+        "n": 12,
+        "average_turns": 34.5,
+        "median_turns": 26.0,
+        "long": 2,
+        "fatigue": 2,
+        "actions": 2484,
+        "blue_wins": 11,
+        "hero_wins": {
+          "warden": 3,
+          "pyromancer": 5,
+          "grove": 4
+        },
+        "hit_by_36": 9,
+        "no_hits_before_fatigue": 1,
+        "late_deploy": 111,
+        "far_deploy": 26,
+        "window_deploy": 67,
+        "window_far_deploy": 20,
+        "window_dist": 520,
+        "late_moves": 540,
+        "missing_paths": 208,
+        "aba": 30,
+        "moves": 905,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 316
+      },
+      "shorter": 2,
+      "same": 7,
+      "longer": 3,
+      "flips": 1,
+      "new_long": 1,
+      "lost_long": 0,
+      "new_fatigue": 1,
+      "lost_fatigue": 0
+    },
+    "7211": {
+      "base": {
+        "n": 12,
+        "average_turns": 54.75,
+        "median_turns": 58.5,
+        "long": 5,
+        "fatigue": 6,
+        "actions": 4448,
+        "blue_wins": 7,
+        "hero_wins": {
+          "warden": 1,
+          "pyromancer": 6,
+          "grove": 5
+        },
+        "hit_by_36": 7,
+        "no_hits_before_fatigue": 3,
+        "late_deploy": 210,
+        "far_deploy": 71,
+        "window_deploy": 124,
+        "window_far_deploy": 38,
+        "window_dist": 952,
+        "late_moves": 1093,
+        "missing_paths": 493,
+        "aba": 79,
+        "moves": 1592,
+        "medic_hp": 108,
+        "medic_hp_fatigue": 85,
+        "dmg": 144
+      },
+      "forward": {
+        "n": 12,
+        "average_turns": 54.333,
+        "median_turns": 58.5,
+        "long": 4,
+        "fatigue": 7,
+        "actions": 4517,
+        "blue_wins": 10,
+        "hero_wins": {
+          "warden": 4,
+          "pyromancer": 3,
+          "grove": 5
+        },
+        "hit_by_36": 7,
+        "no_hits_before_fatigue": 3,
+        "late_deploy": 233,
+        "far_deploy": 64,
+        "window_deploy": 136,
+        "window_far_deploy": 36,
+        "window_dist": 956,
+        "late_moves": 1093,
+        "missing_paths": 471,
+        "aba": 83,
+        "moves": 1592,
+        "medic_hp": 95,
+        "medic_hp_fatigue": 47,
+        "dmg": 187
+      },
+      "shorter": 5,
+      "same": 2,
+      "longer": 5,
+      "flips": 5,
+      "new_long": 2,
+      "lost_long": 3,
+      "new_fatigue": 3,
+      "lost_fatigue": 2
+    }
+  },
+  "games": [
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 0,
+      "base": {
+        "actions": 391,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          7,
+          2
+        ],
+        "turn": 58,
+        "weather": [
+          3,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 28,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 16,
+        "far_deploy": 4,
+        "window_deploy": 8,
+        "window_far_deploy": 2,
+        "window_dist": 65,
+        "late_moves": 97,
+        "missing_paths": 52,
+        "aba": 8,
+        "moves": 140,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 3
+      },
+      "forward": {
+        "actions": 421,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          8,
+          0
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 2,
+        "window_deploy": 11,
+        "window_far_deploy": 2,
+        "window_dist": 84,
+        "late_moves": 111,
+        "missing_paths": 64,
+        "aba": 8,
+        "moves": 154,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "play",
+          "spear",
+          [
+            9,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            6
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          9,
+          6
+        ],
+        "static_steps": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "grove",
+      "index": 1,
+      "base": {
+        "actions": 435,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          8,
+          6
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          1
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 28,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 21,
+        "far_deploy": 1,
+        "window_deploy": 12,
+        "window_far_deploy": 1,
+        "window_dist": 87,
+        "late_moves": 126,
+        "missing_paths": 78,
+        "aba": 13,
+        "moves": 170,
+        "medic_hp": 6,
+        "medic_hp_fatigue": 6,
+        "dmg": 3
+      },
+      "forward": {
+        "actions": 337,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          5,
+          4
+        ],
+        "turn": 44,
+        "weather": [
+          3,
+          2
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 30,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 16,
+        "far_deploy": 6,
+        "window_deploy": 10,
+        "window_far_deploy": 2,
+        "window_dist": 70,
+        "late_moves": 72,
+        "missing_paths": 43,
+        "aba": 6,
+        "moves": 116,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 39
+      },
+      "changed": {
+        "turn": 20,
+        "before": [
+          "play",
+          "archer",
+          [
+            5,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "archer",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          9,
+          7
+        ],
+        "static_steps": [
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 2,
+      "base": {
+        "actions": 386,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 4 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          0,
+          6
+        ],
+        "turn": 54,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 28,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 5,
+        "window_deploy": 12,
+        "window_far_deploy": 2,
+        "window_dist": 87,
+        "late_moves": 92,
+        "missing_paths": 47,
+        "aba": 6,
+        "moves": 136,
+        "medic_hp": 1,
+        "medic_hp_fatigue": 0,
+        "dmg": 7
+      },
+      "forward": {
+        "actions": 413,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          0,
+          8
+        ],
+        "turn": 61,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 2,
+        "window_dist": 79,
+        "late_moves": 104,
+        "missing_paths": 66,
+        "aba": 9,
+        "moves": 148,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 22,
+        "before": [
+          "play",
+          "cavalry",
+          [
+            5,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "cavalry",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          9,
+          7
+        ],
+        "static_steps": [
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 3,
+      "base": {
+        "actions": 390,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          0,
+          6
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 1,
+        "window_deploy": 11,
+        "window_far_deploy": 1,
+        "window_dist": 81,
+        "late_moves": 96,
+        "missing_paths": 63,
+        "aba": 7,
+        "moves": 140,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 3,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 419,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          0,
+          8
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 21,
+        "far_deploy": 2,
+        "window_deploy": 13,
+        "window_far_deploy": 1,
+        "window_dist": 96,
+        "late_moves": 112,
+        "missing_paths": 77,
+        "aba": 12,
+        "moves": 156,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 12,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 20,
+        "before": [
+          "play",
+          "spear",
+          [
+            5,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          9,
+          7
+        ],
+        "static_steps": [
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "warden",
+      "index": 4,
+      "base": {
+        "actions": 432,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          7,
+          7
+        ],
+        "turn": 60,
+        "weather": [
+          3,
+          2
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 26,
+        "far_deploy": 5,
+        "window_deploy": 14,
+        "window_far_deploy": 4,
+        "window_dist": 105,
+        "late_moves": 93,
+        "missing_paths": 68,
+        "aba": 4,
+        "moves": 137,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 464,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 10 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          8,
+          8
+        ],
+        "turn": 66,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 24,
+        "far_deploy": 2,
+        "window_deploy": 13,
+        "window_far_deploy": 1,
+        "window_dist": 88,
+        "late_moves": 125,
+        "missing_paths": 71,
+        "aba": 8,
+        "moves": 169,
+        "medic_hp": 52,
+        "medic_hp_fatigue": 52,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 24,
+        "before": [
+          "play",
+          "healer",
+          [
+            6,
+            2
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            5,
+            3
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          8,
+          6
+        ],
+        "static_steps": [
+          11,
+          9
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 5,
+      "base": {
+        "actions": 393,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 6 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          5,
+          0
+        ],
+        "turn": 59,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 9,
+        "far_deploy": 1,
+        "window_deploy": 4,
+        "window_far_deploy": 0,
+        "window_dist": 30,
+        "late_moves": 79,
+        "missing_paths": 48,
+        "aba": 14,
+        "moves": 125,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 12,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 399,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          6,
+          0
+        ],
+        "turn": 60,
+        "weather": [
+          2,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 13,
+        "far_deploy": 3,
+        "window_deploy": 4,
+        "window_far_deploy": 0,
+        "window_dist": 30,
+        "late_moves": 83,
+        "missing_paths": 55,
+        "aba": 10,
+        "moves": 129,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 44,
+        "before": [
+          "play",
+          "cavalry",
+          [
+            6,
+            2
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 6,
+      "base": {
+        "actions": 412,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          8,
+          4
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 34,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 13,
+        "window_deploy": 9,
+        "window_far_deploy": 7,
+        "window_dist": 78,
+        "late_moves": 101,
+        "missing_paths": 35,
+        "aba": 5,
+        "moves": 132,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 12,
+        "dmg": 10
+      },
+      "forward": {
+        "actions": 411,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          8,
+          4
+        ],
+        "turn": 60,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 38,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 14,
+        "window_deploy": 9,
+        "window_far_deploy": 7,
+        "window_dist": 79,
+        "late_moves": 109,
+        "missing_paths": 43,
+        "aba": 4,
+        "moves": 140,
+        "medic_hp": 41,
+        "medic_hp_fatigue": 32,
+        "dmg": 25
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            5
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "grove",
+      "index": 7,
+      "base": {
+        "actions": 199,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩反击，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          1,
+          3
+        ],
+        "turn": 28,
+        "weather": [
+          2,
+          0
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 8,
+        "first_fatigue": null,
+        "late_deploy": 5,
+        "far_deploy": 3,
+        "window_deploy": 5,
+        "window_far_deploy": 3,
+        "window_dist": 35,
+        "late_moves": 35,
+        "missing_paths": 11,
+        "aba": 1,
+        "moves": 69,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 25
+      },
+      "forward": {
+        "actions": 199,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩反击，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          1,
+          3
+        ],
+        "turn": 28,
+        "weather": [
+          2,
+          0
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 8,
+        "first_fatigue": null,
+        "late_deploy": 5,
+        "far_deploy": 3,
+        "window_deploy": 5,
+        "window_far_deploy": 3,
+        "window_dist": 35,
+        "late_moves": 35,
+        "missing_paths": 11,
+        "aba": 1,
+        "moves": 69,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 25
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "unit_skill",
+          null,
+          [
+            6,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "mage",
+          [
+            6,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 8,
+      "base": {
+        "actions": 296,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "折锋·芙蕾攻击维洛 · 赤烬，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          4,
+          6
+        ],
+        "turn": 48,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 34,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 7,
+        "window_deploy": 11,
+        "window_far_deploy": 5,
+        "window_dist": 69,
+        "late_moves": 66,
+        "missing_paths": 6,
+        "aba": 1,
+        "moves": 101,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 21
+      },
+      "forward": {
+        "actions": 330,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 5 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          3,
+          6
+        ],
+        "turn": 57,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": 34,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 2,
+        "window_dist": 73,
+        "late_moves": 78,
+        "missing_paths": 5,
+        "aba": 3,
+        "moves": 113,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 21
+      },
+      "changed": {
+        "turn": 21,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            5
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 9,
+      "base": {
+        "actions": 388,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          4,
+          8
+        ],
+        "turn": 60,
+        "weather": [
+          3,
+          0
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 21,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 12,
+        "window_deploy": 9,
+        "window_far_deploy": 4,
+        "window_dist": 70,
+        "late_moves": 109,
+        "missing_paths": 39,
+        "aba": 9,
+        "moves": 142,
+        "medic_hp": 31,
+        "medic_hp_fatigue": 25,
+        "dmg": 12
+      },
+      "forward": {
+        "actions": 245,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击维洛 · 赤烬，造成 4 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 4021,
+        "skills": [
+          2,
+          4
+        ],
+        "turn": 38,
+        "weather": [
+          3,
+          0
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 8,
+        "first_fatigue": null,
+        "late_deploy": 9,
+        "far_deploy": 2,
+        "window_deploy": 8,
+        "window_far_deploy": 2,
+        "window_dist": 44,
+        "late_moves": 58,
+        "missing_paths": 18,
+        "aba": 3,
+        "moves": 91,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 26
+      },
+      "changed": {
+        "turn": 21,
+        "before": [
+          "attack",
+          null,
+          [
+            5,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            6,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "warden",
+      "index": 10,
+      "base": {
+        "actions": 240,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮攻击艾琳 · 破晓，造成 2 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          4,
+          4
+        ],
+        "turn": 35,
+        "weather": [
+          2,
+          1
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 27,
+        "first_damage": 8,
+        "first_fatigue": null,
+        "late_deploy": 13,
+        "far_deploy": 9,
+        "window_deploy": 13,
+        "window_far_deploy": 9,
+        "window_dist": 95,
+        "late_moves": 37,
+        "missing_paths": 9,
+        "aba": 2,
+        "moves": 69,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 239,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "折锋·芙蕾反击，造成 2 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 4021,
+        "skills": [
+          4,
+          4
+        ],
+        "turn": 34,
+        "weather": [
+          2,
+          1
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 27,
+        "first_damage": 8,
+        "first_fatigue": null,
+        "late_deploy": 13,
+        "far_deploy": 8,
+        "window_deploy": 13,
+        "window_far_deploy": 8,
+        "window_dist": 90,
+        "late_moves": 37,
+        "missing_paths": 8,
+        "aba": 2,
+        "moves": 69,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "changed": {
+        "turn": 21,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            6,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4021,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 11,
+      "base": {
+        "actions": 393,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          5,
+          4
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 31,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 16,
+        "far_deploy": 11,
+        "window_deploy": 9,
+        "window_far_deploy": 6,
+        "window_dist": 75,
+        "late_moves": 102,
+        "missing_paths": 33,
+        "aba": 6,
+        "moves": 133,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 2
+      },
+      "forward": {
+        "actions": 403,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 4021,
+        "skills": [
+          5,
+          4
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 31,
+        "first_damage": 8,
+        "first_fatigue": 48,
+        "late_deploy": 16,
+        "far_deploy": 9,
+        "window_deploy": 9,
+        "window_far_deploy": 6,
+        "window_dist": 75,
+        "late_moves": 108,
+        "missing_paths": 34,
+        "aba": 8,
+        "moves": 139,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 2
+      },
+      "changed": {
+        "turn": 44,
+        "before": [
+          "play",
+          "spear",
+          [
+            5,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            2,
+            5
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          9,
+          7
+        ],
+        "static_steps": [
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 12,
+      "base": {
+        "actions": 348,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          4,
+          5
+        ],
+        "turn": 51,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 45,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 22,
+        "far_deploy": 7,
+        "window_deploy": 12,
+        "window_far_deploy": 5,
+        "window_dist": 100,
+        "late_moves": 82,
+        "missing_paths": 31,
+        "aba": 5,
+        "moves": 117,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 12
+      },
+      "forward": {
+        "actions": 347,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          6,
+          4
+        ],
+        "turn": 50,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 35,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 21,
+        "far_deploy": 5,
+        "window_deploy": 12,
+        "window_far_deploy": 3,
+        "window_dist": 86,
+        "late_moves": 80,
+        "missing_paths": 25,
+        "aba": 8,
+        "moves": 115,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 31
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "play",
+          "sword",
+          [
+            5,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            8,
+            4
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          7,
+          6
+        ],
+        "static_steps": [
+          10,
+          5
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "grove",
+      "index": 13,
+      "base": {
+        "actions": 408,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮攻击艾琳 · 破晓，造成 1 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          5,
+          5
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 25,
+        "first_damage": 9,
+        "first_fatigue": 49,
+        "late_deploy": 22,
+        "far_deploy": 9,
+        "window_deploy": 14,
+        "window_far_deploy": 7,
+        "window_dist": 116,
+        "late_moves": 113,
+        "missing_paths": 31,
+        "aba": 5,
+        "moves": 148,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 8
+      },
+      "forward": {
+        "actions": 383,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩反击，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          5,
+          6
+        ],
+        "turn": 48,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 25,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 25,
+        "far_deploy": 11,
+        "window_deploy": 15,
+        "window_far_deploy": 10,
+        "window_dist": 126,
+        "late_moves": 108,
+        "missing_paths": 27,
+        "aba": 2,
+        "moves": 143,
+        "medic_hp": 9,
+        "medic_hp_fatigue": 0,
+        "dmg": 56
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "move",
+          null,
+          [
+            4,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            6,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 14,
+      "base": {
+        "actions": 222,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮攻击艾琳 · 破晓，造成 1 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          0,
+          4
+        ],
+        "turn": 37,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 12,
+        "far_deploy": 3,
+        "window_deploy": 12,
+        "window_far_deploy": 3,
+        "window_dist": 87,
+        "late_moves": 39,
+        "missing_paths": 7,
+        "aba": 2,
+        "moves": 73,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 30
+      },
+      "forward": {
+        "actions": 305,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "月隙·希弥攻击艾琳 · 破晓，造成 2 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          1,
+          5
+        ],
+        "turn": 43,
+        "weather": [
+          3,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 17,
+        "far_deploy": 3,
+        "window_deploy": 12,
+        "window_far_deploy": 3,
+        "window_dist": 74,
+        "late_moves": 70,
+        "missing_paths": 6,
+        "aba": 3,
+        "moves": 104,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 54
+      },
+      "changed": {
+        "turn": 21,
+        "before": [
+          "play",
+          "archer",
+          [
+            6,
+            7
+          ]
+        ],
+        "after": [
+          "play",
+          "archer",
+          [
+            4,
+            1
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          7,
+          3
+        ],
+        "static_steps": [
+          10,
+          2
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 15,
+      "base": {
+        "actions": 247,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击赛菈 · 月祷，造成 4 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          0,
+          4
+        ],
+        "turn": 35,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 26,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 13,
+        "far_deploy": 6,
+        "window_deploy": 13,
+        "window_far_deploy": 6,
+        "window_dist": 100,
+        "late_moves": 58,
+        "missing_paths": 17,
+        "aba": 2,
+        "moves": 93,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 244,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          0,
+          4
+        ],
+        "turn": 35,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 26,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 6,
+        "window_deploy": 14,
+        "window_far_deploy": 6,
+        "window_dist": 107,
+        "late_moves": 53,
+        "missing_paths": 19,
+        "aba": 2,
+        "moves": 88,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 26
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "move",
+          null,
+          [
+            4,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            6,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "warden",
+      "index": 16,
+      "base": {
+        "actions": 250,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          3,
+          4
+        ],
+        "turn": 37,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 9,
+        "window_deploy": 14,
+        "window_far_deploy": 9,
+        "window_dist": 102,
+        "late_moves": 62,
+        "missing_paths": 13,
+        "aba": 2,
+        "moves": 96,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 31
+      },
+      "forward": {
+        "actions": 280,
+        "blue": "grove",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          5,
+          5
+        ],
+        "turn": 41,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 21,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 16,
+        "far_deploy": 8,
+        "window_deploy": 14,
+        "window_far_deploy": 7,
+        "window_dist": 93,
+        "late_moves": 66,
+        "missing_paths": 13,
+        "aba": 2,
+        "moves": 100,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 43
+      },
+      "changed": {
+        "turn": 25,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 17,
+      "base": {
+        "actions": 389,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          7,
+          1
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 35,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 25,
+        "far_deploy": 9,
+        "window_deploy": 11,
+        "window_far_deploy": 4,
+        "window_dist": 90,
+        "late_moves": 117,
+        "missing_paths": 55,
+        "aba": 9,
+        "moves": 152,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 2
+      },
+      "forward": {
+        "actions": 355,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 3 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          6,
+          5
+        ],
+        "turn": 52,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 39,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 27,
+        "far_deploy": 6,
+        "window_deploy": 11,
+        "window_far_deploy": 2,
+        "window_dist": 86,
+        "late_moves": 83,
+        "missing_paths": 31,
+        "aba": 2,
+        "moves": 118,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 14
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "play",
+          "spear",
+          [
+            5,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            8,
+            4
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          7,
+          6
+        ],
+        "static_steps": [
+          10,
+          5
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 18,
+      "base": {
+        "actions": 246,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "折锋·芙蕾攻击维洛 · 赤烬，造成 3 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          3,
+          4
+        ],
+        "turn": 39,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 12,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 3,
+        "window_dist": 87,
+        "late_moves": 38,
+        "missing_paths": 7,
+        "aba": 1,
+        "moves": 70,
+        "medic_hp": 16,
+        "medic_hp_fatigue": 0,
+        "dmg": 52
+      },
+      "forward": {
+        "actions": 219,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩攻击维洛 · 赤烬，造成 3 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          3,
+          3
+        ],
+        "turn": 37,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 12,
+        "far_deploy": 4,
+        "window_deploy": 12,
+        "window_far_deploy": 4,
+        "window_dist": 87,
+        "late_moves": 38,
+        "missing_paths": 16,
+        "aba": 2,
+        "moves": 70,
+        "medic_hp": 15,
+        "medic_hp_fatigue": 0,
+        "dmg": 45
+      },
+      "changed": {
+        "turn": 21,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            4
+          ]
+        ],
+        "after": [
+          "play",
+          "archer",
+          [
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "grove",
+      "index": 19,
+      "base": {
+        "actions": 262,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          2,
+          4
+        ],
+        "turn": 39,
+        "weather": [
+          2,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 15,
+        "far_deploy": 7,
+        "window_deploy": 14,
+        "window_far_deploy": 7,
+        "window_dist": 115,
+        "late_moves": 58,
+        "missing_paths": 16,
+        "aba": 5,
+        "moves": 92,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 0,
+        "dmg": 45
+      },
+      "forward": {
+        "actions": 262,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          2,
+          4
+        ],
+        "turn": 39,
+        "weather": [
+          2,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 15,
+        "far_deploy": 7,
+        "window_deploy": 14,
+        "window_far_deploy": 7,
+        "window_dist": 115,
+        "late_moves": 58,
+        "missing_paths": 16,
+        "aba": 5,
+        "moves": 92,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 0,
+        "dmg": 45
+      },
+      "changed": {}
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 20,
+      "base": {
+        "actions": 195,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          1,
+          3
+        ],
+        "turn": 33,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 12,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 9,
+        "far_deploy": 3,
+        "window_deploy": 9,
+        "window_far_deploy": 3,
+        "window_dist": 61,
+        "late_moves": 35,
+        "missing_paths": 8,
+        "aba": 0,
+        "moves": 67,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 39
+      },
+      "forward": {
+        "actions": 195,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          1,
+          3
+        ],
+        "turn": 33,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 12,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 9,
+        "far_deploy": 3,
+        "window_deploy": 9,
+        "window_far_deploy": 3,
+        "window_dist": 61,
+        "late_moves": 35,
+        "missing_paths": 8,
+        "aba": 0,
+        "moves": 67,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 39
+      },
+      "changed": {
+        "turn": 30,
+        "before": [
+          "move",
+          null,
+          [
+            8,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "archer",
+          [
+            8,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 21,
+      "base": {
+        "actions": 307,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          1,
+          5
+        ],
+        "turn": 45,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 12,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 19,
+        "far_deploy": 13,
+        "window_deploy": 13,
+        "window_far_deploy": 11,
+        "window_dist": 126,
+        "late_moves": 71,
+        "missing_paths": 45,
+        "aba": 5,
+        "moves": 102,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 35
+      },
+      "forward": {
+        "actions": 402,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 5059,
+        "skills": [
+          1,
+          7
+        ],
+        "turn": 57,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 12,
+        "first_damage": 7,
+        "first_fatigue": 48,
+        "late_deploy": 28,
+        "far_deploy": 19,
+        "window_deploy": 13,
+        "window_far_deploy": 10,
+        "window_dist": 120,
+        "late_moves": 99,
+        "missing_paths": 55,
+        "aba": 4,
+        "moves": 130,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 21
+      },
+      "changed": {
+        "turn": 34,
+        "before": [
+          "play",
+          "sword",
+          [
+            9,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            9,
+            6
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          13,
+          7
+        ],
+        "static_steps": [
+          12,
+          8
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "warden",
+      "index": 22,
+      "base": {
+        "actions": 405,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          8,
+          7
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": 48,
+        "late_deploy": 28,
+        "far_deploy": 13,
+        "window_deploy": 13,
+        "window_far_deploy": 3,
+        "window_dist": 75,
+        "late_moves": 116,
+        "missing_paths": 25,
+        "aba": 5,
+        "moves": 151,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 34
+      },
+      "forward": {
+        "actions": 266,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 5059,
+        "skills": [
+          5,
+          4
+        ],
+        "turn": 40,
+        "weather": [
+          3,
+          4
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 2,
+        "window_deploy": 12,
+        "window_far_deploy": 2,
+        "window_dist": 63,
+        "late_moves": 52,
+        "missing_paths": 8,
+        "aba": 3,
+        "moves": 87,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 0,
+        "dmg": 64
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "move",
+          null,
+          [
+            7,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "archer",
+          [
+            7,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5059,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 23,
+      "base": {
+        "actions": 272,
+        "blue": "grove",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          5,
+          3
+        ],
+        "turn": 43,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 17,
+        "far_deploy": 9,
+        "window_deploy": 12,
+        "window_far_deploy": 6,
+        "window_dist": 100,
+        "late_moves": 60,
+        "missing_paths": 13,
+        "aba": 6,
+        "moves": 94,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 30
+      },
+      "forward": {
+        "actions": 196,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击维洛 · 赤烬，造成 4 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 5059,
+        "skills": [
+          2,
+          3
+        ],
+        "turn": 33,
+        "weather": [
+          0,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 10,
+        "first_damage": 7,
+        "first_fatigue": null,
+        "late_deploy": 7,
+        "far_deploy": 2,
+        "window_deploy": 7,
+        "window_far_deploy": 2,
+        "window_dist": 45,
+        "late_moves": 37,
+        "missing_paths": 5,
+        "aba": 1,
+        "moves": 71,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "play",
+          "healer",
+          [
+            7,
+            7
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            6,
+            4
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          8,
+          4
+        ],
+        "static_steps": [
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 24,
+      "base": {
+        "actions": 240,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮攻击维洛 · 赤烬，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          4,
+          4
+        ],
+        "turn": 39,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 8,
+        "window_deploy": 13,
+        "window_far_deploy": 8,
+        "window_dist": 86,
+        "late_moves": 49,
+        "missing_paths": 14,
+        "aba": 2,
+        "moves": 86,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 33
+      },
+      "forward": {
+        "actions": 199,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          3,
+          2
+        ],
+        "turn": 30,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 8,
+        "far_deploy": 0,
+        "window_deploy": 8,
+        "window_far_deploy": 0,
+        "window_dist": 21,
+        "late_moves": 30,
+        "missing_paths": 4,
+        "aba": 3,
+        "moves": 67,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 49
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "play",
+          "sword",
+          [
+            8,
+            5
+          ]
+        ],
+        "after": [
+          "play",
+          "sword",
+          [
+            8,
+            0
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          7,
+          2
+        ],
+        "static_steps": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "grove",
+      "index": 25,
+      "base": {
+        "actions": 321,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟反击，造成 6 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          3,
+          5
+        ],
+        "turn": 46,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 25,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 19,
+        "far_deploy": 9,
+        "window_deploy": 12,
+        "window_far_deploy": 7,
+        "window_dist": 117,
+        "late_moves": 88,
+        "missing_paths": 36,
+        "aba": 5,
+        "moves": 125,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 31
+      },
+      "forward": {
+        "actions": 313,
+        "blue": "warden",
+        "final_action": "unit_skill",
+        "last_events": [
+          "星算·伊瑟发动「星火迸发」。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          4,
+          5
+        ],
+        "turn": 45,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 25,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 17,
+        "far_deploy": 6,
+        "window_deploy": 12,
+        "window_far_deploy": 6,
+        "window_dist": 116,
+        "late_moves": 87,
+        "missing_paths": 33,
+        "aba": 5,
+        "moves": 124,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 31
+      },
+      "changed": {
+        "turn": 35,
+        "before": [
+          "play",
+          "spear",
+          [
+            1,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            7,
+            6
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          8,
+          7
+        ],
+        "static_steps": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 26,
+      "base": {
+        "actions": 393,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 8 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          0,
+          8
+        ],
+        "turn": 62,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 4,
+        "window_dist": 89,
+        "late_moves": 131,
+        "missing_paths": 59,
+        "aba": 10,
+        "moves": 163,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 388,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 8 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          0,
+          8
+        ],
+        "turn": 62,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 5,
+        "window_deploy": 11,
+        "window_far_deploy": 5,
+        "window_dist": 89,
+        "late_moves": 127,
+        "missing_paths": 59,
+        "aba": 7,
+        "moves": 159,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 29,
+        "before": [
+          "move",
+          null,
+          [
+            10,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            7,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 27,
+      "base": {
+        "actions": 373,
+        "blue": "pyromancer",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          0,
+          5
+        ],
+        "turn": 53,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 37,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 25,
+        "far_deploy": 8,
+        "window_deploy": 11,
+        "window_far_deploy": 3,
+        "window_dist": 97,
+        "late_moves": 119,
+        "missing_paths": 56,
+        "aba": 6,
+        "moves": 155,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 3
+      },
+      "forward": {
+        "actions": 380,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          0,
+          6
+        ],
+        "turn": 60,
+        "weather": [
+          2,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 37,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 22,
+        "far_deploy": 5,
+        "window_deploy": 11,
+        "window_far_deploy": 3,
+        "window_dist": 97,
+        "late_moves": 114,
+        "missing_paths": 58,
+        "aba": 7,
+        "moves": 150,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 5
+      },
+      "changed": {
+        "turn": 39,
+        "before": [
+          "move",
+          null,
+          [
+            3,
+            1
+          ]
+        ],
+        "after": [
+          "play",
+          "mage",
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "warden",
+      "index": 28,
+      "base": {
+        "actions": 253,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          3,
+          4
+        ],
+        "turn": 39,
+        "weather": [
+          1,
+          1
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 29,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 4,
+        "window_deploy": 13,
+        "window_far_deploy": 4,
+        "window_dist": 96,
+        "late_moves": 62,
+        "missing_paths": 23,
+        "aba": 2,
+        "moves": 94,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 291,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          4,
+          5
+        ],
+        "turn": 43,
+        "weather": [
+          2,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 31,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 18,
+        "far_deploy": 2,
+        "window_deploy": 12,
+        "window_far_deploy": 2,
+        "window_dist": 79,
+        "late_moves": 67,
+        "missing_paths": 18,
+        "aba": 3,
+        "moves": 99,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 36
+      },
+      "changed": {
+        "turn": 24,
+        "before": [
+          "play",
+          "spear",
+          [
+            5,
+            0
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          9,
+          7
+        ],
+        "static_steps": [
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 29,
+      "base": {
+        "actions": 296,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          4,
+          2
+        ],
+        "turn": 47,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 41,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 21,
+        "far_deploy": 6,
+        "window_deploy": 10,
+        "window_far_deploy": 2,
+        "window_dist": 80,
+        "late_moves": 78,
+        "missing_paths": 31,
+        "aba": 4,
+        "moves": 114,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 23
+      },
+      "forward": {
+        "actions": 322,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "折锋·芙蕾攻击维洛 · 赤烬，造成 3 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          5,
+          2
+        ],
+        "turn": 51,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 41,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 6,
+        "window_deploy": 10,
+        "window_far_deploy": 2,
+        "window_dist": 80,
+        "late_moves": 92,
+        "missing_paths": 36,
+        "aba": 5,
+        "moves": 128,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 17
+      },
+      "changed": {
+        "turn": 37,
+        "before": [
+          "move",
+          null,
+          [
+            8,
+            3
+          ]
+        ],
+        "after": [
+          "play",
+          "mage",
+          [
+            7,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 30,
+      "base": {
+        "actions": 106,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩攻击维洛 · 赤烬，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 2,
+        "far_deploy": 2,
+        "window_deploy": 2,
+        "window_far_deploy": 2,
+        "window_dist": 27,
+        "late_moves": 6,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 31,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 28
+      },
+      "forward": {
+        "actions": 106,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "旧港之盾·洛恩攻击维洛 · 赤烬，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 2,
+        "far_deploy": 2,
+        "window_deploy": 2,
+        "window_far_deploy": 2,
+        "window_dist": 27,
+        "late_moves": 6,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 31,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 28
+      },
+      "changed": {}
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "grove",
+      "index": 31,
+      "base": {
+        "actions": 93,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 4 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          1,
+          1
+        ],
+        "turn": 19,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 2,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 30,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 93,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 4 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          1,
+          1
+        ],
+        "turn": 19,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 2,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 30,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "changed": {}
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 32,
+      "base": {
+        "actions": 97,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          0,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 3,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 28,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 32
+      },
+      "forward": {
+        "actions": 97,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          0,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 3,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 28,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 32
+      },
+      "changed": {}
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 33,
+      "base": {
+        "actions": 92,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 4 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          0,
+          1
+        ],
+        "turn": 19,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 2,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 30,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 92,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 4 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 6073,
+        "skills": [
+          0,
+          1
+        ],
+        "turn": 19,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 2,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 30,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "changed": {}
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "warden",
+      "index": 34,
+      "base": {
+        "actions": 98,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 3,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 28,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 32
+      },
+      "forward": {
+        "actions": 98,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 21,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 11,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 0,
+        "far_deploy": 0,
+        "window_deploy": 0,
+        "window_far_deploy": 0,
+        "window_dist": 0,
+        "late_moves": 3,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 28,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 32
+      },
+      "changed": {}
+    },
+    {
+      "seed": 6073,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 35,
+      "base": {
+        "actions": 105,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮反击，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 22,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 1,
+        "far_deploy": 0,
+        "window_deploy": 1,
+        "window_far_deploy": 0,
+        "window_dist": 11,
+        "late_moves": 7,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 31,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 28
+      },
+      "forward": {
+        "actions": 105,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "返灯·米芮反击，造成 1 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 6073,
+        "skills": [
+          1,
+          2
+        ],
+        "turn": 22,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 1,
+        "far_deploy": 0,
+        "window_deploy": 1,
+        "window_far_deploy": 0,
+        "window_dist": 11,
+        "late_moves": 7,
+        "missing_paths": 0,
+        "aba": 0,
+        "moves": 31,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 28
+      },
+      "changed": {}
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 36,
+      "base": {
+        "actions": 356,
+        "blue": "warden",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          7,
+          2
+        ],
+        "turn": 52,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 38,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 4,
+        "window_dist": 84,
+        "late_moves": 95,
+        "missing_paths": 39,
+        "aba": 5,
+        "moves": 135,
+        "medic_hp": 15,
+        "medic_hp_fatigue": 6,
+        "dmg": 27
+      },
+      "forward": {
+        "actions": 356,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          8,
+          2
+        ],
+        "turn": 60,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 15,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 2,
+        "window_dist": 83,
+        "late_moves": 84,
+        "missing_paths": 44,
+        "aba": 8,
+        "moves": 124,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 25,
+        "before": [
+          "play",
+          "cavalry",
+          [
+            7,
+            7
+          ]
+        ],
+        "after": [
+          "play",
+          "cavalry",
+          [
+            3,
+            1
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          8,
+          4
+        ],
+        "static_steps": [
+          9,
+          3
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "warden",
+      "red": "grove",
+      "index": 37,
+      "base": {
+        "actions": 447,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 8 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          8,
+          7
+        ],
+        "turn": 63,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": 39,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 18,
+        "far_deploy": 2,
+        "window_deploy": 9,
+        "window_far_deploy": 0,
+        "window_dist": 65,
+        "late_moves": 131,
+        "missing_paths": 90,
+        "aba": 10,
+        "moves": 177,
+        "medic_hp": 21,
+        "medic_hp_fatigue": 18,
+        "dmg": 6
+      },
+      "forward": {
+        "actions": 439,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 6 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          7,
+          7
+        ],
+        "turn": 59,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 4,
+        "window_deploy": 10,
+        "window_far_deploy": 0,
+        "window_dist": 70,
+        "late_moves": 110,
+        "missing_paths": 51,
+        "aba": 8,
+        "moves": 156,
+        "medic_hp": 6,
+        "medic_hp_fatigue": 6,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 23,
+        "before": [
+          "play",
+          "spear",
+          [
+            8,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            6
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          8,
+          6
+        ],
+        "static_steps": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 38,
+      "base": {
+        "actions": 440,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 8 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          1,
+          8
+        ],
+        "turn": 62,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 21,
+        "far_deploy": 6,
+        "window_deploy": 11,
+        "window_far_deploy": 5,
+        "window_dist": 81,
+        "late_moves": 129,
+        "missing_paths": 62,
+        "aba": 9,
+        "moves": 165,
+        "medic_hp": 21,
+        "medic_hp_fatigue": 19,
+        "dmg": 6
+      },
+      "forward": {
+        "actions": 413,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "苍蓝军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          3,
+          7
+        ],
+        "turn": 59,
+        "weather": [
+          3,
+          4
+        ],
+        "winner": 1,
+        "fatigue": true,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 21,
+        "far_deploy": 3,
+        "window_deploy": 12,
+        "window_far_deploy": 2,
+        "window_dist": 73,
+        "late_moves": 108,
+        "missing_paths": 61,
+        "aba": 5,
+        "moves": 144,
+        "medic_hp": 2,
+        "medic_hp_fatigue": 0,
+        "dmg": 14
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "move",
+          null,
+          [
+            6,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            8,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 39,
+      "base": {
+        "actions": 378,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          0,
+          4
+        ],
+        "turn": 60,
+        "weather": [
+          2,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 14,
+        "far_deploy": 2,
+        "window_deploy": 10,
+        "window_far_deploy": 2,
+        "window_dist": 76,
+        "late_moves": 65,
+        "missing_paths": 36,
+        "aba": 5,
+        "moves": 101,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 0,
+        "dmg": 4
+      },
+      "forward": {
+        "actions": 419,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          0,
+          7
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 19,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 24,
+        "far_deploy": 3,
+        "window_deploy": 13,
+        "window_far_deploy": 3,
+        "window_dist": 84,
+        "late_moves": 126,
+        "missing_paths": 63,
+        "aba": 10,
+        "moves": 162,
+        "medic_hp": 12,
+        "medic_hp_fatigue": 6,
+        "dmg": 10
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "move",
+          null,
+          [
+            6,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            9,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "warden",
+      "index": 40,
+      "base": {
+        "actions": 287,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 4 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          4,
+          5
+        ],
+        "turn": 43,
+        "weather": [
+          2,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 35,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 16,
+        "far_deploy": 4,
+        "window_deploy": 12,
+        "window_far_deploy": 2,
+        "window_dist": 88,
+        "late_moves": 65,
+        "missing_paths": 28,
+        "aba": 5,
+        "moves": 111,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 31
+      },
+      "forward": {
+        "actions": 256,
+        "blue": "grove",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          3,
+          5
+        ],
+        "turn": 41,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 28,
+        "first_damage": 9,
+        "first_fatigue": null,
+        "late_deploy": 10,
+        "far_deploy": 0,
+        "window_deploy": 10,
+        "window_far_deploy": 0,
+        "window_dist": 66,
+        "late_moves": 49,
+        "missing_paths": 26,
+        "aba": 5,
+        "moves": 95,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 37
+      },
+      "changed": {
+        "turn": 27,
+        "before": [
+          "play",
+          "cavalry",
+          [
+            6,
+            7
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            7,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "rivergate",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 41,
+      "base": {
+        "actions": 414,
+        "blue": "grove",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          6,
+          0
+        ],
+        "turn": 59,
+        "weather": [
+          2,
+          4
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 6,
+        "window_deploy": 12,
+        "window_far_deploy": 4,
+        "window_dist": 96,
+        "late_moves": 103,
+        "missing_paths": 63,
+        "aba": 11,
+        "moves": 143,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 3,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 413,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "rivergate",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          6,
+          0
+        ],
+        "turn": 60,
+        "weather": [
+          2,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 20,
+        "far_deploy": 4,
+        "window_deploy": 12,
+        "window_far_deploy": 4,
+        "window_dist": 96,
+        "late_moves": 99,
+        "missing_paths": 62,
+        "aba": 11,
+        "moves": 139,
+        "medic_hp": 6,
+        "medic_hp_fatigue": 6,
+        "dmg": 0
+      },
+      "changed": {
+        "turn": 41,
+        "before": [
+          "play",
+          "spear",
+          [
+            9,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            6
+          ]
+        ],
+        "goal": [
+          6,
+          0
+        ],
+        "manhattan": [
+          9,
+          6
+        ],
+        "static_steps": [
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "pyromancer",
+      "index": 42,
+      "base": {
+        "actions": 217,
+        "blue": "warden",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "艾琳 · 破晓倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          4,
+          0
+        ],
+        "turn": 34,
+        "weather": [
+          1,
+          2
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 30,
+        "first_damage": 10,
+        "first_fatigue": null,
+        "late_deploy": 8,
+        "far_deploy": 0,
+        "window_deploy": 8,
+        "window_far_deploy": 0,
+        "window_dist": 65,
+        "late_moves": 45,
+        "missing_paths": 10,
+        "aba": 2,
+        "moves": 85,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 0,
+        "dmg": 29
+      },
+      "forward": {
+        "actions": 411,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          8,
+          2
+        ],
+        "turn": 58,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 30,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 4,
+        "window_deploy": 11,
+        "window_far_deploy": 1,
+        "window_dist": 69,
+        "late_moves": 90,
+        "missing_paths": 15,
+        "aba": 7,
+        "moves": 130,
+        "medic_hp": 68,
+        "medic_hp_fatigue": 29,
+        "dmg": 65
+      },
+      "changed": {
+        "turn": 30,
+        "before": [
+          "unit_skill",
+          null,
+          [
+            3,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            5,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "warden",
+      "red": "grove",
+      "index": 43,
+      "base": {
+        "actions": 402,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          8,
+          4
+        ],
+        "turn": 60,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": null,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 13,
+        "far_deploy": 7,
+        "window_deploy": 8,
+        "window_far_deploy": 3,
+        "window_dist": 60,
+        "late_moves": 70,
+        "missing_paths": 38,
+        "aba": 11,
+        "moves": 118,
+        "medic_hp": 20,
+        "medic_hp_fatigue": 20,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 431,
+        "blue": "warden",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          8,
+          5
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 42,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 9,
+        "window_deploy": 10,
+        "window_far_deploy": 4,
+        "window_dist": 72,
+        "late_moves": 108,
+        "missing_paths": 41,
+        "aba": 11,
+        "moves": 156,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 2
+      },
+      "changed": {
+        "turn": 20,
+        "before": [
+          "play",
+          "healer",
+          [
+            6,
+            2
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          8,
+          7
+        ],
+        "static_steps": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "warden",
+      "index": 44,
+      "base": {
+        "actions": 351,
+        "blue": "pyromancer",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 3 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          0,
+          6
+        ],
+        "turn": 52,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 7,
+        "window_deploy": 10,
+        "window_far_deploy": 4,
+        "window_dist": 79,
+        "late_moves": 82,
+        "missing_paths": 32,
+        "aba": 5,
+        "moves": 122,
+        "medic_hp": 1,
+        "medic_hp_fatigue": 0,
+        "dmg": 21
+      },
+      "forward": {
+        "actions": 352,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          0,
+          6
+        ],
+        "turn": 53,
+        "weather": [
+          3,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 19,
+        "far_deploy": 10,
+        "window_deploy": 10,
+        "window_far_deploy": 4,
+        "window_dist": 77,
+        "late_moves": 91,
+        "missing_paths": 30,
+        "aba": 6,
+        "moves": 131,
+        "medic_hp": 1,
+        "medic_hp_fatigue": 0,
+        "dmg": 23
+      },
+      "changed": {
+        "turn": 33,
+        "before": [
+          "play",
+          "healer",
+          [
+            6,
+            5
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "pyromancer",
+      "red": "grove",
+      "index": 45,
+      "base": {
+        "actions": 377,
+        "blue": "pyromancer",
+        "final_action": "unit_skill",
+        "last_events": [
+          "月隙·希弥发动「精准射击」。",
+          "维洛 · 赤烬倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          3,
+          5
+        ],
+        "turn": 54,
+        "weather": [
+          4,
+          2
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 12,
+        "window_deploy": 12,
+        "window_far_deploy": 5,
+        "window_dist": 94,
+        "late_moves": 108,
+        "missing_paths": 35,
+        "aba": 4,
+        "moves": 148,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 9
+      },
+      "forward": {
+        "actions": 405,
+        "blue": "pyromancer",
+        "final_action": "attack",
+        "last_events": [
+          "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "grove",
+        "seed": 7211,
+        "skills": [
+          1,
+          5
+        ],
+        "turn": 55,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 15,
+        "first_damage": 9,
+        "first_fatigue": 48,
+        "late_deploy": 25,
+        "far_deploy": 8,
+        "window_deploy": 12,
+        "window_far_deploy": 6,
+        "window_dist": 89,
+        "late_moves": 105,
+        "missing_paths": 32,
+        "aba": 4,
+        "moves": 145,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 4
+      },
+      "changed": {
+        "turn": 29,
+        "before": [
+          "play",
+          "cavalry",
+          [
+            5,
+            7
+          ]
+        ],
+        "after": [
+          "play",
+          "spear",
+          [
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "warden",
+      "index": 46,
+      "base": {
+        "actions": 385,
+        "blue": "grove",
+        "final_action": "end_turn",
+        "last_events": [
+          "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          5,
+          7
+        ],
+        "turn": 58,
+        "weather": [
+          2,
+          4
+        ],
+        "winner": 0,
+        "fatigue": true,
+        "contact": 33,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 15,
+        "window_deploy": 11,
+        "window_far_deploy": 6,
+        "window_dist": 89,
+        "late_moves": 111,
+        "missing_paths": 27,
+        "aba": 7,
+        "moves": 159,
+        "medic_hp": 3,
+        "medic_hp_fatigue": 1,
+        "dmg": 11
+      },
+      "forward": {
+        "actions": 374,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "折锋·芙蕾反击，造成 1 点伤害。",
+          "艾琳 · 破晓倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "warden",
+        "seed": 7211,
+        "skills": [
+          3,
+          6
+        ],
+        "turn": 52,
+        "weather": [
+          3,
+          4
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 39,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 23,
+        "far_deploy": 11,
+        "window_deploy": 11,
+        "window_far_deploy": 6,
+        "window_dist": 90,
+        "late_moves": 78,
+        "missing_paths": 30,
+        "aba": 5,
+        "moves": 126,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 12
+      },
+      "changed": {
+        "turn": 20,
+        "before": [
+          "play",
+          "healer",
+          [
+            6,
+            2
+          ]
+        ],
+        "after": [
+          "play",
+          "healer",
+          [
+            5,
+            2
+          ]
+        ],
+        "goal": [
+          5,
+          9
+        ],
+        "manhattan": [
+          8,
+          7
+        ],
+        "static_steps": [
+          7,
+          6
+        ]
+      }
+    },
+    {
+      "seed": 7211,
+      "map": "ridgepass",
+      "blue": "grove",
+      "red": "pyromancer",
+      "index": 47,
+      "base": {
+        "actions": 394,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "追信的莉希攻击赛菈 · 月祷，造成 3 点伤害。",
+          "赛菈 · 月祷倒下了。",
+          "赤曜军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          8,
+          0
+        ],
+        "turn": 60,
+        "weather": [
+          4,
+          3
+        ],
+        "winner": 1,
+        "fatigue": false,
+        "contact": null,
+        "first_damage": 10,
+        "first_fatigue": 48,
+        "late_deploy": 16,
+        "far_deploy": 6,
+        "window_deploy": 10,
+        "window_far_deploy": 3,
+        "window_dist": 75,
+        "late_moves": 89,
+        "missing_paths": 33,
+        "aba": 5,
+        "moves": 128,
+        "medic_hp": 18,
+        "medic_hp_fatigue": 18,
+        "dmg": 0
+      },
+      "forward": {
+        "actions": 248,
+        "blue": "grove",
+        "final_action": "attack",
+        "last_events": [
+          "月隙·希弥攻击维洛 · 赤烬，造成 3 点伤害。",
+          "维洛 · 赤烬倒下了。",
+          "苍蓝军团取得胜利！"
+        ],
+        "map": "ridgepass",
+        "red": "pyromancer",
+        "seed": 7211,
+        "skills": [
+          4,
+          2
+        ],
+        "turn": 35,
+        "weather": [
+          1,
+          3
+        ],
+        "winner": 0,
+        "fatigue": false,
+        "contact": 31,
+        "first_damage": 10,
+        "first_fatigue": null,
+        "late_deploy": 14,
+        "far_deploy": 4,
+        "window_deploy": 14,
+        "window_far_deploy": 4,
+        "window_dist": 87,
+        "late_moves": 45,
+        "missing_paths": 16,
+        "aba": 3,
+        "moves": 84,
+        "medic_hp": 0,
+        "medic_hp_fatigue": 0,
+        "dmg": 20
+      },
+      "changed": {
+        "turn": 19,
+        "before": [
+          "move",
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        "after": [
+          "play",
+          "cavalry",
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  ]
+}
