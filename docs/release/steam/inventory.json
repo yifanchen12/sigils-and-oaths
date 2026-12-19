@@ -1,5 +1,5 @@
 {
-  "version": "0.73.1-dev",
+  "version": "0.73.2-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,66 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/40-bridge-opening.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1232936,
+      "sha256": "3f218b9a2f1eee7a0e37799232f5acbd47731aea5e1d5dac5887c0beed983b1e",
+      "capture": "0.73.2 Windows PCK, frame 258. Bridge defense after the mulligan."
+    },
+    {
+      "path": "gameplay/41-outer-platform.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1644097,
+      "sha256": "42156b4b1a52c1746a8283a7d62c5b69ebf3cbfa185e9ff4dffdc677acb5816a",
+      "capture": "0.73.2 Windows PCK, frame 342. Engagement on the outer platform."
+    },
+    {
+      "path": "gameplay/42-shield-deployment.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1605177,
+      "sha256": "fed4f674e790f8a9ec017b6b7b32bf13e1073773e0381451d6cacba6fe269a4f",
+      "capture": "0.73.2 Windows PCK, frame 540. Adjacent reinforcements on H5."
+    },
+    {
+      "path": "gameplay/43-lantern-relay.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 1870776,
+      "sha256": "4ddc2ab8c779a2f412d14c0539d4c9d4e3d213cf905445ee14bc3cbb8d01943e",
+      "capture": "0.73.2 Windows PCK, frame 1107. Lancer deployment at the third station."
+    },
+    {
+      "path": "gameplay/44-school-exit.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "bytes": 2013165,
+      "sha256": "bea4d3314f0121b80ea8bba5de773fce45e776342464ee9794d08ccdfe845ee9",
+      "capture": "0.73.2 Windows PCK, frame 1298. Stretcher team at the canal exit."
     },
     {
       "path": "gameplay/37-field-guide.png",
@@ -579,6 +639,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 38,
+  "viewport_screenshots": 43,
   "store_and_library_graphics_including_icons": 10
 }

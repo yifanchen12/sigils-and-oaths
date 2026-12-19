@@ -22,6 +22,11 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "40-bridge-opening.png": "0.73.2 Windows PCK, frame 258. Bridge defense after the mulligan.",
+    "41-outer-platform.png": "0.73.2 Windows PCK, frame 342. Engagement on the outer platform.",
+    "42-shield-deployment.png": "0.73.2 Windows PCK, frame 540. Adjacent reinforcements on H5.",
+    "43-lantern-relay.png": "0.73.2 Windows PCK, frame 1107. Lancer deployment at the third station.",
+    "44-school-exit.png": "0.73.2 Windows PCK, frame 1298. Stretcher team at the canal exit.",
     "37-field-guide.png": "0.73: Chapter eight, a legal choice between movement and deployment on H5. Native Windows PCK viewport.",
     "38-field-relay.png": "0.73: Chapter seventeen, choosing a lancer from hand to cover the third station at L8. Native Windows PCK viewport.",
     "39-field-escort.png": "0.73: Chapter seven, the stretcher team can reach the C3 exit. Native Windows PCK viewport.",
