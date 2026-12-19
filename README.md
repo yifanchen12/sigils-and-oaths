@@ -7,9 +7,9 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.72.0-dev 开发预览。** 在「军势整备」里保存六套具名构筑，从战前菜单切换出战。旧套牌保留在第一册。也可以从晨港首页拆三封军令，自选一张卡，再尝试只用已招募的牌取胜。 [Windows 试玩下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [更新说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/docs/release/v072.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/README.md) · [实战与剧情复核](https://github.com/yifanchen12/sigils-and-oaths/blob/dd396b94b578a8b9948cafb4edc757637833e315/docs/release/v072-followup.md)
+**试玩 0.73.2-dev《守住战线》**　开局用低费部队抢桥，战中按 **T** 查看本轮必须守住的格子。错过驻守时机，还能点头像定位敌将。在已读回看中按 **Ctrl+F** 找到一路读过的对白。本版的两个窗口同时打开一个战役时，过期窗口无法覆盖新进度。更新前请先关闭旧版。 [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.2-dev) · [45 秒实机](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.73.2-dev/SigilsAndOaths-0.73.2-dev-Hold-the-Line.mp4) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.73.2-dev/docs/release/v0732.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.73.2-dev/README.md) · [战役与安装验证](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.73.2-dev/release-verification-v0732.json)
 
-![六军成册 · Windows 实机套牌册](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.72.0-dev/docs/release/v072-deck-shelf.png)
+![守住战线 · 第八章双点驻守的最后机会](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.73.2-dev/docs/release/v0732-last-stand.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
