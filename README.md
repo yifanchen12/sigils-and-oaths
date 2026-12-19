@@ -7,9 +7,9 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.74.0-dev《南桥换防》**　医师站上南桥 G3，法师接到 H3，最后从法师身旁把枪兵送到东岸 I3。守住两头，掩护船工下船。牌库见底时，先看抽牌预警再决定是否冒险。请关闭旧版本后续玩。[Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.74.0-dev) · [24 秒实机](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.74.0-dev/SigilsAndOaths-0.74.0-dev-South-Bridge.mp4) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.74.0-dev/docs/release/v074.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.74.0-dev/README.md) · [三线通关与界面检查](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.74.0-dev/release-verification-v074.json) · [实机画面](https://github.com/yifanchen12/sigils-and-oaths/tree/a66216a53c220b2d6bf44eece92d31d79a05df3c/docs/release/steam)
+**试玩 0.75.0-dev《一只船的空位》**　伊瑟带父亲来看海，老人却想把船票让给米芮。完成任一主线结局，在档案顶栏选择米芮，替一出灯影戏找回海浪，再决定今晚谁上船。洛恩和米芮各有独立存档。[Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.75.0-dev) · [夜航实录](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.75.0-dev/SigilsAndOaths-0.75.0-dev-Blue-Tide.mp4) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/f6e2e10f01ee800d4991f1e24a16f33969b6ef24/docs/release/v075.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.75.0-dev/README.md) · [三线通关与界面检查](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.75.0-dev/release-verification-v075.json) · [实机画面](https://github.com/yifanchen12/sigils-and-oaths/tree/f6e2e10f01ee800d4991f1e24a16f33969b6ef24/docs/release/steam)
 
-![南桥换防 · 把折锋·芙蕾部署到东岸](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/a66216a53c220b2d6bf44eece92d31d79a05df3c/docs/release/steam/gameplay/45-east-bank.png)
+![一只船的空位 · 米芮和伊瑟的夜航](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/f6e2e10f01ee800d4991f1e24a16f33969b6ef24/docs/release/steam/gameplay/48-blue-tide.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
