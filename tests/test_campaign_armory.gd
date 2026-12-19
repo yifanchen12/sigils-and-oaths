@@ -98,7 +98,7 @@ func test_running_save() -> void:
 	var normalized: Dictionary = JSON.parse_string(JSON.stringify(Snapshot.capture(previous.encounter), "", true, true))
 	var expected: Dictionary = raw.encounter.battle.duplicate(true)
 	expected.version = float(Snapshot.VERSION)
-	expected.rules = Snapshot.rules_signature()
+	expected.rules = Snapshot.v075_rules_signature()
 	expected["opening"] = {}
 	for unit: Dictionary in expected.units:
 		var card_id: String = unit.get("card", {}).get("card_id", "")

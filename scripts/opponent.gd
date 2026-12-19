@@ -93,14 +93,16 @@ static func _combat_value(battle: Battle, action: Dictionary, fields: Dictionary
 			var leader: Dictionary = battle.hero(side)
 			var target: Dictionary = battle.unit_at(action.target)
 			match String(leader.effect):
-				"blessing": return 8.0 + mini(2, int(target.max_hp) - int(target.hp)) * 7.0 + mini(3, 5 - int(target.shield)) * 4.0
+				"blessing": return 8.0 + mini(2, int(target.max_hp) - int(target.hp)) * 7.0 + mini(int(leader.amount), 5 - int(target.shield)) * 4.0
 				"firestrike":
 					var damage: int = battle.fire_damage(leader.amount)
 					return 30.0 + mini(damage, int(target.hp) + int(target.shield)) * 5.0 + (2000.0 if target.kind == "commander" and damage >= int(target.hp) + int(target.shield) else 0.0)
 				"renewal":
 					var score: float = 0.0
-					for unit: Dictionary in battle.units:
-						if unit.side == side and battle.distance(battle.commander(side).pos, unit.pos) <= battle.hero_cast_range(side): score += mini(2, int(unit.max_hp) - int(unit.hp)) * 6.0
+					for unit: Dictionary in battle.renewal_allies(side):
+						score += mini(int(leader.amount), int(unit.max_hp) - int(unit.hp)) * 6.0
+					if battle.tactics_revision >= 3:
+						return score + (14.0 if not battle.renewal_return(side).is_empty() else 0.0)
 					if battle.players[side].hand.size() < 6 and not battle.players[side].deck.is_empty(): score += 10.0
 					if battle.players[side].deck.is_empty():
 						var fatigue: int = battle.draw_fatigue(side, 1)
@@ -437,6 +439,11 @@ static func _trap_supply_value(battle: Battle, card: Dictionary, side: int) -> f
 	var available: int = battle.players[side].deck.size()
 	return mini(draws, available) * 5.0 - (12.0 if available < draws else 0.0)
 
+static func _press_commander(battle: Battle) -> bool:
+	# From round ten both sides have the full mana curve. When victory requires
+	# defeating the commander, stop routing reinforcements toward every decoy.
+	return battle.tactics_revision >= 3 and battle.turn > 18 and battle.objective.is_empty()
+
 static func _firing_position(battle: Battle, candidate: Dictionary) -> float:
 	var best: float = -INF
 	for target: Dictionary in battle.units:
@@ -444,7 +451,7 @@ static func _firing_position(battle: Battle, candidate: Dictionary) -> float:
 		var damage: int = battle.damage_preview(candidate, target)
 		var kills: bool = damage >= int(target.hp) + int(target.shield)
 		var value: float = mini(damage, int(target.hp) + int(target.shield)) * 4.0 + (40.0 if kills else 0.0)
-		if target.kind == "commander": value += 2000.0 if kills else 12.0
+		if target.kind == "commander": value += 2000.0 if kills else (42.0 if _press_commander(battle) else 12.0)
 		if not kills and battle.distance(candidate.pos, target.pos) <= battle.attack_range(target):
 			value -= maxi(0, battle.damage_preview(target, candidate) - int(candidate.shield)) * 6.0
 		best = maxf(best, value)
@@ -498,6 +505,7 @@ static func _danger(battle: Battle, side: int, cell: Vector2i) -> float:
 
 static func _approach_field(battle: Battle, unit: Dictionary) -> Dictionary:
 	# Reverse Dijkstra lets every candidate move use actual bridge/terrain paths.
+	var press := _press_commander(battle)
 	var costs: Dictionary = {}
 	var queue: Array[Vector2i] = []
 	for y: int in range(battle.height):
@@ -509,6 +517,7 @@ static func _approach_field(battle: Battle, unit: Dictionary) -> Dictionary:
 			var hypothetical: Dictionary = unit.duplicate()
 			hypothetical.pos = cell
 			for enemy: Dictionary in battle.units:
+				if press and enemy.kind != "commander": continue
 				if enemy.side != unit.side and battle.distance(cell, enemy.pos) <= battle.attack_range(hypothetical):
 					costs[cell] = 0
 					queue.append(cell)

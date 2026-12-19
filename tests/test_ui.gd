@@ -465,13 +465,18 @@ func test_evolution_ui() -> void:
 		await settle()
 		var hero: Dictionary = game.battle.hero(0)
 		if hero.effect == "firestrike": game.battle.commander(1).pos = game.battle.commander(0).pos + Vector2i.UP * 3
+		if hero.effect == "renewal": game.battle.commander(0).hp -= 2
 		check(hero.id == game.battle.HEROES.heroes[index].id, "hero selector applies hero identity")
 		game.battle.players[0].mana = 10
 		game.battle.players[0].max_mana = 10
 		game._refresh()
 		await settle()
 		await click(game.get_node("%HeroSkill").get_global_rect().get_center())
-		if hero.effect != "renewal":
+		if hero.effect == "renewal":
+			check(game.using_hero and game.battle.players[0].mana == 10 and game.battle.commander(0).hp == 18, "renewal previews before spending")
+			await click(game.board.global_position + game.board.cell_center(game.battle.commander(0).pos))
+			check(game.battle.commander(0).hp == 20, "renewal confirmed at commander")
+		else:
 			check(game.using_hero and not game.board.spell_targets.is_empty(), "hero targeting UI highlights legal targets")
 			var target: Vector2i = game.battle.commander(0).pos if hero.effect == "blessing" else game.battle.commander(1).pos
 			await click(game.board.global_position + game.board.cell_center(target))

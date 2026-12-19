@@ -197,11 +197,12 @@ func verify_legacy() -> void:
 	if not check(result.ok, "real mid-match v0.52 save opens"): return
 	var adapted: Dictionary = old.duplicate(true)
 	adapted.version = float(Snapshot.VERSION)
-	adapted.rules = Snapshot.rules_signature()
+	adapted.rules = Snapshot.v075_rules_signature()
+	adapted["opening"] = {}
 	var battle: Battle = result.battle
 	check(Fixture.legacy_labels(Snapshot.capture(battle)) == adapted and battle.hand_played_this_turn and battle.time_remaining == 81.75,
 		"old snapshot keeps the complete board, decks, mana, timer, turn and combo")
 	for step: int in range(12):
 		if battle.winner != -1: break
 		check(battle.apply_action(AI.choose(battle)).ok, "resumed old match still takes legal action %d" % step)
-	check(Snapshot.validate(Snapshot.capture(battle)).ok, "old match can be saved with the new rules")
+	check(Snapshot.validate(Snapshot.capture(battle)).ok, "old match can be saved under its original commander rules")

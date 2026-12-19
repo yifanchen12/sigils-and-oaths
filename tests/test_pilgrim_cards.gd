@@ -199,5 +199,6 @@ func verify_old_campaign() -> void:
 	var restored: Dictionary = JSON.parse_string(JSON.stringify(Snapshot.capture(session.encounter), "", true, true))
 	var expected: Dictionary = original.encounter.battle.duplicate(true)
 	expected.version = float(Snapshot.VERSION)
-	expected.rules = Snapshot.rules_signature()
+	expected.rules = Snapshot.v075_rules_signature()
+	expected["opening"] = {}
 	check(preload("res://tests/fixtures/saved_battle.gd").legacy_labels(restored) == expected and session.campaign.armory.vanguard == "quiet_net", "legacy board, hidden trap, card zones, clock and loadout are exact")

@@ -36,6 +36,7 @@ var enemy_reach: Dictionary = {}
 var selected_unit: int = -1
 var predicted_losses: Dictionary = {}
 var predicted_gains: Dictionary = {}
+var healing_preview := false
 var predicted_area: Array[Vector2i] = []
 var predicted_area_color: Color = GOLD
 var training_target := Vector2i(-1, -1)
@@ -490,7 +491,14 @@ func _draw() -> void:
 			_draw_terrain(cell, rect, painted)
 			if enemy_reach.has(cell): _draw_enemy_reach(cell, rect, focus_id)
 			if cast_reach.has(cell):
-				draw_rect(rect.grow(-1), Color(0.34, 0.61, 0.90, 0.12))
+				draw_rect(rect.grow(-1), Color("7adfc337") if healing_preview else Color(0.34, 0.61, 0.90, 0.12))
+				if healing_preview:
+					for direction: Vector2i in battle.DIRECTIONS:
+						if cast_reach.has(cell + direction): continue
+						var edge := rect.get_center() + Vector2(direction) * tile * 0.48
+						var half := Vector2(direction).orthogonal() * tile * 0.44
+						draw_line(edge - half, edge + half, Color("174339"), 4.0)
+						draw_line(edge - half, edge + half, Color("a6f6d9"), 1.8)
 			if deploy.has(cell):
 				draw_rect(rect.grow(-3), Color(BLUE, 0.24))
 				draw_rect(rect.grow(-4), Color(BLUE, 0.95), false, 2)
@@ -502,8 +510,9 @@ func _draw() -> void:
 				draw_circle(rect.get_center(), 4, Color("81b6db"))
 			var spell_center: bool = spell_targets.has(cell)
 			if attacks.has(cell) or (spell_center and predicted_area.is_empty()):
-				draw_rect(rect.grow(-3), Color(RED, 0.14))
-				draw_rect(rect.grow(-4), RED, false, 1.6)
+				var rim := GOLD if healing_preview else RED
+				draw_rect(rect.grow(-3), Color(rim, 0.14))
+				draw_rect(rect.grow(-4), rim, false, 1.6)
 			elif spell_center and cell != hover_cell and not predicted_area.has(cell):
 				draw_circle(rect.get_center(), tile * 0.055, Color("d2e6e0"))
 			if predicted_area.has(cell):
@@ -579,6 +588,15 @@ func _draw() -> void:
 	_draw_guard_links()
 	if not reduced_motion: _draw_weather(grid)
 	_draw_effects(tile)
+	if healing_preview:
+		for unit: Dictionary in battle.units:
+			var amount: int = predicted_gains.get(unit.id, {}).get("heal", 0)
+			if amount <= 0: continue
+			var spot := cell_center(unit.pos) + Vector2(tile * 0.25, -tile * 0.31)
+			var radius := clampf(tile * 0.18, 9, 14)
+			draw_circle(spot, radius, Color("102e30"))
+			draw_arc(spot, radius, 0, TAU, 24, Color("a6f6d9"), 1.6, true)
+			_text("+%d" % amount, spot + Vector2(0, 4), clampi(int(radius * 1.16), 11, 15), Color("b5ffdc"))
 	if battle.inside(hover_cell):
 		var rect := Rect2(grid.position + Vector2(hover_cell) * tile, Vector2.ONE * tile)
 		draw_rect(rect.grow(-2), Color("e4dfc8"), false, 2)

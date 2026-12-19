@@ -67,6 +67,11 @@ func fit_width(value: float) -> void:
 	if not is_equal_approx(value, layout_width):
 		layout_width = value
 		width_changed_frame = Engine.get_process_frames()
+	# A hidden container may not have laid out its labels yet. Measure at the
+	# actual inner width before deciding whether the panel fits in the gutter.
+	var inner_width := value - get_theme_stylebox("panel").get_minimum_size().x
+	for label: Label in [heading, subtitle, details]:
+		if not is_equal_approx(label.size.x, inner_width): label.size.x = inner_width
 	size = Vector2(value, 0)
 
 func layout_settled() -> bool:

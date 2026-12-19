@@ -15,7 +15,7 @@ const Orders = preload("res://scripts/timed_orders.gd")
 var width: int = 8
 var height: int = 6
 const HAND_LIMIT: int = 8
-const CURRENT_TACTICS: int = 2
+const CURRENT_TACTICS: int = 3
 const UNIT_LIMIT: int = 6
 const GLOBAL_EFFECTS: Array[String] = ["draw", "mana", "weather", "clear_weather", "recall_fallen", "supply", "reclaim"]
 const DIRECTIONS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
@@ -281,7 +281,7 @@ func ground(cell: Vector2i) -> String:
 
 func hero(side: int) -> Dictionary:
 	if players[side].has("hero_display"): return players[side].hero_display
-	return HEROES.find(players[side].hero_id)
+	return HEROES.find(players[side].hero_id, tactics_revision < 3)
 
 func commander_art_id(side: int) -> String:
 	return preload("res://scripts/rival_portraits.gd").resolve(hero(side))
@@ -292,7 +292,7 @@ func unit_art_id(unit: Dictionary) -> String:
 
 func set_commander_identity(side: int, display_name: String, portrait_id: String) -> void:
 	# Campaign NPCs share a rules class, never the companion's personal identity.
-	var display: Dictionary = HEROES.find(players[side].hero_id).duplicate(true)
+	var display: Dictionary = HEROES.find(players[side].hero_id, tactics_revision < 3).duplicate(true)
 	display.name = display_name
 	display.portrait = portrait_id
 	display.short = "守"
@@ -766,11 +766,29 @@ func verdict_damage(card: Dictionary, target: Dictionary) -> int:
 		granted = adjacent >= 2 if card.when == "flanked" else adjacent == 0
 	return int(card.amount) + (int(card.bonus) if granted else 0)
 
+func renewal_allies(side: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var leader: Dictionary = commander(side)
+	if leader.is_empty(): return result
+	var radius := hero_cast_range(side)
+	for unit: Dictionary in units:
+		if unit.side == side and unit.hp < unit.max_hp and distance(leader.pos, unit.pos) <= radius:
+			result.append(unit)
+	return result
+
+func renewal_return(side: int) -> Dictionary:
+	var skill := hero(side)
+	if not skill.has("max_cost") or players[side].hand.size() >= HAND_LIMIT: return {}
+	var fallen := fallen_cards(skill, side)
+	return {} if fallen.is_empty() else fallen[0]
+
 func hero_targets(side: int) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
 	if commander(side).is_empty(): return result
 	var effect: String = hero(side).effect
-	if effect == "renewal": return [Vector2i(-1, -1)]
+	if effect == "renewal":
+		if tactics_revision >= 3 and renewal_allies(side).is_empty() and renewal_return(side).is_empty(): return result
+		return [Vector2i(-1, -1)]
 	for unit: Dictionary in units:
 		if distance(commander(side).pos, unit.pos) > hero_cast_range(side): continue
 		if effect == "firestrike" and unit.side != side: result.append(unit.pos)
@@ -1035,6 +1053,13 @@ func _resolve_entry(card: Dictionary, unit: Dictionary) -> void:
 func entry_active(entry: Dictionary, cell: Vector2i) -> bool:
 	return not entry.has("on_ground") or entry.on_ground.has(ground(cell))
 
+func _return_fallen(instance: Dictionary) -> void:
+	var player: Dictionary = players[active_side]
+	player.discard.erase(instance)
+	instance.erase("unit_id")
+	player.hand.append(instance)
+	_record("从阵亡记录中收回「%s」。" % definition(instance.card_id).name)
+
 func _resolve_spell(card: Dictionary, cell: Vector2i) -> void:
 	var target: Dictionary = unit_at(cell)
 	match String(card.effect):
@@ -1060,13 +1085,9 @@ func _resolve_spell(card: Dictionary, cell: Vector2i) -> void:
 			_record("%s返回手牌。" % target.name)
 			_draw_reserves(active_side, int(card.get("draw", 0)))
 		"recall_fallen":
-			var player: Dictionary = players[active_side]
 			for instance: Dictionary in fallen_cards(card, active_side):
-				if player.hand.size() >= HAND_LIMIT: break
-				player.discard.erase(instance)
-				instance.erase("unit_id")
-				player.hand.append(instance)
-				_record("从阵亡记录中收回「%s」。" % definition(instance.card_id).name)
+				if players[active_side].hand.size() >= HAND_LIMIT: break
+				_return_fallen(instance)
 		"redeploy":
 			var instance: Dictionary = fallen_cards(card, active_side)[0]
 			players[active_side].discard.erase(instance)
@@ -1160,12 +1181,16 @@ func _resolve_hero(leader_hero: Dictionary, cell: Vector2i) -> void:
 	match String(leader_hero.effect):
 		"blessing":
 			target.hp = mini(int(target.max_hp), int(target.hp) + 2)
-			target.shield = mini(5, int(target.shield) + 3)
+			target.shield = mini(5, int(target.shield) + int(leader_hero.amount))
 		"firestrike": _spell_hit(target, fire_damage(int(leader_hero.amount)))
 		"renewal":
-			for unit: Dictionary in units:
-				if unit.side == active_side and distance(commander(active_side).pos, unit.pos) <= hero_cast_range(active_side): unit.hp = mini(int(unit.max_hp), int(unit.hp) + 2)
-			_draw(active_side, 1)
+			for unit: Dictionary in renewal_allies(active_side):
+				unit.hp = mini(int(unit.max_hp), int(unit.hp) + int(leader_hero.amount))
+			if tactics_revision < 3:
+				_draw(active_side, 1)
+			else:
+				var returning := renewal_return(active_side)
+				if not returning.is_empty(): _return_fallen(returning)
 
 func _spell_hit(target: Dictionary, amount: int, source_side: int = -1) -> void:
 	Traps.spelled(self, target, active_side if source_side == -1 else source_side)

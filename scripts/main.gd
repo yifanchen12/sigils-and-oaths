@@ -1459,6 +1459,7 @@ func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = f
 	var enemy_deck: String = "balanced" if current_deck == "custom" else current_deck
 	if not current_opponent.is_empty(): enemy_deck = current_opponent
 	battle = prepared if prepared != null else BattleModel.new(seed_value, current_map, current_hero, enemy_id, current_deck, enemy_deck, 90, custom_deck, opening_deal)
+	%RulesText.text = preload("res://scripts/rules_text.gd").content(battle.tactics_revision < 3)
 	if prepared == null and opening_deal and not campaign_active and training == null:
 		muster_match = battle
 		muster_match_id = Crypto.new().generate_random_bytes(16).hex_encode()
@@ -1660,8 +1661,16 @@ func _refresh() -> void:
 	%HeroSkill.disabled = not _player_can_act() or player.skill_cooldown > 0 or player.mana < own_hero.cost
 	%HeroSkill.tooltip_text = "%s\n%s\n\n被动「%s」：%s" % [own_hero.skill, own_hero.skill_text, own_hero.passive, own_hero.passive_text]
 	if own_hero.effect == "renewal":
-		var renewal := Effects.fatigue(battle, 0, {}, true)
-		if not renewal.is_empty(): %HeroSkill.tooltip_text += "\n\n" + Effects.fatigue_text(renewal)
+		if battle.tactics_revision < 3:
+			var renewal := Effects.fatigue(battle, 0, {}, true)
+			if not renewal.is_empty(): %HeroSkill.tooltip_text += "\n\n" + Effects.fatigue_text(renewal)
+		elif battle.hero_targets(0).is_empty():
+			%HeroSkill.disabled = true
+			%HeroSkill.tooltip_text += "\n\n范围内无人受伤，" + ("手牌已满。" if player.hand.size() >= battle.HAND_LIMIT else "也没有可收回的部队。")
+		elif using_hero:
+			%HeroSkill.text = "确认施放 · %d费" % own_hero.cost
+		else:
+			%HeroSkill.tooltip_text += "\n\n点击预览治疗和回手结果。"
 	%ViewSkill.text = %HeroSkill.text
 	%ViewSkill.disabled = %HeroSkill.disabled
 	%ViewSkill.tooltip_text = %HeroSkill.tooltip_text
@@ -1816,7 +1825,8 @@ func _update_board() -> void:
 	board.cast_reach.clear()
 	if _player_can_act():
 		if using_hero:
-			board.spell_targets = battle.hero_targets(0)
+			if _previewing_renewal(): board.spell_targets.append(battle.commander(0).pos)
+			else: board.spell_targets = battle.hero_targets(0)
 			board.cast_reach = battle.casting_cells(0, true)
 		elif using_unit_skill:
 			var caster: Dictionary = battle.get_unit(selected_unit)
@@ -1880,16 +1890,23 @@ func _select_card(uid: int) -> void:
 	_refresh()
 	board.grab_focus()
 
+func _previewing_renewal() -> bool:
+	return using_hero and battle.tactics_revision >= 3 and battle.hero(0).effect == "renewal"
+
 func _select_hero_skill() -> void:
 	if not _player_can_act() or %HeroSkill.disabled: return
 	using_unit_skill = false
+	if _previewing_renewal():
+		_commit({"type": "hero", "target": Vector2i(-1, -1)})
+		return
 	if using_hero:
 		_cancel()
 		return
 	using_hero = true
 	selected_card = -1
+	inspected_card = -1
 	selected_unit = -1
-	if battle.hero(0).effect == "renewal":
+	if battle.hero(0).effect == "renewal" and not _previewing_renewal():
 		_commit({"type": "hero", "target": Vector2i(-1, -1)})
 		return
 	message = "指挥官技能「%s」：请选择高亮目标。" % battle.hero(0).skill
@@ -1984,6 +2001,10 @@ func _on_cell_clicked(cell: Vector2i, button: int) -> void:
 		_commit({"type": "unit_skill", "unit_id": selected_unit, "target": cell})
 		return
 	if using_hero:
+		if _previewing_renewal():
+			if cell == battle.commander(0).pos: _select_hero_skill()
+			else: _show_hint("月华回响以指挥官为中心。点击指挥官或再按技能确认，右键取消。", false)
+			return
 		_commit({"type": "hero", "target": cell})
 		return
 	if selected_card != -1:
@@ -2164,7 +2185,9 @@ func attack_prediction(attacker: Dictionary, target: Dictionary) -> Dictionary:
 	return battle.attack_forecast(attacker, target, 1 if using_unit_skill and attacker.kind == "archer" else 0)
 
 func _effect_context() -> Dictionary:
-	if not _player_can_act() or not battle.inside(hovered_cell): return {}
+	if not _player_can_act(): return {}
+	if _previewing_renewal(): return Effects.predict(battle, {"type":"hero", "target":Vector2i(-1, -1)})
+	if not battle.inside(hovered_cell): return {}
 	var action: Dictionary = {"target": hovered_cell}
 	if using_unit_skill:
 		action.merge({"type": "unit_skill", "unit_id": selected_unit})
@@ -2189,6 +2212,7 @@ func _update_attack_overlay() -> void:
 		board.predicted_area.assign(training.warning_cells(battle))
 		board.predicted_area_color = Color("ff9792")
 	var effect: Dictionary = _effect_context()
+	board.healing_preview = effect.get("effect", "") in ["renewal", "blessing", "heal", "rally_heal"]
 	if not effect.is_empty():
 		if effect.has("cells"):
 			board.predicted_area.assign(effect.cells)
@@ -2384,7 +2408,10 @@ func _update_battle_peek() -> void:
 	var effect: Dictionary = _effect_context()
 	if not effect.is_empty():
 		var target: Dictionary = battle.get_unit(effect.target_id)
-		if effect.has("cells") or target.is_empty():
+		if effect.effect == "renewal":
+			var portrait: String = _portrait_for(target) if effect.return_id.is_empty() else effect.return_id
+			battle_peek.present(Art.get_texture(portrait), effect.title, "效果预估 · %d 费" % battle.hero(0).cost, Effects.describe(effect, battle, true), TEAL)
+		elif effect.has("cells") or target.is_empty():
 			battle_peek.present(Art.get_texture(str(effect.get("art", effect.effect))), effect.title, "范围预估 · " + battle.cell_name(hovered_cell), Effects.describe(effect, battle, true), RED if effect.amount > 0 else TEAL)
 		else:
 			var asset: String = _portrait_for(target)
@@ -2403,7 +2430,6 @@ func _update_battle_peek() -> void:
 		var enemy_player: Dictionary = battle.players[1]
 		var weather_text: String = battle.WEATHER[battle.weather].name + (" · 剩余%d回合" % battle.weather_remaining if battle.weather_remaining > 0 else "")
 		var body: String = "生命%d/%d  护盾%d\n法力%d/%d  部队%d/6\n手牌%d张  牌库%d张\n\n%s\n%s\n\n%s：%d费 · %s\n%s\n\n%s\n%s" % [enemy.hp, enemy.max_hp, enemy.shield, enemy_player.mana, enemy_player.max_mana, battle.army_count(1), enemy_player.hand.size(), enemy_player.deck.size(), weather_text, battle.WEATHER[battle.weather].description, enemy_hero.skill, enemy_hero.cost, "就绪" if enemy_player.skill_cooldown == 0 else "冷却%d" % enemy_player.skill_cooldown, enemy_hero.skill_text, enemy_hero.passive, enemy_hero.passive_text]
-		if not battle.objective.is_empty(): body = battle.objective_status() + "\n\n" + body
 		var opponent_label: String = "对手预组 · " + str(battle.deck(1).name) if training == null else "演练守军"
 		battle_brief.present(Art.get_texture(battle.commander_art_id(1)), enemy.name, opponent_label, body, RED)
 	_position_battle_peek()

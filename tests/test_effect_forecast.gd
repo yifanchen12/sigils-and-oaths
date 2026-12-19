@@ -47,7 +47,66 @@ func verify(game: Battle, action: Dictionary, label: String) -> Dictionary:
 		if change.has("position_after") and not unit.is_empty(): check(unit.pos == change.position_after, label + " predicted displacement matches actual")
 	return preview
 
+func test_renewal() -> void:
+	const Saved = preload("res://tests/fixtures/saved_battle.gd")
+	const Snapshot = preload("res://scripts/battle_snapshot.gd")
+	const AI = preload("res://scripts/opponent.gd")
+	const action := {"type":"hero", "target":Vector2i(-1, -1)}
+	var game := fresh("grove")
+	var player: Dictionary = game.players[0]
+	var leader := game.commander(0)
+	var origin: Vector2i = leader.pos
+	var before := state(game)
+	check(game.hero_targets(0).is_empty() and Forecast.predict(game, action).is_empty(), "nothing to heal or recover")
+	check(not game.apply_action(action).ok and before == state(game), "an empty renewal cannot spend mana or cooldown")
+	var eligible: Dictionary
+	for kind: String in ["sword", "spear", "cavalry"]:
+		var fallen := Saved.troop(game, kind, origin + Vector2i.UP)
+		if kind == "spear": eligible = fallen.card
+		fallen.hp = 0
+		game._cleanup()
+	# Discarding an undeployed troop is not a battlefield death.
+	var burnt := Saved.give(game, "archer")
+	player.hand.erase(burnt)
+	player.discard.append(burnt)
+	check(game.renewal_return(0) == eligible and AI.evaluate(game, action) > 0, "latest eligible casualty skips expensive and never deployed cards")
+	var wounded := Saved.troop(game, "sword", origin + Vector2i.RIGHT * 4)
+	var outside := Saved.troop(game, "archer", origin + Vector2i.RIGHT * 5)
+	var enemy := Saved.troop(game, "sword", origin + Vector2i.UP, 1)
+	wounded.hp = 1
+	outside.hp = 1
+	enemy.hp = 1
+	leader.hp = leader.max_hp - 1
+	player.discard.append_array(player.deck)
+	player.deck.clear()
+	player.fatigue = 5
+	var size_before: int = player.hand.size()
+	var preview := verify(game, action, "new renewal")
+	check(preview.amount == 3 and preview.changes.size() == 2 and preview.return_id == eligible.card_id, "preview totals include capped recovery and exact returning card")
+	check(leader.hp == leader.max_hp and wounded.hp == 3 and outside.hp == 1 and enemy.hp == 1, "heals friends within four, including the commander")
+	check(player.fatigue == 5 and player.hand.size() == size_before + 1 and player.hand.back() == eligible and not eligible.has("unit_id") and not player.discard.has(eligible), "move one physical card without draw or duplication")
+	check(Snapshot.restore(Snapshot.capture(game)).ok, "after recall the card zones and all unit identities remain saveable")
+	game = fresh("grove")
+	player = game.players[0]
+	var lost := Saved.troop(game, "sword", game.commander(0).pos + Vector2i.UP)
+	lost.hp = 0
+	game._cleanup()
+	while player.hand.size() < game.HAND_LIMIT: player.hand.append(player.deck.pop_back())
+	check(game.hero_targets(0).is_empty() and AI.evaluate(game, action) == 0, "a full hand blocks recall without wasting the skill")
+	game.commander(0).hp -= 2
+	var hand: Array = player.hand.duplicate(true)
+	var deck: Array = player.deck.duplicate(true)
+	preview = verify(game, action, "full hand healing")
+	check(preview.note.contains("手牌已满") and player.hand == hand and player.deck == deck and player.discard.has(lost.card), "full hand preserves the casualty and the draw pile")
+	for revision: int in [2, 3]:
+		game = fresh("warden")
+		game.tactics_revision = revision
+		game.commander(0).hp -= 3
+		var ward := verify(game, {"type":"hero", "target":game.commander(0).pos}, "ward %d" % revision)
+		check(ward.changes[0].shield_delta == (3 if revision == 2 else 2) and game.players[0].mana == (8 if revision == 2 else 7), "ward uses the actual match revision")
+
 func run() -> void:
+	test_renewal()
 	for weather: String in ["clear", "rain", "sun"]:
 		var game: Battle = fresh("pyromancer")
 		game.weather = weather

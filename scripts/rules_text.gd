@@ -43,9 +43,7 @@ const CONTENT: String = """[font_size=24][color=#d0b579]统领军团，改变前
 格子左上角标记：森/丘/路/桥/山/堡；「+」为恢复遗迹。悬停可看详细费用。
 
 [b]指挥官[/b]
-艾琳：相邻其他友军防御 +1；圣盾赐福为指挥官 3 格内友军恢复 2 生命、增加 3 护盾（最多 5）。
-维洛：每个己方回合首张火焰伤害法术 +1；烈焰裁决对指挥官 4 格内一名敌军造成 4 火焰伤害。
-赛菈：林地友军在己方回合开始恢复 1 生命；月华回响治疗指挥官 4 格内友军 2 并抽 1 张。
+{commander_rules}
 主动技能消耗法力并进入冷却；冷却只在己方回合开始减少 1。
 
 [b]环境牌[/b]
@@ -98,7 +96,11 @@ const CONTENT: String = """[font_size=24][color=#d0b579]统领军团，改变前
 F10 可进入设置，调整显示模式、剧情字号、战斗动效、背景音乐与音效。
 战前部署与图鉴打开时 AI 暂停。战斗中更换地图、指挥官或套牌会开始新对局。"""
 
-static func content() -> String:
+static func content(legacy: bool = false) -> String:
 	var decks = preload("res://data/decks.tres")
+	var roster = preload("res://data/heroes.tres")
+	var skills := PackedStringArray()
+	for hero: Dictionary in roster.legacy_heroes() if legacy else roster.heroes:
+		skills.append("%s　%s\n[color=#d0b579]%s · %d 费[/color]　%s" % [hero.name, hero.passive_text, hero.skill, hero.cost, hero.skill_text])
 	return CONTENT.format({"maps":preload("res://data/maps.tres").available().size(),
-		"heroes":preload("res://data/heroes.tres").heroes.size(), "decks":decks.decks.size(), "size":decks.DECK_SIZE})
+		"heroes":roster.heroes.size(), "commander_rules":"\n\n".join(skills), "decks":decks.decks.size(), "size":decks.DECK_SIZE})

@@ -42,7 +42,7 @@ func run() -> void:
 		if hero_id != "pyromancer": target.hp = 1
 		game._refresh(); await settle()
 		await click(game.get_node("%ViewSkill").get_global_rect().get_center())
-		if hero_id != "grove": await click(game.board.global_position + game.board.cell_center(target.pos))
+		await click(game.board.global_position + game.board.cell_center(actor.pos if hero_id == "grove" else target.pos))
 		check(game.battle.players[0].mana == 10 - int(game.battle.hero(0).cost), "hero cast pays exactly its cost")
 		await inspect_cast(actor.id, hero_id == "warden")
 	# A spell is presented by the nearest eligible friendly; weather by the commander.

@@ -155,8 +155,8 @@ func test_heroes() -> void:
 	guard.hp = 1
 	var before_mana: int = game.players[0].mana
 	check(game.apply_action({"type": "hero", "target": guard.pos}).ok, "warden skill accepts friendly target")
-	check(guard.hp == 3 and guard.shield == 3, "blessing heals and shields")
-	check(game.players[0].mana == before_mana - 2 and game.players[0].skill_cooldown == 3, "hero skill pays and starts cooldown")
+	check(guard.hp == 3 and guard.shield == 2, "blessing heals and shields")
+	check(game.players[0].mana == before_mana - 3 and game.players[0].skill_cooldown == 3, "hero skill pays and starts cooldown")
 	var before: String = var_to_str([game.players, game.units])
 	check(not game.apply_action({"type": "hero", "target": guard.pos}).ok, "cooldown rejects repeat activation")
 	check(before == var_to_str([game.players, game.units]), "rejected hero action is atomic")
@@ -188,7 +188,7 @@ func test_heroes() -> void:
 	grove.players[0].mana = 10
 	var hand_before: int = grove.players[0].hand.size()
 	check(grove.apply_action({"type": "hero", "target": Vector2i(-1, -1)}).ok, "renewal uses commander-centered area")
-	check(ally.hp == 4 and grove.players[0].hand.size() == hand_before + 1, "renewal heals army and draws")
+	check(ally.hp == 4 and grove.players[0].hand.size() == hand_before, "renewal heals even without a fallen troop, without drawing")
 
 func test_environments() -> void:
 	var game: Battle = fixture()

@@ -213,6 +213,7 @@ func exercise_fatigue() -> void:
 	check(not prompt.visible and game.pending_draw.is_empty() and immutable_state() == exact, "new encounter invalidates stale confirmation")
 	game.current_hero = "grove"
 	await stage()
+	game.battle.tactics_revision = 2
 	deplete(0)
 	hero = game.battle.commander(0)
 	hero.hp = 1
@@ -226,6 +227,45 @@ func exercise_fatigue() -> void:
 	game._refresh()
 	game._select_hero_skill()
 	check(not prompt.visible and hero.hp == 1 and hero.shield == 0 and game.battle.players[0].fatigue == 3, "a single extra shield makes the same renewal safe")
+	game.current_hero = "warden"
+
+func exercise_renewal() -> void:
+	game.current_hero = "grove"
+	await stage()
+	var hero: Dictionary = game.battle.commander(0)
+	check(game.get_node("%ViewSkill").disabled and game.get_node("%HeroSkill").disabled, "both layouts prevent a useless cast")
+	var lost := Fixture.troop(game.battle, "spear", hero.pos + Vector2i.UP)
+	lost.hp = 0
+	game.battle._cleanup()
+	var ally := Fixture.troop(game.battle, "sword", hero.pos + Vector2i.RIGHT * 2)
+	ally.hp -= 2
+	hero.hp -= 1
+	game._refresh()
+	await settle()
+	var before := immutable_state()
+	game.get_node("%ViewSkill").pressed.emit()
+	await settle()
+	game._position_battle_peek()
+	await settle()
+	check(game.battle_peek.visible and game.board.healing_preview, "expanded preview panel and healing perimeter fit in the wide layout")
+	check(game.using_hero and game.board.predicted_gains.size() == 2 and game.board.spell_targets == [hero.pos], "expanded preview marks actual healing and commander confirmation")
+	check(game.battle_peek.details.text.contains(lost.name) and game.get_node("%ViewSkill").text.contains("确认"), "expanded preview names the exact unit to recover")
+	check(before == immutable_state(), "preview spends nothing")
+	await capture("renewal-preview")
+	game._on_cell_clicked(ally.pos, MOUSE_BUTTON_LEFT)
+	check(game.using_hero and before == immutable_state(), "clicking another unit cannot redirect the skill")
+	game._on_cell_clicked(hero.pos, MOUSE_BUTTON_RIGHT)
+	check(not game.using_hero and not game.board.healing_preview and game.board.predicted_gains.is_empty() and before == immutable_state(), "cancel clears effects and preserves every zone")
+	game._toggle_battlefield()
+	await settle()
+	game.get_node("%HeroSkill").pressed.emit()
+	await settle()
+	check(game.info_body.text.contains(lost.name) and before == immutable_state(), "standard preview also names the same casualty")
+	await capture("renewal-ledger")
+	game.get_node("%HeroSkill").pressed.emit()
+	await settle()
+	check(not game.using_hero and game.battle.players[0].mana == 7 and hero.hp == hero.max_hp and ally.hp == ally.max_hp and game.battle.players[0].hand.back().uid == lost.card.uid, "confirm once heals and returns the actual card")
+	check(not game.draw_presentation.is_presenting() and game.board.predicted_gains.is_empty(), "recovery never impersonates a draw and leaves no stale overlay")
 	game.current_hero = "warden"
 
 func exercise_other_transfers() -> void:
@@ -327,6 +367,22 @@ func exercise_lifecycle() -> void:
 	check(not game.draw_presentation.is_presenting(), "victory cancels outstanding draw presentation before result display")
 
 func exercise_layout() -> void:
+	root.size = Vector2i(1920, 1080)
+	await stage()
+	while game.battle.players[0].hand.size() < 8: game.battle.add_generated_card(0, "sword")
+	game._refresh()
+	await settle()
+	for compact: bool in [true, false]:
+		if compact != game.expanded_battlefield: game._toggle_battlefield()
+		root.size = Vector2i(1920, 1080)
+		await settle()
+		root.size = Vector2i(1296, 900)
+		await settle()
+		var bounds: Rect2 = game.get_viewport_rect().grow(1)
+		var row: Control = game.get_node("%CompactHand" if compact else "%Hand").get_parent()
+		for control: Control in [row, game.get_node("%Restart"), game.get_node("%ViewEnd") if compact else game.end_button]:
+			check(bounds.encloses(control.get_global_rect()), "full hand shrinks without pushing controls offscreen at 1296: %s %s" % [control.name, control.get_global_rect()])
+		await capture("resized-full-" + ("compact" if compact else "regular"))
 	for dimensions: Vector2i in [Vector2i(1008, 700), Vector2i(1440, 1000), Vector2i(1920, 1080)]:
 		root.size = dimensions
 		await stage()
@@ -482,6 +538,7 @@ func run() -> void:
 	await exercise_opening()
 	await exercise_draws()
 	await exercise_fatigue()
+	await exercise_renewal()
 	await exercise_other_transfers()
 	await exercise_turns_and_privacy()
 	await exercise_lifecycle()

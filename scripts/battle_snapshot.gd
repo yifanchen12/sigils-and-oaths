@@ -4,6 +4,7 @@ extends RefCounted
 const Model = preload("res://scripts/battle.gd")
 const CosmeticNames = preload("res://scripts/card_names.gd")
 const VERSION: int = 15
+const CURRENT_RULES: String = "commanders_v1"
 const PILGRIM_SET: String = "pilgrim"
 const NEW_SET: String = "glassroad"
 const EXPANSION_CARDS: Array[String] = ["shatter_bolt", "rally_heal", "cleanse_root", "reveal_traps", "seedwood", "anchor_snare", "ember_mine", "oath_ward"]
@@ -49,6 +50,9 @@ static func _presets_v056() -> Array[Dictionary]:
 	return prior
 
 static func rules_signature() -> String:
+	return _relay_signature(Model.CATALOG.cards, Model.DECKS.decks, Model.MAPS.maps, CURRENT_RULES)
+
+static func v075_rules_signature() -> String:
 	return _relay_signature(Model.CATALOG.cards, Model.DECKS.decks, Model.MAPS.maps, "glassroad_v1")
 
 static func v056_rules_signature() -> String:
@@ -61,7 +65,8 @@ static func v055_rules_signature() -> String:
 	return _relay_signature(Model.CATALOG.cards, prior, Model.MAPS.maps, "glassroad_v1")
 
 static func _relay_signature(cards: Array[Dictionary], decks: Array[Dictionary], maps: Array[Dictionary], revision: String = "relay_v1") -> String:
-	return JSON.stringify([CosmeticNames.for_rules(cards), Model.HEROES.heroes, decks, maps, Model.TERRAIN, Model.WEATHER, Model.ADVANTAGE, revision]).sha256_text()
+	var heroes := Model.HEROES.heroes if revision == CURRENT_RULES else Model.HEROES.legacy_heroes()
+	return JSON.stringify([CosmeticNames.for_rules(cards), heroes, decks, maps, Model.TERRAIN, Model.WEATHER, Model.ADVANTAGE, revision]).sha256_text()
 
 static func v052_rules_signature() -> String:
 	var cards: Array[Dictionary] = Model.CATALOG.cards.filter(func(card: Dictionary) -> bool: return card.get("set_id", "") != NEW_SET)
@@ -134,7 +139,7 @@ static func maps_without(excluded: Array) -> Array[Dictionary]:
 	return maps
 
 static func pre_v038_signature() -> String:
-	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.heroes, decks_before_channel(), maps_without(["spillway", "eastbridge", "lamplanding"]), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
+	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.legacy_heroes(), decks_before_channel(), maps_without(["spillway", "eastbridge", "lamplanding"]), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
 
 static func pre_eastbridge_signature() -> String:
 	return _signature_before_warfront(["eastbridge", "lamplanding"])
@@ -145,7 +150,7 @@ static func pre_relay_signature() -> String:
 static func _signature_before_warfront(excluded_maps: Array) -> String:
 	var cards: Array[Dictionary] = Model.CATALOG.cards.filter(func(card: Dictionary) -> bool: return card.get("set_id", "") not in LATER_SETS)
 	var decks: Array[Dictionary] = Model.DECKS.decks.filter(func(deck: Dictionary) -> bool: return deck.get("set_id", "") not in LATER_SETS)
-	return JSON.stringify([CosmeticNames.for_rules(cards), Model.HEROES.heroes, decks, maps_without(excluded_maps), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
+	return JSON.stringify([CosmeticNames.for_rules(cards), Model.HEROES.legacy_heroes(), decks, maps_without(excluded_maps), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
 
 static func weather_before_warfront() -> Dictionary:
 	var conditions: Dictionary = Model.WEATHER.duplicate()
@@ -161,12 +166,12 @@ static func maps_before_towergate() -> Array[Dictionary]:
 
 static func pre_northbank_signature() -> String:
 	# A new chapter-only map leaves already-started 0.35 battles intact.
-	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.heroes, decks_before_channel(), maps_without(["northbank", "spillway", "eastbridge", "lamplanding"]), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
+	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.legacy_heroes(), decks_before_channel(), maps_without(["northbank", "spillway", "eastbridge", "lamplanding"]), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
 
 static func pre_towergate_signature() -> String:
 	# A chapter-only map must not invalidate a running battle on an unchanged
 	# original map. This is the exact 0.33 catalog, not a wildcard signature.
-	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.heroes, decks_before_channel(), maps_before_towergate(), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
+	return JSON.stringify([CosmeticNames.for_rules(cards_before_channel()), Model.HEROES.legacy_heroes(), decks_before_channel(), maps_before_towergate(), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
 
 static func pre_expansion_signature() -> String:
 	# Additive card pool only: retain exact old cards/decks/maps in the hash.
@@ -177,7 +182,7 @@ static func pre_expansion_signature() -> String:
 		if card.id not in EXPANSION_CARDS: cards.append(card)
 	for deck: Dictionary in decks_before_channel():
 		if deck.id != "ambush": decks.append(deck)
-	return JSON.stringify([CosmeticNames.for_rules(cards), Model.HEROES.heroes, decks, maps_before_towergate(), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
+	return JSON.stringify([CosmeticNames.for_rules(cards), Model.HEROES.legacy_heroes(), decks, maps_before_towergate(), Model.TERRAIN, weather_before_warfront(), Model.ADVANTAGE]).sha256_text()
 
 static func normalize_legacy(data: Dictionary) -> Dictionary:
 	var result: Dictionary = data.duplicate(true)
@@ -201,7 +206,9 @@ static func _int64(value: Variant) -> bool:
 	return value is String and value.is_valid_int() and str(value.to_int()) == value
 
 static func capture(battle: RefCounted) -> Dictionary:
-	var data: Dictionary = {"version": VERSION, "rules": rules_signature(), "map_id": battle.map_definition.id,
+	# A resumed 0.75 encounter must still compare exactly with its recorded opening and final board.
+	var signature := v075_rules_signature() if battle.tactics_revision < 3 else rules_signature()
+	var data: Dictionary = {"version": VERSION, "rules": signature, "map_id": battle.map_definition.id,
 		"rng_seed": str(battle.rng.seed), "rng_state": str(battle.rng.state), "players": [], "units": [], "terrain": [], "log": battle.log_lines.duplicate()}
 	for key: String in SCALARS: data[key] = battle.get(key)
 	# An absent marker keeps the choices of a game started before 0.57, including after a resave.
@@ -257,15 +264,19 @@ static func validate(data: Variant) -> Dictionary:
 	if data.version > VERSION:
 		return {"ok": false, "protected": true, "message": "战斗存档版本不兼容，原档保留。"}
 	if not data.get("rules") is String or data.rules.length() != 64: return {"ok": false, "message": "战斗规则签名缺失。"}
-	if data.has("tactics_revision") and (int(version) < 14 or not _whole(data.tactics_revision, Model.CURRENT_TACTICS, Model.CURRENT_TACTICS)):
+	if data.has("tactics_revision") and (int(version) < 14 or not _whole(data.tactics_revision, 2, Model.CURRENT_TACTICS)):
 		return {"ok":false, "protected":true, "message":"战斗存档的电脑策略版本不兼容，原档保留。"}
 	var compatible: bool
-	if int(version) == 13:
+	if int(data.get("tactics_revision", 1)) >= 3:
+		compatible = int(version) >= 15 and data.rules == rules_signature()
+	elif int(version) >= 14:
+		compatible = data.rules == v075_rules_signature()
+	elif int(version) == 13:
 		compatible = data.rules == v056_rules_signature()
 	elif int(version) == 12:
 		compatible = data.rules == v055_rules_signature()
 	else:
-		compatible = data.rules == rules_signature() or (int(version) < VERSION and _legacy_rules_match(data))
+		compatible = data.rules == v075_rules_signature() or _legacy_rules_match(data)
 	if not compatible:
 		return {"ok": false, "protected": true, "message": "战斗存档与当前规则版本不同，原档保留。"}
 	if data.has("hand_played_this_turn") and (int(version) < 11 or not data.hand_played_this_turn is bool):

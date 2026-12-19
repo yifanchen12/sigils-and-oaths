@@ -91,6 +91,8 @@ func test_local_heroes_and_exchange() -> void:
 	exhausted.players[0].deck.clear()
 	exhausted.players[0].fatigue = 5
 	exhausted.commander(0).hp = 1
+	check(EnemyAI.evaluate(exhausted, {"type": "hero", "target": Vector2i(-1, -1)}) > 0, "new renewal remains useful with an empty deck")
+	exhausted.tactics_revision = 2
 	check(EnemyAI.evaluate(exhausted, {"type": "hero", "target": Vector2i(-1, -1)}) < 0, "AI avoids renewal when its draw would cause lethal fatigue after healing")
 	var swap: Battle = fresh()
 	var ally: Dictionary = troop(swap, "sword", Vector2i(8, 8))

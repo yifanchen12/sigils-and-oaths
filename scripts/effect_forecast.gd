@@ -6,6 +6,7 @@ extends RefCounted
 ## draws and traps that may trigger on a later turn are not immediate draws.
 static func fatigue(battle: Battle, side: int, card: Dictionary = {}, renewal: bool = false) -> Dictionary:
 	if battle.winner != -1: return {}
+	if renewal and battle.tactics_revision >= 3: return {}
 	var count: int = 1
 	if not card.is_empty():
 		var effective := battle.card_for_play(card, side)
@@ -131,7 +132,10 @@ static func predict(battle: Battle, action: Dictionary) -> Dictionary:
 			title = hero.skill
 			effect = "damage" if hero.effect == "firestrike" else str(hero.effect)
 			if effect == "damage": amount = battle.fire_damage(int(hero.amount))
-			elif effect != "blessing": return {}
+			elif effect == "blessing": amount = int(hero.amount)
+			elif effect == "renewal" and battle.tactics_revision >= 3:
+				return _renewal_preview(battle, side, hero)
+			else: return {}
 		_: return {}
 	if target.is_empty() and effect != "rally_heal": return {}
 	var changes: Array[Dictionary] = []
@@ -154,11 +158,28 @@ static func predict(battle: Battle, action: Dictionary) -> Dictionary:
 		"damage", "area": note = "法术无视防御，护盾先抵挡；不触发援护或反击。"
 		"heal": note = "恢复不超过生命上限；不会恢复目标的行动次数。"
 		"shield": note = "护盾变为%d，不叠加。" % amount
-		"blessing": note = "恢复2生命、增加3护盾；护盾上限5。"
+		"blessing": note = "恢复 2 生命，增加 %d 护盾，护盾上限 5。" % amount
 		"dispel": note = "仅移除护盾，不造成生命伤害。"
 		"repulse": note = "退路受阻时增加1伤害；击破后不再位移。"
 	if str(action.get("type", "")) == "unit_skill": note += "\n消耗1法力，结束施术部队的行动。"
 	return {"title": title, "effect": effect, "amount": amount, "target_id": target.get("id", -1), "changes": changes, "note": note}
+
+static func _renewal_preview(battle: Battle, side: int, hero: Dictionary) -> Dictionary:
+	var changes: Array[Dictionary] = []
+	var healed := 0
+	for ally: Dictionary in battle.renewal_allies(side):
+		var change := _change(ally, "heal", int(hero.amount))
+		changes.append(change)
+		healed += int(change.healing)
+	var returning := battle.renewal_return(side)
+	var note := "暂无符合条件的阵亡部队"
+	if battle.players[side].hand.size() >= battle.HAND_LIMIT:
+		note = "手牌已满，本次只治疗"
+	elif not returning.is_empty():
+		var card := battle.definition(returning.card_id)
+		note = "收回「%s」· %d 费" % [card.name, card.cost]
+	return {"title":hero.skill, "effect":"renewal", "target_id":battle.commander(side).id,
+		"changes":changes, "amount":healed, "note":note, "return_id":returning.get("card_id", "")}
 
 static func _formation_preview(battle: Battle, card: Dictionary, spec: Dictionary, cell: Vector2i, side: int, combo_note: String) -> Dictionary:
 	var note: String = "预估按公开战况计算，实际结算可能触发隐藏陷阱。"
@@ -187,13 +208,20 @@ static func _change(unit: Dictionary, effect: String, amount: int) -> Dictionary
 	elif effect == "dispel": shield = 0
 	elif effect == "blessing":
 		hp = mini(int(unit.max_hp), hp + 2)
-		shield = mini(5, shield + 3)
+		shield = mini(5, shield + amount)
 	return {"unit_id": unit.id, "name": unit.name, "position_before": unit.pos, "hp_before": unit.hp, "hp_after": hp,
 		"shield_before": unit.shield, "shield_after": shield, "hp_loss": maxi(0, int(unit.hp) - hp),
 		"healing": maxi(0, hp - int(unit.hp)), "shield_delta": shield - int(unit.shield)}
 
 static func describe(forecast: Dictionary, battle: Battle, compact: bool = false) -> String:
 	var lines := PackedStringArray()
+	if forecast.effect == "renewal":
+		lines.append(forecast.note + "\n")
+		lines.append("治疗 %d 人  ·  共恢复 %d 生命" % [forecast.changes.size(), forecast.amount])
+		for change: Dictionary in forecast.changes:
+			lines.append("%s  %s  +%d" % [battle.cell_name(change.position_before), change.name, change.healing])
+		lines.append("\n点击指挥官或再按一次技能确认。右键取消。")
+		return "\n".join(lines)
 	if forecast.effect == "formation" and forecast.amount > 0:
 		var group: String = "部队 %d 伤害 · 指挥官 %d 伤害" % [forecast.amount, forecast.commander_amount] if forecast.amount != forecast.commander_amount else "每名敌军 %d 点伤害" % forecast.amount
 		var hostile: int = 0
@@ -221,6 +249,8 @@ static func describe(forecast: Dictionary, battle: Battle, compact: bool = false
 	return "\n".join(lines)
 
 static func hint(forecast: Dictionary) -> String:
+	if forecast.effect == "renewal":
+		return "月华回响 · 恢复 %d 生命 · %s · 再按技能确认，右键取消。" % [forecast.amount, forecast.note]
 	if forecast.effect == "muster": return "%s · 征召 %d 支部队 · 点击确认，右键取消。" % [forecast.title, forecast.cells.size()]
 	if forecast.effect == "scheduled": return "%s · 标记 %d 格 · 下个己方回合结算 · 点击设置，右键取消。" % [forecast.title, forecast.cells.size()]
 	if forecast.effect == "roadwork": return "%s预估 · %d格改为%s · 点击确认，右键取消。" % [forecast.title, forecast.cells.size(), forecast.ground_name]

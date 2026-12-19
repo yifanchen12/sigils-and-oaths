@@ -235,6 +235,51 @@ func test_frost_revision() -> bool:
 	invalid(spoiled, "an unknown tactics revision is protected")
 	return check_archived_decisions(battle, proof)
 
+func test_commander_revision() -> bool:
+	# Captured with the published Windows 0.75 PCK (ec4185db5f350502), Godot 4.7.2.
+	const OLD_RULES := "fc650cdd945d38824acbe42526ae83bb5201a3cde7918e29be9facf82aa4248a"
+	var fresh := Model.new(76075, "greenwood", "warden", "grove")
+	fresh.set_commander_identity(1, "渠首管事岑槐", "terrain_fort")
+	fresh.players[0].mana = 2
+	fresh.players[0].max_mana = 2
+	fresh.players[1].max_mana = 2
+	fresh.commander(0).hp = 17
+	fresh.commander(1).hp = 14
+	var current := Snapshot.capture(fresh)
+	check(Snapshot.v075_rules_signature() == OLD_RULES and current.rules != OLD_RULES, "new and archived commander catalogs have distinct signatures")
+	for revision: int in [1, 2, 3]:
+		var mixed := current.duplicate(true)
+		if revision == 1: mixed.erase("tactics_revision")
+		else: mixed.tactics_revision = revision
+		if revision == 3: mixed.rules = OLD_RULES
+		check(Snapshot.restore(mixed).get("protected", false), "a mismatched AI and commander ruleset is protected: " + str(revision))
+	var early := current.duplicate(true)
+	early.version = 14
+	early.erase("opening")
+	check(Snapshot.restore(early).get("protected", false), "a v14 save cannot opt into the 0.76 rules")
+	var old := current.duplicate(true)
+	old.rules = OLD_RULES
+	old.tactics_revision = 2
+	var loaded := Snapshot.restore(old)
+	check(loaded.ok, "0.75 v15 match restores")
+	if not loaded.ok: return false
+	var battle: Battle = loaded.battle
+	check(JSON.stringify(Snapshot.capture(battle), "", true, true).sha256_text() == "866499b609973cfaf34579b0f7db3d8439ff4cad474416e2c985ac5403dff080", "archived board loads without migration drift")
+	check(JSON.stringify([battle.hero(0), battle.hero(1)]).sha256_text() == "0236cdabf34fdbb9a35803749b6498a80a763a5d28f327c59dcf6396343161bf", "both player and named NPC keep their 0.75 skill metadata")
+	check(battle.apply_action({"type": "hero", "target": battle.commander(0).pos}).ok and battle.commander(0).shield == 3, "old blessing still costs two and grants three shield")
+	battle.end_turn()
+	var hand_size: int = battle.players[1].hand.size()
+	check(battle.apply_action({"type": "hero", "target": Vector2i(-1, -1)}).ok and battle.players[1].hand.size() == hand_size + 1, "old NPC renewal still draws")
+	loaded = roundtrip(battle)
+	if not loaded.ok: return false
+	battle = loaded.battle
+	check(JSON.stringify(Snapshot.capture(battle), "", true, true).sha256_text() == "cedc4339b3e036825ae96d0190d6af3cc8649ee37ef6e53f72541dced1d9177e", "old match resaves after both skills without changing any field")
+	for step: int in range(22):
+		check(battle.apply_action(preload("res://scripts/opponent.gd").choose(battle)).ok, "continued 0.75 move " + str(step))
+	check(JSON.stringify(Snapshot.capture(battle), "", true, true).sha256_text() == "e42d0438b57eb00e4456302e84bfb86023793a4a77b090c73fdab7f6df759b45", "continued 0.75 AI reaches the same complete board, log and RNG")
+	check(Snapshot.capture(fresh) == current, "legacy actions never change the new match")
+	return true
+
 func check_archived_decisions(battle: Battle, proof: Dictionary) -> bool:
 	var ai = preload("res://scripts/opponent.gd")
 	for i: int in range(proof.next_actions.size()):
@@ -281,7 +326,7 @@ func test_cosmetic_names() -> bool:
 		check(restored.ok and restored.battle.get_unit(actor.id).name == actor.name, "custom story identities are preserved")
 	var changed: Array[Dictionary] = Model.CATALOG.cards.duplicate(true)
 	changed[0].cost += 1
-	check(Snapshot._relay_signature(changed, Model.DECKS.decks, Model.MAPS.maps, "glassroad_v1") != Snapshot.rules_signature(), "cosmetic compatibility cannot hide a changed gameplay cost")
+	check(Snapshot._relay_signature(changed, Model.DECKS.decks, Model.MAPS.maps, Snapshot.CURRENT_RULES) != Snapshot.rules_signature(), "cosmetic compatibility cannot hide a changed gameplay cost")
 	var seen: Dictionary = {}
 	for card: Dictionary in Model.CATALOG.cards:
 		check(card.name != names.PREVIOUS.get(card.id, card.name) and not seen.has(card.name), "each card has a distinct new display name")
@@ -300,7 +345,7 @@ func test_cosmetic_names() -> bool:
 	return true
 
 func run() -> void:
-	for method: String in ["test_roundtrip", "test_skills_and_special_states", "test_invalid", "test_spells_and_heroes", "test_preset_revision", "test_edict_revision", "test_frost_revision", "test_cosmetic_names"]:
+	for method: String in ["test_roundtrip", "test_skills_and_special_states", "test_invalid", "test_spells_and_heroes", "test_preset_revision", "test_edict_revision", "test_frost_revision", "test_commander_revision", "test_cosmetic_names"]:
 		check(call(method) == true, method + " completed without runtime interruption")
 	print("BATTLE SNAPSHOT CHECKS: %d | FAILURES: %d | DISPLAY: %s" % [checks, failures, DisplayServer.get_name()])
 	quit(0 if failures == 0 else 1)

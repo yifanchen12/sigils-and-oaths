@@ -36,8 +36,26 @@ func run() -> void:
 	test_healer_support()
 	test_public_information()
 	test_mage_armor_choice()
+	test_commander_pressure()
 	print("OPPONENT CHECKS: %d | FAILURES: %d" % [checks, failures])
 	quit(0 if failures == 0 else 1)
+
+func test_commander_pressure() -> void:
+	var game := fresh()
+	var scout := troop(game, "sword", Vector2i(3, 5), 0)
+	troop(game, "spear", Vector2i(2, 5), 1)
+	game.turn = 18
+	var early := EnemyAI._approach_field(game, scout)
+	check(early[scout.pos] == 0, "before full mana the nearby defender anchors approach")
+	game.turn = 19
+	var late := EnemyAI._approach_field(game, scout)
+	check(late[scout.pos] > 0 and late[scout.pos + Vector2i.RIGHT] < late[scout.pos], "late attack routes around a decoy toward the commander")
+	check(late[game.commander(1).pos + Vector2i.DOWN] == 0, "a commander firing position ends the route")
+	game.objective = {"required":2}
+	check(EnemyAI._approach_field(game, scout) == early, "alternate victory conditions keep objective play")
+	game.objective.clear()
+	game.tactics_revision = 2
+	check(EnemyAI._approach_field(game, scout) == early, "a resumed historical battle retains the original AI")
 
 func test_ranged_position() -> void:
 	var game: Battle = fresh()

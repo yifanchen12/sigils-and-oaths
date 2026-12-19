@@ -38,11 +38,13 @@ func _sync_layout() -> void:
 		if bound_battle != null: bound_battle.changed.connect(_schedule_layout)
 	var count: int = hand.get_child_count()
 	var gap: float = hand.get_theme_constant("separation")
-	# A former wide-window card minimum can keep the HBox wider than its new
-	# viewport. Derive the budget from the visible viewport too, so it can shrink.
+	# The centred margin can overflow on both sides after a window shrink.
+	# Read its theme padding, not the old position or a stale container width.
 	var viewport_width: float = get_viewport_rect().size.x
-	var side_inset: float = maxf(0, global_position.x)
-	var row_width: float = minf(size.x, viewport_width - side_inset * 2)
+	var frame: Control = owner.get_node("Margin")
+	var padding := frame.get_theme_constant("margin_left") + frame.get_theme_constant("margin_right")
+	var panel: PanelContainer = get_parent() if compact else get_parent().get_parent()
+	var row_width: float = minf(size.x, viewport_width - padding - panel.get_theme_stylebox("panel").get_minimum_size().x)
 	var available: float = row_width - $DiscardPile.size.x - $DeckPile.size.x - get_theme_constant("separation") * 2
 	var width: float = clampf(floorf((available - maxf(0, count - 1) * gap) / maxi(1, count)), 92, 178 if compact else 196)
 	for child: Control in hand.get_children():

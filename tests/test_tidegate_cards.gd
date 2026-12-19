@@ -147,12 +147,11 @@ func test_conditions_and_legacy() -> void:
 	if decoded.ok:
 		check(decoded.battle.turn == 2 and is_equal_approx(decoded.battle.time_remaining, 77.75), "previous clock and stage restored")
 		var migrated: Dictionary = Snapshot.capture(decoded.battle)
-		migrated.erase("version")
-		migrated.erase("rules")
+		raw.version = float(Snapshot.VERSION)
+		raw.rules = Snapshot.v075_rules_signature()
+		raw.pending_orders = []
+		raw.opening = {}
 		check(migrated.pending_orders.is_empty(), "legacy battle has no pending orders")
-		migrated.erase("pending_orders")
-		raw.erase("version")
-		raw.erase("rules")
 		check(JSON.parse_string(JSON.stringify(migrated, "", true, true)) == raw, "migration preserves prior zones, positions, presets and RNG")
 
 func run() -> void:

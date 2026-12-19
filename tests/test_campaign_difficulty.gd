@@ -99,7 +99,7 @@ func test_loading_and_retry() -> void:
 	var original: Dictionary = JSON.parse_string(JSON.stringify(Snapshot.capture(session.encounter), "", true, true))
 	var expected: Dictionary = old.encounter.battle.duplicate(true)
 	expected.version = float(Snapshot.VERSION)
-	expected.rules = Snapshot.rules_signature()
+	expected.rules = Snapshot.v075_rules_signature()
 	expected["opening"] = {}
 	for unit: Dictionary in expected.units:
 		var card_id: String = unit.get("card", {}).get("card_id", "")

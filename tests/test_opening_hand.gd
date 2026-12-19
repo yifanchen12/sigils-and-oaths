@@ -152,6 +152,7 @@ func test_snapshot_and_legacy() -> void:
 	var pending_load: Dictionary = roundtrip(partial)
 	check(pending_load.ok and pending_load.battle.opening_pending() and pending_load.battle.opening.confirmed == [false, true], "red-only confirmation remains pending")
 	var legacy: RefCounted = Model.new(43)
+	legacy.tactics_revision = 2
 	legacy.advance_clock(2)
 	var data: Dictionary = Snapshot.capture(legacy)
 	data.version = 14
@@ -161,7 +162,9 @@ func test_snapshot_and_legacy() -> void:
 	if restored.ok:
 		unchanged_rejection(restored.battle, 0, [], "v14 migration cannot grant late swap")
 		check(roundtrip(restored.battle).ok, "v14 resave to v15 remains started")
-	data = Snapshot.capture(fresh())
+	legacy = fresh()
+	legacy.tactics_revision = 2
+	data = Snapshot.capture(legacy)
 	data.version = 14
 	check(not Snapshot.validate(data).ok, "v14 cannot smuggle opening entitlement")
 	var valid: Dictionary = Snapshot.capture(fresh())

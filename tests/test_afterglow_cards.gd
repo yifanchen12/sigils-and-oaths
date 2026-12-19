@@ -173,9 +173,10 @@ func test_actions_weather_and_legacy() -> bool:
 	if loaded.ok:
 		var upgraded: Dictionary = Snapshot.capture(loaded.battle)
 		var normalized: Dictionary = JSON.parse_string(JSON.stringify(upgraded))
-		raw.rules = normalized.rules
+		raw.rules = Snapshot.v075_rules_signature()
 		raw.version = normalized.version
 		raw.pending_orders = []
+		raw.opening = {}
 		check(raw == preload("res://tests/fixtures/saved_battle.gd").legacy_labels(normalized) and Snapshot.validate(upgraded).ok, "the older save gains an empty order queue and retains every battle field")
 	return true
 
