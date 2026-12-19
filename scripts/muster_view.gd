@@ -7,6 +7,7 @@ signal cue_requested(cue: String)
 const Art = preload("res://scripts/art_library.gd")
 const Cards = preload("res://data/cards.tres")
 const Search = preload("res://scripts/card_search.gd")
+const Muster = preload("res://scripts/muster_store.gd")
 const Lobby = preload("res://scripts/home_lobby.gd")
 const Display = preload("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
 const PAPER := Color("fff2db")
@@ -26,6 +27,7 @@ var collection_button: Button
 var skip_button: Button
 var next_button: Button
 var finish_button: Button
+var exchange_button: Button
 var back_button: Button
 var build_button: Button
 var craft_button: Button
@@ -54,6 +56,35 @@ var _officer: Texture2D
 var _pool_size := 0
 var _desk_progress: ProgressBar
 var _reveal_title: Label
+var _seals: SealTrack
+var _seal_hint: Label
+var _reward: Label
+var _collection_hint: Label
+
+# Three wax impressions show progress towards the next selectable card.
+class SealTrack extends Control:
+	var count := 0
+
+	func _ready() -> void:
+		custom_minimum_size = Vector2(124,40)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		for i: int in range(3):
+			var c := Vector2(19 + i*43, size.y*.5)
+			var filled := i < count
+			var ink := Color("ffda94") if filled else Color("758a9c")
+			draw_circle(c,17,Color("702633" if filled else "071929"))
+			draw_circle(c,14,Color("b84136" if filled else "16334b"))
+			draw_arc(c,16,0,TAU,40,ink,1.4,true)
+			draw_arc(c,12,0,TAU,36,Color(ink,.55),1,true)
+			if filled:
+				for j: int in range(4):
+					var tip := Vector2.UP.rotated(j*PI*.5)
+					var flank := tip.orthogonal()*3
+					draw_colored_polygon(PackedVector2Array([c+flank,c+tip*10,c-flank]),ink)
+			else:
+				draw_circle(c,2,ink)
 
 class Plate extends CardView:
 	var quiet := false
@@ -148,7 +179,7 @@ func _ready() -> void:
 	header.add_child(crest)
 	_heading = _label(header,"军令招募",34,PAPER,true)
 	_expand(_heading)
-	_wallet = _label(header,"",19,GOLD)
+	_wallet = _label(header,"",22,GOLD)
 	_wallet.add_theme_constant_override("outline_size",4)
 	_wallet.add_theme_color_override("font_outline_color",Color("091a2ba8"))
 	back_button = _button(header,"返回营地",close)
@@ -161,7 +192,7 @@ func _ready() -> void:
 	_build_desk(_panes.muster)
 	_build_receipt(_panes.reveal)
 	_build_collection(_panes.collection)
-	status_label = _label(frame,"",16,PAPER)
+	status_label = _label(frame,"",19,PAPER)
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status_label.custom_minimum_size.y = 25
 	resized.connect(queue_redraw)
@@ -210,7 +241,7 @@ func _button(parent: Control, value: String, callback: Callable, primary := fals
 	button.text = value
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.pressed.connect(callback)
-	button.add_theme_font_size_override("font_size",19 if primary else 17)
+	button.add_theme_font_size_override("font_size",21 if primary else 19)
 	button.add_theme_font_override("font",Display)
 	for state: String in ["normal","hover","pressed","disabled","focus"]:
 		var style := StyleBoxFlat.new()
@@ -232,7 +263,7 @@ func _button(parent: Control, value: String, callback: Callable, primary := fals
 func _body(parent: Control) -> RichTextLabel:
 	var body := RichTextLabel.new()
 	body.add_theme_color_override("default_color",MIST)
-	body.add_theme_font_size_override("normal_font_size",17)
+	body.add_theme_font_size_override("normal_font_size",19)
 	body.add_theme_constant_override("line_separation",4)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.focus_mode = Control.FOCUS_ALL
@@ -244,7 +275,7 @@ func _build_desk(pane: VBoxContainer) -> void:
 	var desk := VBoxContainer.new()
 	desk.add_theme_constant_override("separation",12)
 	desk.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	desk.custom_minimum_size.x = 420
+	desk.custom_minimum_size.x = 464
 	pane.add_child(desk)
 	_label(desk,"旧  港   /   征  召  所          ◆          墨 筹 · 纳 维",17,GOLD)
 	_label(desk,"远帆来信",52,PAPER,true)
@@ -258,14 +289,20 @@ func _build_desk(pane: VBoxContainer) -> void:
 		bar.bg_color = GOLD if key=="fill" else Color("496175")
 		_desk_progress.add_theme_stylebox_override(key,bar)
 	desk.add_child(_desk_progress)
-	_label(desk,"每封五张，拆封即收入收藏。",20,PAPER,true)
-	_label(desk,"首张从未满四张的卡种中等概率抽取。\n其余四张从全部 %d 种中等概率独立抽取。\n若已全部集齐，五张均从全部卡种中抽取。" % _pool_size,17,MIST)
-	_label(desk,"每种最多四张，多出的每张转为一枚印记。\n三枚印记可在收藏里换一张指定卡。",17,MIST)
-	_label(desk,"主线每章首通得 3 令  ·  自由对战每胜得 1 令",17,GOLD)
-	open_button = _button(desk,"拆封军令      × 1",_open_pack,true)
+	_label(desk,"每封含 5 张卡牌，另赠 1 枚印记",23,PAPER,true)
+	var seals := _row(desk)
+	_seals = SealTrack.new()
+	seals.add_child(_seals)
+	_seal_hint = _label(seals,"",20,GOLD,true)
+	_label(desk,"集齐 3 枚印记，可在收藏里自选 1 张。\n同种卡从第 5 张起，每张再换 1 枚印记。",19,PAPER)
+	_label(desk,"首张从未满四张的卡种中等概率抽取。\n其余四张从全部 %d 种中等概率独立抽取。\n若已全部集齐，五张均从全部卡种中抽取。" % _pool_size,18,MIST)
+	_label(desk,"主线每章首通得 3 令  ·  自由对战每胜得 1 令",18,GOLD)
+	open_button = _button(desk,"拆封",_open_pack,true)
 	collection_button = _button(desk,"查看收藏    /    组牌",_show_collection)
 
 func _build_receipt(pane: VBoxContainer) -> void:
+	_reward = _label(pane,"",21,GOLD,true)
+	_reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row := _row(pane)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	for i: int in range(5):
@@ -285,7 +322,7 @@ func _build_receipt(pane: VBoxContainer) -> void:
 		card.focus_entered.connect(_inspect.bind(i))
 		card.mouse_entered.connect(_inspect.bind(i))
 		reveal_cards.append(card)
-		var ribbon := _label(col,"",18,GOLD,true)
+		var ribbon := _label(col,"",21,GOLD,true)
 		ribbon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_ribbons.append(ribbon)
 	var panel := _panel(pane)
@@ -301,7 +338,8 @@ func _build_receipt(pane: VBoxContainer) -> void:
 	next_button = _button(buttons,"翻开下一张",_next,true)
 	skip_button = _button(buttons,"全部翻开",_skip)
 	finish_button = _button(buttons,"确认收下",_finish,true)
-	for b: Button in [next_button,skip_button,finish_button]: b.custom_minimum_size.x = 190
+	exchange_button = _button(buttons,"收下并去自选",_finish.bind(true))
+	for b: Button in [next_button,skip_button,finish_button,exchange_button]: b.custom_minimum_size.x = 210
 
 func _panel(parent: Control) -> PanelContainer:
 	var panel := PanelContainer.new()
@@ -326,12 +364,13 @@ func _build_collection(pane: VBoxContainer) -> void:
 	missing_button = _button(top,"未获",_select_filter.bind("missing"))
 	for button: Button in [all_button,owned_button,missing_button]: button.toggle_mode = true
 	search_input = LineEdit.new()
+	search_input.add_theme_font_size_override("font_size",19)
 	search_input.placeholder_text = "搜索卡名、效果或技能"
 	search_input.clear_button_enabled = true
 	search_input.text_changed.connect(_refresh_grid.unbind(1))
 	_expand(search_input)
 	top.add_child(search_input)
-	_results = _label(top,"",16,GOLD)
+	_results = _label(top,"",19,GOLD)
 	var split := _row(pane)
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll = ScrollContainer.new()
@@ -346,7 +385,7 @@ func _build_collection(pane: VBoxContainer) -> void:
 	_scroll.add_child(_grid)
 	_scroll.resized.connect(_layout_grid)
 	var side := VBoxContainer.new()
-	side.custom_minimum_size.x = 342
+	side.custom_minimum_size.x = 378
 	side.add_theme_constant_override("separation",10)
 	_panel(split).add_child(side)
 	_portrait = TextureRect.new()
@@ -355,11 +394,13 @@ func _build_collection(pane: VBoxContainer) -> void:
 	_portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_portrait.size_flags_stretch_ratio = 1.3
 	side.add_child(_portrait)
-	_selected_name = _label(side,"",22,GOLD,true)
+	_selected_name = _label(side,"",24,GOLD,true)
 	_selected_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_collection_text = _body(side)
 	_collection_text.custom_minimum_size.y = 100
-	craft_button = _button(side,"兑换一张 · 3 印记",_ask)
+	_collection_hint = _label(side,"",20,GOLD,true)
+	_collection_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	craft_button = _button(side,"兑换一张 · 3 枚印记",_ask)
 	var confirmation := _row(side)
 	confirm_button = _button(confirmation,"确认兑换",_craft,true)
 	_cancel = _button(confirmation,"取消",_dismiss)
@@ -367,7 +408,7 @@ func _build_collection(pane: VBoxContainer) -> void:
 	build_button = _button(side,"按收藏组牌",_build_deck,true)
 
 func _layout_grid() -> void:
-	_grid.columns = maxi(1,int((_scroll.size.x-12)/168.0))
+	_grid.columns = maxi(1,int((_scroll.size.x-12)/204.0))
 
 func open(source: RefCounted, quiet: bool) -> void:
 	store = source
@@ -397,12 +438,30 @@ func _bound_focus(last: Control) -> void:
 	back_button.focus_previous = back_button.get_path_to(last)
 	last.focus_next = last.get_path_to(back_button)
 
+func _capacity() -> int:
+	var remaining := _pool_size * Muster.DECKS.COPY_LIMIT
+	for amount: int in store.state.owned.values(): remaining -= amount
+	return remaining
+
+func _exchange_hint() -> String:
+	var room := _capacity()
+	if room == 0: return "所有卡牌均已集齐"
+	var seals: int = store.state.seals
+	if seals < Muster.CRAFT_COST: return "还差 %d 枚印记即可自选" % (Muster.CRAFT_COST-seals)
+	return "可自选 %d 张" % mini(room,floori(float(seals)/Muster.CRAFT_COST))
+
 func _desk() -> void:
 	_switch("muster")
 	_desk_progress.value = store.state.owned.size()
 	_tally.text = "已收藏  %d  /  %d  种" % [store.state.owned.size(),_pool_size]
 	open_button.disabled = store.state.tickets == 0
-	open_button.text = "暂无招募令" if open_button.disabled else "拆封五张     ·     消耗 1 令"
+	_seals.count = mini(store.state.seals,Muster.CRAFT_COST)
+	_seals.queue_redraw()
+	_seal_hint.text = _exchange_hint()
+	if store.state.seals == 0 and store.state.revision == 0:
+		_seal_hint.text = "拆完首批三封，即可自选"
+	open_button.text = "暂无招募令" if open_button.disabled else "拆开来信     ·     消耗 1 枚招募令"
+	collection_button.text = "查看收藏    /    自选兑换" if store.state.seals >= Muster.CRAFT_COST and _capacity() > 0 else "查看收藏    /    组牌"
 	status_label.text = "收藏组牌只用已获卡牌。自由组牌仍可使用全卡。"
 	_bound_focus(collection_button)
 	(collection_button if open_button.disabled else open_button).grab_focus()
@@ -425,8 +484,8 @@ func _receipt() -> void:
 		button.reset_face()
 		_ribbons[i].add_theme_color_override("font_color",GOLD)
 		_ribbons[i].text = "第 %d 张" % (i+1)
-	_reveal_title.text = "五张军令已送达"
-	_reveal_text.text = "从左向右依次翻开军令。再次进入时仍会看到这一批。"
+	_reveal_title.text = "五张卡牌已入藏"
+	_reveal_text.text = "从左向右依次翻牌，或一次全部翻开。离开后可继续查看这一批。"
 	_reveal_progress()
 	next_button.grab_focus()
 
@@ -454,7 +513,7 @@ func _flip(animate: bool) -> void:
 	var item: Dictionary = store.state.pending[i]
 	var card: Plate = reveal_cards[i]
 	card.turn(Cards.find(item.id),i,animate)
-	_ribbons[i].text = "转印  +1" if item.status == "转印" else "%s    %d / 4" % [item.status,item.amount]
+	_ribbons[i].text = "转印  +1 枚" if item.status == "转印" else "%s    %d / 4" % [item.status,item.amount]
 	_ribbons[i].add_theme_color_override("font_color",Color("a6eacf") if item.status=="首获" else GOLD)
 	revealed += 1
 	_inspect(i)
@@ -468,21 +527,41 @@ func _inspect(i: int) -> void:
 
 func _reveal_progress() -> void:
 	var done := revealed == 5
+	var overflow := 0
+	for item: Dictionary in store.state.pending:
+		if item.status == "转印": overflow += 1
+	_reward.text = "拆封赠 1 枚印记"
+	if done and overflow > 0: _reward.text += "    ＋    超额转印 %d 枚" % overflow
+	_reward.text += "      ◆      " + _exchange_hint()
 	finish_button.visible = done
+	exchange_button.visible = done and store.state.seals >= Muster.CRAFT_COST and _capacity() > 0
 	next_button.visible = not done
 	skip_button.visible = not done
-	_bound_focus(finish_button if done else skip_button)
+	finish_button.focus_next = NodePath()
+	_bound_focus(exchange_button if exchange_button.visible else (finish_button if done else skip_button))
 	if done: finish_button.grab_focus()
 	status_label.text = "已翻开  %d / 5    ·    卡牌已入藏，离开后可继续查看。" % revealed
 
-func _finish() -> void:
+func _finish(exchange := false) -> void:
 	if page != "reveal" or revealed != 5: return
 	var result: Dictionary = store.finish_pack(revision)
 	if not result.ok:
 		status_label.text = result.notice
 		return
 	_desk()
-	status_label.text = "五张军令已入藏，可在收藏中查看。"
+	if exchange:
+		_show_collection()
+		if store.state.owned.size() < _pool_size:
+			_select_filter("missing")
+			missing_button.grab_focus()
+		else:
+			for id: String in rows:
+				if int(store.state.owned.get(id,0)) < Muster.DECKS.COPY_LIMIT:
+					_select(id)
+					rows[id].grab_focus()
+					break
+	else:
+		status_label.text = "五张卡牌已入藏。印记可在收藏中兑换指定卡牌。"
 
 func _show_collection() -> void:
 	if page != "muster": return
@@ -492,6 +571,7 @@ func _show_collection() -> void:
 			if card.get("generated_only",false): continue
 			var view := Plate.new()
 			_grid.add_child(view)
+			view.custom_minimum_size = Vector2(158,200)
 			view.configure(card,-1,99,false,false)
 			view.pressed.connect(_select.bind(card.id))
 			rows[card.id] = view
@@ -534,6 +614,7 @@ func _select(id: String) -> void:
 		_collection_text.text = "试试更短的关键词，或切换到全部。"
 		_portrait.texture = null
 		craft_button.disabled = true
+		craft_button.text = "请先选择卡牌"
 		return
 	var view: Plate = rows[id]
 	view.chosen = true
@@ -544,19 +625,21 @@ func _select(id: String) -> void:
 	_collection_text.scroll_to_line(0)
 	_portrait.texture = Art.Redrawn.full_body(id) if view.card.type == "unit" else view.illustration
 	if not _portrait.texture: _portrait.texture = view.illustration
-	craft_button.disabled = owned>=4 or store.state.seals<3
-	craft_button.text = "已集齐四张" if owned>=4 else "兑换一张   ·   3 印记"
+	craft_button.disabled = owned>=Muster.DECKS.COPY_LIMIT or store.state.seals<Muster.CRAFT_COST
+	craft_button.text = "已集齐四张" if owned>=Muster.DECKS.COPY_LIMIT else "兑换一张   ·   3 枚印记"
 
 func _ask() -> void:
 	if page!="collection" or selected_id.is_empty() or craft_button.disabled: return
 	confirm_button.get_parent().show()
 	craft_button.hide()
-	status_label.text = "消耗 3 枚印记，兑换一张「%s」？" % rows[selected_id].card.name
+	_collection_hint.text = "消耗 3 枚印记    ·    余 %d 枚" % (store.state.seals-Muster.CRAFT_COST)
+	status_label.text = "兑换一张「%s」？" % rows[selected_id].card.name
 	confirm_button.grab_focus()
 
 func _dismiss() -> void:
 	confirm_button.get_parent().hide()
 	craft_button.show()
+	_collection_hint.text = "印记  %d   ·   %s" % [store.state.seals,_exchange_hint()]
 	status_label.text = "每种最多收藏四张。自由组牌仍可使用全卡。"
 
 func _craft() -> void:

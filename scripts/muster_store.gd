@@ -3,8 +3,9 @@ extends RefCounted
 
 const CATALOG = preload("res://data/cards.tres")
 const DECKS = preload("res://data/decks.tres")
-const VERSION := 1
+const VERSION := 2
 const PACK_SIZE := 5
+const PACK_SEALS := 1
 const CRAFT_COST := 3
 const CHAPTER_REWARD := 3
 const MAX_CHAPTERS := 18
@@ -68,6 +69,7 @@ func open_pack(expected_revision: int) -> Dictionary:
 	if state.tickets < 1: return _fail("招募令不足。")
 	var next := state.duplicate(true)
 	next.tickets -= 1
+	next.seals += PACK_SEALS
 	var available: Array[String] = []
 	for id: String in _pool:
 		if next.owned.get(id, 0) < DECKS.COPY_LIMIT: available.append(id)
@@ -112,7 +114,7 @@ static func _whole(value: Variant, minimum: int = 0, maximum: int = 2147483647) 
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value)) \
 		and value >= minimum and value <= maximum and float(value) == floorf(float(value))
 
-func _decode(raw: Variant) -> Dictionary:
+func _decode(raw: Variant, version: int) -> Dictionary:
 	if not raw is Dictionary or not raw.get("owned") is Dictionary or not raw.get("wins") is Dictionary or not raw.get("pending") is Array: return {}
 	var restored := _initial()
 	for key: String in ["revision", "tickets", "seals", "chapters", "crafted"]:
@@ -130,23 +132,30 @@ func _decode(raw: Variant) -> Dictionary:
 		if id not in _pool or not _whole(raw.owned[id], maxi(baseline, 1), DECKS.COPY_LIMIT): return {}
 		restored.owned[id] = int(raw.owned[id])
 		acquired += restored.owned[id] - baseline
-	# A crafted card consumes three seals. Every other card or seal came from one draw.
+	# Validate the original balance before granting any missing per-pack seals.
 	var spent: int = INITIAL_TICKETS + restored.chapters * CHAPTER_REWARD + restored.wins.size() - restored.tickets
-	if restored.crafted > acquired or acquired + restored.seals + (CRAFT_COST - 1) * restored.crafted != spent * PACK_SIZE: return {}
+	var bonus: int = PACK_SEALS if version >= 2 else 0
+	var drawn: int = acquired - restored.crafted
+	var surplus: int = restored.seals + CRAFT_COST * restored.crafted - spent * bonus
+	if drawn < 0 or surplus < 0 or drawn + surplus != spent * PACK_SIZE: return {}
 	# Each pack increments the revision twice unless it is still open. One chapter
 	# sync can credit several old chapters at once, but never more than once per chapter.
 	var events: int = restored.wins.size() + spent * 2 + restored.crafted - int(not raw.pending.is_empty())
 	var syncs: int = restored.revision - events
 	if syncs < mini(1, restored.chapters) or syncs > restored.chapters: return {}
 	if not raw.pending.is_empty():
-		if spent < 1 or not _restore_receipt(restored, raw.pending): return {}
+		if spent < 1 or not _restore_receipt(restored, raw.pending, bonus, drawn, surplus): return {}
+	# Receipts are granted when opened, including one awaiting reveal. The first
+	# subsequent transaction persists the migrated balance and v2 atomically.
+	if version == 1: restored.seals += spent * PACK_SEALS
 	return restored
 
-func _restore_receipt(restored: Dictionary, receipt: Array) -> bool:
+func _restore_receipt(restored: Dictionary, receipt: Array, bonus: int, drawn: int, surplus: int) -> bool:
 	if receipt.size() != PACK_SIZE: return false
 	# Undo in reverse so repeats within the same pack must have the right running count.
 	var before: Dictionary = restored.owned.duplicate()
-	var seals: int = restored.seals
+	var seals: int = restored.seals - bonus
+	if seals < 0: return false
 	for index: int in range(PACK_SIZE - 1, -1, -1):
 		var entry: Variant = receipt[index]
 		if not entry is Dictionary or not entry.get("id") is String or not entry.get("status") is String: return false
@@ -155,9 +164,12 @@ func _restore_receipt(restored: Dictionary, receipt: Array) -> bool:
 		var count := int(entry.amount)
 		if before.get(id, 0) != count: return false
 		if entry.get("status") == "转印":
-			if count != DECKS.COPY_LIMIT or seals < 1: return false
+			if count != DECKS.COPY_LIMIT or seals < 1 or surplus < 1: return false
+			surplus -= 1
 			seals -= 1
 		else:
+			drawn -= 1
+			if drawn < 0: return false
 			if entry.get("status") != ("首获" if count == 1 else "增补"): return false
 			if count <= DECKS.find("balanced").cards.get(id, 0): return false
 			before[id] = count - 1
@@ -177,7 +189,7 @@ func _read_file(source: String) -> Dictionary:
 	if error != OK or not parser.data is Dictionary or not _whole(parser.data.get("version"), 1): return _fail("收藏存档格式损坏。")
 	if parser.data.version > VERSION:
 		return {"ok": false, "future": true, "notice": "收藏存档来自较新版本，已保留原文件。"}
-	var decoded := _decode(parser.data.get("state"))
+	var decoded := _decode(parser.data.get("state"), int(parser.data.version))
 	if decoded.is_empty(): return _fail("收藏存档内容无效。")
 	return {"ok": true, "notice": "", "state": decoded}
 

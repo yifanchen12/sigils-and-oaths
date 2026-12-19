@@ -48,12 +48,21 @@ func read_to_action(session: RefCounted) -> bool:
 		if not check(session.advance(session.token()).ok, "advance authored page"): return false
 	return true
 
+func prepare_hand(battle: Battle) -> bool:
+	for side: int in range(2):
+		# Keep the player's original hand. The opposition prepares as in a live campaign.
+		var swaps: Array = [] if side == 0 else AI.choose_opening(battle, side)
+		if not check(battle.confirm_opening(side, swaps).ok, "confirm opening hand"): return false
+	return check(not battle.opening_pending() and battle.time_remaining == 90, "full clock after preparation")
+
 func test_deadline(session: RefCounted) -> bool:
 	var battle: Battle = session.encounter
 	var opening: Dictionary = Snapshot.capture(battle)
-	while battle.winner == -1 and battle.turn <= 32:
+	if not prepare_hand(battle): return false
+	var limit: int = battle.objective.round_limit
+	while battle.winner == -1 and battle.turn <= 2 * limit:
 		if not check(battle.apply_action({"type": "end_turn"}).ok, "waiting is a legal turn"): return false
-	if not check(battle.winner == 1 and battle.turn == 33 and battle.objective.streak == 0, "16 complete rounds without a relay expire the mission"): return false
+	if not check(battle.winner == 1 and battle.turn == 2 * limit + 1 and battle.objective.streak == 0, "the last round without a relay expires the mission"): return false
 	if not check(Snapshot.restore(Snapshot.capture(battle)).ok, "relay deadline result has a valid snapshot"): return false
 	if not check(session.finish_battle(battle).ok and session.current().last_outcome == "defeat" and not session.campaign.story.state.flags.evacuation_complete, "loss persists and grants no route access"): return false
 	var restarted: Dictionary = session.begin_battle(session.token())
@@ -74,6 +83,7 @@ func fight(watch: String, kit: String) -> Dictionary:
 	var card: String = "march" if kit == "runner" else "oath_ward"
 	if not check(session.encounter.players[0].hand.any(func(item: Dictionary) -> bool: return item.card_id == card), "opening hand contains choice card: " + card): return {}
 	if kit == "screen" and not test_deadline(session): return {}
+	if not prepare_hand(session.encounter): return {}
 	var row: Dictionary = {"kit": kit, "opening_card": card, "actions": 0, "reloaded": false, "defeat_then_retry": kit == "screen"}
 	while session.encounter.winner == -1 and row.actions < 500:
 		var battle: Battle = session.encounter

@@ -5,7 +5,7 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.0-dev" src="https://img.shields.io/badge/version-0.71.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.1-dev" src="https://img.shields.io/badge/version-0.71.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
@@ -13,15 +13,17 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.71.0-dev · 晨港集结** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.0-dev) · [本版说明](docs/release/v071.md) · [验证记录](docs/release/qa-v071.json)
+**0.71.1-dev · 三封一选** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [本版说明](docs/release/v0711.md) · [验证记录](docs/release/qa-v0711.json)
 
-在晨港首页继续主线、发起自由对战或打开军令招募。新档有三枚招募令，每枚揭晓五张。通关主线章节和赢下自由对战都能补充招募令。离开时没看完的牌，下次打开仍是同一批。
+首页选择「军令招募」，拆完初始三封就能自选一张卡。每封有五张牌和一枚印记，超出四份的同种卡还会额外转为印记。在第三封揭晓后点「收下并去自选」，可按名称、效果或技能查找想要的卡，确认后才扣三枚印记。
+
+主线每章首通获得三枚招募令，自由对战每胜一场再得一枚。未翻完的牌下次可以接着看。[晨港集结版](docs/release/v071.md)的旧收藏按已拆封数补发印记，写入后需使用新版打开。
 
 收藏组牌给自己一道限制，只带已经招来的牌。想先试完整构筑，直接点「军势整备」即可使用全部 248 种可组牌。两种编辑方式共用一个自定义套牌槽。F10 可设置帧率上限、后台静音、阅读字号和简化动画。
 
 ![晨港首页](docs/release/v071-home.png)
 
-![一枚招募令带来的五张牌](docs/release/v071-reveal.png)
+![一枚招募令带来的五张牌](docs/release/v0711-reveal.png)
 
 **0.70.0-dev** 加入首个可实际游玩的洛恩人物篇《屋檐下的球门》。回港修货棚的承诺，变成两次选择：高顶与新房押金如何取舍，留下休整还是提前回营。新增4835字独立正文与专用货棚场景，主线结局、港口住户和既有陪伴关系会进入对白与收尾。 [本版说明](docs/release/v070.md) · [0.70 Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.70.0-dev)
 

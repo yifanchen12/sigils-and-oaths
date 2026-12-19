@@ -1,0 +1,284 @@
+{
+  "version": "0.71.1-dev",
+  "native": {
+    "home_lobby": {
+      "checks": 176,
+      "failures": 0,
+      "log_sha256": "41456b625aecae6f4b5fd3b66c8435c0eee6f8432b4a1e79e922f6e58e791c03"
+    },
+    "muster_ui": {
+      "checks": 85,
+      "failures": 0,
+      "log_sha256": "f812d628f73ca7f3d51b4ac57d99529b569dcf584b55ce8494d63ddce990ca9c"
+    },
+    "opening_flow": {
+      "checks": 107,
+      "failures": 0,
+      "log_sha256": "879760a3ebc1415c24de6eb9ac77395da78f11bf999b4d35fa0fa8d81c24e76e"
+    },
+    "personal_chapter_ui": {
+      "checks": 72,
+      "failures": 0,
+      "log_sha256": "3d0727990e61c99b6caf5422c0c349d05b5e3648896e93605f56455d7029b525"
+    },
+    "settings_dialog": {
+      "checks": 29,
+      "failures": 0,
+      "log_sha256": "751c230c838e705537ed4122a93c556839b5cf8f6875114f7c26be927d9f0bbc"
+    },
+    "ui": {
+      "checks": 594,
+      "failures": 0,
+      "log_sha256": "e7f646b5b3beaed59171f3140bc05d4af2d48b5d98cac8ea74101bfa81e1e412"
+    }
+  },
+  "headless": {
+    "campaign_armory": {
+      "checks": 59983,
+      "failures": 0,
+      "log_sha256": "43fbccca3e6378fa24e86f458202d378e736eb645ea924d265ec093ef50fedce"
+    },
+    "campaign_chapters": {
+      "checks": 394,
+      "failures": 0,
+      "log_sha256": "17efafbefe074e7a61bc49f5d9cb38cb67216ea33ad1df492972c081e9ae5ac2"
+    },
+    "campaign_finale": {
+      "checks": 613,
+      "failures": 0,
+      "log_sha256": "fa6c1a8e3b0392542eb2c674c9df2e7e8fb428cedaf12b207a83401043694b6f"
+    },
+    "campaign_replay": {
+      "checks": 786,
+      "failures": 0,
+      "log_sha256": "55c4d9276ab99848c66fc7c916976422bdee77381e2fbef2921c8c6322e4d03d"
+    },
+    "campaign_replays": {
+      "checks": 3203,
+      "failures": 0,
+      "log_sha256": "114fa486e74b421bdda4ef6c3a3be90106ea6e35d2f92714815faca3cbdd0489"
+    },
+    "campaign_requisition": {
+      "checks": 453,
+      "failures": 0,
+      "log_sha256": "52fd55c0325b390bbeea420bc576122dab7d59d0920f357b1229d29baa4a739e"
+    },
+    "muster_deck": {
+      "checks": 37,
+      "failures": 0,
+      "log_sha256": "45f5b83b1abc9fd4b65a5c0ede0435d2d43cb84bf54ab7ef241c059124e84984"
+    },
+    "muster_match-restart": {
+      "checks": 4,
+      "failures": 0,
+      "log_sha256": "8537baae12aed0f5298f47fc040dcde66c5ae03cfa63d0ae50d25539ee6cf195"
+    },
+    "muster_match": {
+      "checks": 391,
+      "failures": 0,
+      "log_sha256": "5d3167499031d553be72a6e6a4a2481a4b4516e360e67a5344c2acba699fd83d"
+    },
+    "muster_store-read": {
+      "checks": 14,
+      "failures": 0,
+      "log_sha256": "5eaaacd1d1817062be66319fd013899e7418e310cf14fdaba962c92f98a3eb54"
+    },
+    "muster_store-write": {
+      "checks": 23,
+      "failures": 0,
+      "log_sha256": "0e1f7ace40da321c719d704acb0b576122f9c5dc9d314ed6f0a16abbceb009f4"
+    },
+    "muster_store": {
+      "checks": 157,
+      "failures": 0,
+      "log_sha256": "56181f0b49408698015f7b304e5073b25dca175d30f91b735a78aaa206dca564"
+    }
+  },
+  "native_checks": 1063,
+  "headless_checks": 66058,
+  "changes_during_qa": [
+    "A fixture incorrectly expected 15 distinct first copies from a pack stream containing ordinary repeats. The original flow remains and seed 710283 covers 15 first copies.",
+    "A test reopened a store between packs and unintentionally lost its local random sequence. After preserving the test stream only, 10 separate reruns passed. No production seed is fixed."
+  ],
+  "notes": "Godot 4.7.2 Windows source. The native settlement test removes the red commander. Headless muster_match plays both sides for a real result. Manifest and PCK verification attached separately to the release.",
+  "pacing": {
+    "method": "2000 seeds, initial and chapter tickets only, no exchange, no skirmish. Uses production store opening and chapter functions from v0.71.0 PCK and v0.71.1 source. In-memory commit for the sweep, also compared 114 actual receipts with disk transactions per version.",
+    "seeds": [
+      710000,
+      711999
+    ],
+    "by_chapter": {
+      "0": {
+        "packs": 3,
+        "old_ready": 0,
+        "new_ready": 2000
+      },
+      "1": {
+        "packs": 6,
+        "old_ready": 0,
+        "new_ready": 2000
+      },
+      "3": {
+        "packs": 12,
+        "old_ready": 1,
+        "new_ready": 2000
+      },
+      "6": {
+        "packs": 21,
+        "old_ready": 28,
+        "new_ready": 2000
+      },
+      "9": {
+        "packs": 30,
+        "old_ready": 141,
+        "new_ready": 2000
+      },
+      "12": {
+        "packs": 39,
+        "old_ready": 424,
+        "new_ready": 2000
+      },
+      "15": {
+        "packs": 48,
+        "old_ready": 913,
+        "new_ready": 2000
+      },
+      "18": {
+        "packs": 57,
+        "old_ready": 1462,
+        "new_ready": 2000
+      }
+    },
+    "old_first_pack_reaching_50_percent": 50
+  },
+  "campaign": {
+    "scope": "v0.71.0-dev d5550009. Same road, relief, school and joint ending, not two branches. Campaign coordinator and retries in source. PCK checks replay from the earned post-mulligan states, re-evaluate every enemy action and compare full final battle snapshots. This does not replay narrative UI in the pack or estimate player win rates.",
+    "pilot": "Default opponent and public-board test policies with retries. Swap eligible healers in c08. Story player limits early spending to normal round income in c08. Equip reedglass_bow, shoal_arbalest and copper_boltline for c10 and standard c14. Requisition cinder_runner in c17. Retain all failures in each evidence chain.",
+    "runs": {
+      "standard": {
+        "chapters": 18,
+        "ending": "joint_end",
+        "dialogue_ids": 1550,
+        "pack_segments": [
+          {
+            "actions": 6226,
+            "difficulty": "standard",
+            "enemy_recomputed": 3166,
+            "games": 28,
+            "identical_final_states": true,
+            "losses": 17,
+            "policy": true,
+            "restores": 28,
+            "source_trace_sha256": "5d9dcc336ea539875144b3ca944c85b77dc88b82563bc8827acee68009ebbb05",
+            "start": 0,
+            "stop": "defeat",
+            "wins": 11
+          },
+          {
+            "actions": 2418,
+            "difficulty": "standard",
+            "enemy_recomputed": 1135,
+            "games": 9,
+            "identical_final_states": true,
+            "losses": 7,
+            "policy": true,
+            "restores": 9,
+            "source_trace_sha256": "b7f297a8744a93083c4cbe650a7ba70944c7d839d2678c7845a9b8c0659845c8",
+            "start": 28,
+            "stop": "defeat",
+            "wins": 2
+          },
+          {
+            "actions": 2415,
+            "difficulty": "standard",
+            "enemy_recomputed": 1224,
+            "games": 9,
+            "identical_final_states": true,
+            "losses": 7,
+            "policy": true,
+            "restores": 9,
+            "source_trace_sha256": "3dcd1b5e065f82e31b2abb5ec083b4f80d9aea29eb29e59ae7926d351a791253",
+            "start": 37,
+            "stop": "defeat",
+            "wins": 2
+          },
+          {
+            "actions": 106,
+            "difficulty": "standard",
+            "enemy_recomputed": 47,
+            "games": 1,
+            "identical_final_states": true,
+            "losses": 0,
+            "policy": true,
+            "restores": 1,
+            "source_trace_sha256": "8fe67dd4beae3fdcd10c2aa10d6f765c5dce002161a6c98dae046d41a4c8fe01",
+            "start": 46,
+            "stop": "authored_end",
+            "wins": 1
+          }
+        ],
+        "actions": 11165,
+        "wins": 16,
+        "losses": 31,
+        "games": 47,
+        "enemy_recomputed": 5572,
+        "restores": 47
+      },
+      "story": {
+        "chapters": 18,
+        "ending": "joint_end",
+        "dialogue_ids": 1550,
+        "pack_segments": [
+          {
+            "actions": 4693,
+            "difficulty": "story",
+            "enemy_recomputed": 2420,
+            "games": 26,
+            "identical_final_states": true,
+            "losses": 16,
+            "policy": true,
+            "restores": 25,
+            "source_trace_sha256": "27f17cd023aba89884ab5fe17a31db5c3d2357d7c92f1eddb88289206fb069f1",
+            "start": 0,
+            "stop": "defeat",
+            "wins": 10
+          },
+          {
+            "actions": 4030,
+            "difficulty": "story",
+            "enemy_recomputed": 2055,
+            "games": 16,
+            "identical_final_states": true,
+            "losses": 11,
+            "policy": true,
+            "restores": 16,
+            "source_trace_sha256": "b320cde97610ab833f0432b3c7524c2c1cef90d5f73ef5ff693c6b3d221eb75d",
+            "start": 26,
+            "stop": "defeat",
+            "wins": 5
+          },
+          {
+            "actions": 68,
+            "difficulty": "story",
+            "enemy_recomputed": 27,
+            "games": 1,
+            "identical_final_states": true,
+            "losses": 0,
+            "policy": true,
+            "restores": 1,
+            "source_trace_sha256": "6db145391770434da7bcebca39b1225c4e62e782bf56b49feb9d83fa4e9ac44e",
+            "start": 42,
+            "stop": "authored_end",
+            "wins": 1
+          }
+        ],
+        "actions": 8791,
+        "wins": 16,
+        "losses": 27,
+        "games": 43,
+        "enemy_recomputed": 4502,
+        "restores": 42
+      }
+    }
+  }
+}

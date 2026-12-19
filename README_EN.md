@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.0-dev" src="https://img.shields.io/badge/version-0.71.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.1-dev" src="https://img.shields.io/badge/version-0.71.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,15 +13,17 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.71.0-dev · Harbor Muster** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.0-dev) · [Release notes](docs/release/v071.md) · [Validation](docs/release/qa-v071.json)
+**0.71.1-dev · Choose Your Recruit** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [Release notes](docs/release/v0711.md) · [Validation](docs/release/qa-v0711.json)
 
-Resume the campaign, start a skirmish or recruit from the new harbor. Each of your three starting orders reveals five cards. Earn more through chapter clears and skirmish wins. Your cards are saved before the first reveal, so you can return to an unfinished pack.
+Open your three starting orders to choose a card. Every order reveals five cards and grants one seal. Copies beyond four give additional seals. After the third reveal, jump straight to missing cards, search, and confirm your pick for three seals.
+
+Earn three orders per new chapter and one per skirmish win. Unfinished reveals resume from disk. [Harbor Muster](docs/release/v071.md) saves receive the seals for past orders, including a pending reveal. After saving, open the collection with the updated game.
 
 Collection builds use only the copies you own. Free deckbuilding still includes all 248 legal cards. Both editors share one custom deck slot. Press F10 for the frame cap, background mute, reading size and reduced motion settings.
 
 ![Harbor home](docs/release/v071-home.png)
 
-![Five revealed cards](docs/release/v071-reveal.png)
+![Five revealed cards](docs/release/v0711-reveal.png)
 
 **0.70.0-dev** adds Lorn's first playable personal chapter, *A Goal beneath the Eaves*. Returning to repair a cargo shed becomes two consequential choices: a high roof or a room deposit, then staying to help or returning to his unit early. It adds 4,835 Chinese narrative characters and a dedicated shed background, with dialogue and aftermath inherited from the actual campaign ending, harbor accommodation and companion choices. [Release details](docs/release/v070.md) · [0.70 Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.70.0-dev)
 

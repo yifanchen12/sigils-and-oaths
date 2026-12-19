@@ -20,6 +20,65 @@ func resize_window(value: Vector2i) -> void:
 	else: DisplayServer.window_set_size(value)
 	await settle()
 
+func check_controls(view: Control, buttons: Array, context: String) -> void:
+	var viewport := root.get_visible_rect().grow(1)
+	var problems: Array[String] = []
+	label_problems(view,viewport,problems)
+	for i: int in range(buttons.size()):
+		var button: Button = buttons[i]
+		var rect := button.get_global_rect()
+		if not button.is_visible_in_tree() or not viewport.encloses(rect):
+			problems.append("outside viewport: "+button.text)
+		for j: int in range(i):
+			if buttons[j].get_global_rect().intersects(rect): problems.append("buttons overlap: "+button.text)
+	check(problems.is_empty(),context,problems)
+
+func starter_exchange(directory: String) -> void:
+	slot = directory.path_join("starter.json")
+	await mount()
+	await resize_window(Vector2i(1008,672))
+	var view: Control = game.muster_view
+	var store: RefCounted = game.muster_store
+	await click(game.council.muster_button)
+	check_controls(view,[view.open_button,view.collection_button],"starter actions and labels fit at minimum size")
+	await screenshot("muster-small")
+	# This sequence pulls fifteen different, previously unowned cards. No overflow bonus.
+	store._rng.seed = 710283
+	for i: int in range(3):
+		await click(view.open_button)
+		var firsts := 0
+		for item: Dictionary in store.state.pending:
+			if item.status=="首获": firsts += 1
+		check(firsts==5, "starter packet %d contains only new cards" % (i+1),store.state.pending)
+		check(store.state.seals==i+1 and store.state.tickets==2-i,"base seal is paid once on open")
+		await click(view.skip_button)
+		check(view.exchange_button.is_visible_in_tree()==(i==2),"direct exchange only appears when affordable")
+		if i<2:
+			await click(view.finish_button)
+			check(view._seal_hint.text.contains("还差 %d 枚" % (2-i)),"desk says how many seals are missing")
+	check_controls(view,[view.finish_button,view.exchange_button],"both receipt actions fit at minimum size")
+	await screenshot("starter-ready")
+	await resize_window(Vector2i(1440,1000))
+	await screenshot("starter-ready-large")
+	await click(view.exchange_button)
+	await resize_window(Vector2i(1008,672))
+	check(view.page=="collection" and view.missing_button.button_pressed and store.state.pending.is_empty(),"take receipt directly to unowned cards")
+	check(view._collection_hint.text.contains("可自选 1 张") and not view.craft_button.disabled,"all three starting orders fund one chosen card")
+	var chosen: String = view.selected_id
+	check(not store.state.owned.has(chosen),"chosen target is not already owned")
+	await click(view.craft_button)
+	check_controls(view,[view.confirm_button,view._cancel,view.build_button],"exchange confirmation fits at minimum size")
+	await screenshot("starter-confirm")
+	await click(view._cancel)
+	check(store.state.seals==3 and not store.state.owned.has(chosen),"cancel button preserves all seals")
+	await click(view.craft_button)
+	await click(view.confirm_button)
+	check(store.state.seals==0 and store.state.owned.get(chosen)==1 and view.craft_button.disabled,"confirmation grants one copy and spends exactly three seals")
+	await unmount()
+	await mount()
+	check(game.muster_store.state.owned.get(chosen)==1 and game.muster_store.state.seals==0 and game.muster_store.state.tickets==0,"starter exchange survives scene reload")
+	await unmount()
+
 func run() -> void:
 	root.gui_embed_subwindows = true
 	var directory := "user://muster-ui-%s-%s" % [OS.get_process_id(),Time.get_ticks_usec()]
@@ -129,12 +188,25 @@ func run() -> void:
 	await key(KEY_ESCAPE)
 	await click(game.council.muster_button)
 	check(game.muster_store.state.tickets == 57 and FileAccess.get_sha256(slot) == digest,"repeat entry preserves rewards and main bytes")
-	# Spend earned orders through the production store until a real exchange is affordable.
+	# Repeat a real roll until a fifth copy converts, independently of the pack bonus.
 	var store: RefCounted = game.muster_store
-	store._rng.seed=710043
-	while store.state.tickets > 0 and store.state.seals < 3:
-		if not store.open_pack(store.state.revision).ok or not store.finish_pack(store.state.revision).ok: break
-	check(store.state.seals >= 3,"earned packs produce exchangeable duplicates")
+	await key(KEY_ESCAPE)
+	var overflow := 0
+	for attempt: int in range(5):
+		var before: int = store.state.seals
+		store._rng.seed=710043
+		if not store.open_pack(store.state.revision).ok: break
+		for item: Dictionary in store.state.pending:
+			if item.status=="转印": overflow += 1
+		check(store.state.seals==before+1+overflow,"pack seal and converted copies accumulate independently")
+		if overflow>0: break
+		if not store.finish_pack(store.state.revision).ok: break
+	check(overflow>0 and store.state.seals >= 3,"earned packs produce exchangeable duplicates")
+	await click(game.council.muster_button)
+	await click(game.muster_view.skip_button)
+	check(game.muster_view._reward.text.contains("转印 %d 枚" % overflow),"receipt shows the exact extra seals")
+	await screenshot("surplus")
+	await click(game.muster_view.finish_button)
 	await click(game.muster_view.collection_button)
 	await click(game.muster_view.missing_button)
 	var chosen: String = game.muster_view.selected_id
@@ -168,5 +240,6 @@ func run() -> void:
 	await settle()
 	check(game.muster_store.state.pending.size()==5,"reduced motion still grants five cards")
 	await unmount()
+	await starter_exchange(directory)
 	print("MUSTER UI: %d CHECKS | %d FAILURES | DISPLAY: %s" % [checks,failures,DisplayServer.get_name()])
 	quit(1 if failures else 0)

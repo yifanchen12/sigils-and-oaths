@@ -432,7 +432,7 @@
     "c10_joint_gate": {
       "requisition": {"replace": "repulse", "offers": ["mud_sluice", "field_muster", "rain_saddle"]},
       "title": "共同轮值 · 双桥接管",
-      "brief": "艾琳带轻装接管队走两座石桥，本地水工和三方见证者在后方等候。先保护跨渠的前线，再在两处门前接应位各留一支部队，阻止守军继续按旧令锁住检修口。",
+      "brief": "艾琳带轻装接管队走两座石桥，本地水工和三方见证者在后方等候。先保护跨渠的前线，再在两处门前接应位各留一支部队，阻止守军继续按旧令锁住检修口。\n\n作战建议\n军备可带「澄弦·沐绮」「浅滩冷箭·瑟雅」和「八响破阵弦」。先让弓手隔渠掩护，等守军在桥口排成一横列，再用破阵弦清盾。",
       "objective": "己方新回合开始时，D9、K9两处门前接应位均有友军，连续两次即胜；开局不计。18个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击败敌指挥官也胜，己方指挥官倒下则败。",
       "map": "towergate", "hero": "warden", "enemy_class": "warden", "deck": "assault", "enemy_deck": "balanced", "seed": 10341,
       "enemy_name": "塔门值守长尹纾", "enemy_portrait": "terrain_fort",
@@ -490,7 +490,7 @@
     "c14_upstream_channel": {
       "requisition": {"replace": "trail", "offers": ["mud_sluice", "reed_watch", "rain_saddle"]},
       "title": "上游先查 · 架桥夺闸",
-      "brief": "赛菈与希弥昨夜量出暗渠石缝，工班带来一组临桥木架。南岸两座旧桥狭窄，可在己方施法范围内从岸边向河中接续架桥。保护南岸量槽，并跨河占住北岸闸位，连续守住两次己方回合开始。",
+      "brief": "赛菈与希弥昨夜量出暗渠石缝，工班带来一组临桥木架。南岸两座旧桥狭窄，可在己方施法范围内从岸边向河中接续架桥。保护南岸量槽，并跨河占住北岸闸位，连续守住两次己方回合开始。\n\n作战建议\n留一人守 F6。桥铺到北岸后，等友军逼近 K9，再从旁边增援步兵。步兵站稳后开盾，防备第二轮反扑。",
       "objective": "己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
       "map": "spillway", "hero": "grove", "enemy_class": "warden", "deck": "channel", "enemy_deck": "balanced", "seed": 14031,
       "enemy_name": "暗渠守闸长孟绫", "enemy_portrait": "terrain_fort", "bonus_card": "span_kit",
@@ -520,7 +520,7 @@
     "c17_runner": {
       "requisition": {"replace": "cavalry", "offers": ["cinder_runner", "lantern_stretcher", "troop_receipt"]},
       "title": "三盏灯 · 先送灯手",
-      "brief": "先在西岸接应灯棚，再跨石桥到右岸高街。疾行军令已在手牌，可以用来迅速换防。每次接应成功后，这一格的部队可以离开。北侧窄桥可作侧路。",
+      "brief": "先在西岸接应灯棚，再跨石桥到右岸高街。疾行军令已在手牌，可以用来迅速换防。每次接应成功后，这一格的部队可以离开。北侧窄桥可作侧路。\n\n作战建议\n军需可选「飞旗·朵蓝」。她部署当回合就能移动，前队一站稳，便能从队友身旁赶往下一处灯位。",
       "objective": "依次接应 E4 灯棚、I6 石桥、L8 高街。己方新回合开始时，当前点上有友军即可记一次，每回合只记一处。16 个完整轮次内通过三处即胜，击退敌指挥官也会解除封路。己方指挥官倒下或超时则败。",
       "map": "lamplanding", "hero": "warden", "enemy_class": "warden", "deck": "assault", "enemy_deck": "balanced", "seed": 17031,
       "enemy_name": "城巡队长裴照", "enemy_portrait": "terrain_fort", "bonus_card": "march",
