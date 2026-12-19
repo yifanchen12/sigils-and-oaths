@@ -222,7 +222,7 @@ func open(field: Battle, setup: Dictionary, mode: String, review: bool, attempts
 		progress.text = "指挥官对决"
 		deadline.text = ""
 		advice.text = "击败%s，保护%s。" % [field.hero(1).name, field.hero(0).name]
-		objective.text = setup.get("objective", advice.text)
+		objective.text = advice.text if setup.has("control") else setup.get("objective", advice.text)
 		if previous: advice.text = "下次留一支部队挡住通往指挥官的路。"
 	else:
 		progress.text = "%s  ·  %s" % [orders.title, orders.progress]

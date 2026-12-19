@@ -1,0 +1,67 @@
+extends AcceptDialog
+## The default button and Escape both leave the pending order unspent.
+
+const Art = preload("res://scripts/art_library.gd")
+const Palette = preload("res://scripts/game_theme.gd")
+var portrait: Texture2D
+var badge: Control
+var heading: Label
+var detail: Label
+var outcome: Label
+var shade := ColorRect.new()
+
+func _ready() -> void:
+	title = "抽牌预警"
+	ok_button_text = "返回战场"
+	get_ok_button().theme_type_variation = &"PrimaryButton"
+	get_ok_button().add_theme_color_override("font_focus_color", Color("17263a"))
+	add_button("仍然使用", false, "proceed")
+	shade.color = Color("081322a8")
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.visible = false
+	get_parent().add_child.call_deferred(shade)
+	visibility_changed.connect(func() -> void: shade.visible = visible)
+	var layout := VBoxContainer.new()
+	layout.custom_minimum_size.x = 474
+	layout.add_theme_constant_override("separation", 14)
+	add_child(layout)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	layout.add_child(row)
+	badge = Control.new()
+	badge.custom_minimum_size = Vector2(80, 84)
+	badge.draw.connect(_draw_badge)
+	row.add_child(badge)
+	var stats := VBoxContainer.new()
+	stats.alignment = BoxContainer.ALIGNMENT_CENTER
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats.add_theme_constant_override("separation", 7)
+	row.add_child(stats)
+	heading = _line(stats, 18, Palette.GOLD)
+	outcome = _line(stats, 24, Color("ffa596"))
+	layout.add_child(HSeparator.new())
+	detail = _line(layout, 16, Palette.INK)
+	detail.add_theme_constant_override("line_spacing", 6)
+	_line(layout, 15, Palette.MUTED).text = "返回战场可保留手牌和法力，倒计时已暂停。"
+
+func _line(parent: Control, points: int, ink: Color) -> Label:
+	var label := Label.new()
+	label.add_theme_font_size_override("font_size", points)
+	label.add_theme_color_override("font_color", ink)
+	parent.add_child(label)
+	return label
+
+func _draw_badge() -> void:
+	var center := badge.size * 0.5
+	Art.draw_round_portrait(badge, portrait, center, 36)
+	badge.draw_arc(center, 38, 0, TAU, 64, Palette.GOLD, 2, true)
+
+func present(battle: Battle, order_name: String, risk: Dictionary) -> void:
+	portrait = Art.get_texture(battle.commander_art_id(0))
+	badge.queue_redraw()
+	heading.text = "%s  ·  「%s」" % [battle.hero(0).name, order_name]
+	outcome.text = "生命 %d → %d     指挥官将倒下" % [risk.before, risk.after]
+	detail.text = "本次抽 %d 张，牌库还剩 %d 张。继续使用将输掉本场战斗。\n%s" % [
+		risk.draws, battle.players[0].deck.size(), EffectForecast.fatigue_text(risk, false)]
+	popup_centered()
+	get_ok_button().grab_focus()

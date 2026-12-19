@@ -1,0 +1,442 @@
+{
+  "version": "0.74.0-dev",
+  "design": "Paired setup simulations in the unmodified 0.73.2-dev release PCK, using tests/benchmark_harbor.gd with external test pilots. No requisition or armory. Both sides use the built-in mulligan. Blue uses three deterministic policies. Red uses the game AI. Turns include both sides. The player encounters the authored seed. Extra seeds are sensitivity checks only. No human testing is inferred.",
+  "setups": {
+    "c04_dock": {
+      "seed": 4317,
+      "baseline": "commander",
+      "variant": "hold G3 and I3 for two start-of-turn checks or defeat commander"
+    },
+    "c04_pump": {
+      "seed": 4318,
+      "baseline": "commander",
+      "variant": "commander with guaranteed cinder_runner"
+    }
+  },
+  "pilots": {
+    "base": "opponent",
+    "focus": "bridge_focus_pilot",
+    "cautious": "campaign_pilot"
+  },
+  "unique_games": 204,
+  "groups": {
+    "authored": {
+      "c04_dock": {
+        "baseline": {
+          "games": 3,
+          "blue_wins": 2,
+          "turn_median": 63,
+          "actions": 1372,
+          "reached_fatigue": 3,
+          "resolution": {
+            "fatigue": 3
+          }
+        },
+        "variant": {
+          "games": 3,
+          "blue_wins": 2,
+          "turn_median": 63,
+          "actions": 915,
+          "reached_fatigue": 2,
+          "resolution": {
+            "fatigue": 2,
+            "secured": 1
+          }
+        }
+      },
+      "c04_pump": {
+        "baseline": {
+          "games": 3,
+          "blue_wins": 1,
+          "turn_median": 55,
+          "actions": 854,
+          "reached_fatigue": 2,
+          "resolution": {
+            "fatigue": 2,
+            "commander": 1
+          }
+        },
+        "variant": {
+          "games": 3,
+          "blue_wins": 3,
+          "turn_median": 19,
+          "actions": 348,
+          "reached_fatigue": 0,
+          "resolution": {
+            "commander": 3
+          }
+        }
+      }
+    },
+    "first_batch_including_authored": {
+      "c04_dock": {
+        "baseline": {
+          "games": 27,
+          "blue_wins": 11,
+          "turn_median": 63,
+          "actions": 11366,
+          "reached_fatigue": 24,
+          "resolution": {
+            "fatigue": 20,
+            "commander": 7
+          }
+        },
+        "variant": {
+          "games": 27,
+          "blue_wins": 17,
+          "turn_median": 29,
+          "actions": 6169,
+          "reached_fatigue": 13,
+          "resolution": {
+            "fatigue": 12,
+            "secured": 14,
+            "commander": 1
+          }
+        }
+      },
+      "c04_pump": {
+        "baseline": {
+          "games": 27,
+          "blue_wins": 8,
+          "turn_median": 53,
+          "actions": 8700,
+          "reached_fatigue": 16,
+          "resolution": {
+            "fatigue": 14,
+            "commander": 13
+          }
+        },
+        "variant": {
+          "games": 27,
+          "blue_wins": 6,
+          "turn_median": 55,
+          "actions": 8472,
+          "reached_fatigue": 16,
+          "resolution": {
+            "commander": 17,
+            "fatigue": 10
+          }
+        }
+      }
+    },
+    "holdout": {
+      "c04_dock": {
+        "baseline": {
+          "games": 24,
+          "blue_wins": 6,
+          "turn_median": 63.0,
+          "actions": 9956,
+          "reached_fatigue": 22,
+          "resolution": {
+            "fatigue": 21,
+            "commander": 3
+          }
+        },
+        "variant": {
+          "games": 24,
+          "blue_wins": 9,
+          "turn_median": 60.5,
+          "actions": 6744,
+          "reached_fatigue": 14,
+          "resolution": {
+            "fatigue": 13,
+            "commander": 6,
+            "secured": 5
+          }
+        }
+      },
+      "c04_pump": {
+        "baseline": {
+          "games": 24,
+          "blue_wins": 6,
+          "turn_median": 55.0,
+          "actions": 8029,
+          "reached_fatigue": 17,
+          "resolution": {
+            "commander": 13,
+            "fatigue": 11
+          }
+        },
+        "variant": {
+          "games": 24,
+          "blue_wins": 2,
+          "turn_median": 51.5,
+          "actions": 7464,
+          "reached_fatigue": 13,
+          "resolution": {
+            "commander": 12,
+            "fatigue": 12
+          }
+        }
+      }
+    },
+    "all_distinct": {
+      "c04_dock": {
+        "baseline": {
+          "games": 51,
+          "blue_wins": 17,
+          "turn_median": 63,
+          "actions": 21322,
+          "reached_fatigue": 46,
+          "resolution": {
+            "fatigue": 41,
+            "commander": 10
+          }
+        },
+        "variant": {
+          "games": 51,
+          "blue_wins": 26,
+          "turn_median": 59,
+          "actions": 12913,
+          "reached_fatigue": 27,
+          "resolution": {
+            "fatigue": 25,
+            "secured": 19,
+            "commander": 7
+          }
+        }
+      },
+      "c04_pump": {
+        "baseline": {
+          "games": 51,
+          "blue_wins": 14,
+          "turn_median": 53,
+          "actions": 16729,
+          "reached_fatigue": 33,
+          "resolution": {
+            "fatigue": 25,
+            "commander": 26
+          }
+        },
+        "variant": {
+          "games": 51,
+          "blue_wins": 8,
+          "turn_median": 53,
+          "actions": 15936,
+          "reached_fatigue": 29,
+          "resolution": {
+            "commander": 29,
+            "fatigue": 22
+          }
+        }
+      }
+    }
+  },
+  "fields": [
+    "scenario",
+    "case",
+    "seed",
+    "pilot",
+    "turn",
+    "actions",
+    "winner",
+    "cause",
+    "first_fatigue"
+  ],
+  "rows": [
+    ["c04_dock", "baseline", 4317, "base", 63, 440, 1, "fatigue", 49],
+    ["c04_dock", "variant", 4317, "base", 66, 427, 0, "fatigue", 52],
+    ["c04_dock", "baseline", 4317, "cautious", 66, 466, 0, "fatigue", 52],
+    ["c04_dock", "variant", 4317, "cautious", 63, 400, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 4317, "focus", 62, 466, 0, "fatigue", 49],
+    ["c04_dock", "variant", 4317, "focus", 15, 88, 0, "secured", 0],
+    ["c04_dock", "baseline", 74021, "base", 55, 425, 0, "commander", 49],
+    ["c04_dock", "variant", 74021, "base", 60, 417, 0, "fatigue", 49],
+    ["c04_dock", "baseline", 74021, "cautious", 63, 443, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74021, "cautious", 63, 377, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74021, "focus", 63, 474, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74021, "focus", 15, 77, 0, "secured", 0],
+    ["c04_dock", "baseline", 74022, "base", 63, 444, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74022, "base", 11, 50, 0, "secured", 0],
+    ["c04_dock", "baseline", 74022, "cautious", 66, 477, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74022, "cautious", 63, 376, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74022, "focus", 66, 481, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74022, "focus", 63, 423, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74023, "base", 63, 418, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74023, "base", 17, 90, 0, "secured", 0],
+    ["c04_dock", "baseline", 74023, "cautious", 59, 413, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74023, "cautious", 17, 90, 0, "secured", 0],
+    ["c04_dock", "baseline", 74023, "focus", 65, 431, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74023, "focus", 17, 90, 0, "secured", 0],
+    ["c04_dock", "baseline", 74024, "base", 63, 405, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74024, "base", 29, 162, 0, "secured", 0],
+    ["c04_dock", "baseline", 74024, "cautious", 60, 440, 1, "commander", 49],
+    ["c04_dock", "variant", 74024, "cautious", 69, 460, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74024, "focus", 63, 466, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74024, "focus", 25, 161, 0, "secured", 0],
+    ["c04_dock", "baseline", 74025, "base", 57, 418, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74025, "base", 63, 312, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74025, "cautious", 66, 466, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74025, "cautious", 63, 379, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74025, "focus", 41, 291, 0, "commander", 0],
+    ["c04_dock", "variant", 74025, "focus", 63, 412, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74026, "base", 63, 448, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74026, "base", 13, 45, 0, "secured", 0],
+    ["c04_dock", "baseline", 74026, "cautious", 61, 361, 0, "commander", 49],
+    ["c04_dock", "variant", 74026, "cautious", 13, 45, 0, "secured", 0],
+    ["c04_dock", "baseline", 74026, "focus", 61, 396, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74026, "focus", 13, 45, 0, "secured", 0],
+    ["c04_dock", "baseline", 74027, "base", 39, 241, 0, "commander", 0],
+    ["c04_dock", "variant", 74027, "base", 11, 37, 0, "secured", 0],
+    ["c04_dock", "baseline", 74027, "cautious", 41, 271, 0, "commander", 0],
+    ["c04_dock", "variant", 74027, "cautious", 11, 37, 0, "secured", 0],
+    ["c04_dock", "baseline", 74027, "focus", 63, 402, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74027, "focus", 11, 37, 0, "secured", 0],
+    ["c04_dock", "baseline", 74028, "base", 63, 468, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74028, "base", 63, 391, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74028, "cautious", 64, 474, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74028, "cautious", 61, 398, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74028, "focus", 60, 441, 1, "commander", 49],
+    ["c04_dock", "variant", 74028, "focus", 59, 343, 0, "commander", 49],
+    ["c04_dock", "baseline", 74101, "base", 63, 415, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74101, "base", 63, 408, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74101, "cautious", 63, 463, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74101, "cautious", 13, 68, 0, "secured", 0],
+    ["c04_dock", "baseline", 74101, "focus", 43, 333, 0, "commander", 0],
+    ["c04_dock", "variant", 74101, "focus", 13, 68, 0, "secured", 0],
+    ["c04_dock", "baseline", 74102, "base", 58, 460, 1, "commander", 49],
+    ["c04_dock", "variant", 74102, "base", 39, 264, 0, "commander", 0],
+    ["c04_dock", "baseline", 74102, "cautious", 60, 435, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74102, "cautious", 57, 384, 0, "commander", 49],
+    ["c04_dock", "baseline", 74102, "focus", 63, 445, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74102, "focus", 41, 275, 0, "commander", 0],
+    ["c04_dock", "baseline", 74103, "base", 61, 432, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74103, "base", 63, 383, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74103, "cautious", 63, 392, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74103, "cautious", 63, 383, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74103, "focus", 39, 296, 0, "commander", 0],
+    ["c04_dock", "variant", 74103, "focus", 62, 343, 0, "fatigue", 49],
+    ["c04_dock", "baseline", 74104, "base", 63, 442, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74104, "base", 59, 344, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74104, "cautious", 63, 445, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74104, "cautious", 13, 61, 0, "secured", 0],
+    ["c04_dock", "baseline", 74104, "focus", 63, 432, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74104, "focus", 13, 61, 0, "secured", 0],
+    ["c04_dock", "baseline", 74105, "base", 55, 411, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74105, "base", 63, 348, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74105, "cautious", 66, 470, 0, "fatigue", 49],
+    ["c04_dock", "variant", 74105, "cautious", 63, 392, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74105, "focus", 63, 429, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74105, "focus", 63, 424, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74106, "base", 63, 419, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74106, "base", 26, 125, 1, "commander", 0],
+    ["c04_dock", "baseline", 74106, "cautious", 63, 342, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74106, "cautious", 28, 123, 1, "commander", 0],
+    ["c04_dock", "baseline", 74106, "focus", 61, 386, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74106, "focus", 28, 123, 1, "commander", 0],
+    ["c04_dock", "baseline", 74107, "base", 63, 418, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74107, "base", 37, 239, 0, "secured", 0],
+    ["c04_dock", "baseline", 74107, "cautious", 66, 397, 0, "fatigue", 52],
+    ["c04_dock", "variant", 74107, "cautious", 63, 407, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74107, "focus", 66, 397, 0, "fatigue", 52],
+    ["c04_dock", "variant", 74107, "focus", 63, 395, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74108, "base", 63, 424, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74108, "base", 63, 357, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74108, "cautious", 63, 440, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74108, "cautious", 63, 399, 1, "fatigue", 49],
+    ["c04_dock", "baseline", 74108, "focus", 63, 433, 1, "fatigue", 49],
+    ["c04_dock", "variant", 74108, "focus", 63, 370, 1, "fatigue", 49],
+    ["c04_pump", "baseline", 4318, "base", 61, 387, 1, "fatigue", 48],
+    ["c04_pump", "variant", 4318, "base", 23, 134, 0, "commander", 0],
+    ["c04_pump", "baseline", 4318, "cautious", 27, 154, 0, "commander", 0],
+    ["c04_pump", "variant", 4318, "cautious", 19, 107, 0, "commander", 0],
+    ["c04_pump", "baseline", 4318, "focus", 55, 313, 1, "fatigue", 48],
+    ["c04_pump", "variant", 4318, "focus", 19, 107, 0, "commander", 0],
+    ["c04_pump", "baseline", 74021, "base", 55, 384, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74021, "base", 57, 389, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74021, "cautious", 49, 346, 0, "commander", 48],
+    ["c04_pump", "variant", 74021, "cautious", 32, 203, 1, "commander", 0],
+    ["c04_pump", "baseline", 74021, "focus", 44, 301, 1, "commander", 0],
+    ["c04_pump", "variant", 74021, "focus", 57, 366, 0, "commander", 48],
+    ["c04_pump", "baseline", 74022, "base", 26, 170, 1, "commander", 0],
+    ["c04_pump", "variant", 74022, "base", 59, 374, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74022, "cautious", 30, 204, 1, "commander", 0],
+    ["c04_pump", "variant", 74022, "cautious", 28, 192, 1, "commander", 0],
+    ["c04_pump", "baseline", 74022, "focus", 30, 204, 1, "commander", 0],
+    ["c04_pump", "variant", 74022, "focus", 28, 192, 1, "commander", 0],
+    ["c04_pump", "baseline", 74023, "base", 49, 341, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74023, "base", 63, 456, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74023, "cautious", 57, 361, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74023, "cautious", 40, 275, 1, "commander", 0],
+    ["c04_pump", "baseline", 74023, "focus", 57, 350, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74023, "focus", 40, 274, 1, "commander", 0],
+    ["c04_pump", "baseline", 74024, "base", 59, 347, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74024, "base", 57, 351, 0, "commander", 48],
+    ["c04_pump", "baseline", 74024, "cautious", 59, 451, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74024, "cautious", 56, 412, 1, "commander", 48],
+    ["c04_pump", "baseline", 74024, "focus", 59, 446, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74024, "focus", 56, 412, 1, "commander", 48],
+    ["c04_pump", "baseline", 74025, "base", 62, 458, 0, "fatigue", 48],
+    ["c04_pump", "variant", 74025, "base", 59, 438, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74025, "cautious", 27, 193, 0, "commander", 0],
+    ["c04_pump", "variant", 74025, "cautious", 48, 351, 1, "commander", 48],
+    ["c04_pump", "baseline", 74025, "focus", 28, 202, 0, "commander", 0],
+    ["c04_pump", "variant", 74025, "focus", 35, 219, 0, "commander", 0],
+    ["c04_pump", "baseline", 74026, "base", 41, 295, 0, "commander", 0],
+    ["c04_pump", "variant", 74026, "base", 59, 372, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74026, "cautious", 39, 283, 0, "commander", 0],
+    ["c04_pump", "variant", 74026, "cautious", 59, 430, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74026, "focus", 59, 431, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74026, "focus", 52, 341, 1, "commander", 48],
+    ["c04_pump", "baseline", 74027, "base", 57, 412, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74027, "base", 59, 354, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74027, "cautious", 59, 376, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74027, "cautious", 57, 380, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74027, "focus", 59, 376, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74027, "focus", 59, 428, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74028, "base", 53, 333, 0, "commander", 48],
+    ["c04_pump", "variant", 74028, "base", 38, 252, 1, "commander", 0],
+    ["c04_pump", "baseline", 74028, "cautious", 40, 291, 1, "commander", 0],
+    ["c04_pump", "variant", 74028, "cautious", 38, 267, 1, "commander", 0],
+    ["c04_pump", "baseline", 74028, "focus", 40, 291, 1, "commander", 0],
+    ["c04_pump", "variant", 74028, "focus", 55, 396, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74101, "base", 38, 251, 1, "commander", 0],
+    ["c04_pump", "variant", 74101, "base", 32, 213, 1, "commander", 0],
+    ["c04_pump", "baseline", 74101, "cautious", 39, 282, 0, "commander", 0],
+    ["c04_pump", "variant", 74101, "cautious", 38, 262, 1, "commander", 0],
+    ["c04_pump", "baseline", 74101, "focus", 41, 300, 0, "commander", 0],
+    ["c04_pump", "variant", 74101, "focus", 53, 345, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74102, "base", 60, 353, 0, "fatigue", 48],
+    ["c04_pump", "variant", 74102, "base", 21, 130, 0, "commander", 0],
+    ["c04_pump", "baseline", 74102, "cautious", 57, 394, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74102, "cautious", 53, 327, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74102, "focus", 57, 386, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74102, "focus", 50, 303, 1, "commander", 48],
+    ["c04_pump", "baseline", 74103, "base", 59, 380, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74103, "base", 59, 348, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74103, "cautious", 59, 368, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74103, "cautious", 59, 382, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74103, "focus", 57, 351, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74103, "focus", 59, 349, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74104, "base", 50, 339, 1, "commander", 48],
+    ["c04_pump", "variant", 74104, "base", 53, 308, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74104, "cautious", 57, 377, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74104, "cautious", 42, 290, 1, "commander", 0],
+    ["c04_pump", "baseline", 74104, "focus", 57, 378, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74104, "focus", 44, 296, 1, "commander", 0],
+    ["c04_pump", "baseline", 74105, "base", 59, 386, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74105, "base", 34, 235, 1, "commander", 0],
+    ["c04_pump", "baseline", 74105, "cautious", 48, 334, 1, "commander", 48],
+    ["c04_pump", "variant", 74105, "cautious", 57, 392, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74105, "focus", 48, 334, 1, "commander", 48],
+    ["c04_pump", "variant", 74105, "focus", 57, 392, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74106, "base", 34, 189, 1, "commander", 0],
+    ["c04_pump", "variant", 74106, "base", 36, 216, 1, "commander", 0],
+    ["c04_pump", "baseline", 74106, "cautious", 36, 207, 1, "commander", 0],
+    ["c04_pump", "variant", 74106, "cautious", 34, 206, 1, "commander", 0],
+    ["c04_pump", "baseline", 74106, "focus", 36, 207, 1, "commander", 0],
+    ["c04_pump", "variant", 74106, "focus", 34, 206, 1, "commander", 0],
+    ["c04_pump", "baseline", 74107, "base", 45, 322, 1, "commander", 0],
+    ["c04_pump", "variant", 74107, "base", 62, 464, 0, "fatigue", 48],
+    ["c04_pump", "baseline", 74107, "cautious", 53, 382, 0, "commander", 48],
+    ["c04_pump", "variant", 74107, "cautious", 57, 421, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74107, "focus", 57, 344, 1, "fatigue", 48],
+    ["c04_pump", "variant", 74107, "focus", 57, 421, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74108, "base", 57, 405, 0, "commander", 48],
+    ["c04_pump", "variant", 74108, "base", 59, 416, 1, "fatigue", 48],
+    ["c04_pump", "baseline", 74108, "cautious", 58, 401, 0, "fatigue", 48],
+    ["c04_pump", "variant", 74108, "cautious", 38, 271, 1, "commander", 0],
+    ["c04_pump", "baseline", 74108, "focus", 50, 359, 1, "commander", 48],
+    ["c04_pump", "variant", 74108, "focus", 38, 271, 1, "commander", 0]
+  ]
+}

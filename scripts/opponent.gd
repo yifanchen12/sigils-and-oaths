@@ -103,7 +103,7 @@ static func _combat_value(battle: Battle, action: Dictionary, fields: Dictionary
 						if unit.side == side and battle.distance(battle.commander(side).pos, unit.pos) <= battle.hero_cast_range(side): score += mini(2, int(unit.max_hp) - int(unit.hp)) * 6.0
 					if battle.players[side].hand.size() < 6 and not battle.players[side].deck.is_empty(): score += 10.0
 					if battle.players[side].deck.is_empty():
-						var fatigue: int = int(battle.players[side].fatigue) + 1
+						var fatigue: int = battle.draw_fatigue(side, 1)
 						var caster: Dictionary = battle.commander(side)
 						var healed_hp: int = mini(int(caster.max_hp), int(caster.hp) + 2)
 						if fatigue >= healed_hp + int(caster.shield): return -2000.0
@@ -235,7 +235,7 @@ static func _combat_value(battle: Battle, action: Dictionary, fields: Dictionary
 				"heal": return 25.0 + mini(int(card.amount), int(target.max_hp) - int(target.hp)) * 4.0
 				"shield": return 12.0 + (8.0 if target.kind == "commander" else 0.0)
 				"draw":
-					var fatigue: int = _draw_fatigue(battle, side, int(card.amount))
+					var fatigue: int = battle.draw_fatigue(side, int(card.amount))
 					var caster: Dictionary = battle.commander(side)
 					if fatigue >= int(caster.hp) + int(caster.shield): return -2000.0
 					return 18.0 - fatigue * 6.0 if battle.players[side].hand.size() < 6 and battle.players[side].deck.size() > 0 else -1.0
@@ -344,12 +344,6 @@ static func _fall_risk(battle: Battle, target: Dictionary) -> float:
 		if change.hp_after == 0: risk += 2500.0 if battle.get_unit(change.unit_id).kind == "commander" else 23.0
 	return risk
 
-static func _draw_fatigue(battle: Battle, side: int, amount: int) -> int:
-	var missing: int = maxi(0, amount - battle.players[side].deck.size())
-	var result: int = 0
-	for index: int in range(missing): result += int(battle.players[side].fatigue) + index + 1
-	return result
-
 static func _reserve_value(battle: Battle, side: int, draws: int, room_for_play: int = 1) -> float:
 	var player: Dictionary = battle.players[side]
 	var capacity: int = Battle.HAND_LIMIT - player.hand.size() + room_for_play
@@ -430,7 +424,7 @@ static func _formation_score(battle: Battle, card: Dictionary, center: Vector2i)
 
 static func _entry_score(battle: Battle, entry: Dictionary, center: Vector2i) -> float:
 	var side: int = battle.active_side
-	var fatigue: int = _draw_fatigue(battle, side, int(entry.get("draw", 0)))
+	var fatigue: int = battle.draw_fatigue(side, int(entry.get("draw", 0)))
 	var leader: Dictionary = battle.commander(side)
 	if fatigue >= int(leader.hp) + int(leader.shield): return -3000.0
 	var cards: int = mini(int(entry.get("draw", 0)), battle.players[side].deck.size())

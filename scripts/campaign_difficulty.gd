@@ -34,8 +34,9 @@ static func brief_for(setup: Dictionary, difficulty: String) -> String:
 	var text: String = setup.story_brief if difficulty == STORY and setup.has("story_brief") else setup.get("brief", "")
 	return preload("res://scripts/card_names.gd").display_text(text)
 
-static func objective_for(setup: Dictionary, difficulty: String) -> String:
+static func objective_for(setup: Dictionary, difficulty: String, saved_duel: bool = false) -> String:
 	var goal: Dictionary = control_for(setup, difficulty)
+	if saved_duel and not goal.is_empty(): return "击败%s，保护我方指挥官。" % setup.enemy_name
 	if difficulty == STANDARD or goal.is_empty(): return setup.get("objective", "")
 	var map: Dictionary = Model.MAPS.find(setup.map)
 	var cells := PackedStringArray()

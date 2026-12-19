@@ -5,6 +5,7 @@ const EnemyAI = preload("res://scripts/opponent.gd")
 const CardControl = preload("res://scripts/card_view.gd")
 const CardSearch = preload("res://scripts/card_search.gd")
 const DrawPresentation = preload("res://scripts/card_draw_presentation.gd")
+const FatigueWarning = preload("res://scripts/fatigue_warning.gd")
 const OpeningHandView = preload("res://scripts/opening_hand_view.gd")
 const GameTheme = preload("res://scripts/game_theme.gd")
 const Art = preload("res://scripts/art_library.gd")
@@ -101,6 +102,8 @@ var pending_replay_covenant := false
 var campaign_confirmation: ConfirmationDialog
 var exit_prompt: ConfirmationDialog
 var quit_confirmation: ConfirmationDialog
+var fatigue_warning: FatigueWarning
+var pending_draw: Dictionary = {}
 var exiting: bool = false
 var settings_store: RefCounted = SettingsStore.new()
 var settings: Dictionary
@@ -401,6 +404,12 @@ func _ready() -> void:
 	quit_confirmation.cancel_button_text = "返回游戏"
 	quit_confirmation.confirmed.connect(_quit_game)
 	add_child(quit_confirmation)
+	fatigue_warning = FatigueWarning.new()
+	fatigue_warning.theme = theme
+	fatigue_warning.custom_action.connect(_resolve_draw_warning)
+	fatigue_warning.confirmed.connect(_resolve_draw_warning)
+	fatigue_warning.canceled.connect(_resolve_draw_warning)
+	add_child(fatigue_warning)
 	var loaded: Dictionary = deck_store.load_library()
 	if loaded.ok and loaded.active >= 0: current_deck = "custom"
 	battle_peek = PeekControl.new()
@@ -567,6 +576,7 @@ func _refresh_home_campaign() -> void:
 	var primary: RefCounted = _main_campaign_session()
 	home_campaign = primary.campaign
 	var encounter_present: bool = primary.encounter != null
+	var saved_duel: bool = encounter_present and primary.encounter.objective.is_empty()
 	var notice: String = primary.notice
 	if home_campaign.story == null:
 		var loaded: Dictionary = primary.store.load_progress()
@@ -584,6 +594,7 @@ func _refresh_home_campaign() -> void:
 			return
 		home_campaign = preview
 		encounter_present = not loaded.encounter.is_empty()
+		saved_duel = encounter_present and loaded.encounter.battle.objective.is_empty()
 		notice = loaded.get("message", "主线进度已保存，可随时继续。")
 	var page: Dictionary = home_campaign.story.current()
 	var phase: String = {"dialogue":"剧情进行中", "choice":"等待你的抉择", "battle":"等待出征", "end":"本章已完成"}.get(page.type, "继续旅程")
@@ -592,7 +603,7 @@ func _refresh_home_campaign() -> void:
 	if page.type == "battle":
 		var scenario: Dictionary = home_campaign.scenario()
 		phase = "战斗进行中" if encounter_present else "等待出征"
-		detail = scenario.get("title", "") + "\n" + CampaignSession.Difficulty.objective_for(scenario, home_campaign.difficulty)
+		detail = scenario.get("title", "") + "\n" + CampaignSession.Difficulty.objective_for(scenario, home_campaign.difficulty, saved_duel)
 	elif page.type == "end" and home_campaign.next_chapter().is_empty():
 		phase = "已抵达结局"
 		completed = 18
@@ -681,11 +692,11 @@ func _start_from_council(map_id: String, hero_id: String, deck_id: String, oppon
 	board.grab_focus()
 
 func _modal_open() -> bool:
-	if field_guide.visible: return true
+	if field_guide.visible or (fatigue_warning != null and fatigue_warning.visible): return true
 	return council.visible or (muster_view != null and muster_view.visible) or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
 
 func _open_settings() -> void:
-	if field_guide.visible: return
+	if field_guide.visible or (fatigue_warning != null and fatigue_warning.visible): return
 	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or exit_prompt.visible or quit_confirmation.visible or (personal_confirmation != null and personal_confirmation.visible): return
 	settings_focus = get_viewport().gui_get_focus_owner()
 	options.open_preferences(settings.values, settings.notice, settings.writable)
@@ -1192,7 +1203,7 @@ func _mount_campaign_encounter(result: Dictionary, opening_deal: bool = false) -
 	council.hide()
 	has_started = true
 	_new_match(int(result.scenario.seed), result.battle, opening_deal)
-	message = result.scenario.title + " · " + CampaignSession.Difficulty.objective_for(result.scenario, campaign_session.campaign.difficulty)
+	message = result.scenario.title + " · " + CampaignSession.Difficulty.objective_for(result.scenario, campaign_session.campaign.difficulty, battle.objective.is_empty())
 	var equipped_count: int = campaign_session.campaign.armory.size()
 	if equipped_count > 0: message = "携带军备 %d 张 · %s" % [equipped_count, message]
 	if not campaign_session.campaign.requisition.is_empty():
@@ -1418,6 +1429,8 @@ func _restart() -> void:
 	board.grab_focus()
 
 func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = false) -> void:
+	pending_draw = {}
+	fatigue_warning.hide()
 	field_guide.dismiss()
 	guide_cell = Vector2i(-1, -1)
 	opening_view.hide()
@@ -1481,6 +1494,10 @@ func _show_opening_preparation(token: int) -> void:
 			for entry: Dictionary in cards:
 				if entry.definition.type == "unit" and entry.definition.cost <= 3: early += 1
 			context += " · 桥头抢位　手中有 %d 张 3 费以内的部队牌。可留低费部队，沿友军身旁接力增援。" % early if early > 0 else " · 桥头抢位　手中没有 3 费以内的部队牌。可换走高费牌，争取尽早增援。"
+		elif scenario == "c04_dock" and not battle.objective.is_empty():
+			context += " · 南桥 G3、东岸 I3 同时留人。需要连续守住两次。" if battle.objective.required == 2 else " · 同时守住南桥 G3 和东岸 I3，确认一次即可。"
+		elif scenario == "c04_pump" and cards.any(func(entry: Dictionary) -> bool: return not entry.exchangeable and entry.definition.id == "cinder_runner"):
+			context += " · 朵蓝随队增援。让她先行，再从她身旁部署友军。"
 		elif scenario == "c08_isolate":
 			context += " · 两座外台要同时驻守。留几支能尽早出场的部队，分头占位。"
 		elif scenario == "c17_runner":
@@ -1635,6 +1652,9 @@ func _refresh() -> void:
 	%HeroSkill.text = "%s · %d费" % [own_hero.skill, own_hero.cost] if player.skill_cooldown == 0 else "%s · 冷却 %d" % [own_hero.skill, player.skill_cooldown]
 	%HeroSkill.disabled = not _player_can_act() or player.skill_cooldown > 0 or player.mana < own_hero.cost
 	%HeroSkill.tooltip_text = "%s\n%s\n\n被动「%s」：%s" % [own_hero.skill, own_hero.skill_text, own_hero.passive, own_hero.passive_text]
+	if own_hero.effect == "renewal":
+		var renewal := Effects.fatigue(battle, 0, {}, true)
+		if not renewal.is_empty(): %HeroSkill.tooltip_text += "\n\n" + Effects.fatigue_text(renewal)
 	%ViewSkill.text = %HeroSkill.text
 	%ViewSkill.disabled = %HeroSkill.disabled
 	%ViewSkill.tooltip_text = %HeroSkill.tooltip_text
@@ -1646,6 +1666,14 @@ func _refresh() -> void:
 	%EnemyHand.tooltip_text = "对手预组 · " + str(battle.deck(1).name)
 	%HandTitle.text = "你的手牌  %d/8     /     选择卡牌查看详情" % player.hand.size()
 	%DeckInfo.text = "牌库 %d   ·   弃牌 %d   ·   疲劳 %d" % [player.deck.size(), player.discard.size(), player.fatigue]
+	var own_risk := Effects.fatigue(battle, 0)
+	var enemy_risk := Effects.fatigue(battle, 1)
+	if not enemy_risk.is_empty():
+		%EnemyHand.text = "敌手 %d 张  ·  库空  ·  疲劳 %d" % [enemy.hand.size(), enemy_risk.damage]
+		%EnemyHand.tooltip_text += "\n按当前状态抽一张牌\n" + Effects.fatigue_text(enemy_risk)
+	if not own_risk.is_empty():
+		%DeckInfo.text = "牌库已空   ·   弃牌 %d   ·   下次疲劳 %d" % [player.discard.size(), own_risk.damage]
+	%DeckInfo.add_theme_color_override("font_color", RED if not own_risk.is_empty() else Color(0.5, 0.61, 0.62))
 	var log_text: String = ""
 	var first: int = maxi(0, battle.log_lines.size() - 16)
 	for index: int in range(first, battle.log_lines.size()):
@@ -1672,8 +1700,10 @@ func _refresh() -> void:
 		hand.add_child(view)
 	end_button.disabled = not _player_can_act()
 	end_button.text = "结束回合  →" if battle.active_side == 0 else "敌方行动中…"
+	end_button.tooltip_text = "" if own_risk.is_empty() else "按当前状态再抽一张牌\n" + Effects.fatigue_text(own_risk)
 	%ViewEnd.disabled = end_button.disabled
 	%ViewEnd.text = end_button.text
+	%ViewEnd.tooltip_text = end_button.tooltip_text
 	_refresh_compact_hand()
 	_sync_draw_anchors()
 	%Cancel.disabled = selected_card == -1 and selected_unit == -1 and not using_hero
@@ -1965,10 +1995,43 @@ func _on_cell_clicked(cell: Vector2i, button: int) -> void:
 		hovered_cell = cell
 		_update_info()
 
-func _commit(action: Dictionary) -> void:
+func _warn_lethal_draw(action: Dictionary) -> bool:
+	if battle.active_side != 0: return false
+	var title: String
+	var risk: Dictionary
+	if action.type == "play":
+		var instance := battle.hand_card(0, action.card_uid)
+		if instance.is_empty(): return false
+		var card := battle.definition(instance.card_id)
+		risk = Effects.fatigue(battle, 0, card)
+		if not risk.get("lethal", false) or card.cost > battle.players[0].mana: return false
+		if not battle.card_targets(action.card_uid, 0).has(action.target): return false
+		if card.type == "unit" and not battle.entry_active(card.entry, action.target): return false
+		title = card.name
+	elif action.type == "hero" and battle.hero(0).effect == "renewal" and not %HeroSkill.disabled:
+		risk = Effects.fatigue(battle, 0, {}, true)
+		if not risk.get("lethal", false): return false
+		title = battle.hero(0).skill
+	else:
+		return false
+	pending_draw = {"action": action.duplicate(), "turn": battle.turn, "generation": generation}
+	fatigue_warning.present(battle, title, risk)
+	return true
+
+func _resolve_draw_warning(choice: StringName = &"") -> void:
+	var pending := pending_draw
+	pending_draw = {}
+	fatigue_warning.hide()
+	if pending.is_empty() or pending.generation != generation or pending.turn != battle.turn or not _player_can_act(): return
+	if choice == &"proceed": _commit(pending.action, true)
+	else: _cancel()
+
+func _commit(action: Dictionary, accepted_fatigue: bool = false) -> void:
+	if not pending_draw.is_empty(): return
 	if training != null and not training.allows(battle, action):
 		_show_hint("请先完成上方标出的练习步骤。", true)
 		return
+	if not accepted_fatigue and _warn_lethal_draw(action): return
 	var result: Dictionary = _apply_with_feedback(action)
 	error_message = not result.ok
 	message = str(result.message)
@@ -2153,6 +2216,7 @@ func _attack_forecast_text(context: Dictionary) -> String:
 	if prediction.target_loss >= target.hp:
 		var definition: Dictionary = battle.definition(target.get("card", {}).get("card_id", ""))
 		outcome = "目标预计阵亡并结算阵亡效果。" if definition.has("fall") else "目标被击破，不会反击。"
+	elif battle.is_escort_unit(target.id): outcome = "护送单位不会反击。"
 	elif battle.distance(attacker.pos, target.pos) > battle.attack_range(target): outcome = "目标射程不足，不会反击。"
 	elif prediction.attacker_loss == 0: outcome = "反击未造成生命损失。"
 	return "生命损失 %d  /  反击 %d\n\n目标生命  %d → %d\n我方生命  %d → %d\n\n%s\n已计入护盾：我方%d / 敌方%d\n%s\n点击目标确认攻击。" % [prediction.target_loss, prediction.attacker_loss, target.hp, target.hp - prediction.target_loss, attacker.hp, attacker.hp - prediction.attacker_loss, lines, attacker.shield, target.shield, outcome]
@@ -2219,6 +2283,8 @@ func _update_info() -> void:
 		var card: Dictionary = battle.definition(instance.card_id)
 		info_title.text = card.name
 		info_body.text = "[color=#d0b579]%s  /  %d 法力[/color]\n\n%s\n\n" % [card.tag, card.cost, card.text]
+		var risk := Effects.fatigue(battle, 0, card)
+		if not risk.is_empty(): info_body.text += "[color=#ffac93]%s[/color]\n\n" % Effects.fatigue_text(risk)
 		if card.has("combo"):
 			info_body.text += "[color=#70d3ba]%s[/color]\n\n" % _combo_status(card)
 		if card.has("escalation"):
@@ -2279,6 +2345,8 @@ func _update_battle_peek() -> void:
 	if not instance.is_empty():
 		var card: Dictionary = battle.definition(instance.card_id)
 		var body: String = card.text
+		var risk := Effects.fatigue(battle, 0, card)
+		if not risk.is_empty(): body = Effects.fatigue_text(risk) + "\n" + body
 		if card.has("combo"): body += "\n" + _combo_status(card)
 		if card.has("escalation"): body += "\n" + _escalation_status(card)
 		if card.type == "unit":

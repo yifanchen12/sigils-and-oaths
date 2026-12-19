@@ -170,6 +170,17 @@ func test_damage_and_spells() -> void:
 	check(ally.hp == 3 and medic.hp == 4, "medic heals self and adjacent allies on own turn")
 
 func test_limits_and_endgame() -> void:
+	var starved: Battle = fresh()
+	starved.players[1].discard.append_array(starved.players[1].deck)
+	starved.players[1].deck.clear()
+	starved.commander(1).hp = 1
+	var result: Dictionary = starved.end_turn()
+	check(starved.winner == 0 and result.message == starved.log_lines.back() and result.message.contains("取得胜利"), "lethal turn draw returns victory, not the defeated side's mana")
+	var deadline: Battle = fresh()
+	deadline.configure_objective({"cells": [[2, 4], [3, 4]], "required": 1, "round_limit": 1})
+	check(deadline.end_turn().ok and deadline.log_lines.back().contains("回合 · 法力"), "live turn still announces mana")
+	var loss: Dictionary = deadline.end_turn()
+	check(deadline.winner == 1 and loss.message == deadline.log_lines.back() and loss.message.contains("期限"), "expired objective leaves its result last")
 	var battle: Battle = fresh()
 	var card: Dictionary = give(battle, "mage")
 	battle.players[0].mana = 0

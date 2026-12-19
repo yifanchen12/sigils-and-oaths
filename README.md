@@ -5,13 +5,19 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.73.2-dev" src="https://img.shields.io/badge/version-0.73.2--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.74.0-dev" src="https://img.shields.io/badge/version-0.74.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
 卡牌决定你手里有什么，棋盘决定它们能做什么。新部队可以部署在任意友军的上下左右相邻格，包括刚召唤的部队。你可以沿着阵线连续增援，抢桥、占领高地，也要防止突进过深，让对手找到反击的空隙。
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
+
+**0.74.0-dev · 南桥换防** · [Windows 试玩](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.74.0-dev) · [玩法与实机画面](docs/release/v074.md) · [第四章对照数据](docs/release/qa-v074.json)
+
+第四章《返潮靠岸》多了一条救人路线。把前队送上南桥 G3，在 H3 落兵，再从 H3 把下一支部队送到东岸 I3。守住两头，等船工下船。下一战《低坞夜班》由飞旗·朵蓝先行探路。牌库见底时，抽牌预览会算出护盾和生命损失，致命的主动抽牌可以在结算前撤回。
+
+![南桥和东岸的驻守指引](docs/release/v074-dock.png)
 
 **0.73.2-dev · 守住战线** · [Windows 试玩](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.2-dev) · [更新与实机画面](docs/release/v0732.md) · [三线实测](docs/release/qa-v0732.json)
 
@@ -656,7 +662,7 @@ git clone https://github.com/yifanchen12/sigils-and-oaths.git
 cd sigils-and-oaths
 ```
 
-Windows x64 发布附件包含 MSI 安装包和 ZIP 便携包。下载 MSI 可双击安装。下载 ZIP 则先解压，把 EXE 和 PCK 留在同一目录，再双击 `SigilsAndOaths.exe`。 [Windows 下载与发行附件](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.2-dev)
+Windows x64 发布附件包含 MSI 安装包和 ZIP 便携包。下载 MSI 可双击安装。下载 ZIP 则先解压，把 EXE 和 PCK 留在同一目录，再双击 `SigilsAndOaths.exe`。 [Windows 下载与发行附件](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.74.0-dev)
 
 从源码运行的步骤如下。
 

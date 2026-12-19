@@ -152,6 +152,82 @@ func exercise_draws() -> void:
 	game.battle.players[0].mana = 0
 	check(not play("insight").ok and not game.draw_presentation.is_presenting(), "rejected draw spell creates no presentation")
 
+func deplete(side: int, keep: int = 0) -> void:
+	var player: Dictionary = game.battle.players[side]
+	while player.deck.size() > keep: player.discard.append(player.deck.pop_back())
+
+func exercise_fatigue() -> void:
+	await stage()
+	var uid: int = Fixture.give(game.battle, "dispatch_bundle").uid
+	deplete(0, 1)
+	var hero: Dictionary = game.battle.commander(0)
+	hero.hp = 4
+	hero.shield = 3
+	game.battle.players[0].fatigue = 2
+	game._refresh()
+	game._inspect_card(uid)
+	var exact := immutable_state()
+	check(game.info_body.text.contains("空抽 2 次") and game.info_body.text.contains("疲劳伤害 7") and game.info_body.text.contains("护盾抵消 3"), "three draws with one card forecast two escalating fatigue hits after shield")
+	game._select_card(uid)
+	await settle()
+	var prompt: AcceptDialog = game.fatigue_warning
+	check(prompt.visible and prompt.get_ok_button().has_focus() and game.fatigue_warning.outcome.text.contains("4 → 0"), "lethal draw offers a safe default")
+	var seconds: float = game.battle.time_remaining
+	game._process(3.0)
+	game._end_turn()
+	check(game.battle.time_remaining == seconds and immutable_state() == exact and not game._player_can_act(), "pending choice pauses clock and prevents a second action")
+	await capture("fatigue-confirm")
+	prompt.get_ok_button().pressed.emit()
+	await settle()
+	check(not prompt.visible and game.pending_draw.is_empty() and game._player_can_act() and exact == immutable_state(), "returning from the warning costs nothing")
+	game._select_card(uid)
+	await settle()
+	prompt.custom_action.emit(&"proceed")
+	await settle()
+	check(game.battle.winner == 1 and game.battle.players[0].fatigue == 4 and game.battle.players[0].mana == 7 and not prompt.visible, "explicit lethal draw pays once, applies fatigue and ends battle")
+	var done := immutable_state()
+	prompt.custom_action.emit(&"proceed")
+	check(done == immutable_state(), "a duplicate confirmation cannot resolve twice")
+	await stage()
+	uid = Fixture.give(game.battle, "scribe_warden").uid
+	deplete(0)
+	deplete(1)
+	game.battle.commander(0).hp = 3
+	game.battle.players[1].fatigue = 4
+	game._refresh()
+	await settle()
+	var pile: Control = game.get_node("%CompactHand").get_parent().get_node("DeckPile")
+	check(pile.tooltip_text.contains("3 → 2") and game.get_node("%EnemyHand").tooltip_text.contains("疲劳伤害 5"), "both deck indicators forecast the next draw")
+	check(game.get_node("%ViewEnd").tooltip_text == game.end_button.tooltip_text and game.end_button.tooltip_text.contains("3 → 2"), "both layouts show the same exposure")
+	await capture("fatigue-hand")
+	exact = immutable_state()
+	game._select_card(uid)
+	game._on_cell_clicked(game.battle.commander(1).pos, MOUSE_BUTTON_LEFT)
+	check(not prompt.visible and immutable_state() == exact, "illegal deployments are rejected before a fatigue prompt")
+	game._on_cell_clicked(game.battle.deployment_cells(0)[0], MOUSE_BUTTON_LEFT)
+	await settle()
+	check(prompt.visible and exact == immutable_state(), "lethal unit entry waits for approval before deployment")
+	await stage()
+	exact = immutable_state()
+	prompt.custom_action.emit(&"proceed")
+	check(not prompt.visible and game.pending_draw.is_empty() and immutable_state() == exact, "new encounter invalidates stale confirmation")
+	game.current_hero = "grove"
+	await stage()
+	deplete(0)
+	hero = game.battle.commander(0)
+	hero.hp = 1
+	game.battle.players[0].fatigue = 2
+	game._refresh()
+	game._select_hero_skill()
+	check(prompt.visible and game.fatigue_warning.detail.text.contains("先恢复 2 生命"), "renewal heals before drawing and warns at exact lethal")
+	prompt.get_ok_button().pressed.emit()
+	await settle()
+	hero.shield = 1
+	game._refresh()
+	game._select_hero_skill()
+	check(not prompt.visible and hero.hp == 1 and hero.shield == 0 and game.battle.players[0].fatigue == 3, "a single extra shield makes the same renewal safe")
+	game.current_hero = "warden"
+
 func exercise_other_transfers() -> void:
 	await stage()
 	var ally: Dictionary = Fixture.troop(game.battle, "sword", Vector2i(4, 5))
@@ -405,6 +481,7 @@ func run() -> void:
 	await settle()
 	await exercise_opening()
 	await exercise_draws()
+	await exercise_fatigue()
 	await exercise_other_transfers()
 	await exercise_turns_and_privacy()
 	await exercise_lifecycle()

@@ -300,8 +300,9 @@
     "c04_dock": {
       "requisition": {"replace": "sun", "offers": ["cinder_runner", "severed_pullcord", "chalk_route"]},
       "title": "返潮靠岸",
-      "brief": "北坞雇卫拒绝放下跳板。沿港口横桥推进，压制岸上的指挥位置，让被扣船工下船。",
-      "objective": "击败敌方指挥官，解除返潮所在岸位的封锁。",
+      "brief": "北坞雇卫扣住了船工。让前队守住南桥 G3，在它身旁的 H3 部署援兵，再从 H3 向东岸 I3 增援。桥上和岸边都得留人，等最后一批船工下船。",
+      "objective": "同时守住 G3 和 I3，连续两次在己方回合开始时确认即可获胜。中断后重新计数。也可击败北坞雇卫长。",
+      "control": {"cells": [[6, 7], [8, 7]], "required": 2, "round_limit": 0},
       "map": "harbor",
       "hero": "warden",
       "enemy_class": "warden",
@@ -316,7 +317,8 @@
     "c04_pump": {
       "requisition": {"replace": "insight", "offers": ["troop_receipt", "two_shore_claim", "reed_watch"]},
       "title": "低坞夜班",
-      "brief": "雇卫封住泵房，不许工匠轮换抽水设备。利用岸边石垒接近守机阵线，夺下指挥位置。",
+      "brief": "雇卫封住泵房，换班的工匠过不去。飞旗·朵蓝随队抵达，部署当回合就能先走一步。先用她拓宽增援范围，再让后队贴着友军上桥。她要等到下个己方回合才能攻击。",
+      "bonus_card": "cinder_runner",
       "objective": "击败敌方指挥官，让本地工匠接管泵房。",
       "map": "harbor",
       "hero": "pyromancer",

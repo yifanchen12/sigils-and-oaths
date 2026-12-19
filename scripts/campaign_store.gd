@@ -104,7 +104,14 @@ func _field(campaign: RefCounted, encounter: Dictionary, mode: String, requisiti
 	var battle: RefCounted = restored.battle
 	var setup: Dictionary = campaign.scenario()
 	var control: Dictionary = Difficulty.control_for(setup, mode)
-	if battle.ControlObjective.config(battle.objective) != battle.ControlObjective.config(control):
+	# Existing standard dock saves and defeat reviews predate the bridge objective.
+	var standard_dock: bool = page.scenario == "c04_dock" and mode == Difficulty.STANDARD
+	var original_dock: bool = standard_dock and battle.objective.is_empty()
+	# Mark newly written saves so a lost objective cannot turn a bridge into a legacy duel.
+	var dock_rule: String = "duel" if original_dock else "bridge"
+	if standard_dock and encounter.get("dock_rule", dock_rule) != dock_rule:
+		return {"ok": false, "message": "南桥战斗的胜利条件与出征记录不一致。"}
+	if not original_dock and battle.ControlObjective.config(battle.objective) != battle.ControlObjective.config(control):
 		return {"ok": false, "message": "战斗目标与关卡不一致。"}
 	if battle.map_definition.id != setup.map or battle.match_seed != int(setup.seed) or battle.turn_time_limit != 90:
 		return {"ok": false, "message": "战斗地图、种子或时限与关卡不一致。"}
@@ -125,6 +132,7 @@ func _field(campaign: RefCounted, encounter: Dictionary, mode: String, requisiti
 	if battle.players[0].has("hero_display") or battle.hero(1).name != setup.enemy_name or battle.hero(1).portrait != setup.enemy_portrait:
 		return {"ok": false, "message": "战斗指挥官身份与关卡不一致。"}
 	var saved_encounter: Dictionary = {"scenario": page.scenario, "revision": expected_revision, "battle": Snapshot.capture(battle)}
+	if standard_dock: saved_encounter["dock_rule"] = dock_rule
 	if mode != Difficulty.STANDARD: saved_encounter["difficulty"] = mode
 	return {"ok": true, "record": saved_encounter}
 

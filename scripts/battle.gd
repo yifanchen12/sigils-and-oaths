@@ -933,7 +933,15 @@ func _start_turn() -> void:
 	_cleanup()
 	_check_winner()
 	ControlObjective.check_turn(self)
+	if winner != -1: return
 	_record("%s回合 · 法力 %d/%d" % [side_name(active_side), player.mana, player.max_mana])
+
+## Ordinary draws only. Supply, reclaim and reserve draws stop at available cards.
+func draw_fatigue(side: int, amount: int) -> int:
+	var missing: int = maxi(0, amount - players[side].deck.size())
+	var total: int = 0
+	for index: int in range(missing): total += int(players[side].fatigue) + index + 1
+	return total
 
 func _draw(side: int, amount: int) -> void:
 	var player: Dictionary = players[side]

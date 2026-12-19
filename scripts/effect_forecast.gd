@@ -2,6 +2,32 @@ class_name EffectForecast
 extends RefCounted
 ## Read-only, numeric target previews. Legality and damage values come from Battle.
 
+## Only direct draws can exhaust the deck during play. Death effects, reserve
+## draws and traps that may trigger on a later turn are not immediate draws.
+static func fatigue(battle: Battle, side: int, card: Dictionary = {}, renewal: bool = false) -> Dictionary:
+	if battle.winner != -1: return {}
+	var count: int = 1
+	if not card.is_empty():
+		var effective := battle.card_for_play(card, side)
+		count = int(effective.amount) if effective.get("effect") == "draw" else int(effective.get("entry", {}).get("draw", 0))
+	var damage := battle.draw_fatigue(side, count)
+	if damage == 0: return {}
+	var leader: Dictionary = battle.commander(side)
+	if leader.is_empty(): return {}
+	var heal: int = mini(2, int(leader.max_hp) - int(leader.hp)) if renewal else 0
+	var absorbed := mini(int(leader.shield), damage)
+	var after := maxi(0, int(leader.hp) + heal - damage + absorbed)
+	return {"draws": count, "empty": count - battle.players[side].deck.size(), "damage": damage,
+		"heal": heal, "absorbed": absorbed, "before": leader.hp, "after": after, "lethal": after == 0}
+
+static func fatigue_text(risk: Dictionary, show_hp: bool = true) -> String:
+	if risk.is_empty(): return ""
+	var text := "空抽 %d 次，疲劳伤害 %d" % [risk.empty, risk.damage]
+	if risk.heal > 0: text = "先恢复 %d 生命，" % risk.heal + text
+	if risk.absorbed > 0: text += "，护盾抵消 %d" % risk.absorbed
+	if show_hp: text += "。指挥官生命 %d → %d" % [risk.before, risk.after]
+	return text + "。"
+
 static func predict(battle: Battle, action: Dictionary) -> Dictionary:
 	if battle.winner != -1 or not action.get("target") is Vector2i: return {}
 	var cell: Vector2i = action.target

@@ -64,6 +64,9 @@ func _draw() -> void:
 		var bar := Rect2(origin + Vector2(start_x, 30), Vector2(text_width, 7))
 		draw_rect(bar, Color("081524"))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(hp / 20.0, 0, 1), bar.size.y)), accent)
+		var risk := EffectForecast.fatigue(battle, side)
+		if not risk.is_empty() and risk.after < hp:
+			draw_rect(Rect2(bar.position + Vector2(bar.size.x * risk.after / 20.0, 0), Vector2(bar.size.x * (hp - risk.after) / 20.0, bar.size.y)), Color("ffba63"))
 		draw_rect(bar, Color("596779"), false, 1)
 		var resources: String = "%d/20  ·  %d/%d费" % [hp, player.mana, player.max_mana]
 		draw_string(font, origin + Vector2(start_x, 55), resources, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_width, 97), 11 if narrow else 13, Color("c5d5e4"))
@@ -76,7 +79,10 @@ func _draw() -> void:
 			var hand_rect := Rect2(origin + Vector2(width - 63, 8), Vector2(24, 34))
 			var deck_rect := Rect2(origin + Vector2(width - 28, 8), Vector2(24, 34))
 			_draw_small_stack(hand_rect, "手%d" % player.hand.size(), Color("bfae8d"))
-			_draw_small_stack(deck_rect, "库%d" % player.deck.size(), Color("a8b9cc"))
+			if risk.is_empty():
+				_draw_small_stack(deck_rect, "库%d" % player.deck.size(), Color("a8b9cc"))
+			else:
+				_draw_small_stack(deck_rect, "疲劳%d" % risk.damage, Color("ff8c85") if risk.lethal else Color("e2ab69"), true)
 			_position_draw_anchor("EnemyHandAnchor", hand_rect)
 			_position_draw_anchor("EnemyDeckAnchor", deck_rect)
 	var center_x: float = size.x / 2
@@ -100,7 +106,7 @@ func _fit_text(value: String, available: float, font_size: int) -> String:
 		value = value.left(value.length() - 1)
 	return value + "…"
 
-func _draw_small_stack(rect: Rect2, caption: String, accent: Color) -> void:
+func _draw_small_stack(rect: Rect2, caption: String, accent: Color, exhausted: bool = false) -> void:
 	var panel := StyleBoxFlat.new()
 	panel.bg_color = Color("21344d")
 	panel.border_color = accent
@@ -110,7 +116,8 @@ func _draw_small_stack(rect: Rect2, caption: String, accent: Color) -> void:
 	panel.draw(get_canvas_item(), rect)
 	var c := rect.get_center()
 	draw_polyline(PackedVector2Array([c + Vector2(0, -8), c + Vector2(6, 0), c + Vector2(0, 8), c + Vector2(-6, 0), c + Vector2(0, -8)]), accent, 1, true)
-	draw_string(get_theme_default_font(), Vector2(rect.position.x - 6, 59), caption, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x + 12, 11, Color("c6d0dc"))
+	if exhausted: draw_string(get_theme_default_font(), Vector2(rect.position.x, c.y + 5), "!", HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 13, accent)
+	draw_string(get_theme_default_font(), Vector2(rect.position.x - 6, 59), caption, HORIZONTAL_ALIGNMENT_CENTER, rect.size.x + 12, 11, accent if exhausted else Color("c6d0dc"))
 
 func _position_draw_anchor(node_name: String, rect: Rect2) -> void:
 	var anchor: Control = owner.get_node_or_null("%" + node_name) as Control

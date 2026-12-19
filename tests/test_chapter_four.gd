@@ -78,7 +78,14 @@ func test_session() -> void:
 		check(started.ok, "begin authored harbor encounter")
 		if not started.ok: continue
 		var battle: Battle = started.battle
-		check(battle.map_definition.id == "harbor" and battle.turn_time_limit == 90 and battle.units.size() == 2 and battle.objective.is_empty(), "harbor starts with normal resources, commanders only and no invented escort objective")
+		check(battle.map_definition.id == "harbor" and battle.turn_time_limit == 90 and battle.units.size() == 2, "both harbor battles open on their map with only the commanders")
+		if id == "c04_dock":
+			check(battle.objective.cells == [[6, 7], [8, 7]] and battle.objective.required == 2 and battle.objective.round_limit == 0, "two consecutive checks at G3 and I3 with no sudden deadline")
+		else:
+			var rider: Dictionary = battle.players[0].hand.back()
+			check(battle.objective.is_empty() and rider.card_id == "cinder_runner" and not battle.opening_eligible(0).has(rider), "pump stays a duel and the vanguard cannot be exchanged")
+		for side: int in [0, 1]:
+			check(battle.confirm_opening(side, []).ok, "confirm the real opening before starting the clock")
 		battle.advance_clock(7.5)
 		check(session.save().ok, "save actual harbor encounter")
 		fresh = Session.new(PATH)

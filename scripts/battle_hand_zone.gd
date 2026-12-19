@@ -53,7 +53,11 @@ func _sync_layout() -> void:
 		_update_anchor("PlayerDiscardAnchor", _pile_rect($DiscardPile))
 		_update_anchor("PlayerDeckAnchor", _pile_rect($DeckPile))
 	$DiscardPile.tooltip_text = "弃牌堆 · %d 张\n已使用、被弃置或溢出的卡牌。" % battle.players[0].discard.size() if battle != null else "弃牌堆"
-	$DeckPile.tooltip_text = "牌库 · %d 张\n回合开始时从这里抽牌。空牌库将承受疲劳。" % battle.players[0].deck.size() if battle != null else "牌库"
+	$DeckPile.tooltip_text = "牌库"
+	if battle != null:
+		var risk := EffectForecast.fatigue(battle, 0)
+		$DeckPile.tooltip_text = "牌库 · %d 张\n回合开始时抽一张。牌库用完后，每次空抽的疲劳伤害增加 1 点。" % battle.players[0].deck.size()
+		if not risk.is_empty(): $DeckPile.tooltip_text += "\n按当前状态再抽一张牌\n" + EffectForecast.fatigue_text(risk)
 	queue_redraw()
 
 func _update_anchor(node_name: String, local_rect: Rect2) -> void:
@@ -73,17 +77,29 @@ func _draw() -> void:
 	if battle == null: return
 	var player: Dictionary = battle.players[0]
 	_draw_pile(_pile_rect($DiscardPile), int(player.discard.size()), false)
-	_draw_pile(_pile_rect($DeckPile), int(player.deck.size()), true)
+	var risk := EffectForecast.fatigue(battle, 0)
+	_draw_pile(_pile_rect($DeckPile), int(player.deck.size()), true, risk)
 	if hand.get_child_count() == 0:
 		var font: Font = get_theme_default_font()
-		draw_string(font, hand.position + Vector2(0, hand.size.y / 2 + 5), "手牌已空  ·  等待下一次抽牌", HORIZONTAL_ALIGNMENT_CENTER, hand.size.x, 14, ThemeStyle.MUTED)
+		var line := "手牌已空  ·  等待下一次抽牌" if risk.is_empty() else "牌库已空  ·  " + EffectForecast.fatigue_text(risk)
+		draw_string(font, hand.position + Vector2(0, hand.size.y / 2 + 5), line, HORIZONTAL_ALIGNMENT_CENTER, hand.size.x, 14, ThemeStyle.MUTED if risk.is_empty() else Color("ffb597"))
 
-func _draw_pile(rect: Rect2, count: int, deck: bool) -> void:
+func _draw_pile(rect: Rect2, count: int, deck: bool, risk: Dictionary = {}) -> void:
 	var gold := Color("bca16e")
 	var font: Font = get_theme_default_font()
 	var base := ThemeStyle.box(Color("192d46") if deck else Color("111e30"), gold if count > 0 else Color("435268"), Vector2.ZERO, 4)
+	if not risk.is_empty():
+		base.bg_color = Color("481e2b") if risk.lethal else Color("3b2d2b")
+		base.border_color = Color("ff8c85") if risk.lethal else Color("e2ab69")
 	for layer: int in range(2, -1, -1):
 		base.draw(get_canvas_item(), Rect2(rect.position + Vector2(layer * 2, -layer * 2), rect.size))
+	if not risk.is_empty():
+		var ink: Color = base.border_color
+		var mid := rect.get_center().y
+		draw_string(font, Vector2(rect.position.x, mid - 5), "空抽", HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 13, ink)
+		draw_string(font, Vector2(rect.position.x, mid + 18), str(risk.damage), HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 20, ThemeStyle.INK)
+		draw_string(font, Vector2(rect.position.x - 8, rect.end.y + 20), "致命" if risk.lethal else "疲劳", HORIZONTAL_ALIGNMENT_CENTER, rect.size.x + 16, 13, ink)
+		return
 	var inner: Rect2 = rect.grow(-6)
 	draw_rect(inner, Color("52647a"), false, 1)
 	var c := rect.get_center()
