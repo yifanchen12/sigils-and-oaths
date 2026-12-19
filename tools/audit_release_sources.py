@@ -10,6 +10,11 @@ import re
 import subprocess
 import tempfile
 
+if __package__:
+    from .audit_narrative import PERSONAL_CHAPTERS
+else:
+    from audit_narrative import PERSONAL_CHAPTERS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = "assets/art/manifest.json"
@@ -20,7 +25,11 @@ PERSONAL_INDEX = "data/personal_chapters.json"
 
 def registered_personal_resources(paths, blob):
     """Use committed registrations as requirements, not only discovered pack files."""
+    bodies = {path for path in paths if path.startswith("data/narrative/chapters/personal_")
+              and path.endswith(".json")}
     if PERSONAL_INDEX not in paths:
+        if bodies:
+            raise ValueError("Personal chapter sources have no index")
         return {}
     index = json.loads(blob(PERSONAL_INDEX))
     if index.get("version") != 1 or not index.get("chapters") or index.get("scenarios") != {}:
@@ -31,15 +40,21 @@ def registered_personal_resources(paths, blob):
         name = entry["id"]
         resource = entry["path"]
         path = resource.removeprefix("res://")
-        if (not name.startswith("personal_") or name in ids
-                or not resource.startswith("res://data/narrative/chapters/personal_")
-                or ".." in PurePosixPath(path).parts or path in required or path not in paths):
+        if (name not in PERSONAL_CHAPTERS or name in ids
+                or (entry.get("character_id"), entry.get("title")) != PERSONAL_CHAPTERS[name]
+                or resource != f"res://data/narrative/chapters/{name}.json" or path not in paths):
             raise ValueError(f"Invalid committed personal registration: {name}")
         graph = json.loads(blob(path))
-        if graph.get("id") != name or graph.get("version") != 1:
+        if (graph.get("id") != name or graph.get("version") != 1
+                or graph.get("title") != entry["title"] or entry.get("character_id") not in graph.get("speakers", {})):
             raise ValueError(f"Personal source identity mismatch: {path}")
         required[path] = {"scope":"personal-body", "chapter_id":name, "character_id":entry["character_id"]}
         ids.add(name)
+    # Historical packages can have fewer stories. Require every body in the
+    # target commit, even if the index and pack both omitted one of them.
+    unregistered = bodies - required.keys()
+    if unregistered:
+        raise ValueError(f"Unregistered personal chapter sources: {sorted(unregistered)}")
     return required
 
 

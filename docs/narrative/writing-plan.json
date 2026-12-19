@@ -216,6 +216,23 @@
       "mainChapterSequence": false,
       "editorialReview": "independent agent review followed by revision recheck; not human acceptance",
       "externalReader": "NOT_RUN"
+    },
+    {
+      "id": "personal_miri_01",
+      "title": "一只船的空位",
+      "status": "implemented_editorially_reviewed_pending_external_reader",
+      "revision": "0.75.0-dev",
+      "bodyUniqueHan": 6614,
+      "shortestRouteHan": 4071,
+      "longestRouteHan": 4190,
+      "inherits": [
+        "camp_company",
+        "harbor_shelter",
+        "covenant"
+      ],
+      "mainChapterSequence": false,
+      "editorialReview": "Independent agent continuity pass and author revision across four branches. No external reader yet.",
+      "externalReader": "NOT_RUN"
     }
   ]
 }

@@ -8,6 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002ebef]")
+PERSONAL_CHAPTERS = {
+    "personal_lorn_01": ("sword", "人物篇 · 屋檐下的球门"),
+    "personal_miri_01": ("healer", "人物篇 · 一只船的空位"),
+}
 
 
 def chapter_audit(ids, text_seen, errors, retained_facts=()):
@@ -164,7 +168,7 @@ def personal_audit(ids, text_seen, errors):
     """Count post-campaign stories separately, seeded only by reachable main endings."""
     path = ROOT / "data/personal_chapters.json"
     if not path.exists():
-        return []
+        raise ValueError("Missing personal chapter index")
     index = json.loads(path.read_text(encoding="utf-8"))
     if index.get("version") != 1 or not index.get("chapters") or index.get("scenarios") != {}:
         raise ValueError("Personal chapter index must register nonempty narrative-only chapters")
@@ -176,22 +180,27 @@ def personal_audit(ids, text_seen, errors):
     for entry in index["chapters"]:
         chapter_id, resource = entry["id"], entry["path"]
         source = (ROOT / resource.removeprefix("res://")).resolve()
-        if (not chapter_id.startswith("personal_") or chapter_id in main_ids or chapter_id in registered_ids
-                or not resource.startswith("res://data/narrative/chapters/personal_")
+        if (chapter_id not in PERSONAL_CHAPTERS or chapter_id in main_ids or chapter_id in registered_ids
+                or resource != f"res://data/narrative/chapters/{chapter_id}.json"
                 or not source.is_relative_to(ROOT / "data/narrative/chapters") or resource in registered_paths):
             raise ValueError(f"Invalid or duplicate personal registration: {chapter_id}")
-        if entry.get("character_id") not in people or not entry.get("title"):
-            raise ValueError(f"Personal registration needs an established character and title: {chapter_id}")
+        if (entry.get("character_id") not in people
+                or (entry.get("character_id"), entry.get("title")) != PERSONAL_CHAPTERS[chapter_id]):
+            raise ValueError(f"Incorrect personal chapter owner or title: {chapter_id}")
         graph = json.loads(source.read_text(encoding="utf-8"))
-        if graph.get("version") != 1 or graph.get("id") != chapter_id:
+        if (graph.get("version") != 1 or graph.get("id") != chapter_id or graph.get("title") != entry["title"]
+                or entry["character_id"] not in graph.get("speakers", {})):
             raise ValueError(f"Personal source identity mismatch: {chapter_id}")
-        frozen = set(graph.get("inherits", [])) | set(graph.get("optional_inherits", []))
-        if not frozen or not frozen.issubset(graph["defaults"]):
+        frozen = set(graph.get("inherits", []))
+        if (frozen != {"camp_company", "harbor_shelter", "covenant"} or len(graph["inherits"]) != len(frozen)
+                or graph.get("optional_inherits") or not frozen.issubset(graph["defaults"])):
             raise ValueError(f"Personal source has no valid frozen main facts: {chapter_id}")
         retained |= frozen
         definitions.append((entry, graph, source, frozen))
         registered_ids.add(chapter_id)
         registered_paths.add(resource)
+    if registered_ids != PERSONAL_CHAPTERS.keys():
+        raise ValueError(f"Missing personal chapters: {sorted(PERSONAL_CHAPTERS.keys() - registered_ids)}")
     orphans = {"res://" + p.relative_to(ROOT).as_posix() for p in (ROOT / "data/narrative/chapters").glob("personal_*.json")} - registered_paths
     if orphans:
         errors.append(f"Unregistered personal chapter sources: {sorted(orphans)}")

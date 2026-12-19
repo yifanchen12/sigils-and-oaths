@@ -1,0 +1,1169 @@
+{
+  "version": 1,
+  "id": "personal_miri_01",
+  "title": "人物篇 · 一只船的空位",
+  "start": "ticket",
+  "inherits": [
+    "camp_company",
+    "harbor_shelter",
+    "covenant"
+  ],
+  "defaults": {
+    "camp_company": "none",
+    "harbor_shelter": "none",
+    "covenant": "none",
+    "sea_sound": "none",
+    "outing": "none"
+  },
+  "speakers": {
+    "narrator": "旁白",
+    "healer": "米芮",
+    "mage": "伊瑟",
+    "tinker": "乔师傅",
+    "rower": "阿鲤"
+  },
+  "nodes": {
+    "ticket": {
+      "type": "dialogue",
+      "background": "scene_clinic_day",
+      "lines": [
+        {
+          "id": "pm01.ticket.01",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.02",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.03",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.ticket.04",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.05",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.06",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.07",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.ticket.08",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.11",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.ticket.12",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.14",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "joint"
+          }
+        },
+        {
+          "id": "pm01.ticket.15",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "split"
+          }
+        },
+        {
+          "id": "pm01.ticket.16",
+          "speaker": "narrator",
+          "when": {
+            "covenant": "hold"
+          }
+        },
+        {
+          "id": "pm01.ticket.17",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.18",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "clinic"
+          }
+        },
+        {
+          "id": "pm01.ticket.19",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pm01.ticket.20",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "watch"
+          }
+        },
+        {
+          "id": "pm01.ticket.21",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.ticket.22",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.ticket.23",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.ticket.24",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.ticket.25",
+          "speaker": "tinker"
+        }
+      ],
+      "next": "storm"
+    },
+    "storm": {
+      "type": "dialogue",
+      "background": "scene_clinic_day",
+      "lines": [
+        {
+          "id": "pm01.storm.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.02",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.03",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.04",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.05",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.06",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.07",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.08",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.09",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.10",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.11",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.12",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.13",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.14",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.15",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.16",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.17",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "warehouse"
+          }
+        },
+        {
+          "id": "pm01.storm.18",
+          "speaker": "narrator",
+          "when": {
+            "harbor_shelter": "households"
+          }
+        },
+        {
+          "id": "pm01.storm.19",
+          "speaker": "rower"
+        },
+        {
+          "id": "pm01.storm.20",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.21",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.22",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.23",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.storm.24",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.25",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.storm.26",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.storm.27",
+          "speaker": "tinker"
+        }
+      ],
+      "next": "sound"
+    },
+    "sound": {
+      "type": "choice",
+      "background": "scene_clinic_day",
+      "prompt": "pm01.sound.prompt",
+      "options": [
+        {
+          "id": "drum",
+          "text": "pm01.sound.drum",
+          "set": {
+            "sea_sound": "drum"
+          },
+          "next": "drum"
+        },
+        {
+          "id": "cloth",
+          "text": "pm01.sound.cloth",
+          "set": {
+            "sea_sound": "cloth"
+          },
+          "next": "cloth"
+        }
+      ]
+    },
+    "drum": {
+      "type": "dialogue",
+      "background": "scene_clinic_day",
+      "lines": [
+        {
+          "id": "pm01.drum.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.drum.02",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.drum.03",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.drum.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.drum.05",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.drum.06",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.drum.07",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.drum.08",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.drum.09",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.drum.10",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.drum.11",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.drum.12",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.drum.13",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.drum.14",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.drum.15",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.drum.16",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "arrival"
+    },
+    "cloth": {
+      "type": "dialogue",
+      "background": "scene_clinic_day",
+      "lines": [
+        {
+          "id": "pm01.cloth.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.02",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.cloth.03",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.cloth.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.05",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.cloth.06",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.07",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.cloth.08",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.cloth.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.11",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.cloth.12",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.cloth.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.14",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.cloth.15",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.cloth.16",
+          "speaker": "healer"
+        }
+      ],
+      "next": "arrival"
+    },
+    "arrival": {
+      "type": "dialogue",
+      "background": "scene_clinic_night",
+      "lines": [
+        {
+          "id": "pm01.arrival.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.02",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.arrival.03",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.04",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.05",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.06",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.arrival.07",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.08",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.09",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.arrival.10",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.arrival.11",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.12",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.13",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.14",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.15",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.arrival.16",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.arrival.17",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.18",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.arrival.19",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "clinic"
+          }
+        },
+        {
+          "id": "pm01.arrival.20",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pm01.arrival.21",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "watch"
+          }
+        },
+        {
+          "id": "pm01.arrival.22",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.arrival.23",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.24",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.arrival.25",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.arrival.26",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.arrival.27",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.28",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.29",
+          "speaker": "rower"
+        },
+        {
+          "id": "pm01.arrival.30",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.arrival.31",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.arrival.32",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.arrival.33",
+          "speaker": "healer"
+        }
+      ],
+      "next": "tide"
+    },
+    "tide": {
+      "type": "choice",
+      "background": "scene_clinic_night",
+      "prompt": "pm01.tide.prompt",
+      "options": [
+        {
+          "id": "boat",
+          "text": "pm01.tide.boat",
+          "set": {
+            "outing": "boat"
+          },
+          "next": "boat"
+        },
+        {
+          "id": "beach",
+          "text": "pm01.tide.beach",
+          "set": {
+            "outing": "beach"
+          },
+          "next": "beach"
+        }
+      ]
+    },
+    "boat": {
+      "type": "dialogue",
+      "background": "scene_personal_miri_tide",
+      "lines": [
+        {
+          "id": "pm01.boat.01",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.02",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.03",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.04",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.boat.05",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.boat.06",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.07",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.08",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.10",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.11",
+          "speaker": "rower"
+        }
+      ],
+      "next": "wake"
+    },
+    "boat_home": {
+      "type": "dialogue",
+      "background": "scene_clinic_night",
+      "lines": [
+        {
+          "id": "pm01.boat_home.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat_home.02",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.boat_home.03",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.boat_home.04",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat_home.05",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.boat_home.06",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "boat_end"
+    },
+    "boat_end": {
+      "type": "end",
+      "background": "scene_clinic_night",
+      "ending": "miri_blue_wake",
+      "title": "人物篇完成 · 船尾的星子",
+      "text": "pm01.boat_end.text"
+    },
+    "beach": {
+      "type": "dialogue",
+      "background": "scene_personal_miri_tide",
+      "lines": [
+        {
+          "id": "pm01.beach.01",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.beach.02",
+          "speaker": "rower"
+        },
+        {
+          "id": "pm01.beach.03",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.04",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.05",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.beach.06",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.beach.07",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.08",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.beach.09",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.10",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.beach.11",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.12",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.beach.13",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.14",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.15",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.16",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.17",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.18",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.beach.19",
+          "speaker": "tinker"
+        },
+        {
+          "id": "pm01.beach.20",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "clinic"
+          }
+        },
+        {
+          "id": "pm01.beach.21",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pm01.beach.22",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "watch"
+          }
+        },
+        {
+          "id": "pm01.beach.23",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.beach.24",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.beach.25",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.beach.26",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.beach.27",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.beach.28",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "shore_home"
+    },
+    "shore_home": {
+      "type": "dialogue",
+      "background": "scene_clinic_night",
+      "lines": [
+        {
+          "id": "pm01.shore_home.01",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.shore_home.02",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "drum"
+          }
+        },
+        {
+          "id": "pm01.shore_home.03",
+          "speaker": "narrator",
+          "when": {
+            "sea_sound": "cloth"
+          }
+        },
+        {
+          "id": "pm01.shore_home.04",
+          "speaker": "narrator"
+        }
+      ],
+      "next": "shore_end"
+    },
+    "shore_end": {
+      "type": "end",
+      "background": "scene_clinic_night",
+      "ending": "miri_pier_stones",
+      "title": "人物篇完成 · 一颗有眼的石头",
+      "text": "pm01.shore_end.text"
+    },
+    "wake": {
+      "type": "dialogue",
+      "background": "scene_personal_miri_tide",
+      "lines": [
+        {
+          "id": "pm01.boat.12",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.13",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.14",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.15",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.16",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.17",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.18",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.19",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.20",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.21",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.22",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.23",
+          "speaker": "narrator"
+        },
+        {
+          "id": "pm01.boat.24",
+          "speaker": "mage"
+        },
+        {
+          "id": "pm01.boat.25",
+          "speaker": "healer"
+        },
+        {
+          "id": "pm01.boat.26",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "clinic"
+          }
+        },
+        {
+          "id": "pm01.boat.27",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "bridge"
+          }
+        },
+        {
+          "id": "pm01.boat.28",
+          "speaker": "narrator",
+          "when": {
+            "camp_company": "watch"
+          }
+        }
+      ],
+      "next": "boat_home"
+    }
+  },
+  "strings": {
+    "pm01.ticket.01": "米大夫，你肯不肯替我晕一趟船？",
+    "pm01.ticket.02": "米芮一手扶着门，一手还在拔头发里的铜夹。老人把两张蓝票叠得齐齐的，抽一张塞给她。她本能地去接，散下来的头发糊了一脸。",
+    "pm01.ticket.03": "哪儿不舒服？早饭吃了没有？",
+    "pm01.ticket.04": "煎鱼，四条。午饭也吃了。你下来，我得看着你的嘴。",
+    "pm01.ticket.05": "她走下旧缆仓的两级石阶。老人的靴底厚得像两块小砖，背着只瘪鼓。雨才停，街上卖鱼的支起篷子，湿漉漉的鱼尾扫过一排铜盆，他一下也没回头。",
+    "pm01.ticket.06": "我是伊瑟他爹。给你捎的杏子搁在栈房了。这张你收着，我留一张给他。到时候他来，你就说我上船要吐，去不了。",
+    "pm01.ticket.07": "您晕船？",
+    "pm01.ticket.08": "这辈子还没坐过。",
+    "pm01.ticket.09": "一阵风把蓝票吹得翻了面。背面画着两道发亮的桨痕。每年这几天，潮把成片的蓝光送进湾里。夜里划一桨下去，水下就开出一条星子铺的路。",
+    "pm01.ticket.10": "米芮从十六岁起就想坐这一趟。前半个月，她托人去问，今年头一晚的位子，连船娘自己家里都没留。",
+    "pm01.ticket.11": "您儿子知道您把票给谁吗？",
+    "pm01.ticket.12": "他信上说，到了碧潮港，找不到他就找你。我找着你了。",
+    "pm01.ticket.13": "老人抬脚要走。米芮在石阶下伸臂拦他，见他当真往胳膊底下钻，气得笑了一声，先把人让进诊室。",
+    "pm01.ticket.14": "日陨轮到第二回换班放水，米芮才交了差。她回港三天，每到傍晚还觉得该去敲一敲高街末户的水桶，听听有没有装够。",
+    "pm01.ticket.15": "桥北新管通水后，留在日陨的工班接下逐段巡查的活。临走那天，米芮和伊瑟从封停的主塔下搭同一辆车回港，他一路都在赶一封家信。",
+    "pm01.ticket.16": "日陨的主池还封着。米芮把高街几户的换药交给新来的医士，随空车下山。到港后她买了两双厚底软鞋寄给秦婶，包裹昨晚刚走。",
+    "pm01.ticket.17": "诊室今天轮休，夜里有事去隔壁巷找值班医士。老人把另一张蓝票搁到桌上。米芮摘下门后的外衣，从内袋里又掏出一张纸。",
+    "pm01.ticket.18": "纸上写着石滩见面的时辰。她和伊瑟在学堂病室里说好的那一趟，总算有了日子。她把纸往药篮上一搁，格里的小木船碰着纸角，歪向卷帆的那边。",
+    "pm01.ticket.19": "伊瑟画了两条去石滩的路，一条穿过面包铺后巷。送图时他画漏了一扇门，米芮替他添上，还把碰头的时辰提前了一刻钟。",
+    "pm01.ticket.20": "纸上是去石滩的路。约她的时候恰好有人在窗外试短笛，伊瑟把日子说了三遍。她最后抢过他的笔，写上今天，叫他看清楚。",
+    "pm01.ticket.21": "这是我约的黄昏。您儿子什么时候带您去看蓝潮？",
+    "pm01.ticket.22": "入夜。走到石滩，正好上船。他说你会给我们领路。",
+    "pm01.ticket.23": "米芮把那张纸翻过去看了一遍。伊瑟在背面写了句问她肯不肯帮忙的话。纸一直夹在衣袋里，这一面她头一回看。",
+    "pm01.ticket.24": "好。一个找我带路，另一个找我顶包。你们爷儿俩还有什么事，趁我没关门，一起说了吧。",
+    "pm01.ticket.25": "你说慢些。后半截我没跟上。",
+    "pm01.storm.01": "米芮拉过两把靠背椅，对面坐下。这回她看清老人的眼睛一直盯在自己下唇上。她把方才那句话咽了回去。",
+    "pm01.storm.02": "我叫米芮。您呢？",
+    "pm01.storm.03": "我姓乔。老家看灯影戏的都叫我乔师傅。你要是看过《借海》，里头打雷、下雨、船撞上山，都是我干的。",
+    "pm01.storm.04": "我去内陆随军那年，在晒谷场上看过。船到最后还是搁在山上，山羊爬上来把帆吃了。",
+    "pm01.storm.05": "那是我媳妇加的。我们那地方一辈子见不着海，养羊的倒有的是。",
+    "pm01.storm.06": "乔师傅解开背带。鼓肚上有道新伤，鼓皮撕到边，裂口里还夹着两粒干豌豆。他把其中一粒按回去，一松指头，豆子就从底下掉出来。",
+    "pm01.storm.07": "一路颠坏了。原想上船给他听听咱家的海，再听一听真的。可我在码头站了一下午，看见水打上来，看见人家往后躲。到鞋里都进水了，还没听见。",
+    "pm01.storm.08": "他从靴口抠出一小片海草，在手指上捻成青泥。",
+    "pm01.storm.09": "在家也这样，越来越轻。他娘知道跟我说话要对着脸。他呢，还是个刚出门的小子，写信回来，叫我到海上把眼睛闭着。",
+    "pm01.storm.10": "多久了？旁人跟您说话，隔一张桌子能不能听清？耳朵疼过没有？",
+    "pm01.storm.11": "你说的这个，我在家已经看过两回。今天要是还得脱帽子张嘴，我就往别家躲去。",
+    "pm01.storm.12": "米芮的手已经搭在装耳镜的抽屉上。她推回去时夹住围裙角，扽了两下才扽出来。",
+    "pm01.storm.13": "好，帽子戴稳。蓝票我先放在桌上。您不愿意去，我能陪您跟他说。晕船这句话，我不替您编。",
+    "pm01.storm.14": "你让他回来一头扎在我这只耳朵上，灯都别看了。他能抱着书查到明早。小时候我咳一口，他把家里的梨全煮了，连枝子都在。",
+    "pm01.storm.15": "他现在也那样。",
+    "pm01.storm.16": "门外响了两下。米芮应了一声，进来的却是船娘阿鲤，左手扛一支桨，右手从桨叶上撕下一片烂网。",
+    "pm01.storm.17": "返潮的船工借住货棚侧间那晚，阿鲤睡在门边，起来让过三回道。她知道这屋哪儿搁剪刀，径直伸手去够。",
+    "pm01.storm.18": "返潮的船工分住各家那晚，阿鲤把米芮从自家领到后巷，又折回来取她落下的剪刀。如今一进门，她先去看那把剪刀还在不在。",
+    "pm01.storm.19": "米大夫，你替我跟伊瑟说，石滩那头泊不了，改在你门前接。灯挑起来就得走。两位客人，少一个照收钱，多一个我可不拉。",
+    "pm01.storm.20": "她剪掉缠在桨上的最后一缕网，出去试灯。乔师傅往门外望了半天，忽然把破鼓朝米芮膝上一搁。",
+    "pm01.storm.21": "你还记得山羊什么时候出来吗？",
+    "pm01.storm.22": "戏台后面哗啦一响，浪头翻到山顶，羊就伸头了。",
+    "pm01.storm.23": "他八岁那年举的羊。总是伸早了，我拿脚背偷偷顶他一下，他才知道往回缩。你看，今晚要是我来举，他还能不能给我来那一声？",
+    "pm01.storm.24": "米芮把鼓放在椅脚边，一粒豌豆滚到了鞋尖。米芮弯下腰，把鼓里剩的半捧倒进搪瓷碗，试着晃了一晃。脆生生的，像油锅里炸豆子。",
+    "pm01.storm.25": "这么小的碗，至多炸条鱼。我找个大的。",
+    "pm01.storm.26": "窗下有只装纪念物的扁铁盒，能钉死了当鼓用。椅背上还搭着她新裁好的蓝裙，一大片硬绸，抖开时吵得隔壁来问落雨了没有。",
+    "pm01.storm.27": "鼓得把盖咬紧了，缝里会跑豆。绸子做浪要扯成两条，一长一短，搓起来才响。你可挑个舍得的。",
+    "pm01.sound.prompt": "离掌灯还剩一阵。乔师傅想再演一回《借海》，米芮拿什么给他做浪？",
+    "pm01.sound.drum": "清空旧铁盒，封进鼓里的豌豆。纪念物得另找住处。",
+    "pm01.sound.cloth": "拆掉今晚要穿的新裙，做两道能看得见的绸浪。",
+    "pm01.drum.01": "米芮把铁盒倒过来，木扣子掉出来，鱼画和一截深紫缎带却粘在盒底。她拿小刀沿边慢慢起，纸背留下薄薄一层。鱼没掉鳞，只丢了一角水花。",
+    "pm01.drum.02": "这鱼怎么在天上飞？",
+    "pm01.drum.03": "画它的人躺了四十天。从那张床往外看，卖鱼的举着叉子过窗台，后头可不就是天。",
+    "pm01.drum.04": "老人挪到床头蹲下去，一会儿笑了。米芮把画压在玻璃瓶下，抽出自己那方绣花手巾，包好木扣和缎带，往枕头底下一塞。",
+    "pm01.drum.05": "豌豆倒进铁盒。乔师傅从鼓圈起了四颗弯钉。他拿腰刀背敲直，穿过铁盒卷边，贴着下沿把钉尖一一砸趴。米芮翻过来试，豆子从头滚到底，震得手心发麻。",
+    "pm01.drum.06": "这个您听得见吗？",
+    "pm01.drum.07": "再来一遍，慢一点。",
+    "pm01.drum.08": "他闭眼，两手端着盒底。米芮抬高一头，豌豆散开，他掌心里先是一阵密密的敲打。第一阵撞到了边，第二阵还在后面簌簌地追。",
+    "pm01.drum.09": "指头上有。我以前使的那面，得把下巴搁上去才有这么大的动静。",
+    "pm01.drum.10": "您试试松手。",
+    "pm01.drum.11": "她独自端着摇了一回。他睁开眼，问她怎么还不开始。米芮把盒子还回去，坐在床沿。床头那个位置能看见卖鱼人的竹叉，叉上只剩一条鱼。",
+    "pm01.drum.12": "你嘴巴怎么抿上了？这模样跟我儿子一锅里蒸出来的。",
+    "pm01.drum.13": "我以为我给您找着个办法了。还挺高兴的。",
+    "pm01.drum.14": "我也高兴。你这盒子肯给我带走吗？家里演雷公砸锅，缺这么一声。",
+    "pm01.drum.15": "拿走。明年这时候寄我张戏单来，好跟鱼画贴在一块儿。",
+    "pm01.drum.16": "他从破鼓里剪出一块完好的薄皮，举到窗前，比了比桌上那条鱼，低头剪了两刀。米芮去捡地上的皮屑，额头被两只刚剪出来的小羊角轻轻顶了一下。",
+    "pm01.cloth.01": "蓝裙只剩一处没收针。米芮把它披在腿上，刚挑开腰头的线，乔师傅伸来两根手指，捏住裙摆往身上一围。",
+    "pm01.cloth.02": "你替我瞧瞧，我扮个海龙王，欠点什么？",
+    "pm01.cloth.03": "欠我三个晚上的工夫。腰再松一寸，您就是条好龙。",
+    "pm01.cloth.04": "他收腹，米芮剪了下去。绸子裂开的声音惊起窗外一对晒翅的鸽子。老人一手握住一端，等她把长边撕到头，马上将短的一条缠上自己胳膊。",
+    "pm01.cloth.05": "下头这股从你那边往我这儿来。上头这一股倒着走。慢，先瞧着我肘尖。",
+    "pm01.cloth.06": "第一回米芮就使大了劲。两幅绸缠作一团，把椅脚边的破鼓勒得咯吱响。她放了手，笑得蹲了下去，一圈蓝绸挂在她头发上。",
+    "pm01.cloth.07": "刚才要是有人从窗口看，明早全港都得知道我在这儿绞病人。",
+    "pm01.cloth.08": "你笑的时候脸朝我。这回我连猜都猜不着了。",
+    "pm01.cloth.09": "她重新说给他看。乔师傅大笑，拿手比了个上吊的样子。隔了好一阵，米芮才发现，自己一直在等他先笑出声。",
+    "pm01.cloth.10": "这一回她把手压低。短浪从长浪底下钻出来，打了个漂亮的卷，黄昏的光从绸眼里穿过去。老人把自己的那头交给她，退到最远的墙角。",
+    "pm01.cloth.11": "还能看见。从前在后场，一个劲儿地抡，前排有人说浪来了，我总疑心他哄我。",
+    "pm01.cloth.12": "挂这儿试试？我把那头拴在窗钩上，您腾出手来举羊。",
+    "pm01.cloth.13": "乔师傅点头，把破鼓侧面一块好皮子剪下来。米芮从铁盒里翻出染得发黑的紫缎带，系在长浪尽头。绸子多了一点分量，退回去时正好垂到她手边。",
+    "pm01.cloth.14": "衣裳这么剪了，今晚上你穿什么？",
+    "pm01.cloth.15": "米芮朝门后望。出发前试过两次的腰带还挂在那儿，连腰身松紧都用粉点着。她摘下腰带，往旧衣外头一扣，白点差了整整一指。",
+    "pm01.cloth.16": "旧的能吃两碗。替我剪只胖羊吧。",
+    "pm01.arrival.01": "有人敲了两下窗。伊瑟一手护着两包热杏糕，站在外头看那只羊，像是记不起自己为什么来的。乔师傅把羊角探出窗，照他额心一顶。",
+    "pm01.arrival.02": "爸？你怎么到这儿了？我在栈房找了一圈，掌柜说你拎着鼓去退票。我还以为……",
+    "pm01.arrival.03": "进来，别在我脑袋后面讲话。脸朝灯，让我看看。",
+    "pm01.arrival.04": "伊瑟放下点心，忙去移灯。火苗照亮他的耳朵，乔师傅又抓着他袖口往旁边拽了半步。两个人面对面，比米芮刚才摆的椅子还近。",
+    "pm01.arrival.05": "我耳朵越来越背，听不见海了。我一早就在码头试过了。别找大夫，你娘陪我去瞧过了。我想把票给米大夫，你跟她去。",
+    "pm01.arrival.06": "早上就来了？你给我那封信里说……",
+    "pm01.arrival.07": "昨晚到的。我把到站的日子往后写了一天，想自己先逛逛。那卖鱼的小子管我要了四条的钱，其中两条小得能穿在一根签上。",
+    "pm01.arrival.08": "伊瑟问了个很长的问题，老人的目光中途就从他嘴上滑开，去看灯芯。米芮忍了片刻，还是插了嘴。",
+    "pm01.arrival.09": "他想问您哪只耳朵还听得见，明天一早能不能陪您再去一趟。",
+    "pm01.arrival.10": "米芮，我问的是，他昨天一个人睡，人家在外边叫门，他怎么知道？",
+    "pm01.arrival.11": "她脸上一热。乔师傅朝她摊了摊手。她退开半步，让伊瑟把话再说一遍。",
+    "pm01.arrival.12": "栈房给我间临街的屋，我留了根线，从窗缝里拽拽，里头那头拴着我脚指头。今早还没到起身的时候，一只猫叫我起来了。",
+    "pm01.arrival.13": "伊瑟蹲下身，替父亲把散了的鞋带系好。鞋面上一片湿，他拿自己的袖口去擦，老人的脚躲了两回，第三回踩在他鞋尖上。",
+    "pm01.arrival.14": "别忙。手空着吗？借我使一出戏。",
+    "pm01.arrival.15": "乔师傅把扁铁盒架在儿子手上，自己的左手托在底下，右手举羊。伊瑟抬眉看向米芮。她举起鱼画，反过来给他看缺掉的那角水花。",
+    "pm01.arrival.16": "乔师傅让儿子接过两股蓝绸，指指窗钩。伊瑟看见长绸上还留着两道褶，摸了摸自己的腰，抬眼看米芮。她背过手，把腰带上的白点蹭掉。",
+    "pm01.arrival.17": "你娘今天不在。唱船那个人呢？",
+    "pm01.arrival.18": "这我会。等我找个东西当船。",
+    "pm01.arrival.19": "她从药篮里取出小木船，搁在摊平的手掌上。帆还是那晚削厚的第一片木屑，细绳却换了好几回。伊瑟往她掌心吹了一口气，歪船打了个转。",
+    "pm01.arrival.20": "她拆开一包杏糕，撕下干净的半张包纸。伊瑟伸手来接，她让他把手留给浪，自己拿指甲把船头的尖角刮得平顺。",
+    "pm01.arrival.21": "她把那张画路线的纸折成船，墨迹恰好落在吃水线。伊瑟瞧见自己的名字吊在船尾，凑近去念，被老人的羊角赶回原位。",
+    "pm01.arrival.22": "借我一勺海呀，浇浇门前地。门前长出船呀，送我上山去……",
+    "pm01.arrival.23": "这戏在她记忆里只有四句。唱到第五句，她张着嘴，怎么也想不起山上还住着谁。伊瑟见她发愣，昂着脑袋，扯开嗓子接了一句。",
+    "pm01.arrival.24": "山头一只羊呀，要穿花布衣！",
+    "pm01.arrival.25": "铁盒陡然往下一沉，豆子呼啦啦追着歌声滚过去。乔师傅托在底下的手跟着一颤。羊头刚冒出来，米芮眼见伊瑟伸脚去顶他父亲的鞋。",
+    "pm01.arrival.26": "伊瑟两肘一错，两条蓝浪几乎盖住灯前的整面墙。羊头从半中腰钻出来，浪尖还在后头。米芮眼见伊瑟伸脚去顶他父亲的鞋。",
+    "pm01.arrival.27": "哎哟！",
+    "pm01.arrival.28": "羊翻了个跟头，米芮手一低，正好接进船里。老人仰面笑倒在椅背上。伊瑟一面问踩疼了没有，一面还唱，最后两个字走得老远，连窗外的阿鲤都跟着跑了调。",
+    "pm01.arrival.29": "你们的羊到底过不过海？我可要解缆了！",
+    "pm01.arrival.30": "乔师傅把羊插到鼓圈的缝里，从桌上拿起两张蓝票，一张塞到儿子袖口，一张交给米芮。",
+    "pm01.arrival.31": "我往石滩走走。栈房说这会儿能捡到带眼的石头，拿回家串门帘。你们俩去吧，回来告诉我水底下亮到哪儿。",
+    "pm01.arrival.32": "我还想陪你走那片石滩。爸，你明早就得搭车走。米芮，你要是……",
+    "pm01.arrival.33": "等一下。让我先想好我自己要去哪儿。",
+    "pm01.tide.prompt": "阿鲤在门前等最后一声回话。再过一会儿，潮水就要漫过石滩外沿。",
+    "pm01.tide.boat": "收下乔师傅的票，约伊瑟一起上船看蓝潮。",
+    "pm01.tide.beach": "把座位让给候船的人，三个人走石滩。",
+    "pm01.boat.01": "我想坐船。伊瑟，这张票要是我出一半钱，另一半你肯不肯请我？",
+    "pm01.boat.02": "肯。那一半你要是愿意，下回请我也成。",
+    "pm01.boat.03": "乔师傅背上破鼓，在坡口跟一群提灯捡石头的搭上了话。伊瑟送他上了堤，跑回来时，米芮正咬着铜夹，用两手把散发拢起来。",
+    "pm01.boat.04": "铁盒装进了老人的背袋，一步一响。他走到高处，豌豆声还听得见。米芮想起枕头底下那包东西，欠它们一个新家了。",
+    "pm01.boat.05": "临走前，乔师傅把蓝绸绕在了鼓圈上。米芮只留下长浪梢的紫缎带，缠在腕上。那一小段没捆紧，风一吹就痒。",
+    "pm01.boat.06": "夜船贴着堤岸走，阿鲤把灯罩转过去，只留朝外的一线光。伊瑟两手平放在膝盖上，身子跟着桨一前一后，连眼珠也跟着桨尖走。",
+    "pm01.boat.07": "晕的那个该不会是你吧？",
+    "pm01.boat.08": "有点。我在找开头在哪儿。你看见蓝的了吗？",
+    "pm01.boat.09": "水黑得不见船帮。今天最后一趟收网的小船过去了，尾波一层层顶在他们脚底。米芮把手伸出去，指尖试了一下，只有凉。",
+    "pm01.boat.10": "过了防波堤的缺口，阿鲤忽然收桨。两个人还在看水面。船娘用脚后跟笃笃一敲船板，让他们回头。",
+    "pm01.boat.11": "傻子，看后头！",
+    "pm01.boat.12": "他们已经拖着一条蓝得发白的长尾巴，拐过两道弯了。小鱼受了惊，三五条一齐窜，每一条都从船尾的光里抽出一根亮丝。船慢下来，那些丝就一截一截地暗下去。",
+    "pm01.boat.13": "你靠这边一点。把袖子挽起来，手放下去试试。",
+    "pm01.boat.14": "伊瑟把四根手指沉进海里，往上一捞。蓝点穿过指缝，沿腕骨流回去。他低头去看袖子上剩的两粒，船身一歪，脑门结结实实磕上了米芮的。",
+    "pm01.boat.15": "对不起。疼吗？",
+    "pm01.boat.16": "疼。来，再弄一回。",
+    "pm01.boat.17": "碰头？",
+    "pm01.boat.18": "你这人……",
+    "pm01.boat.19": "她笑得肋下发酸。伊瑟等她笑够了才把手伸进水里，掌心朝上，停在离她一指远的地方。米芮让那一指宽的海水从两个人的手心流走了。",
+    "pm01.boat.20": "好一会儿，他们并肩趴在船沿，水光照亮四只湿透的袖口。伊瑟向岸上看了两次。第三次，米芮也跟着看，远处都是灯，辨不出哪一盏底下有人弯腰拾石头。",
+    "pm01.boat.21": "我写了好多封信回家，叫他们再等等。我想等我造的船。后来又想，哪怕租条大的，带他们出去一趟也好。结果我带我爹来的头一天，他就得找你帮忙躲我。",
+    "pm01.boat.22": "我等你来约我，等了快半个月。到今天才知道，你约的是个领路的。",
+    "pm01.boat.23": "伊瑟立刻坐直了。米芮没松手，他只好半边身子斜过来。",
+    "pm01.boat.24": "我给你留了黄昏。原想走到石滩再问，下一次我能不能只请你一个人。写在背面那句，后来想撕，正面还有咱们约的时辰。",
+    "pm01.boat.25": "下次问在正面。我看东西没你细。",
+    "pm01.boat.26": "她问记录板带了没有。伊瑟抬起空着的那只手，朝她摊开。米芮说自己有点累了，他这回听见了，先替她跟阿鲤说，走近路回。",
+    "pm01.boat.27": "她让伊瑟下回从面包铺后巷来，记得那扇画漏的门，穿过去能少绕半条街。说到哪儿有台阶，他用没浸水的小指在她掌心画了两道。",
+    "pm01.boat.28": "岸上不知谁在吹支短笛，和约她那日一样，吹到高音就漏气。伊瑟说了句什么，米芮没听见，扯他的袖子让他再说一遍。他挨过来，这次把日子说在她耳边。",
+    "pm01.boat_home.01": "回到旧缆仓，乔师傅正在台阶上穿石头。伊瑟蹲下去，张口就比划出好大一条鱼，讲到鱼尾巴，发现父亲还低着头，便耐着性子等他把线穿过那个眼。",
+    "pm01.boat_home.02": "老人从铁盒上拿起一块带孔的扁石，搁在米芮掌心。她进屋揭开绣花手巾，把它跟木扣串到了一起。鱼画挂上床头，缺角朝窗。",
+    "pm01.boat_home.03": "乔师傅借了米芮腕上的紫缎带，把今天摸到的头一串石头系上鼓圈。蓝绸浪一抖，那些小石子就互相磕碰，倒像船挨上了岸。",
+    "pm01.boat_home.04": "乔师傅，您儿子给我讲了半天，那条鱼加上尾巴也就筷子长。您可得盯着他的手。",
+    "pm01.boat_home.05": "他打小就这样。上小学堂头一天，跟我说先生手里的戒尺有一丈八。",
+    "pm01.boat_home.06": "伊瑟两手举着，不肯往里收。米芮拿出一双筷子往他手里一塞，自己在台阶上坐下，捡了块杏糕。头一口下去，才想起晚饭还没吃。",
+    "pm01.boat_end.text": "阿鲤收走了两张蓝票。伊瑟第二天一早送来一张纸，正面写着下回见面的日子，背面画着昨晚那条鱼。纸不够长，他又粘了一截。",
+    "pm01.beach.01": "阿鲤，码头还有人等吗？这两张让出去。钱你照拿，别叫人家再出一份。伊瑟，石滩那头我带路，到了地方得听我的。",
+    "pm01.beach.02": "有人等！等得把我爹的烟袋都抽空了。你们上堤的时候贴里边走，靠海那排石头叫浪掏空了两块。",
+    "pm01.beach.03": "米芮拿着票，等伊瑟回话。伊瑟望了望船，把自己那张也叠到她手上。阿鲤把两张蓝票往嘴里一叼，腾出两只手推船离岸。",
+    "pm01.beach.04": "你们跟来行。别一左一右搀着我，街上都以为我叫人押去还债了。",
+    "pm01.beach.05": "扁铁盒在他背袋里哗啦响。一路米芮都知道他跟在后头，过了第二个转角，那声音没了。回身一看，他正把盒子贴到堤边一块潮湿的大石头上。",
+    "pm01.beach.06": "乔师傅把两条蓝绸盘在鼓圈上。长浪垂下半尺，深紫的梢拖在地上。转过第二个街角，米芮弯腰替他捡起来，一抬头，发现老人把手贴在堤石上。",
+    "pm01.beach.07": "里头有人推门。一下，等一等，再一下。你们常来这儿，知道里头什么样吗？",
+    "pm01.beach.08": "是个洞。我小时候趁退潮钻过，走到一半，有只螃蟹把我脚趾头夹了。我哭得半条街的人来看，最后爬出来的时候还穿着它。",
+    "pm01.beach.09": "伊瑟赶到父亲旁边，脱掉手套。浪打进石洞，有一阵很低的闷响。等潮头退出去，石缝里挤出几股白泡，在两人的手背上吐了一长串。",
+    "pm01.beach.10": "我十一岁那年，你带我去挖井，挖到最后，你叫我趴在地上听。是不是也有这样的声音？",
+    "pm01.beach.11": "那口干井？你蹲那儿不肯走，非说底下有人。我跟你趴到半夜，最后听清楚了。你自己肚子叫。",
+    "pm01.beach.12": "你那天回去给我煮了两碗面。",
+    "pm01.beach.13": "一碗。你娘把她的捞给你了。",
+    "pm01.beach.14": "乔师傅把湿手在裤腿上抹了两下，朝黑漆漆的海面伸出去。伊瑟也跟着伸手。米芮绕到前头，见两个人都张着嘴，像要接雨水喝。",
+    "pm01.beach.15": "想起来了，那天我拍着肚皮学浪给你听。你非说海里有个大活物，睡着了，隔好一会儿才喘一口气。",
+    "pm01.beach.16": "他们在石滩上待到星子全出来。头顶有人挑灯经过，问找着了几块，老人摊开手给人看。那人从自己篓里匀给他两块，连穿门帘的线都给了。",
+    "pm01.beach.17": "从这儿看不见湾里的蓝光。阿鲤的灯从防波堤缺口一闪，便叫别的船影遮住了。米芮惦着那一点灯火，左脚往外挪了挪，一脚踩进退潮留下的水洼。",
+    "pm01.beach.18": "嘶……真凉。",
+    "pm01.beach.19": "咸的还结不结冰？",
+    "pm01.beach.20": "米芮跟伊瑟一齐笑起来。乔师傅问儿子是不是背地里拿自己说过笑，伊瑟老老实实招了，又把老人的厚靴底指给米芮看。那次在病室里说的，他全写回去了。",
+    "pm01.beach.21": "伊瑟承认，父亲出门前来信问过要不要带厚衣，他在图上给海水涂了一层橘黄。乔师傅说远看像一锅汤，哪知道得穿这么厚的鞋。",
+    "pm01.beach.22": "伊瑟从背袋里翻出一双干袜子。父亲有些得意，出门前他放了三双，行李就那么点儿，他硬给儿子也留了一双。",
+    "pm01.beach.23": "乔师傅往亮处的卖汤摊走了。米芮坐在高石上绞袜子，伊瑟背对她，替她挡住从堤上照过来的灯。两个人都能看见老人在和摊主比几碗。",
+    "pm01.beach.24": "你想去船上的，对吧？",
+    "pm01.beach.25": "想啊。我连裙子都做了一条。下回你再把我约出来给人领路，我要收钱的。",
+    "pm01.beach.26": "那我现在能不能约你？就你，等明晚我轮完值。",
+    "pm01.beach.27": "后天。你下夜班，话还没说到一半，人就睡了。",
+    "pm01.beach.28": "伊瑟背朝她点头。米芮把湿袜子往他肩上一搭，伸出手。他侧身来扶，她借着那点力站起来，却没有马上撒手。卖汤的已经在往第三碗里舀了。",
+    "pm01.shore_home.01": "回到缆仓门口，老人把三只空碗叠在臂弯里，执意自己去还。米芮替他照着台阶，他走了两步又折回来，把那只皮影羊留在她窗上。",
+    "pm01.shore_home.02": "他拍了拍背袋里的铁盒，问她那张鱼画有多宽。米芮拿线量给他，约定明年的戏单得能和鱼并排挂下。她把绣花手巾四角缝拢，木扣缀在袋口。",
+    "pm01.shore_home.03": "乔师傅把短浪拆下来还给她。米芮取下长浪梢的紫缎带，换根麻绳给他捆好长浪。她把蓝绸铺在膝上，抻开两头，够裁两条领巾。",
+    "pm01.shore_home.04": "伊瑟在门边倒靴子里的沙，一颗有眼的小石子叮当落地。米芮抢先拿脚尖踩住，笑着问他，捡到的人能不能留下。伊瑟说可以，把另一只靴子也倒了过来。",
+    "pm01.shore_end.text": "乔师傅带着半串门帘回了栈房。米芮把石头穿好，挂在缆仓朝街的窗外。两天后的黄昏，有人轻轻拉了两下线。她探出头去，伊瑟一个人站在下面。"
+  }
+}

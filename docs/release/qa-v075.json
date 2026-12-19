@@ -1,0 +1,424 @@
+{
+  "version": "0.75.0-dev",
+  "scope": "Source build. Windows package checks are recorded separately in release-verification-v075.json.",
+  "chapter": {
+    "id": "personal_miri_01",
+    "character_id": "healer",
+    "source": "res://data/narrative/chapters/personal_miri_01.json",
+    "source_sha256": "a033e78b1a5b828f774e773477eed0a9588cd18a8aec5d3c2ccdae93408ca3e0",
+    "body_paragraphs": 185,
+    "all_string_entries": 191,
+    "nodes": 14,
+    "authored_unique_characters": 6614,
+    "graph_reachable_unique_characters": 6614,
+    "frozen_main_facts": [
+      "camp_company",
+      "covenant",
+      "harbor_shelter"
+    ],
+    "reachable_main_context_count": 18,
+    "reachable_main_contexts": [
+      {
+        "camp_company": "bridge",
+        "covenant": "hold",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "bridge",
+        "covenant": "hold",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "bridge",
+        "covenant": "joint",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "bridge",
+        "covenant": "joint",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "bridge",
+        "covenant": "split",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "bridge",
+        "covenant": "split",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "hold",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "hold",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "joint",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "joint",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "split",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "clinic",
+        "covenant": "split",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "hold",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "hold",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "joint",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "joint",
+        "harbor_shelter": "warehouse"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "split",
+        "harbor_shelter": "households"
+      },
+      {
+        "camp_company": "watch",
+        "covenant": "split",
+        "harbor_shelter": "warehouse"
+      }
+    ],
+    "context_and_local_route_count": 72,
+    "distinct_local_choice_routes": 4,
+    "reachable_ending_nodes": [
+      "boat_end",
+      "shore_end"
+    ],
+    "shortest_personal_route_han": 4071,
+    "longest_personal_route_han": 4190,
+    "status": "Graph reachability from main-ending facts only. Unlock UI, runtime save isolation, native rendering and editorial quality require separate evidence."
+  },
+  "personal_totals": {
+    "chapters": 2,
+    "body_paragraphs": 303,
+    "authored_unique_characters": 11449,
+    "graph_reachable_unique_characters": 11449
+  },
+  "main_graph_han": 110412,
+  "main_route_range_han": [
+    85680,
+    88205
+  ],
+  "tests": [
+    {
+      "script": "test_personal_slots.gd",
+      "legacy": "0.74.0 Windows PCK Lorn profile",
+      "checks": 49,
+      "failures": 0
+    },
+    {
+      "script": "test_personal_archive.gd",
+      "renderer": "Godot 4.7.2 OpenGL Compatibility",
+      "checks": 223,
+      "failures": 0,
+      "viewports": [
+        [
+          1008,
+          672
+        ],
+        [
+          1440,
+          1000
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "captures": [
+        {
+          "path": "docs/release/v075-archive.png",
+          "sha256": "2313aff48eb2cee58af8526875dbbf7692e8a92658dba491dc48ce2e5b609789"
+        },
+        {
+          "path": "docs/release/v075-miri.png",
+          "sha256": "d9388d34ea98aa23539099fe53e0cdfc90275320555d6e54f6aa88c23f0b97e6"
+        },
+        {
+          "path": "docs/release/v075-tide.png",
+          "sha256": "04c4844f243805a0959b2fcd68ee215bafe82cfacd0160d1337613523cf353f4"
+        }
+      ]
+    },
+    {
+      "script": "test_personal_endings.gd",
+      "checks": 2913,
+      "failures": 0,
+      "reloads": 120,
+      "source": "Three 0.74.0 standard-difficulty campaign clears",
+      "routes": [
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "stay"
+          },
+          "covenant": "joint",
+          "ending": "lorn_keeps_the_door",
+          "history": 84
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "return"
+          },
+          "covenant": "joint",
+          "ending": "lorn_leaves_a_key",
+          "history": 86
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "stay"
+          },
+          "covenant": "joint",
+          "ending": "lorn_keeps_the_door",
+          "history": 86
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "return"
+          },
+          "covenant": "joint",
+          "ending": "lorn_leaves_a_key",
+          "history": 88
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "boat"
+          },
+          "covenant": "joint",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "beach"
+          },
+          "covenant": "joint",
+          "ending": "miri_pier_stones",
+          "history": 124
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "boat"
+          },
+          "covenant": "joint",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "beach"
+          },
+          "covenant": "joint",
+          "ending": "miri_pier_stones",
+          "history": 124
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "stay"
+          },
+          "covenant": "split",
+          "ending": "lorn_keeps_the_door",
+          "history": 80
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "return"
+          },
+          "covenant": "split",
+          "ending": "lorn_leaves_a_key",
+          "history": 82
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "stay"
+          },
+          "covenant": "split",
+          "ending": "lorn_keeps_the_door",
+          "history": 82
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "return"
+          },
+          "covenant": "split",
+          "ending": "lorn_leaves_a_key",
+          "history": 84
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "boat"
+          },
+          "covenant": "split",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "beach"
+          },
+          "covenant": "split",
+          "ending": "miri_pier_stones",
+          "history": 124
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "boat"
+          },
+          "covenant": "split",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "beach"
+          },
+          "covenant": "split",
+          "ending": "miri_pier_stones",
+          "history": 124
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "stay"
+          },
+          "covenant": "hold",
+          "ending": "lorn_keeps_the_door",
+          "history": 84
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "full",
+            "time": "return"
+          },
+          "covenant": "hold",
+          "ending": "lorn_leaves_a_key",
+          "history": 86
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "stay"
+          },
+          "covenant": "hold",
+          "ending": "lorn_keeps_the_door",
+          "history": 86
+        },
+        {
+          "chapter": "personal_lorn_01",
+          "choices": {
+            "roof": "low",
+            "time": "return"
+          },
+          "covenant": "hold",
+          "ending": "lorn_leaves_a_key",
+          "history": 88
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "boat"
+          },
+          "covenant": "hold",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "drum",
+            "tide": "beach"
+          },
+          "covenant": "hold",
+          "ending": "miri_pier_stones",
+          "history": 124
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "boat"
+          },
+          "covenant": "hold",
+          "ending": "miri_blue_wake",
+          "history": 126
+        },
+        {
+          "chapter": "personal_miri_01",
+          "choices": {
+            "sound": "cloth",
+            "tide": "beach"
+          },
+          "covenant": "hold",
+          "ending": "miri_pier_stones",
+          "history": 124
+        }
+      ]
+    }
+  ]
+}

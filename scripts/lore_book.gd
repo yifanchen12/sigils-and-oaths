@@ -1,16 +1,13 @@
-extends Control
+extends "res://scripts/personal_chapter_view.gd"
 ## Player-readable world and character archive. Text stays separate from presentation.
 
 signal closed
-signal personal_requested
-signal personal_restart_requested
 
 const Art = preload("res://scripts/art_library.gd")
 const SOURCE: String = "res://data/narrative/codex.json"
 const GOLD := Color("d0b579")
 const INK := Color("eee8db")
 var entries: Array = []
-var selected_id: String = ""
 var entry_buttons: Dictionary = {}
 var heading: Label
 var subtitle: Label
@@ -19,23 +16,25 @@ var paragraphs: VBoxContainer
 var scroll: ScrollContainer
 var portrait: Control
 var close_button: Button
-var personal_entry: Dictionary = {}
-var personal_button: Button
-var personal_restart_button: Button
-var personal_status: Label
-var personal_section: VBoxContainer
 var origin_focus: Control
 
 class Illustration extends Control:
 	var texture: Texture2D
 	var face: Texture2D
+	var chapter_scene: Texture2D
 	var is_person: bool = false
 	func _draw() -> void:
 		if size.x < 32 or size.y < 128: return
 		draw_rect(Rect2(Vector2.ZERO, size), Color("152e3b"))
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.82, 0.71, 0.47, 0.6), false, 1)
 		if texture == null: return
-		if is_person:
+		if chapter_scene != null:
+			var frame := Rect2(Vector2(3, 3), size - Vector2(6, 6))
+			Art.draw_cover(self, chapter_scene, frame)
+			draw_rect(frame, Color(0.03, 0.07, 0.11, 0.32))
+			var extent := texture.get_size() * minf(frame.size.x / texture.get_width(), frame.size.y / texture.get_height())
+			draw_texture_rect(texture, Rect2((size - extent) * 0.5, extent), false)
+		elif is_person:
 			var portrait_height: float = minf(size.x, size.y * 0.42)
 			if face != null: Art.draw_cover(self, face, Rect2(Vector2(8, 8), Vector2(size.x - 16, portrait_height - 16)))
 			draw_line(Vector2(8, portrait_height + 8), Vector2(size.x - 8, portrait_height + 8), Color(0.82, 0.71, 0.47, 0.5), 1)
@@ -81,9 +80,7 @@ func _build() -> void:
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
-	var strapline := _label("人物 · 土地 · 未完成的承诺", 16, GOLD)
-	strapline.autowrap_mode = TextServer.AUTOWRAP_OFF
-	header.add_child(strapline)
+	_build_personal_shortcuts(header)
 	close_button = Button.new()
 	close_button.text = "返回战前页  Esc"
 	close_button.custom_minimum_size = Vector2(190, 48)
@@ -153,6 +150,7 @@ func _label(value: String, font_size: int, color: Color) -> Label:
 
 func open(entry_id: String = "") -> void:
 	origin_focus = get_viewport().gui_get_focus_owner()
+	_refresh_personal_shortcuts(entry_buttons, select_entry)
 	if not entry_id.is_empty(): select_entry(entry_id)
 	show()
 	move_to_front()
@@ -167,6 +165,10 @@ func select_entry(entry_id: String) -> void:
 		subtitle.text = entry.subtitle
 		summary.text = entry.summary
 		portrait.is_person = entry.category == "人物"
+		var chapter_art: String = {"sword": "scene_personal_lorn_shed", "healer": "scene_clinic_day"}.get(entry_id, "")
+		var available: bool = personal_entry.get("unlocked", false) or personal_entry.get("resumable", false)
+		portrait.chapter_scene = Art.get_texture(chapter_art) if available and not chapter_art.is_empty() else null
+		portrait.custom_minimum_size.x = 400 if portrait.chapter_scene != null else 310
 		portrait.face = Art.get_texture(str(entry.portrait)) if portrait.is_person else null
 		portrait.texture = Art.get_narrative_portrait(str(entry.portrait)) if portrait.is_person else Art.get_texture(str(entry.portrait))
 		portrait.queue_redraw()
@@ -180,49 +182,6 @@ func select_entry(entry_id: String) -> void:
 		scroll.scroll_vertical = 0
 		for id: String in entry_buttons: entry_buttons[id].set_pressed_no_signal(id == entry_id)
 		return
-
-
-func _build_personal_entry(parent: Control) -> void:
-	personal_section=VBoxContainer.new()
-	personal_section.add_theme_constant_override("separation",6)
-	parent.add_child(personal_section)
-	var actions := HBoxContainer.new()
-	personal_section.add_child(actions)
-	personal_button=Button.new()
-	personal_button.size_flags_horizontal=SIZE_EXPAND_FILL
-	personal_button.custom_minimum_size.y=44
-	personal_button.add_theme_font_size_override("font_size",18)
-	personal_button.pressed.connect(func() -> void: personal_requested.emit())
-	actions.add_child(personal_button)
-	personal_restart_button=Button.new()
-	personal_restart_button.text="重读人物篇"
-	personal_restart_button.custom_minimum_size.y=44
-	personal_restart_button.pressed.connect(func() -> void: personal_restart_requested.emit())
-	actions.add_child(personal_restart_button)
-	personal_status=Label.new()
-	personal_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	personal_status.add_theme_font_size_override("font_size",14)
-	personal_status.add_theme_color_override("font_color",Color("c7b598"))
-	personal_section.add_child(personal_status)
-	_refresh_personal_entry()
-
-func set_personal_entry(entry: Dictionary) -> void:
-	personal_entry=entry.duplicate(true)
-	_refresh_personal_entry()
-
-func _refresh_personal_entry() -> void:
-	if personal_section == null: return
-	personal_section.visible=selected_id == "sword"
-	var completed: bool=personal_entry.get("completed",false)
-	var resumable: bool=personal_entry.get("resumable",false)
-	personal_button.text=("回看结尾" if completed else ("继续人物篇" if resumable else "人物篇"))+" · 屋檐下的球门"
-	personal_button.disabled=not resumable and (not personal_entry.get("unlocked",false) or personal_entry.get("exists",false))
-	personal_restart_button.visible=completed
-	personal_restart_button.disabled=not personal_entry.get("unlocked",false)
-	personal_status.text=personal_entry.get("message","完成主线终章并保存后解锁。")
-
-func set_personal_status(message: String) -> void:
-	personal_status.text=message
 
 func close() -> void:
 	hide()

@@ -126,38 +126,57 @@ func _initialize() -> void:
         problems.append("personal chapter index unavailable or invalid")
     else:
         personal_content.append({"path":personal_path, "sha256":FileAccess.get_sha256(personal_path), "scope":"personal-index"})
+        var expected = {
+            "personal_lorn_01": {"owner":"sword", "title":"人物篇 · 屋檐下的球门", "scenes":["scene_personal_lorn_shed"]},
+            "personal_miri_01": {"owner":"healer", "title":"人物篇 · 一只船的空位", "scenes":["scene_clinic_day", "scene_clinic_night", "scene_personal_miri_tide"]}
+        }
         var personal_ids: Array[String] = []
-        var personal_paths: Array[String] = []
         var runner = load("res://scripts/story_runner.gd")
+        var scenes = load("res://scripts/art_library.gd")
         for entry in personal.chapters:
             if not entry is Dictionary:
                 problems.append("invalid personal registration")
                 continue
             var chapter_id: String = entry.get("id", "")
             var source_path: String = entry.get("path", "")
-            if not chapter_id.begins_with("personal_") or chapter_id in personal_ids or source_path in personal_paths or not source_path.begins_with("res://data/narrative/chapters/personal_") or source_path.contains(".."):
+            if chapter_id not in expected or chapter_id in personal_ids or source_path != "res://data/narrative/chapters/" + chapter_id + ".json":
                 problems.append("invalid or duplicate personal registration: " + chapter_id)
                 continue
             personal_ids.append(chapter_id)
-            personal_paths.append(source_path)
+            var spec: Dictionary = expected[chapter_id]
+            if entry.get("character_id") != spec.owner or entry.get("title") != spec.title:
+                problems.append("wrong personal chapter owner or title: " + chapter_id)
             var graph = JSON.parse_string(FileAccess.get_file_as_string(source_path))
-            if not graph is Dictionary or graph.get("id") != chapter_id:
+            if not graph is Dictionary or graph.get("id") != chapter_id or graph.get("title") != spec.title:
                 problems.append("missing or mismatched personal body: " + source_path)
                 continue
             var invalid: String = runner.validate(graph)
-            if not invalid.is_empty(): problems.append("invalid personal graph: " + invalid)
-            for node in graph.get("nodes", {}).values():
-                if node.get("type") not in ["dialogue", "choice", "end"]:
+            if not invalid.is_empty():
+                problems.append("invalid personal graph: " + invalid)
+                continue
+            var backgrounds := {}
+            for node in graph.nodes.values():
+                if node.type not in ["dialogue", "choice", "end"]:
                     problems.append("unexpected tactical battle in narrative personal chapter: " + chapter_id)
-            if chapter_id == "personal_lorn_01" and entry.get("character_id") != "sword":
-                problems.append("Lorn personal chapter must belong to the sword character")
+                if node.type == "dialogue":
+                    for line in node.lines:
+                        backgrounds[line.get("background", node.get("background", ""))] = true
+                else:
+                    backgrounds[node.get("background", "")] = true
+            for required_scene: String in spec.scenes:
+                if not backgrounds.has(required_scene):
+                    problems.append("missing personal scene reference: " + chapter_id + "/" + required_scene)
+            for background: String in backgrounds:
+                if scenes.get_texture(background) == null:
+                    problems.append("personal scene unavailable: " + chapter_id + "/" + background)
             if campaign is Dictionary:
                 for main_entry in campaign.chapters:
                     if main_entry.id == chapter_id or main_entry.path == source_path:
                         problems.append("personal content was mixed into main campaign registration")
-            personal_content.append({"path":source_path, "sha256":FileAccess.get_sha256(source_path), "scope":"personal-body", "chapter_id":chapter_id})
-        if not personal_ids.has("personal_lorn_01"):
-            problems.append("Lorn personal chapter registration unavailable")
+            personal_content.append({"path":source_path, "sha256":FileAccess.get_sha256(source_path), "scope":"personal-body", "chapter_id":chapter_id, "character_id":spec.owner, "backgrounds":backgrounds.keys()})
+        for required_id: String in expected:
+            if required_id not in personal_ids:
+                problems.append("missing personal chapter registration: " + required_id)
     var required_resources = ["res://scenes/main.tscn", "res://data/cards.tres", "res://data/decks.tres",
         "res://assets/art/expansion/spells-v1.png", "res://assets/art/expansion/traps-forest-v1.png",
         "res://assets/art/expansion/warfront-units-v1.png", "res://assets/art/expansion/warfront-effects-v1.png",

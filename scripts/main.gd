@@ -92,6 +92,7 @@ var campaign_mode := "main"
 var personal_session: RefCounted
 var personal_confirmation: ConfirmationDialog
 var personal_origin := "lore"
+var personal_character_id := ""
 var campaign_active: bool = false
 var story_view: Control
 var replay_view: Control
@@ -371,8 +372,6 @@ func _ready() -> void:
 		replay_view.start_button.grab_focus())
 	add_child(replay_confirmation)
 	personal_confirmation=ConfirmationDialog.new()
-	personal_confirmation.title="重读洛恩人物篇"
-	personal_confirmation.dialog_text="从「屋檐下的球门」开头重读，将替换这一个人物篇的进度和选择。主线和章节重走进度保留。"
 	personal_confirmation.ok_button_text="重新读这一篇"
 	personal_confirmation.cancel_button_text="保留当前人物篇"
 	personal_confirmation.confirmed.connect(_confirm_personal_restart)
@@ -621,11 +620,10 @@ func _open_lore_book(entry_id: String = "") -> void:
 	council.set_process_unhandled_key_input(false)
 	lore_book.open(council.selected_hero if entry_id.is_empty() else entry_id)
 
-func _refresh_personal_entry() -> Dictionary:
-	var entry: Dictionary = CampaignSession.personal_entry(_main_campaign_session())
-	lore_book.set_personal_entry(entry)
-	character_archive.set_personal_entry(entry)
-	return entry
+func _refresh_personal_entry() -> void:
+	var entries: Dictionary = CampaignSession.personal_entries(_main_campaign_session())
+	lore_book.set_personal_entries(entries)
+	character_archive.set_personal_entries(entries)
 
 func _open_character_archive() -> void:
 	_refresh_home_campaign()
@@ -718,6 +716,7 @@ func _apply_settings() -> void:
 		if values.fullscreen: get_window().mode = Window.MODE_FULLSCREEN
 		elif get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]: get_window().mode = Window.MODE_WINDOWED
 	story_view.set_reading_size(values.reading_size)
+	story_view.set_reduced_motion(values.reduce_motion)
 	replay_view.set_reading_size(values.reading_size)
 	character_archive.set_reading_size(values.reading_size)
 	opening_view.set_reading_size(values.reading_size)
@@ -877,39 +876,45 @@ func _story_session() -> RefCounted:
 
 func _request_personal_chapter(origin: String) -> void:
 	var view: Control = lore_book if origin == "lore" else character_archive
-	if not view.visible or view.selected_id != "sword" or personal_confirmation.visible: return
-	personal_origin=origin
-	var entry: Dictionary = _refresh_personal_entry()
-	if not entry.get("resumable",false) and (not entry.get("unlocked",false) or entry.get("exists",false)): return
+	if not view.visible or personal_confirmation.visible: return
+	personal_origin = origin
 	_start_personal_chapter(false)
 
 func _request_personal_restart(origin: String) -> void:
 	var view: Control = lore_book if origin == "lore" else character_archive
-	if not view.visible or view.selected_id != "sword" or personal_confirmation.visible: return
-	personal_origin=origin
-	var entry: Dictionary = _refresh_personal_entry()
-	if entry.get("completed",false) and entry.get("unlocked",false) and entry.get("resumable",false): personal_confirmation.popup_centered()
+	if not view.visible or personal_confirmation.visible: return
+	_refresh_personal_entry()
+	var entry: Dictionary = view.personal_entry
+	if not entry.get("completed", false) or not entry.unlocked or not entry.resumable: return
+	personal_origin = origin
+	personal_character_id = entry.character_id
+	personal_confirmation.title = "重读%s人物篇" % view.heading.text.get_slice(" · ", 0)
+	personal_confirmation.dialog_text = "从「%s」开头重读，将替换这一篇的进度和选择。其他人物篇、主线和章节重走进度保留。" % entry.title.trim_prefix("人物篇 · ")
+	personal_confirmation.popup_centered()
 
 func _confirm_personal_restart() -> void:
 	var view: Control = lore_book if personal_origin == "lore" else character_archive
-	if not view.visible or view.selected_id != "sword": return
+	if not view.visible or view.selected_id != personal_character_id: return
 	_start_personal_chapter(true)
 
 func _start_personal_chapter(restart: bool) -> void:
 	var view: Control = lore_book if personal_origin == "lore" else character_archive
-	var entry: Dictionary = _refresh_personal_entry()
-	if restart and (not entry.get("unlocked",false) or not entry.get("completed",false)): return
-	if not restart and not entry.get("resumable",false) and (not entry.get("unlocked",false) or entry.get("exists",false)): return
+	_refresh_personal_entry()
+	var entry: Dictionary = view.personal_entry
+	if not entry.get("ok", false) or entry.character_id != view.selected_id: return
+	if restart and (not entry.unlocked or not entry.completed or not entry.resumable): return
+	if not restart and not entry.resumable and (not entry.unlocked or entry.exists): return
 	if not _flush_campaign_for_switch():
 		view.set_personal_status(campaign_session.notice)
 		return
 	var primary: RefCounted = _main_campaign_session()
-	var candidate: RefCounted = CampaignSession.new(CampaignSession.personal_path(primary.store.path),"personal_lorn_01")
+	var candidate: RefCounted = CampaignSession.new(entry.path, entry.id)
 	var result: Dictionary = candidate.start_from(primary) if restart or not entry.get("exists",false) else candidate.load_campaign()
 	if not result.ok:
 		view.set_personal_status(result.message)
 		return
 	_activate_main_campaign(primary)
+	personal_character_id = entry.character_id
 	personal_session=candidate
 	campaign_mode="personal"
 	campaign_active=false
@@ -932,10 +937,10 @@ func _return_from_personal(to_archive: bool) -> void:
 	if to_archive:
 		if personal_origin == "archive":
 			_open_character_archive()
-			character_archive.select_character("sword")
+			character_archive.select_character(personal_character_id)
 			character_archive.personal_button.grab_focus()
 		else:
-			_open_lore_book("sword")
+			_open_lore_book(personal_character_id)
 			lore_book.personal_button.grab_focus()
 
 func _main_campaign_session() -> RefCounted:
@@ -1077,7 +1082,9 @@ func _show_story(focus_requisition: bool = false) -> void:
 			if replay.ok: setup["last_summary"] = _review(replay.battle)
 	var page: Dictionary = shown_session.current()
 	if campaign_mode == "replay": page["chapter"] = "分支 · " + str(page.get("chapter", "战役"))
-	if campaign_mode == "personal": page["context_kind"] = "personal"
+	if campaign_mode == "personal":
+		page["context_kind"] = "personal"
+		page["personal_name"] = shown_session.campaign.story.graph.speakers[personal_character_id]
 	var story_notice: String = shown_session.notice
 	if campaign_mode == "main" and page.type == "end" and not shown_session.unsaved:
 		var grant := _sync_muster_progress()

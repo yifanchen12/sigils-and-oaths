@@ -56,11 +56,12 @@ func new_campaign() -> Dictionary:
 static func replay_path(primary_path: String) -> String:
 	return primary_path.get_basename() + "_branch.json"
 
-static func personal_path(primary_path: String) -> String:
-	return primary_path.get_basename() + "_" + PersonalCampaign.ID + ".json"
+static func personal_path(primary_path: String, chapter_id: String = PersonalCampaign.ID) -> String:
+	if not PersonalCampaign.CHARACTERS.has(chapter_id): return ""
+	return primary_path.get_basename() + "_" + chapter_id + ".json"
 
 static func _personal_source(primary: RefCounted) -> Dictionary:
-	if primary.mode == "personal" or primary.store.path.get_file().get_basename().ends_with("_branch"):
+	if primary.mode == "personal" or primary.store.path.get_file().get_basename().to_lower().ends_with("_branch"):
 		return {"ok": false, "message": "人物篇章只能从主线存档开启。"}
 	var saved: Dictionary = primary.store.load_progress()
 	if not saved.ok: return saved
@@ -69,33 +70,52 @@ static func _personal_source(primary: RefCounted) -> Dictionary:
 	validated["progress"] = validated.campaign.snapshot()
 	return validated
 
-static func personal_entry(primary: RefCounted) -> Dictionary:
-	var path: String = personal_path(primary.store.path)
+static func personal_entries(primary: RefCounted) -> Dictionary:
 	var source: Dictionary = _personal_source(primary)
-	var entry: Dictionary = {"ok": true, "id": PersonalCampaign.ID, "character_id": "sword", "title": "人物篇 · 屋檐下的球门",
+	var entries := {}
+	for chapter_id: String in PersonalCampaign.CHARACTERS:
+		entries[PersonalCampaign.CHARACTERS[chapter_id]] = _personal_entry(primary.store.path, chapter_id, source)
+	return entries
+
+static func personal_entry(primary: RefCounted, chapter_id: String = PersonalCampaign.ID) -> Dictionary:
+	if not PersonalCampaign.CHARACTERS.has(chapter_id):
+		return {"ok": false, "message": "没有找到该人物篇章。"}
+	return _personal_entry(primary.store.path, chapter_id, _personal_source(primary))
+
+static func _personal_entry(primary_path: String, chapter_id: String, source: Dictionary) -> Dictionary:
+	var path: String = personal_path(primary_path, chapter_id)
+	var personal := PersonalCampaign.new(chapter_id)
+	var entry: Dictionary = {"ok": true, "id": chapter_id, "character_id": PersonalCampaign.CHARACTERS[chapter_id], "title": "",
 		"unlocked": source.ok, "exists": FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"),
 		"resumable": false, "completed": false, "path": path, "origin_ending": "", "choices": {},
 		"message": "可从当前主线结局开启。" if source.ok else "完成并保存主线终章后解锁。"}
+	if not personal.error_message.is_empty():
+		entry.ok = false
+		entry.unlocked = false
+		entry.message = personal.error_message
+		return entry
+	entry.title = personal.index.chapters[0].title
 	if not source.ok and not source.get("missing", false): entry.message = source.message
-	var saved: Dictionary = Store.new(path, PersonalCampaign.ID).load_progress()
+	var saved: Dictionary = Store.new(path, chapter_id).load_progress()
 	if saved.ok:
-		var personal := PersonalCampaign.new()
-		var restored: Dictionary = personal.restore(saved.progress)
-		if restored.ok:
-			entry.resumable = true
-			entry.completed = personal.story.current().type == "end"
-			entry.origin_ending = PersonalCampaign.validate_origin(personal.origin).ending
-			entry.choices = personal.story.state.decisions.duplicate()
-			entry.message = saved.get("message", "已完成，可回看结尾或从当前主线结局重走。" if entry.completed else "已有独立人物篇章进度，可继续阅读。")
+		# Store already validated the full frozen campaign and replayed this story.
+		entry.resumable = true
+		entry.completed = saved.personal_complete
+		entry.origin_ending = PersonalCampaign.ENDINGS[saved.progress.story.flags.covenant]
+		entry.choices = saved.progress.story.decisions.duplicate()
+		var ready := "已有独立人物篇章进度，可继续阅读。"
+		if entry.completed:
+			ready = "已完成，可回看结尾或从当前主线结局重走。" if source.ok else "已完成，可回看结尾。"
+		entry.message = saved.get("message", ready)
 	elif not saved.get("missing", false):
 		entry.ok = false
 		entry.message = saved.message
 	return entry
 
 func start_from(primary: RefCounted) -> Dictionary:
-	if mode != "personal" or personal_id != PersonalCampaign.ID:
+	if mode != "personal" or not PersonalCampaign.CHARACTERS.has(personal_id):
 		return {"ok": false, "message": "请使用独立的人物篇章会话。"}
-	var expected_path: String = ProjectSettings.globalize_path(personal_path(primary.store.path)).simplify_path()
+	var expected_path: String = ProjectSettings.globalize_path(personal_path(primary.store.path, personal_id)).simplify_path()
 	if ProjectSettings.globalize_path(store.path).simplify_path().nocasecmp_to(expected_path) != 0:
 		return {"ok": false, "message": "人物篇章必须保存到主线旁的独立文件。"}
 	var source: Dictionary = _personal_source(primary)

@@ -49,6 +49,8 @@ var setup: Dictionary = {}
 var view_token: Dictionary = {}
 var history: Array[Dictionary] = []
 var showing_history: bool = false
+var tide: TextureRect
+var reduced_motion := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -66,7 +68,8 @@ func _ready() -> void:
 func _draw() -> void:
 	if size.x < 32 or size.y < 32: return
 	var background: Texture2D = Art.get_texture(background_id)
-	if background != null: Art.draw_cover(self, background, Rect2(Vector2.ZERO, size))
+	if background != null and (tide == null or not tide.visible):
+		Art.draw_cover(self, background, Rect2(Vector2.ZERO, size))
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.06, 0.10, 0.18))
 	draw_rect(Rect2(0, 0, size.x, 112), Color(0.025, 0.06, 0.10, 0.76))
 	draw_rect(Rect2(0, size.y - 92, size.x, 92), Color(0.025, 0.06, 0.10, 0.76))
@@ -255,6 +258,30 @@ func render_requisition() -> void:
 	requisition_text.tooltip_text = requisition_text.text
 	requisition_text.scroll_to_line(0)
 
+func set_reduced_motion(value: bool) -> void:
+	reduced_motion = value
+	if tide != null: tide.material.set_shader_parameter("still", value)
+
+func _update_tide() -> void:
+	if background_id != "scene_personal_miri_tide":
+		if tide != null: tide.hide()
+		return
+	if tide == null:
+		tide = TextureRect.new()
+		tide.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tide.show_behind_parent = true
+		tide.texture = Art.get_texture(background_id)
+		var surface := ShaderMaterial.new()
+		surface.shader = preload("res://scripts/blue_tide.gdshader")
+		tide.material = surface
+		add_child(tide)
+		tide.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		set_reduced_motion(reduced_motion)
+	tide.show()
+	# The passengers don't see the wake until the boatwoman tells them to turn.
+	tide.material.set_shader_parameter("wake", page.get("node") == "wake")
+
 func open(current_page: Dictionary, expected: Dictionary, scenario: Dictionary, backlog: Array[Dictionary], save_notice: String, save_failed: bool) -> void:
 	field_view.hide()
 	field_view.board.battle = null
@@ -266,6 +293,7 @@ func open(current_page: Dictionary, expected: Dictionary, scenario: Dictionary, 
 	showing_history = false
 	background_id = str(page.get("background", "menu"))
 	if background_id.is_empty(): background_id = "menu"
+	_update_tide()
 	menu_button.text = "返回营地  Esc" if page.get("context_kind", "") == "personal" else "返回战前页  Esc"
 	set_status(save_notice, save_failed)
 	show()
@@ -345,7 +373,7 @@ func _render_page() -> void:
 		"dialogue":
 			actions.add_child(_button("继续  ·  Space / Enter", _advance.bind(view_token.duplicate())))
 		"choice":
-			speaker.text = "洛恩的抉择" if page.get("context_kind", "") == "personal" else "由你下令"
+			speaker.text = "%s的抉择" % page.get("personal_name", "洛恩") if page.get("context_kind", "") == "personal" else "由你下令"
 			for option: Dictionary in page.options:
 				actions.add_child(_button(CardNames.story_references(option.text), _choose.bind(str(option.id), view_token.duplicate())))
 		"battle":
@@ -367,7 +395,7 @@ func _render_page() -> void:
 			if not page.get("next_chapter", {}).is_empty():
 				actions.add_child(_button("进入" + page.next_chapter.title, _next_chapter.bind(view_token.duplicate())))
 			else:
-				actions.add_child(_button("返回洛恩档案" if page.get("context_kind", "") == "personal" else "章节重走", replay_requested.emit))
+				actions.add_child(_button("返回%s档案" % page.get("personal_name", "洛恩") if page.get("context_kind", "") == "personal" else "章节重走", replay_requested.emit))
 			actions.add_child(_button("返回营地" if page.get("context_kind", "") == "personal" else "返回战前页", func() -> void: menu_requested.emit()))
 	if actions.get_child_count() > 0: actions.get_child(0).grab_focus()
 

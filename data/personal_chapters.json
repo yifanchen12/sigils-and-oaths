@@ -6,6 +6,12 @@
       "character_id": "sword",
       "title": "人物篇 · 屋檐下的球门",
       "path": "res://data/narrative/chapters/personal_lorn_01.json"
+    },
+    {
+      "id": "personal_miri_01",
+      "character_id": "healer",
+      "title": "人物篇 · 一只船的空位",
+      "path": "res://data/narrative/chapters/personal_miri_01.json"
     }
   ],
   "scenarios": {}

@@ -12,6 +12,7 @@ const CONFLICT := "存档已变更。请退出此窗口，重新打开游戏读�
 var path: String
 var personal_id: String = ""
 var _last_read := ""
+var _personal_stamps := {}
 
 func _init(save_path: String = "user://campaign_autosave.json", chapter_id: String = "") -> void:
 	path = save_path
@@ -20,16 +21,21 @@ func _init(save_path: String = "user://campaign_autosave.json", chapter_id: Stri
 func _new_campaign() -> RefCounted:
 	return Campaign.new() if personal_id.is_empty() else PersonalCampaign.new(personal_id)
 
-func _read_path(source: String) -> Dictionary:
+func _read_path(source: String, stamp_only: bool = false) -> Dictionary:
 	if not FileAccess.file_exists(source): return {"ok": false, "missing": true, "message": "尚无战役进度。"}
 	var file: FileAccess = FileAccess.open(source, FileAccess.READ)
 	if file == null: return {"ok": false, "message": "无法读取战役存档。"}
 	if file.get_length() > MAX_BYTES:
 		file.close()
 		return {"ok": false, "message": "战役存档过大，未载入。"}
-	var parser := JSON.new()
 	var contents := file.get_as_text()
 	file.close()
+	var stamp := contents.sha256_text()
+	# Saving a page would otherwise replay both frozen campaigns again. Only
+	# the writer may reuse a known stamp. Reads and changed files always parse.
+	if stamp_only and not personal_id.is_empty() and _personal_stamps.get(source) == stamp:
+		return {"ok": true, "stamp": stamp}
+	var parser := JSON.new()
 	var error: Error = parser.parse(contents)
 	if error != OK or not parser.data is Dictionary: return {"ok": false, "message": "战役存档格式损坏。"}
 	var data: Dictionary = parser.data
@@ -49,7 +55,7 @@ func _read_path(source: String) -> Dictionary:
 		return {"ok": false, "message": "旧版战役档不能包含战局复盘。"}
 	var validated: Dictionary = _validate(progress, encounter, data.get("last_attempt", {}))
 	# Stamp the exact read, not a second open which might see another writer.
-	if validated.ok: validated["stamp"] = contents.sha256_text()
+	if validated.ok: validated["stamp"] = stamp
 	if validated.ok and int(data.version) < VERSION: validated["migrated"] = true
 	return validated
 
@@ -58,8 +64,14 @@ static func _has_progress_field(progress: Variant, key: String) -> bool:
 	var records: Variant = progress.get("completed")
 	return progress.has(key) or (records is Array and records.any(func(record: Variant) -> bool: return record is Dictionary and record.has(key)))
 
+func _matches_slot() -> bool:
+	var filename := path.get_file().to_lower()
+	for chapter_id: String in PersonalCampaign.CHARACTERS:
+		if filename.ends_with("_" + chapter_id + ".json"): return personal_id == chapter_id
+	return personal_id.is_empty()
+
 func _validate(progress: Variant, encounter: Variant, last_attempt: Variant = {}) -> Dictionary:
-	if not personal_id.is_empty() and not path.get_file().ends_with("_" + PersonalCampaign.ID + ".json"):
+	if not _matches_slot() or (personal_id.is_empty() and progress is Dictionary and progress.get("scope") == "personal"):
 		return {"ok": false, "protected": true, "message": "人物篇章必须使用独立存档。"}
 	var campaign: RefCounted = _new_campaign()
 	var restored: Dictionary = campaign.restore(progress)
@@ -68,6 +80,7 @@ func _validate(progress: Variant, encounter: Variant, last_attempt: Variant = {}
 		return {"ok": false, "message": "战役的出征与复盘资料不一致。"}
 	var validated := {"ok": true, "progress": campaign.snapshot(), "encounter": {}, "last_attempt": {}}
 	var page: Dictionary = campaign.story.current()
+	if not personal_id.is_empty(): validated["personal_complete"] = page.type == "end"
 	if not encounter.is_empty():
 		var live := _field(campaign, encounter, campaign.difficulty, campaign.requisition, campaign.armory, page.revision)
 		if not live.ok: return live
@@ -142,6 +155,8 @@ func load_progress() -> Dictionary:
 	return loaded
 
 func _read_slot() -> Dictionary:
+	if not _matches_slot():
+		return {"ok": false, "protected": true, "message": "人物篇章必须使用独立存档。"}
 	var primary: Dictionary = _read_path(path)
 	if primary.ok or _protected(primary): return primary
 	var backup: Dictionary = _read_path(path + ".bak")
@@ -182,8 +197,8 @@ func save_progress(progress: Variant, encounter: Dictionary = {}, last_attempt: 
 	return result
 
 func _save_locked(validated: Dictionary, expected: String) -> Dictionary:
-	var primary: Dictionary = _read_path(path)
-	var backup: Dictionary = _read_path(path + ".bak")
+	var primary: Dictionary = _read_path(path, true)
+	var backup: Dictionary = _read_path(path + ".bak", true)
 	if _protected(primary): return primary
 	if _protected(backup): return backup
 	var current: String = primary.get("stamp", "")
@@ -209,4 +224,9 @@ func _save_locked(validated: Dictionary, expected: String) -> Dictionary:
 		if backup_error != OK: return {"ok": false, "message": "保存失败：无法备份，原档保留。"}
 	var rename_error: Error = DirAccess.rename_absolute(path + ".tmp", path)
 	if rename_error != OK: return {"ok": false, "message": "保存失败：无法替换文件，仍可从备份恢复。"}
-	return {"ok": true, "stamp": encoded.sha256_text()}
+	var stamp := encoded.sha256_text()
+	if not personal_id.is_empty():
+		var copied_own_save: bool = primary.ok and _personal_stamps.get(path) == primary.stamp
+		_personal_stamps = {path: stamp}
+		if copied_own_save: _personal_stamps[path + ".bak"] = primary.stamp
+	return {"ok": true, "stamp": stamp}

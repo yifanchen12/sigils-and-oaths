@@ -2,7 +2,9 @@ extends "res://scripts/campaign.gd"
 ## A separate narrative journey anchored to a frozen, finished main campaign.
 
 const MainCampaign = preload("res://scripts/campaign.gd")
+# The original slot remains the default for existing callers and saves.
 const ID: String = "personal_lorn_01"
+const CHARACTERS: Dictionary = {ID: "sword", "personal_miri_01": "healer"}
 const PERSONAL_INDEX: String = "res://data/personal_chapters.json"
 const FACTS: Array[String] = ["camp_company", "harbor_shelter", "covenant"]
 const ENDINGS: Dictionary = {"joint": "shared_lanterns", "split": "streams_apart", "hold": "quiet_reservoir"}
@@ -13,7 +15,7 @@ func _init(chapter_id: String = ID) -> void:
 	personal_id = chapter_id
 	index = {}
 	error_message = ""
-	if chapter_id != ID:
+	if not CHARACTERS.has(chapter_id):
 		error_message = "没有找到该人物篇章。"
 		return
 	if not FileAccess.file_exists(PERSONAL_INDEX):
@@ -23,19 +25,28 @@ func _init(chapter_id: String = ID) -> void:
 	if not value is Dictionary or value.get("version") != 1 or not value.get("chapters") is Array or not value.get("scenarios") is Dictionary:
 		error_message = "人物篇章目录无法读取。"
 		return
+	var chapters := {}
 	for entry: Variant in value.chapters:
-		if not entry is Dictionary or entry.get("id") != ID or entry.get("character_id") != "sword" or entry.get("path") != "res://data/narrative/chapters/" + ID + ".json" or not entry.get("title") is String:
+		if not entry is Dictionary or not entry.get("id") is String or not CHARACTERS.has(entry.id) or chapters.has(entry.id):
 			error_message = "人物篇章目录无效。"
 			return
-	if value.chapters.size() != 1 or not value.scenarios.is_empty():
+		var expected_path: String = "res://data/narrative/chapters/" + entry.id + ".json"
+		if entry.get("character_id") != CHARACTERS[entry.id] or entry.get("path") != expected_path or not entry.get("title") is String or entry.title.strip_edges().is_empty():
+			error_message = "人物篇章目录无效。"
+			return
+		chapters[entry.id] = entry
+	if chapters.size() != CHARACTERS.size() or not value.scenarios.is_empty():
 		error_message = "人物篇章目录无效。"
 		return
-	index = value
+	# Each personal campaign has exactly one chapter, never a route into a sibling.
+	index = {"version": 1, "chapters": [chapters[chapter_id]], "scenarios": {}}
 
 func _source(chapter_id: String) -> Dictionary:
 	var result: Dictionary = super._source(chapter_id)
 	if not result.ok: return result
 	var graph: Dictionary = result.source
+	if graph.title != index.chapters[0].title:
+		return {"ok": false, "message": "人物篇章标题与目录不一致。"}
 	var inherits: Array = graph.get("inherits", [])
 	if inherits.size() != FACTS.size() or not graph.get("optional_inherits", []).is_empty():
 		return {"ok": false, "message": "人物篇章继承事实不完整。"}
@@ -53,7 +64,7 @@ static func validate_origin(payload: Variant) -> Dictionary:
 	if not result.ok: return result
 	var page: Dictionary = main.story.current()
 	if main.story.graph.id != "chapter_18" or main.completed_chapter_count() != 18 or page.type != "end":
-		return {"ok": false, "message": "完成并保存主线终章后，可开启洛恩的人物篇章。"}
+		return {"ok": false, "message": "完成并保存主线终章后，可开启人物篇章。"}
 	var covenant: String = str(main.story.state.flags.get("covenant", ""))
 	if main.story.state.decisions.get("covenant") != covenant or ENDINGS.get(covenant, "") != page.ending:
 		return {"ok": false, "message": "主线结局与誓约选择不一致。"}

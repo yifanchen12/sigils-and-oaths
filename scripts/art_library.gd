@@ -148,6 +148,7 @@ static func get_texture(asset_id: String) -> Texture2D:
 			if art != null: textures[asset_id] = art
 			return art
 	var path: String = "res://assets/art/%s.png" % asset_id
+	if asset_id == "scene_personal_miri_tide": return get_texture("home-harbor-v071")
 	if CHANNEL_CARD_ART.has(asset_id): path = "res://assets/art/expansion/%s.png" % CHANNEL_CARD_ART[asset_id]
 	if NARRATIVE_SCENES.has(asset_id): path = "res://assets/art/narrative/%s.png" % NARRATIVE_SCENES[asset_id]
 	if asset_id == "menu" and ResourceLoader.exists("res://assets/art/menu_cel.png"): path = "res://assets/art/menu_cel.png"
