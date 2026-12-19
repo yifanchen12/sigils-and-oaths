@@ -101,6 +101,16 @@ def audit() -> None:
     version = re.search(r'^config/version="([^"]+)"$', (PROJECT / "project.godot").read_text(encoding="utf-8"), re.MULTILINE)
     if version is None:
         raise ValueError("Godot project is missing its release version")
+    release = version.group(1)
+    copy = (KIT / "README.md").read_text(encoding="utf-8")
+    disclosure = (KIT / "content-disclosure.md").read_text(encoding="utf-8")
+    if f"当前 Windows 预览为 {release}。" not in copy or f"面向 Windows {release}，" not in disclosure:
+        raise ValueError("Store copy and content disclosure must describe the current Windows build")
+    if not any(f"/releases/download/v{release}/packed-sources-" in row and row.startswith("|") for row in disclosure.splitlines()):
+        raise ValueError("Missing source reconciliation link for the current build")
+    current = sum(note.startswith(f"{release.split('-')[0]} Windows PCK,") for note in SCREENSHOTS.values())
+    if f"| {len(SCREENSHOTS)} 张游戏画面（本版 {current} 张，" not in copy:
+        raise ValueError("Store copy does not match the screenshot inventory")
     inventory = {"version": version.group(1), "images": assets, "viewport_screenshots": len(SCREENSHOTS),
                  "store_and_library_graphics_including_icons": len(GRAPHICS)}
     (KIT / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

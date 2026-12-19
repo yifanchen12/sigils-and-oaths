@@ -45,6 +45,7 @@ func run() -> void:
 	check(finals.size() == 3, "three distinct endings")
 	check(stretcher_seen, "physical stretcher visible in earned history")
 	check(total >= 100000, "100,000 Han characters across displayed paragraphs")
+	check(length_of(sentences) >= 100000, "100,000 Han characters after exact sentence deduplication")
 	var result := {"scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
 		"routes": reports, "unique_paragraphs": unique_paragraphs.size(), "unique_han": total,
 		"unique_sentences": sentences.size(), "sentence_han": length_of(sentences), "checks": checks, "failures": failures}
