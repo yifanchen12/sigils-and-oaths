@@ -27,6 +27,7 @@ func check(condition: bool, label: String) -> bool:
 func run() -> void:
 	test_campaign_openings()
 	test_hold()
+	test_relief()
 	test_last_hold()
 	test_relay()
 	test_relay_with_spare_round()
@@ -135,6 +136,44 @@ func test_hold() -> void:
 		report = inspect(ended)
 		check(report.advice.contains("我方指挥官" if side == 0 else "敌方指挥官") and report.progress == "连续 0/2", "commander defeat is distinct from timeout or objective completion")
 
+func test_relief() -> void:
+	for limit: int in [0, 3]:
+		var battle := hold(limit)
+		var guard := Fixture.troop(battle, "spear", LEFT)
+		var relief := Fixture.troop(battle, "sword", LEFT + Vector2i.LEFT)
+		var other := Fixture.troop(battle, "archer", RIGHT)
+		guard.hp = 1
+		check(not inspect(battle).advice.contains("换防"), "establish control before discussing rotations")
+		full_round(battle)
+		var report := inspect(battle)
+		check(report.advice.contains("D5") and not report.advice.contains("I5") and report.advice.contains("若换防") and report.advice.contains("本回合"), "conditional relief advice names the wounded guard")
+		check(report.last_chance == (limit == 3) and report.advice.contains("断守") == report.last_chance, "rotation keeps the last-chance warning")
+		check(report.detail.contains("守军可以换人") and report.detail.contains("两处都有友军才计一次"), "explain which occupation counts")
+		other.hp = 1
+		other.rooted_turns = 1
+		check(inspect(battle).advice.contains("D5、I5") and battle.movement_cells(other).is_empty(), "both guards can be at risk even if one cannot retreat")
+		other.hp = other.max_hp
+		var enemy_turn := round_trip(battle)
+		enemy_turn.end_turn()
+		check(not inspect(enemy_turn).advice.contains("换防"), "do not offer relief while the enemy acts")
+		check(battle.apply_action({"type":"move", "unit_id":guard.id, "target":LEFT + Vector2i.DOWN}).ok, "wounded guard leaves by ordinary movement")
+		report = inspect(battle)
+		check(report.progress == "连续 1/2" and report.advice.contains("补位 D5") and report.advice.contains("下次己方回合开始"), "vacancy names the point and next check before the streak changes")
+		var exposed := round_trip(battle)
+		var enemy := Fixture.troop(exposed, "sword", LEFT, 1)
+		enemy.hidden = true
+		check(inspect(exposed) == report, "hidden opposition does not alter the vacancy hint")
+		enemy.hidden = false
+		check(inspect(exposed).advice.contains("夺取"), "visible opposition must be dislodged first")
+		var vacant := round_trip(battle)
+		vacant.end_turn()
+		check(inspect(vacant).advice.contains("敌方行动中"), "cannot promise a replacement during enemy actions")
+		check(battle.apply_action({"type":"move", "unit_id":relief.id, "target":LEFT}).ok, "a different unit can cover the point this turn")
+		report = inspect(battle)
+		check(report.progress == "连续 1/2" and not report.advice.contains("补位"), "replacement clears the hint without granting early credit")
+		full_round(battle)
+		check(battle.winner == 0 and inspect(battle).progress == "连续 2/2", "the new guard carries the same streak at the next check")
+
 func test_last_hold() -> void:
 	var battle := hold(3)
 	var left := Fixture.troop(battle, "sword", LEFT + Vector2i.DOWN)
@@ -175,9 +214,10 @@ func test_relay() -> void:
 	check(report.urgent and report.last_chance and report.remaining == 3 and report.advice.contains("本轮必须占住第1站 E4"), "three stations left in three checks")
 	var first := Fixture.troop(battle, "spear", Vector2i(4, 8))
 	full_round(battle)
+	second.hp = 1
 	report = inspect(battle)
 	check(report.progress == "接应 1/3" and report.points[0].state == "done" and report.points[1].state == "held" and report.advice.contains("I6"), "one credit even with multiple stations occupied")
-	check(report.last_chance and report.advice.contains("守住第2站 I6"), "protect the current station when there is no spare check")
+	check(report.last_chance and report.advice.contains("守住第2站 I6") and not report.advice.contains("换防"), "a wounded runner still needs only the current station")
 	var late := round_trip(battle)
 	check(late.apply_action({"type":"move", "unit_id":second.id, "target":Vector2i(9, 6)}).ok, "leave next station")
 	full_round(late)

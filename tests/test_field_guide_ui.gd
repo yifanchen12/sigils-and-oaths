@@ -2,6 +2,7 @@ extends "res://tests/test_home_lobby.gd"
 
 const Guide = preload("res://scripts/field_guide.gd")
 const Campaign = preload("res://scripts/campaign.gd")
+const Course = preload("res://scripts/training.gd")
 var scenarios: Dictionary = Campaign.new().index.scenarios
 var routes: Dictionary
 
@@ -57,6 +58,7 @@ func run() -> void:
 	if game.expanded_battlefield: game._toggle_battlefield()
 	await deadline(114, "最后机会", "last-small")
 	await deadline(125, "转攻敌将", "counter-small")
+	await current_relief()
 	await mount(Session.create_encounter(scenarios.c17_runner).battle)
 	await settle()
 	check(game.order_strip.pins.size() == 3 and game.order_strip.pins.back().is_visible_in_tree(), "three relay stations")
@@ -81,6 +83,34 @@ func run() -> void:
 	game.queue_free()
 	await settle()
 	quit(0 if failures == 0 else 1)
+
+func current_relief() -> void:
+	# Use the seventh exercise's live position with the normal, unrestricted field guide.
+	var field := Course.new().prepare(6)
+	await mount(field)
+	var guide: Control = game.field_guide
+	check(field.tactics_revision == Battle.CURRENT_TACTICS and field.hero(0).get("max_cost") == 2 and field.hero(1).cost == 3, "current Moonlit Echo and Blessing rules")
+	check(game.unit_action_label.text.contains("I5") and game.unit_action_label.text.contains("若换防"), "wounded rider named in the live strip")
+	await click(game.order_strip.pins[1])
+	await click_cell(Course.EAST_POST)
+	await click_cell(Course.FALLBACK)
+	check(field.unit_at(Course.FALLBACK).get("kind") == "cavalry" and field.unit_at(Course.EAST_POST).is_empty(), "rider leaves the east post")
+	var before := Snapshot.capture(field)
+	await key(KEY_T)
+	await check_panel("hold")
+	check(guide.progress.text.contains("1/2") and guide.advice.text.contains("补位 I5"), "next checkpoint and vacancy survive the withdrawal")
+	await screenshot("field-relief")
+	var options := Guide.choices(field, Course.EAST_POST)
+	var index := options.find_custom(func(item: Dictionary) -> bool: return item.kind == "deploy" and item.uid == field.players[0].hand[0].uid)
+	var available: bool = index >= 0 and index < guide.choices_box.get_child_count() and guide.selected.cell == Course.EAST_POST
+	check(available, "live deployment choice for the vacant point")
+	if not available:
+		await key(KEY_ESCAPE)
+		return
+	await click(guide.choices_box.get_child(index))
+	check(not guide.visible and game.selected_card == options[index].uid and Snapshot.capture(field) == before, "choosing the medic only selects the card")
+	await click_cell(Course.EAST_POST)
+	check(field.unit_at(Course.EAST_POST).get("kind") == "healer" and field.objective.streak == 1 and not game.unit_action_label.text.contains("补位"), "medic fills the point without early credit")
 
 func deadline(steps: int, title: String, capture: String) -> void:
 	var checkpoint := replay("c08_isolate", steps)
@@ -196,6 +226,11 @@ func play(id: String, scenario: String, n: int, cell: Vector2i, kind: String, ex
 	await click(game.order_strip.pins[idx])
 	check((game.selected_card if kind == "deploy" else game.selected_unit) == expected and Snapshot.capture(field) == before, "pin preserves selection", id)
 	if id == "relay_deploy": await screenshot("field-relay")
+	await click_cell(cell)
+	check(not game.error_message and Snapshot.capture(field) != before, "confirm on live board", id)
+	if kind != "attack": check(field.unit_at(cell).get("side") == 0, "occupies requested point", id)
+
+func click_cell(cell: Vector2i) -> void:
 	var point: Vector2 = game.board.global_position + game.board.cell_center(cell)
 	for down: bool in [true, false]:
 		var event := InputEventMouseButton.new()
@@ -206,8 +241,6 @@ func play(id: String, scenario: String, n: int, cell: Vector2i, kind: String, ex
 		event.pressed = down
 		root.push_input(event, true)
 	await settle()
-	check(not game.error_message and Snapshot.capture(field) != before, "confirm on live board", id)
-	if kind != "attack": check(field.unit_at(cell).get("side") == 0, "occupies requested point", id)
 
 # [type, card uid or unit id, x, y]. Hero actions use 0. End turn has no target.
 static func action_at(entry: Array) -> Dictionary:
@@ -236,6 +269,10 @@ func replay(scenario: String, n: int) -> Dictionary:
 	var start := Session.create_encounter(setup, route.get("requisition", ""), {}, "standard", true)
 	if not start.ok: return start
 	var battle: Battle = start.battle
+	# field-orders-routes (0.73.0) and last-stand (0.73.2) were recorded under revision 2.
+	# The encounter cached the rival's display and skills before the revision was selected.
+	battle.tactics_revision = 2
+	battle.set_commander_identity(1, setup.enemy_name, setup.enemy_portrait)
 	for side: int in range(2):
 		var hand := battle.confirm_opening(side, route.opening[side])
 		if not hand.ok: return hand

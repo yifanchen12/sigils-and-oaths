@@ -56,7 +56,9 @@ func update_step(training: RefCounted, battle: Battle) -> void:
 	continue_button.text = "完成练习" if training.lesson == Training.LESSONS.size() - 1 else "下一课"
 	if training.resolving:
 		progress.text = "结算中"
-		if lesson.get("archer_watch", false):
+		if lesson.get("relief", false):
+			instruction.text = "北岸的枪卫正在进攻。等敌方行动结束，两座桥会再检查一次。"
+		elif lesson.get("archer_watch", false):
 			instruction.text = "游侠正在桥北就位。留意箭矢飞向哪支部队，以及医师在回合开始时的救护。"
 		else:
 			instruction.text = "铁骑正沿路线移动，留意绊索收紧的位置。" if battle.active_side == 1 else "空锤正在落下，留意铁骑和金色十字的位置。"

@@ -25,6 +25,10 @@ const BRIDGE_GUARD := Vector2i(3, 6)
 const BRIDGE_ARCHER := Vector2i(5, 3)
 const BRIDGE_POST := Vector2i(3, 3)
 const MEDIC_SITES := [Vector2i(2, 6), Vector2i(3, 5)]
+const WEST_POST := Vector2i(3, 5)
+const EAST_POST := Vector2i(8, 5)
+const FALLBACK := Vector2i(8, 6)
+const NORTH_SPEAR := Vector2i(8, 4)
 const LESSONS: Array[Dictionary] = [
 	{"name": "部署、移动与克制", "steps": [
 		{"type": "play", "card": "spear", "target": DEPLOY, "text": "选中手牌「折锋·芙蕾」，部署到指挥官前方标出的空格。新部队必须贴着友军部署。"},
@@ -57,6 +61,11 @@ const LESSONS: Array[Dictionary] = [
 		{"type": "play", "card": "healer", "sites": MEDIC_SITES, "text": "枪卫守在 D4，身边有两处可增援。选中「返灯·米芮」，比较岸边 C4 和桥上 D5 的敌军射程，再选落点。按 V 可开关射程图。"},
 		{"type": "end_turn", "text": "结束回合。北岸游侠会从 F7 赶到 D7。她优先瞄准医师，够不到才会转向枪卫。"},
 	], "done": "两处落点都能照应枪卫。桥上的医师还能把下一次增援接到 D6。"},
+	{"name": "双桥换防", "map": "rivergate", "relief": true, "steps": [
+		{"type": "move", "from": EAST_POST, "target": FALLBACK, "text": "双桥已守住一次。东桥的莉希只剩 1 点生命，点 I5 的骑兵，再让她向下撤一格。"},
+		{"type": "play", "card": "healer", "target": EAST_POST, "text": "驻守仍是 1/2。选「返灯·米芮」，借骑兵身旁的空格补上东桥。新兵上场就能驻守。"},
+		{"type": "end_turn", "target_hint": EAST_POST, "text": "西桥 D5 和东桥 I5 都有友军了。点「结束回合」，看米芮能否撑过敌方的进攻。"},
+	], "done": "双桥驻守 2/2。莉希活了下来，米芮也守住了桥。每次己方回合开始时两处都有友军，就能连续计数。"},
 ]
 
 var lesson: int = 0
@@ -71,8 +80,9 @@ func prepare(index: int) -> Battle:
 	resolving = false
 	scripted_spell_uid = -1
 	bridge_target = ""
-	var defender: String = "warden" if lesson == 3 else "pyromancer"
-	var battle := Model.new(4211 + lesson, LESSONS[lesson].get("map", "greenwood"), "warden", defender)
+	var defender: String = "warden" if lesson == 3 or LESSONS[lesson].get("relief", false) else "pyromancer"
+	var leader := "grove" if LESSONS[lesson].get("relief", false) else "warden"
+	var battle := Model.new(4211 + lesson, LESSONS[lesson].get("map", "greenwood"), leader, defender)
 	battle.set_commander_identity(1, "演练守军", defender)
 	battle.players[0].discard.append_array(battle.players[0].hand)
 	battle.players[0].hand.clear()
@@ -115,6 +125,16 @@ func prepare(index: int) -> Battle:
 			_place(battle, "spear", BRIDGE_GUARD, 0)
 			_place(battle, "archer", BRIDGE_ARCHER, 1)
 			_set_mana(battle, 3)
+		6:
+			# Start at the first successful checkpoint of the chapter 2 relief route.
+			battle.configure_objective({"cells": [[WEST_POST.x, WEST_POST.y], [EAST_POST.x, EAST_POST.y]], "required": 2, "round_limit": 12})
+			_supply(battle, "healer", 0)
+			_place(battle, "spear", WEST_POST, 0)
+			_place(battle, "cavalry", EAST_POST, 0).hp = 1
+			_place(battle, "spear", NORTH_SPEAR, 1)
+			battle.turn = 9
+			_set_mana(battle, 5)
+			Model.ControlObjective.check_turn(battle)
 	return battle
 
 func current() -> Dictionary:
@@ -173,6 +193,7 @@ func enemy_response(battle: Battle) -> Dictionary:
 		3: return {"type": "play", "card_uid": scripted_spell_uid, "target": COUNTER_CENTER}
 		4: return {"type": "move", "unit_id": battle.unit_at(RIDER_START).id, "target": RIDER_DEST}
 		5: return {"type": "move", "unit_id": battle.unit_at(BRIDGE_ARCHER).id, "target": BRIDGE_POST}
+		6: return {"type": "attack", "unit_id": battle.unit_at(NORTH_SPEAR).id, "target": EAST_POST}
 	return {}
 
 func bridge_shot(battle: Battle) -> Dictionary:

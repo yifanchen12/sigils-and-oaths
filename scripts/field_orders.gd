@@ -23,6 +23,7 @@ static func describe(battle: Battle) -> Dictionary:
 	var deadline := "剩 %d 轮" % remaining if remaining >= 0 else "不限轮次"
 	var points: Array[Dictionary] = []
 	var labels: PackedStringArray = []
+	var wounded: PackedStringArray = []
 	for index: int in range(goal.cells.size()):
 		var cell := Objective.position(goal.cells[index])
 		var unit := battle.unit_at(cell)
@@ -32,6 +33,7 @@ static func describe(battle: Battle) -> Dictionary:
 		elif kind == "relay" and index > goal.streak: state = "later"
 		var label := battle.cell_name(cell)
 		labels.append(label)
+		if kind == "hold" and state == "held" and unit.hp == 1: wounded.append(label)
 		points.append({"cell": cell, "label": label, "state": state,
 			"active": not ended and state not in ["done", "later"], "occupant": unit.get("name", "")})
 
@@ -41,7 +43,7 @@ static func describe(battle: Battle) -> Dictionary:
 	match kind:
 		"hold":
 			progress = "连续 %d/%d" % [goal.streak, goal.required]
-			rules = "首回合不计。此后每次己方回合开始时检查 %s。两处都有友军才计一次，缺一处则连续次数归零。连续守住 %d 次达标。" % ["、".join(labels), goal.required]
+			rules = "首回合不计。此后己方回合开始时，%s 两处都有友军才计一次，缺守则归零。连续守住 %d 次达标。守军可以换人，撤下伤兵后本回合补位。" % ["、".join(labels), goal.required]
 		"relay":
 			progress = "接应 %d/%d" % [goal.streak, goal.required]
 			rules = "接应顺序  %s\n首回合不计。此后每次己方回合开始时只检查当前一站。有友军在场即记一站。已接应的站点可以离开，中断保留进度。" % " → ".join(labels)
@@ -64,7 +66,7 @@ static func describe(battle: Battle) -> Dictionary:
 		if too_late:
 			advice = "还需 %d 次，只剩 %d 次检查。可改攻敌方指挥官。" % [needed, remaining]
 		else:
-			advice = _station_advice(points, battle.active_side, kind == "relay", goal.streak, last_chance)
+			advice = _station_advice(points, battle.active_side, kind == "relay", goal.streak, last_chance, "、".join(wounded))
 	return {"kind": kind, "title": TITLES[kind], "progress": progress, "deadline": deadline,
 		"remaining": remaining, "urgent": timed and (remaining <= 2 or last_chance or too_late),
 		"last_chance": last_chance, "too_late": too_late,
@@ -92,7 +94,7 @@ static func _review(battle: Battle, kind: String, points: Array[Dictionary]) -> 
 	if not missing.is_empty(): return "到期时 %s 缺守军。下次提前补位，避免断守。" % "、".join(missing)
 	return "到期时仅连守 %d/%d 次。下次更早同时占稳双点。" % [goal.streak, goal.required]
 
-static func _station_advice(points: Array[Dictionary], side: int, relay: bool, streak: int, last_chance: bool) -> String:
+static func _station_advice(points: Array[Dictionary], side: int, relay: bool, streak: int, last_chance: bool, wounded: String) -> String:
 	var missing: PackedStringArray = []
 	var targets: PackedStringArray = []
 	var contested := false
@@ -103,6 +105,9 @@ static func _station_advice(points: Array[Dictionary], side: int, relay: bool, s
 		if point.state == "enemy": contested = true
 	var station := "第%d站 " % (streak + 1) if relay else ""
 	if missing.is_empty():
+		if side == 0 and streak > 0 and not wounded.is_empty():
+			if last_chance: return "%s 剩 1 点生命。若换防须本回合补位，切勿断守。" % wounded
+			return "%s 剩 1 点生命。若换防，先确认本回合能补位。" % wounded
 		if last_chance:
 			if relay: return "本轮必须守住%s%s，等下次己方回合接应。" % [station, targets[0]]
 			return "守住 %s 到下次己方回合，断守就来不及了。" % "、".join(targets)
@@ -110,6 +115,9 @@ static func _station_advice(points: Array[Dictionary], side: int, relay: bool, s
 	var destination := station + "、".join(missing)
 	if last_chance and side == 1: return "敌方行动中，%s 缺守军，本次检查不能落空。" % destination
 	if side == 1: return "敌方行动中，%s 尚缺友军，下回合初检查。" % destination
+	if not relay and streak > 0 and missing.size() == 1 and not contested:
+		if last_chance: return "本轮必须补位 %s，另一处也要守到下次己方回合开始。" % destination
+		return "本回合补位 %s，下次己方回合开始检查两处。" % destination
 	var order := "夺取" if contested else "占住"
 	if last_chance:
 		if relay: return "本轮必须%s%s，守到下次己方回合。" % [order, destination]

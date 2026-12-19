@@ -7,9 +7,10 @@ const Snapshot = preload("res://scripts/battle_snapshot.gd")
 const Course = preload("res://scripts/training.gd")
 const SETTINGS_PATH = "user://test-native-v042-settings.cfg"
 const CAMPAIGN_PATH = "user://test-native-v042-campaign.json"
+const MUSTER_PATH = "user://test-native-v042-campaign_muster.json"
 
 func clear_fixtures() -> void:
-	for path: String in [SETTINGS_PATH, CAMPAIGN_PATH]:
+	for path: String in [SETTINGS_PATH, CAMPAIGN_PATH, MUSTER_PATH]:
 		for suffix: String in ["", ".bak", ".tmp"]:
 			if FileAccess.file_exists(path + suffix): DirAccess.remove_absolute(path + suffix)
 
@@ -134,6 +135,84 @@ func resolve_bridge_drill(choice: int) -> void:
 	check(game.training.complete() and game.battle.turn == 3 and game.training.bridge_target == target, "the animated archer selects and actually attacks the expected defender")
 	check(medic.get("hp",-1) == [5,3][choice] and game.training_panel.instruction.text.contains(target), "the conclusion displays post-treatment health and actual shot recipient")
 	check(game.battle.deployment_cells(0).has(Vector2i(3,4)) == (choice == 1), "only the exposed forward medic extends the reinforcement line onto D6")
+
+func choose_lesson(index: int) -> void:
+	var picker: OptionButton = game.training_panel.lesson_choice
+	await click(picker.get_global_rect().get_center())
+	var menu := picker.get_popup()
+	check(menu.visible and menu.item_count > index, "lesson picker opens with the requested exercise")
+	if not menu.visible or menu.item_count <= index: return
+	await click_window(menu, Vector2(menu.size.x * 0.5, menu.size.y * (index + 0.5) / menu.item_count))
+	check(game.training.lesson == index and picker.selected == index and game.training.step_index == 0,
+		"pointer selects and restarts lesson %d" % (index + 1))
+
+func deploy_relief() -> void:
+	var field: Battle = game.battle
+	var rider := field.unit_at(Course.EAST_POST)
+	var hand: Array = field.players[0].hand
+	check(field.cell_name(Course.EAST_POST) == "I5" and field.cell_name(Course.FALLBACK) == "I4"
+		and rider.get("kind") == "cavalry" and rider.get("hp") == 1 and field.objective.get("streak") == 1,
+		"the wounded rider starts on I5 with one successful hold")
+	check(hand.size() == 1 and hand[0].card_id == "healer" and game.get_node("%CompactHand").get_child_count() == 1,
+		"the medic is the only card in the visible hand")
+	await cell(Course.EAST_POST)
+	check(game.board.moves == [Course.FALLBACK] and game.board.attacks.is_empty() and game.board.training_target == Course.FALLBACK, "only I4 is highlighted for the retreat")
+	await cell(Course.FALLBACK)
+	check(game.training.step_index == 1 and field.unit_at(Course.FALLBACK) == rider and field.unit_at(Course.EAST_POST).is_empty()
+		and field.objective.get("streak") == 1, "vacating I5 between checkpoints does not break the streak")
+	await select_hand("healer")
+	var uid: int = game.selected_card
+	check(game.board.deploy == [Course.EAST_POST] and game.board.training_target == Course.EAST_POST, "only I5 is offered for relief")
+	await cell(Course.EAST_POST)
+	var medic := field.unit_at(Course.EAST_POST)
+	check(game.training.step_index == 2 and hand.is_empty() and medic.get("card", {}).get("uid") == uid
+		and medic.get("summoning", false) and field.winner == -1, "the actual hand card occupies I5 without scoring early")
+
+func resolve_relief_drill(suspended: Battle) -> void:
+	var panel: Control = game.training_panel
+	check(panel.continue_button.text == "下一课", "the sixth lesson now leads to another exercise")
+	await click(panel.continue_button.get_global_rect().get_center())
+	check(game.training != null and game.training.lesson == 6 and panel.lesson_choice.text == "双桥换防", "sixth lesson opens 双桥换防")
+	if game.training == null or game.training.lesson != 6: return
+	await deploy_relief()
+	await click(panel.reset_button.get_global_rect().get_center())
+	check(game.training.step_index == 0 and game.battle.unit_at(Course.EAST_POST).get("kind") == "cavalry"
+		and game.battle.unit_at(Course.FALLBACK).is_empty() and game.battle.players[0].hand.size() == 1, "reset restores the rider and unspent card")
+	await choose_lesson(5)
+	check(game.battle.objective.is_empty() and game.board.enemy_reach_visible, "switching back restores the sixth lesson's scouting map")
+	await choose_lesson(6)
+	await cell(Course.EAST_POST)
+	await cell(Course.FALLBACK)
+	await click(panel.exit_button.get_global_rect().get_center())
+	check(game.training == null and game.council.visible and game.battle == suspended and not panel.visible,
+		"leaving midway through relief restores the suspended match")
+	await click(game.council.training_button.get_global_rect().get_center())
+	await choose_lesson(6)
+	await deploy_relief()
+	var field: Battle = game.battle
+	var turn := field.turn
+	var medic := field.unit_at(Course.EAST_POST)
+	var strikes: Array[int] = []
+	var observe := func() -> void:
+		if field.active_side == 1 and field.last_combat.get("defender_id") == medic.get("id") and field.unit_at(Course.NORTH_SPEAR).get("attacked", false):
+			strikes.append(int(field.last_combat.target_loss))
+	var overlay: Control = game.get_node("%ResultOverlay")
+	var reject_results := func() -> void:
+		if overlay.visible: check(false, "normal battle results appeared during the exercise")
+	field.changed.connect(observe)
+	overlay.visibility_changed.connect(reject_results)
+	await click(game.get_node("%ViewEnd").get_global_rect().get_center())
+	var deadline := Time.get_ticks_msec() + 5000
+	while not game.training.complete() and Time.get_ticks_msec() < deadline: await process_frame
+	await settle()
+	field.changed.disconnect(observe)
+	overlay.visibility_changed.disconnect(reject_results)
+	check(strikes.size() == 1 and strikes[0] > 0 and field.unit_at(Course.EAST_POST) == medic, "the enemy spear hits the new medic once and she survives")
+	check(field.turn == turn + 2 and field.active_side == 0 and field.winner == 0 and field.objective.get("streak") == 2
+		and field.objective.get("last_check") == field.turn, "both posts score 2/2 only at the next friendly turn")
+	check(game.training.complete() and panel.instruction.text.contains("2/2") and panel.continue_button.is_visible_in_tree()
+		and panel.continue_button.text == "完成练习" and not overlay.visible and not game._player_can_act(), "lesson victory exposes only the training conclusion")
+	await click(panel.continue_button.get_global_rect().get_center())
 
 func run() -> void:
 	clear_fixtures()
@@ -301,12 +380,14 @@ func run() -> void:
 	await resolve_bridge_drill(0)
 	await click(game.training_panel.reset_button.get_global_rect().get_center())
 	await resolve_bridge_drill(1)
-	await click(game.training_panel.continue_button.get_global_rect().get_center())
+	await resolve_relief_drill(suspended)
 	check(game.council.visible and game.training == null and game.battle == suspended and Snapshot.capture(game.battle) == old_state, "completion resumes the identical suspended battle from its original menu")
 	check(not game.board.enemy_reach_visible, "return restores the suspended match's map layers")
 	check(is_equal_approx(game.board.zoom,former_zoom) and game.board.pan.is_equal_approx(former_pan), "leaving training restores the suspended match camera")
 	check(FileAccess.get_sha256(CAMPAIGN_PATH) == campaign_digest, "training left the campaign checkpoint bytes unchanged")
 	check(game.campaign_session.token() == course_entry_token, "training left the campaign session at its original cursor")
+	check(game.muster_store.path == MUSTER_PATH and not FileAccess.file_exists(MUSTER_PATH) and game.unpaid_wins.is_empty()
+		and game.muster_reward.is_empty(), "a drill victory neither writes the collection nor awards a skirmish ticket")
 
 	await stop_music_for_scene_change()
 	game.queue_free()

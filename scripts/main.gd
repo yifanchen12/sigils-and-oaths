@@ -131,7 +131,7 @@ func _process(delta: float) -> void:
 	var paused: bool = not has_started or _modal_open() or _opening_blocks_play()
 	if paused or battle.winner != -1 or training != null:
 		if paused and board.is_presenting(): board.reset_effects()
-		if battle.winner != -1 and not paused and not board.is_presenting() and not %ResultOverlay.visible: _refresh()
+		if training == null and battle.winner != -1 and not paused and not board.is_presenting() and not %ResultOverlay.visible: _refresh()
 		_update_clock_ui(paused)
 		return
 	var before: Array = []
@@ -790,7 +790,7 @@ func _leave_training() -> void:
 func _finish_training_step(action: Dictionary) -> void:
 	if action.type == "end_turn":
 		var bridge_watch: bool = Training.LESSONS[training.lesson].get("archer_watch", false)
-		training.resolving = bridge_watch or not battle.Orders.for_side(battle, 0).is_empty()
+		training.resolving = bridge_watch or Training.LESSONS[training.lesson].get("relief", false) or not battle.Orders.for_side(battle, 0).is_empty()
 		var response: Dictionary = training.enemy_response(battle)
 		if not response.is_empty():
 			var result: Dictionary = _apply_with_feedback(response)
@@ -1729,7 +1729,7 @@ func _refresh() -> void:
 	var context_hint: Dictionary = _attack_context()
 	var effect_hint: Dictionary = _effect_context()
 	_show_hint(Effects.hint(effect_hint) if not effect_hint.is_empty() else (_attack_hint(context_hint) if not context_hint.is_empty() else message), error_message if context_hint.is_empty() and effect_hint.is_empty() else false)
-	if battle.winner != -1 and not story_view.visible:
+	if training == null and battle.winner != -1 and not story_view.visible:
 		if board.is_presenting():
 			%ResultOverlay.hide()
 			return
@@ -1853,6 +1853,14 @@ func _update_board() -> void:
 		if step.has("sites"):
 			board.spell_targets = board.spell_targets.filter(func(cell: Vector2i) -> bool: return step.sites.has(cell))
 			board.deploy = board.deploy.filter(func(cell: Vector2i) -> bool: return step.sites.has(cell))
+		if training != null and Training.LESSONS[training.lesson].get("relief", false):
+			# Only the highlighted changeover can advance this guided exercise.
+			var moving_rider: bool = step.type == "move" and battle.get_unit(selected_unit).get("pos") == step.from
+			if moving_rider: board.moves = board.moves.filter(func(cell: Vector2i) -> bool: return cell == step.target)
+			else: board.moves.clear()
+			if step.type == "play": board.deploy = board.deploy.filter(func(cell: Vector2i) -> bool: return cell == step.target)
+			else: board.deploy.clear()
+			board.attacks.clear()
 	_update_attack_overlay()
 
 func _select_card(uid: int) -> void:
@@ -1923,7 +1931,7 @@ func _update_unit_skill_ui() -> void:
 	unit_action_label.text = "兵种克制：步兵 → 枪兵 → 骑兵 → 步兵 · 伤害 +2" if skill.is_empty() else "%s · %s%s" % [unit.name, "本回合技能已用 · " if unit.get("skill_used", false) else "", skill.text]
 	unit_action_label.tooltip_text = unit_skill_button.tooltip_text
 	var report := Orders.describe(battle)
-	order_strip.display(report, _player_can_act())
+	order_strip.display(report, training == null and _player_can_act())
 	var deadline: bool = report.get("last_chance", false) or report.get("too_late", false)
 	var show_orders := not report.is_empty() and (skill.is_empty() or deadline)
 	unit_action_label.add_theme_font_size_override("font_size", 16 if deadline else 13)
@@ -2398,7 +2406,8 @@ func _update_battle_peek() -> void:
 			if battle.is_escort_unit(unit.id): body = _escort_profile(unit)
 			elif unit.kind == "commander": body += "\n\n" + str(battle.hero(unit.side).passive_text)
 			elif not battle.unit_skill(unit).is_empty(): body += "\n\n主动 · %s（1费）\n%s" % [battle.unit_skill(unit).name, battle.unit_skill(unit).text]
-			battle_peek.present(Art.get_texture(asset_id), unit.name, "%s · %s" % [battle.side_name(unit.side), battle.cell_name(unit.pos)], body, TEAL if unit.side == 0 else RED)
+			var focus := Vector2(0.5, 0.39 if asset_id == "cavalry" else 0.24)
+			battle_peek.present(Art.get_texture(asset_id), unit.name, "%s · %s" % [battle.side_name(unit.side), battle.cell_name(unit.pos)], body, TEAL if unit.side == 0 else RED, focus)
 	var context: Dictionary = _attack_context()
 	if not context.is_empty():
 		var defender: Dictionary = context.target
