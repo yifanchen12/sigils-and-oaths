@@ -123,6 +123,30 @@
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
     },
     {
+      "path": "gameplay/47-miri-archive.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1802989,
+      "sha256": "2313aff48eb2cee58af8526875dbbf7692e8a92658dba491dc48ce2e5b609789",
+      "capture": "0.75.0 Windows PCK, an isolated completed campaign and a partly read Lorn chapter. The player has opened Miri's profile."
+    },
+    {
+      "path": "gameplay/48-blue-tide.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1715985,
+      "sha256": "d9388d34ea98aa23539099fe53e0cdfc90275320555d6e54f6aa88c23f0b97e6",
+      "capture": "0.75.0 Windows PCK, Miri's night boat route after the boatwoman calls. Dialogue pm01.boat.13 with animated water."
+    },
+    {
       "path": "gameplay/45-east-bank.png",
       "pixels": [
         1920,
@@ -663,6 +687,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 45,
+  "viewport_screenshots": 47,
   "store_and_library_graphics_including_icons": 10
 }

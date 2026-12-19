@@ -14,6 +14,7 @@
 
 - 在 248 种可组牌中挑选部队、法术、手牌陷阱与环境牌。用二十三套预组开局，或存下六套各有 30 张牌的自定义军势。用低费牌抢位，按站位切换军令攻守，或在后期从牌库征召援军。
 - 用战役首通和自由对战胜利赢得的军令招募。每封揭晓五张牌，三枚印记可自选一张。收藏组牌考验你如何用好手中的牌，自由组牌开放全部卡池。
+- 在通关之后回到港口，分别走进洛恩和米芮的故事。修一座放学后能踢球的棚，或陪一个老戏师演完一出缺了海浪的灯影戏。
 - 可在战役出征前选择标准或剧情难度。剧情难度增加开局支援，在桥头、港口和部分关卡提供可争夺的驻守目标。战役可退出后继续，已通过的章节可从独立存档重走。
 - 攻下桥头、在盐布巷护送担架队，或按序接应撤离处。六种兵种各有主动技能，指挥官也有独立的主动与被动。
 - 在河门来信开始十八章单人战役。故事记录关于救济、修渠和同伴去留的选择，通向三个结局。随战役推进开放三个军备位，战前挑选哪几张牌随军。第四章起有 20 场简报可另选一张起手军需。
@@ -29,6 +30,7 @@ The crew is still coming ashore when the guards reach the bridge. Leave a healer
 
 Every ally can call in reinforcements, even one you just played. Forests and hills change defense, range and movement costs. Advance a mage to extend your casting reach, or spread your forces before an enemy spell catches them together.
 
+- Return to the port after the campaign for two companion stories. Help Lorn put a roof over an improvised football pitch or help Miri stage a shadow play with a broken drum.
 - Save up to six thirty-card decks built from 248 cards, or start with one of twenty-three presets. Use cheap cards to claim ground, switch between offensive and defensive orders, set traps from hand, and call reinforcements directly from your deck.
 - Earn recruitment orders from campaign milestones and skirmish wins. Each order reveals five cards. Trade three seals for a card of your choice. Try building from your collection or experiment with every card in the free workshop.
 - Select Standard or Story difficulty before a campaign battle. Story difficulty offers extra opening resources and alternative objectives in several encounters. Resume saved battles or revisit a completed chapter in a separate save.
@@ -46,7 +48,7 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 45 张游戏画面（本版 0 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 47 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
 
@@ -59,6 +61,12 @@ Game interface and story text are in Simplified Chinese.
 前八张截图包括第 11 轮的十费范围法术、第 7 轮的双桥河谷遭遇、首章对白 `c01.a03`、援护教程、第十七章「先送灯手」，以及两张「镜道兵书」的牌效预览。港湾画面记录了第 7 轮南桥上的一次普通攻击预览。 [港湾南桥](gameplay/08-harbor-crossing.png) · [尺寸、种子及哈希核对](inventory.json)
 
 第九至十二张记录断脊隘口、日陨遗城、古堡棋庭和星火箭命中的瞬间。第十三张记录双桥河谷第九轮在 I6 部署守桥老枪，接应 I5 的芦汊巡弓。第十四张截自日陨遗城，维洛施放烈焰裁决后的半秒。 [桥头实机](gameplay/13-frost-front.png) · [裁决命中](gameplay/14-river-signatures.png) · [0.57 实战演示](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.57.0-dev/SigilsAndOaths-0.57.0-dev-River-Signatures.mp4)
+
+## 通关后的两篇人物故事
+
+[共誓档案](gameplay/47-miri-archive.png)显示人物篇各自的进度。洛恩在面包铺隔壁修货棚，米芮替乔师傅演灯影戏。选择夜航时，船娘喊他们回头，[蓝潮才从船尾亮起来](gameplay/48-blue-tide.png)。两个画面均从 0.75.0 Windows 发行包加载，演示进度来自隔离通关存档。水面使用游戏内实时渲染，截图保留原界面。[本版说明](../v075.md)
+
+[《蓝潮》夜航实机片段](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.75.0-dev/SigilsAndOaths-0.75.0-dev-Blue-Tide.mp4) 中，米芮与伊瑟把手伸进了海里。连续八页对白共 598 帧，1920×1080，24 FPS。游戏进度来自上一版标准难度通关档，演出从本版实际发行包录制。保留界面与配乐，剪去首尾等待，音频作短淡入淡出。[配乐署名与许可](../../../assets/audio/MUSIC-CREDITS.txt)
 
 ## 第四章的两步棋
 
