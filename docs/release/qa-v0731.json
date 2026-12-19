@@ -1,0 +1,136 @@
+{
+  "checks": 9849,
+  "failures": 0,
+  "routes": [
+    {
+      "ending": "c18.hold_end.text",
+      "han": 87481,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5541,
+          "percent": 100,
+          "shown_entries": 1569,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6309,
+          "percent": 130,
+          "shown_entries": 1569,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1569,
+      "save_sha256": "9a2a30a7a60ed99a69e2dbb34e0df7f81a3cbafc1d817336cec5af8ce5779500"
+    },
+    {
+      "ending": "c18.joint_end.text",
+      "han": 87276,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5531,
+          "percent": 100,
+          "shown_entries": 1568,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6295,
+          "percent": 130,
+          "shown_entries": 1568,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1568,
+      "save_sha256": "3668f55b222e5880c3079d701f2c9bf7755213ed32248b10767e825eae8a1e5c"
+    },
+    {
+      "ending": "c18.split_end.text",
+      "han": 87994,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5581,
+          "percent": 100,
+          "shown_entries": 1579,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6340,
+          "percent": 130,
+          "shown_entries": 1579,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1579,
+      "save_sha256": "d37aa291d46587d0aa0fa2ec451a3156cf915012edff5cb48d257abc163510e3"
+    }
+  ],
+  "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+  "sentence_han": 107291,
+  "unique_han": 107558,
+  "unique_paragraphs": 1920,
+  "unique_sentences": 6077,
+  "version": "0.73.1-dev",
+  "story_audit": {
+    "errors": []
+  },
+  "gameplay_reference_0730": {
+    "scope": "Original 0.73.0 release-PCK replays and matching source guide. Historical recorded attempts with retries, not measurements of players in the reading patch.",
+    "commit": "eeca5b9af8048d1e9570537e43e1cdfdaa226312",
+    "rules": [
+      {
+        "actions": 11165,
+        "difficulty": "standard",
+        "enemy_recomputed": 5572,
+        "games": 47,
+        "identical_final_states": true,
+        "losses": 31,
+        "policy": true,
+        "restores": 47,
+        "source_trace_sha256": "8fe67dd4beae3fdcd10c2aa10d6f765c5dce002161a6c98dae046d41a4c8fe01",
+        "start": 0,
+        "stop": "authored_end",
+        "wins": 16
+      },
+      {
+        "actions": 8791,
+        "difficulty": "story",
+        "enemy_recomputed": 4502,
+        "games": 43,
+        "identical_final_states": true,
+        "losses": 27,
+        "policy": true,
+        "restores": 42,
+        "source_trace_sha256": "6db145391770434da7bcebca39b1225c4e62e782bf56b49feb9d83fa4e9ac44e",
+        "start": 0,
+        "stop": "authored_end",
+        "wins": 16
+      }
+    ],
+    "choices": {
+      "approach": 2968,
+      "attack": 1019,
+      "clear": 0,
+      "deploy": 150,
+      "move": 185,
+      "reinforce": 1112
+    },
+    "effects": {
+      "attack_still_occupied": 843,
+      "attack_vacated": 176,
+      "deploy_held": 150,
+      "move_held": 185
+    },
+    "additional_escort_fork": true
+  }
+}

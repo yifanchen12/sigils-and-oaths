@@ -25,6 +25,7 @@ const INK := Color("eee8db")
 var heading: Label
 var speaker: Label
 var text_body: RichTextLabel
+var history_nav := preload("res://scripts/history_navigation.gd").new()
 var actions: VBoxContainer
 var status: Label
 var illustration: TextureRect
@@ -154,6 +155,9 @@ func _build() -> void:
 	text_body.add_theme_constant_override("line_separation", 14)
 	text_body.add_theme_color_override("default_color", INK)
 	copy.add_child(text_body)
+	history_nav.setup(text_body)
+	copy.add_child(history_nav)
+	copy.move_child(history_nav, 1)
 	_build_requisition(copy)
 	actions = VBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)
@@ -262,7 +266,6 @@ func open(current_page: Dictionary, expected: Dictionary, scenario: Dictionary, 
 	showing_history = false
 	background_id = str(page.get("background", "menu"))
 	if background_id.is_empty(): background_id = "menu"
-	heading.text = page.get("chapter", "战役")
 	menu_button.text = "返回营地  Esc" if page.get("context_kind", "") == "personal" else "返回战前页  Esc"
 	set_status(save_notice, save_failed)
 	show()
@@ -277,6 +280,7 @@ func set_reading_size(percent: int) -> void:
 	field_view.set_reading_size(percent)
 	text_body.add_theme_font_size_override("normal_font_size", roundi(22.0 * percent / 100.0))
 	text_body.add_theme_constant_override("line_separation", roundi(14.0 * percent / 100.0))
+	history_nav.refocus_match()
 	requisition_text.add_theme_font_size_override("normal_font_size", roundi(17.0 * percent / 100.0))
 	requisition_text.custom_minimum_size.y = 128 if percent == 130 else 104
 
@@ -291,6 +295,7 @@ func render_difficulty() -> void:
 
 func _render_page() -> void:
 	_clear_actions()
+	heading.text = "已读回看" if showing_history else page.get("chapter", "战役")
 	backlog_button.text = "返回当前对白" if showing_history else "已读回看"
 	backlog_button.disabled = history.is_empty()
 	# Battle objectives and retry details must not be pushed below a decorative
@@ -305,21 +310,28 @@ func _render_page() -> void:
 	text_body.custom_minimum_size.y = 118 if requisition_panel.visible else 160
 	stage.visible = not showing_history and not briefing
 	dialogue_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if showing_history or briefing else Control.SIZE_FILL
+	speaker.visible = not showing_history
+	history_nav.visible = showing_history
+	history_nav.reset()
 	if showing_history:
 		illustration.hide()
 		speaker.text = "已经走过的路"
 		var paragraphs: PackedStringArray = []
 		var previous_chapter: String = ""
+		var offset := 0
 		for entry: Dictionary in history:
 			var chapter: String = str(entry.get("chapter_id", entry.get("chapter", "")))
 			if not chapter.is_empty() and chapter != previous_chapter:
-				paragraphs.append("—— %s ——" % entry.get("chapter", chapter))
+				var title := str(entry.get("chapter", chapter))
+				history_nav.add_heading(title, offset)
+				paragraphs.append("—— %s ——" % title)
+				offset += paragraphs[-1].length() + 2
 				previous_chapter = chapter
-			var prose: String = CardNames.display_text(str(entry.text))
 			var author: String = str(entry.get("speaker", ""))
+			var prose := str(entry.text) if not author.is_empty() else CardNames.story_references(str(entry.text))
 			paragraphs.append("%s：\n%s" % [author, prose] if not author.is_empty() else prose)
-		text_body.text = "\n\n".join(paragraphs)
-		text_body.scroll_to_line(0)
+			offset += paragraphs[-1].length() + 2
+		history_nav.begin("\n\n".join(paragraphs))
 		backlog_button.grab_focus()
 		return
 	var speaker_id: String = page.get("speaker_id", "")
@@ -335,7 +347,7 @@ func _render_page() -> void:
 		"choice":
 			speaker.text = "洛恩的抉择" if page.get("context_kind", "") == "personal" else "由你下令"
 			for option: Dictionary in page.options:
-				actions.add_child(_button(CardNames.display_text(option.text), _choose.bind(str(option.id), view_token.duplicate())))
+				actions.add_child(_button(CardNames.story_references(option.text), _choose.bind(str(option.id), view_token.duplicate())))
 		"battle":
 			speaker.text = setup.get("title", "战前军议")
 			var retry: String = ""
@@ -388,7 +400,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			field_view.reach_button.button_pressed = not field_view.reach_button.button_pressed
 			get_viewport().set_input_as_handled()
 		return
-	if event.keycode == KEY_ESCAPE:
+	if showing_history and event.keycode == KEY_F and event.ctrl_pressed:
+		history_nav.query.grab_focus()
+		history_nav.query.edit()
+		history_nav.query.select_all()
+		get_viewport().set_input_as_handled()
+	elif event.keycode == KEY_ESCAPE:
 		if showing_history: _toggle_history()
 		else: menu_requested.emit()
 		get_viewport().set_input_as_handled()

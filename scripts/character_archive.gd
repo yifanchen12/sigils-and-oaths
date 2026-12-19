@@ -1,7 +1,6 @@
 extends RefCounted
 ## Read-only character memories derived exclusively from saved, already-read lines.
 const CODEX := "res://data/narrative/codex.json"
-const CardNames = preload("res://scripts/card_names.gd")
 
 static func build(campaign: RefCounted) -> Dictionary:
 	var result := {"profiles": [], "scenes": {}, "unlocked_count": 0, "read_lines": 0}
@@ -33,7 +32,7 @@ static func build(campaign: RefCounted) -> Dictionary:
 				"chapter": str(line.chapter), "lines": [], "participants": []}
 		var scene: Dictionary = result.scenes[scene_id]
 		var row := {"id": str(line.id), "speaker_id": str(line.speaker_id),
-			"speaker": str(line.speaker), "text": CardNames.display_text(str(line.text))}
+			"speaker": str(line.speaker), "text": str(line.text)}
 		scene.lines.append(row)
 		result.read_lines += 1
 		if row.speaker_id != "narrator" and not row.speaker_id.is_empty():

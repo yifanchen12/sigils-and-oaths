@@ -5,13 +5,17 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.73.0-dev" src="https://img.shields.io/badge/version-0.73.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.73.1-dev" src="https://img.shields.io/badge/version-0.73.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.73.1-dev · Read the Dispatches** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.1-dev) · [Release details](docs/release/v0731.md) · [Three completed histories](docs/release/qa-v0731.json)
+
+Press **Ctrl+F** in read history to find a name or a line. Press Enter again to move forward, or jump to an unlocked chapter. Dialogue now retains the original words even when an object shares its name with a former card. [In-game search](docs/release/v0731-school-history.png)
 
 **0.73.0-dev · Field Orders** · [Download for Windows](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.0-dev) · [Notes](docs/release/v073.md) · [Checks](docs/release/qa-v073.json)
 

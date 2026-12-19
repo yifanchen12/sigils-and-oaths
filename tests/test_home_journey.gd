@@ -5,7 +5,6 @@ const Session = preload("res://scripts/campaign_session.gd")
 const Store = preload("res://scripts/deck_store.gd")
 const Settings = preload("res://scripts/settings_store.gd")
 const Snapshot = preload("res://scripts/battle_snapshot.gd")
-const CardNames = preload("res://scripts/card_names.gd")
 var checks := 0
 var failures := 0
 var game: Control
@@ -99,7 +98,7 @@ func assert_archive_read_boundary() -> void:
 		var speakers := {}
 		for line: Dictionary in scene.lines:
 			all_lines_known = all_lines_known and known.has(line.id)
-			if known.has(line.id): exact_text = exact_text and line.text == CardNames.display_text(known[line.id].text) and line.speaker_id == known[line.id].speaker_id
+			if known.has(line.id): exact_text = exact_text and line.text == known[line.id].text and line.speaker_id == known[line.id].speaker_id
 			if line.speaker_id != "narrator": speakers[line.speaker_id] = true
 		for person: Dictionary in scene.participants: real_participants = real_participants and speakers.has(person.id)
 	check(all_lines_known, "every archive line belongs to the actual main read history")

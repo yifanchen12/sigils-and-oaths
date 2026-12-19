@@ -1,7 +1,6 @@
 extends SceneTree
 const Campaign = preload("res://scripts/campaign.gd")
 const Memories = preload("res://scripts/character_archive.gd")
-const Names = preload("res://scripts/card_names.gd")
 var checks := 0
 var failures := 0
 
@@ -24,7 +23,7 @@ func verify_read_only(campaign: RefCounted) -> Dictionary:
 			var key: String = scene.chapter_id + ":" + line.id
 			check(read.has(key), "scene line is already read: " + key)
 			if read.has(key):
-				check(line.text == Names.display_text(read[key].text) and line.speaker_id == read[key].speaker_id, "scene preserves authored text and speaker")
+				check(line.text == read[key].text and line.speaker_id == read[key].speaker_id, "scene preserves authored text and speaker")
 			if line.speaker_id != "narrator": heard[line.speaker_id] = line.speaker
 		check(scene.participants.size() == heard.size(), "only actually read speaking participants appear")
 		for person: Dictionary in scene.participants: check(heard.get(person.id) == person.name, "participant name comes from authored speaker")

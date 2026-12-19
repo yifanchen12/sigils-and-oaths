@@ -118,9 +118,13 @@ func run() -> void:
 	check(view.text_body.get_parsed_text().contains(label + "：\n" + literal), "speaker names and prose render bracket text literally")
 	var presentation_entry: Dictionary = entries[16].duplicate(true)
 	presentation_entry.decisions = PackedStringArray([literal])
-	presentation_entry.end_text = literal + " 疾行军令"
+	presentation_entry.end_text = literal + " 红灯担架 「疾行军令」"
 	replay.open([presentation_entry], "", false, "")
-	check(replay.detail.get_parsed_text().contains(literal + " " + Cards.find("march").name), "replay rendering keeps bracket text literal while resolving card display names")
+	check(replay.detail.get_parsed_text().contains(literal + " 红灯担架 「" + Cards.find("march").name + "」"), "replay keeps prose literal and resolves quoted card references")
+	var stretcher: String = completed._source("chapter_08").source.strings["c08.rope.saltlane.school"]
+	view.open(campaign.story.current(), {}, {}, [{"text": stretcher, "speaker": "旁白", "chapter": "学堂"}], "", false)
+	view._toggle_history()
+	check(view.text_body.get_parsed_text().contains(stretcher), "chapter eight keeps the physical red lantern stretcher in narration")
 
 	if not proof_dir.is_empty(): await capture_native_reading(view, replay, campaign, completed, earned_card)
 	view.queue_free()

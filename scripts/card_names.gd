@@ -261,6 +261,16 @@ static func for_rules(cards: Array[Dictionary]) -> Array[Dictionary]:
 		canonical.append(copy)
 	return canonical
 
+static func story_references(value: String) -> String:
+	# Choices name awarded cards in corner quotes. Ordinary nouns may match old cards.
+	if not value.contains("「"): return value
+	var catalog = load("res://data/cards.tres")
+	for card: Dictionary in catalog.cards:
+		var previous: String = PREVIOUS.get(card.id, "")
+		if not previous.is_empty():
+			value = value.replace("「" + previous + "」", "「" + str(card.name) + "」")
+	return value
+
 static func display_text(value: String) -> String:
 	# Preset descriptions are part of historical save signatures; translate only
 	# their displayed references, keeping the saved rule metadata byte-for-byte.
