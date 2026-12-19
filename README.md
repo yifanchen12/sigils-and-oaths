@@ -7,9 +7,9 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.71.1-dev 开发预览。** 从晨港首页开启战役，或拆开三封来信，获得十五张牌和一次自选。旧收藏按拆封数补发印记，首次保存后请用新版继续打开。战役与自由组牌照常开放。 [Windows 试玩下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [更新说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.71.1-dev/docs/release/v0711.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.71.1-dev/README.md)
+**试玩 0.72.0-dev 开发预览。** 在「军势整备」里保存六套具名构筑，从战前菜单切换出战。旧套牌保留在第一册。也可以从晨港首页拆三封军令，自选一张卡，再尝试只用已招募的牌取胜。 [Windows 试玩下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [更新说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/docs/release/v072.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/README.md) · [实战与剧情复核](https://github.com/yifanchen12/sigils-and-oaths/blob/dd396b94b578a8b9948cafb4edc757637833e315/docs/release/v072-followup.md)
 
-![晨港集结 · Windows 实机首页](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.71.1-dev/docs/release/v071-home.png)
+![六军成册 · Windows 实机套牌册](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.72.0-dev/docs/release/v072-deck-shelf.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 

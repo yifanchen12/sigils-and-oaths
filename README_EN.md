@@ -7,9 +7,9 @@
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**Play the 0.71.1-dev preview.** Start a campaign from the harbor or open three orders to draw fifteen cards and choose another. Previous orders receive credit. Use the updated game after saving your collection. Campaign and free deckbuilding remain open. [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.71.1-dev/docs/release/v0711.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.71.1-dev/README_EN.md)
+**Play the 0.72.0-dev preview.** Save six named decks and switch between them before a skirmish. Your previous deck lives in the first slot. Open three orders at the harbor, choose a recruit and try a collection-only build. [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [Release details](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/docs/release/v072.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.72.0-dev/README_EN.md) · [Match and story checks](https://github.com/yifanchen12/sigils-and-oaths/blob/dd396b94b578a8b9948cafb4edc757637833e315/docs/release/v072-followup.md)
 
-![Harbor Muster · Windows game lobby](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.71.1-dev/docs/release/v071-home.png)
+![Six Decks at Dawn · Windows deck selection](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.72.0-dev/docs/release/v072-deck-shelf.png)
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
