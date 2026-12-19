@@ -1,5 +1,5 @@
 {
-  "version": "0.72.0-dev",
+  "version": "0.73.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,42 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/37-field-guide.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 829418,
+      "sha256": "8105b1802d36aaa1cf20ebf153d87c645ba7ac61ada0e8d8843710620de1ceeb",
+      "capture": "0.73: Chapter eight, a legal choice between movement and deployment on H5. Native Windows PCK viewport."
+    },
+    {
+      "path": "gameplay/38-field-relay.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1656818,
+      "sha256": "015d788786f3f81d3ff1da4876a780e4563d44a9d3b6ef5cf4ab213efb82d094",
+      "capture": "0.73: Chapter seventeen, choosing a lancer from hand to cover the third station at L8. Native Windows PCK viewport."
+    },
+    {
+      "path": "gameplay/39-field-escort.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 843621,
+      "sha256": "9f7049c08237095cf0e7be71f2cc253624111dd26cc662d110350d0d57cc7134",
+      "capture": "0.73: Chapter seven, the stretcher team can reach the C3 exit. Native Windows PCK viewport."
     },
     {
       "path": "gameplay/35-deck-shelf.png",
@@ -543,6 +579,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 35,
+  "viewport_screenshots": 38,
   "store_and_library_graphics_including_icons": 10
 }

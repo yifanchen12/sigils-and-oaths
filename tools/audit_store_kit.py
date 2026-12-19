@@ -22,6 +22,9 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "37-field-guide.png": "0.73: Chapter eight, a legal choice between movement and deployment on H5. Native Windows PCK viewport.",
+    "38-field-relay.png": "0.73: Chapter seventeen, choosing a lancer from hand to cover the third station at L8. Native Windows PCK viewport.",
+    "39-field-escort.png": "0.73: Chapter seven, the stretcher team can reach the C3 exit. Native Windows PCK viewport.",
     "35-deck-shelf.png": "0.72: Four example decks and two empty slots. The test saved four named presets through the in-game store. Viewport captured from the Windows PCK.",
     "36-deck-editor.png": "0.72: The first saved deck, its mana distribution and controls for removing cards in cost order. Viewport captured from the Windows PCK.",
     "32-battle-ui.png": "0.64: Rivergate skirmish after 65 legal actions, with the updated card frames, real deck/discard piles, HUD and highlighted end-turn control. The original illustrated card identities and matching chibi figures remain in the production scene.",

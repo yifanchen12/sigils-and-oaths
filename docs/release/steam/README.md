@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.72.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.73.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -42,9 +42,11 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 三十五张游戏画面（本版两张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 三十八张游戏画面（本版三张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
+
+第 37 至 39 张来自 0.73 发行包，分别记录[日陨遗城的驻守选择](gameplay/37-field-guide.png)、[三灯撤离道的部署格](gameplay/38-field-relay.png)和[担架队即将抵达出口](gameplay/39-field-escort.png)。[测试](../../../tests/test_field_guide_ui.gd)从正常换牌开始重放已记录的操作，在原生窗口点选目标并截取视口。三张画面均已与源工程同一局面的像素对照。
 
 第 35、36 张来自 0.72 发行包。测试通过游戏的存储接口给四组预组命名，进入首页「军势整备」后在两个界面取景。新玩家第一次打开时六册均为空。在对应版本的源工程中向 [套牌界面测试](../../../tests/test_deck_shelf_ui.gd) 传入 `--store-captures` 和 `--proof-dir=<绝对路径>` 可以重拍。 [六册选择](gameplay/35-deck-shelf.png) · [编成军势](gameplay/36-deck-editor.png)
 
