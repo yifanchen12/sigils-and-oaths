@@ -25,6 +25,8 @@ const SettingsDialog = preload("res://scripts/settings_dialog.gd")
 const AudioDirector = preload("res://scripts/game_audio.gd")
 const Training = preload("res://scripts/training.gd")
 const TrainingPanel = preload("res://scripts/training_panel.gd")
+const Orders = preload("res://scripts/field_orders.gd")
+const Guide = preload("res://scripts/field_guide.gd")
 const TEAL := Color("70d3ba")
 const GOLD := Color("d0b579")
 const RED := Color("f08b76")
@@ -76,6 +78,9 @@ var grid_button: Button
 var reach_button: Button
 var unit_skill_button: Button
 var unit_action_label: Label
+var order_strip := preload("res://scripts/order_strip.gd").new()
+var field_guide := Guide.new()
+var guide_cell := Vector2i(-1, -1)
 var using_unit_skill: bool = false
 var lore_book: Control
 var character_archive: Control
@@ -210,6 +215,9 @@ func _ready() -> void:
 	reach_button.toggle_mode = true
 	reach_button.toggled.connect(_set_enemy_reach)
 	unit_actions.add_child(reach_button)
+	unit_actions.add_child(order_strip)
+	order_strip.requested.connect(_open_guide)
+	order_strip.located.connect(_locate_pin)
 	unit_action_label = Label.new()
 	unit_action_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	unit_action_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -475,6 +483,10 @@ func _ready() -> void:
 	council.chapter_replay_requested.connect(_open_chapter_replay)
 	council.training_requested.connect(_start_training)
 	council.settings_requested.connect(_open_settings)
+	add_child(field_guide)
+	field_guide.closed.connect(_close_guide)
+	field_guide.located.connect(_locate_pin)
+	field_guide.picked.connect(_accept_guide)
 	_new_match(1)
 	_refresh_home_campaign()
 	council.open(current_map, current_hero, false, current_deck, current_opponent)
@@ -669,9 +681,11 @@ func _start_from_council(map_id: String, hero_id: String, deck_id: String, oppon
 	board.grab_focus()
 
 func _modal_open() -> bool:
+	if field_guide.visible: return true
 	return council.visible or (muster_view != null and muster_view.visible) or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
 
 func _open_settings() -> void:
+	if field_guide.visible: return
 	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or exit_prompt.visible or quit_confirmation.visible or (personal_confirmation != null and personal_confirmation.visible): return
 	settings_focus = get_viewport().gui_get_focus_owner()
 	options.open_preferences(settings.values, settings.notice, settings.writable)
@@ -1049,7 +1063,7 @@ func _show_story(focus_requisition: bool = false) -> void:
 		setup["armory_equipped"] = campaign_session.campaign.armory.size()
 		if not campaign_session.last_attempt.is_empty():
 			var replay: Dictionary = campaign_session.inspect_field(campaign_session.token(), true)
-			if replay.ok: setup["last_summary"] = replay.battle.result_reason()
+			if replay.ok: setup["last_summary"] = _review(replay.battle)
 	var page: Dictionary = shown_session.current()
 	if campaign_mode == "replay": page["chapter"] = "分支 · " + str(page.get("chapter", "战役"))
 	if campaign_mode == "personal": page["context_kind"] = "personal"
@@ -1404,6 +1418,8 @@ func _restart() -> void:
 	board.grab_focus()
 
 func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = false) -> void:
+	field_guide.dismiss()
+	guide_cell = Vector2i(-1, -1)
 	opening_view.hide()
 	_finish_opening_reveal()
 	draw_presentation.reset()
@@ -1556,6 +1572,7 @@ func _sync_draw_anchors() -> void:
 	}, slots, get_global_rect())
 
 func _on_battle_changed() -> void:
+	guide_cell = Vector2i(-1, -1)
 	_refresh()
 	if campaign_active and campaign_session.encounter == battle:
 		campaign_session.save()
@@ -1612,7 +1629,7 @@ func _refresh() -> void:
 	%ViewSkill.tooltip_text = %HeroSkill.tooltip_text
 	for side: int in range(2):
 		var portrait: TextureRect = %BluePortrait if side == 0 else %RedPortrait
-		portrait.texture = Art.get_texture(battle.hero(side).portrait)
+		portrait.texture = Art.get_texture(battle.commander_art_id(side))
 		portrait.visible = portrait.texture != null
 	%EnemyHand.text = "敌方手牌 %d 张    牌库 %d 张" % [enemy.hand.size(), enemy.deck.size()]
 	%EnemyHand.tooltip_text = "对手预组 · " + str(battle.deck(1).name)
@@ -1665,7 +1682,7 @@ func _refresh() -> void:
 		var rounds := "第 %d 轮" % ceili(float(battle.turn) / 2)
 		if not battle.objective.is_empty() and not blue.is_empty() and not red.is_empty():
 			rounds = "经过 %d 个完整轮次" % ((battle.turn - 1) / 2)
-		%ResultDetail.text = "%s\n%s · 种子 %d" % [battle.result_reason(), rounds, battle.match_seed]
+		%ResultDetail.text = "%s\n%s · 种子 %d" % [_review(battle), rounds, battle.match_seed]
 		%PlayAgain.text = ("继续剧情" if battle.winner == 0 else "返回战前 · 重新部署") if campaign_active else "再来一局"
 		if campaign_active: %ResultDetail.text += "\n" + campaign_session.notice
 		else:
@@ -1840,6 +1857,53 @@ func _update_unit_skill_ui() -> void:
 	unit_skill_button.tooltip_text = "选择己方普通部队；新兵不能使用技能。" if skill.is_empty() else "%s\n%s\n1法力，每回合一次；新兵不能使用。" % [skill.name, skill.text]
 	unit_action_label.text = "兵种克制：步兵 → 枪兵 → 骑兵 → 步兵 · 伤害 +2" if skill.is_empty() else "%s · %s%s" % [unit.name, "本回合技能已用 · " if unit.get("skill_used", false) else "", skill.text]
 	unit_action_label.tooltip_text = unit_skill_button.tooltip_text
+	var report := Orders.describe(battle)
+	order_strip.display(report, _player_can_act())
+	unit_action_label.add_theme_color_override("font_color", RED if report.get("urgent", false) and skill.is_empty() else GOLD)
+	if not report.is_empty() and skill.is_empty():
+		unit_action_label.text = report.advice
+		unit_action_label.tooltip_text = report.detail
+
+func _review(field: Battle) -> String:
+	var reason := field.result_reason()
+	if field.winner != 0 and not field.objective.is_empty():
+		reason += "\n" + Orders.describe(field).advice
+	return reason
+
+func _open_guide() -> void:
+	if not _player_can_act() or battle.objective.is_empty() or training != null: return
+	field_guide.present(battle, settings.values.reading_size, guide_cell)
+
+func _close_guide() -> void:
+	field_guide.dismiss()
+	board.grab_focus()
+
+func _locate_pin(cell: Vector2i) -> void:
+	if field_guide.visible: _close_guide()
+	if not _player_can_act(): return
+	guide_cell = cell
+	board.focus_order_cell(cell)
+	board.grab_focus()
+
+func _accept_guide(cell: Vector2i, choice: Dictionary) -> void:
+	if not field_guide.visible or field_guide.field != battle: return
+	_close_guide()
+	if not _player_can_act() or not Guide.choices(battle, cell).has(choice): return
+	using_unit_skill = false
+	using_hero = false
+	inspected_card = -1
+	selected_unit = choice.get("unit", -1)
+	selected_card = choice.get("uid", -1)
+	if selected_card != -1: draw_presentation.dismiss_uid(selected_card)
+	var target := cell
+	if choice.kind == "approach": target = battle.get_unit(selected_unit).pos
+	elif choice.kind == "reinforce": target = battle.commander(0).pos
+	hovered_cell = target
+	message = "已选中  %s    ·    点击高亮的合法目标确认，右键取消。" % choice.text
+	error_message = false
+	_refresh()
+	_locate_pin(target)
+	guide_cell = cell
 
 func _select_unit_skill() -> void:
 	if not _player_can_act() or unit_skill_button.disabled: return
@@ -1914,7 +1978,7 @@ func _apply_with_feedback(action: Dictionary) -> Dictionary:
 		visual_action["visual_origin"] = battle.commander(side).pos
 		visual_action["visual_caster_id"] = battle.commander(side).id
 		visual_action["cast_title"] = battle.hero(side).skill
-		visual_action["cast_art"] = battle.hero(side).portrait
+		visual_action["cast_art"] = battle.commander_art_id(side)
 	if action.type in ["attack", "unit_skill"]:
 		var caster: Dictionary = battle.get_unit(int(action.get("unit_id", -1)))
 		if not caster.is_empty():
@@ -2252,7 +2316,7 @@ func _update_battle_peek() -> void:
 		var body: String = "生命%d/%d  护盾%d\n法力%d/%d  部队%d/6\n手牌%d张  牌库%d张\n\n%s\n%s\n\n%s：%d费 · %s\n%s\n\n%s\n%s" % [enemy.hp, enemy.max_hp, enemy.shield, enemy_player.mana, enemy_player.max_mana, battle.army_count(1), enemy_player.hand.size(), enemy_player.deck.size(), weather_text, battle.WEATHER[battle.weather].description, enemy_hero.skill, enemy_hero.cost, "就绪" if enemy_player.skill_cooldown == 0 else "冷却%d" % enemy_player.skill_cooldown, enemy_hero.skill_text, enemy_hero.passive, enemy_hero.passive_text]
 		if not battle.objective.is_empty(): body = battle.objective_status() + "\n\n" + body
 		var opponent_label: String = "对手预组 · " + str(battle.deck(1).name) if training == null else "演练守军"
-		battle_brief.present(Art.get_texture(enemy_hero.portrait), enemy.name, opponent_label, body, RED)
+		battle_brief.present(Art.get_texture(battle.commander_art_id(1)), enemy.name, opponent_label, body, RED)
 	_position_battle_peek()
 
 func _show_reach_detail(cell: Vector2i) -> void:
@@ -2349,6 +2413,15 @@ func _run_ai(token: int) -> void:
 func _input(event: InputEvent) -> void:
 	if muster_view != null and muster_view.visible: return
 	if not event is InputEventKey or not event.pressed or event.echo: return
+	if field_guide.visible:
+		if event.keycode in [KEY_T, KEY_ESCAPE]:
+			_close_guide()
+			get_viewport().set_input_as_handled()
+		return
+	if event.keycode == KEY_T and not _modal_open() and not battle.objective.is_empty():
+		_open_guide()
+		get_viewport().set_input_as_handled()
+		return
 	if event.keycode == KEY_F10:
 		_open_settings()
 		get_viewport().set_input_as_handled()

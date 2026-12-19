@@ -1,0 +1,215 @@
+extends SceneTree
+
+const Orders = preload("res://scripts/field_orders.gd")
+const Model = preload("res://scripts/battle.gd")
+const Campaign = preload("res://scripts/campaign.gd")
+const Session = preload("res://scripts/campaign_session.gd")
+const Snapshot = preload("res://scripts/battle_snapshot.gd")
+const Fixture = preload("res://tests/fixtures/saved_battle.gd")
+const AI = preload("res://scripts/opponent.gd")
+const LEFT := Vector2i(3, 5)
+const RIGHT := Vector2i(8, 5)
+var scenarios: Dictionary = Campaign.new().index.scenarios
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(condition: bool, label: String) -> bool:
+	checks += 1
+	if not condition:
+		failures += 1
+		push_error("FIELD ORDERS: " + label)
+	return condition
+
+func run() -> void:
+	test_campaign_openings()
+	test_hold()
+	test_relay()
+	test_escort()
+	test_hidden()
+	print("FIELD ORDERS CHECKS: %d | FAILURES: %d" % [checks, failures])
+	quit(0 if failures == 0 else 1)
+
+func inspect(battle: Battle) -> Dictionary:
+	var before := Snapshot.capture(battle)
+	var report := Orders.describe(battle)
+	check(report == Orders.describe(battle) and Snapshot.capture(battle) == before, "queries preserve battle, RNG, hand, log and progress")
+	if battle.objective.is_empty():
+		check(report.is_empty(), "plain encounter has no orders")
+		return report
+	check(not report.advice.is_empty() and report.advice.length() <= 32 and report.detail.contains(report.advice), "short advice included in detail: " + report.advice)
+	check(report.points.size() == battle.objective.cells.size() and report.detail.contains("指挥官"), "all objectives and alternate victory explained")
+	if battle.winner != -1:
+		check(not report.urgent and report.points.all(func(point: Dictionary) -> bool: return not point.active), "finished encounters have no pending orders")
+		check(report.advice != battle.result_reason(), "review is distinct from the result reason")
+	return report
+
+func test_campaign_openings() -> void:
+	check(Orders.describe(null).is_empty() and Orders.describe(Model.new()).is_empty(), "no battlefield or objective")
+	var kinds := {}
+	for id: String in scenarios:
+		for mode: String in ["standard", "story"]:
+			var result := Session.create_encounter(scenarios[id], "", {}, mode, true)
+			if not check(result.ok, "authored opening %s %s" % [id, mode]): continue
+			var battle: Battle = result.battle
+			var first := inspect(battle)
+			check(battle.opening_pending() and battle.confirm_opening(0, []).ok and battle.confirm_opening(1, []).ok, "real opening confirmation " + id)
+			check(first == Orders.describe(battle), "confirming hands earns no progress " + id)
+			if first.is_empty(): continue
+			kinds[first.kind] = true
+			var limit: int = battle.objective.round_limit
+			check(first.remaining == (-1 if limit == 0 else limit), "use the configured difficulty deadline " + id)
+			if limit == 0:
+				check(first.deadline == "不限轮次" and not first.urgent, "unlimited objective never raises deadline warning")
+			for point: Dictionary in first.points:
+				check(point.label == battle.cell_name(point.cell) and point.state in ["held", "enemy", "empty", "later"], "initial station uses board coordinates " + id)
+	check(kinds.size() == 3, "catalog exercises hold, relay and escort")
+	print("Authored scenarios: %d across standard and story difficulty" % scenarios.size())
+
+func round_trip(battle: Battle) -> Battle:
+	var loaded := Snapshot.restore(JSON.parse_string(JSON.stringify(Snapshot.capture(battle), "", true, true)))
+	if not check(loaded.ok, "checkpoint restores"): return battle
+	check(Orders.describe(loaded.battle) == Orders.describe(battle), "checkpoint preserves displayed orders")
+	return loaded.battle
+
+func full_round(battle: Battle) -> void:
+	check(battle.end_turn().ok and battle.end_turn().ok, "both sides end the round")
+
+func hold(limit: int) -> Battle:
+	var battle := Model.new(2317, "rivergate")
+	check(battle.configure_objective({"cells": [[3, 5], [8, 5]], "required": 2, "round_limit": limit}).ok, "configure hold")
+	return battle
+
+func test_hold() -> void:
+	var battle := hold(3)
+	var left := Fixture.troop(battle, "spear", LEFT)
+	var report := inspect(battle)
+	check(report.kind == "hold" and report.progress == "连续 0/2" and report.remaining == 3 and not report.urgent, "turn one gets no free credit")
+	check(report.points[0].occupant == left.name and report.points[0].state == "held" and report.points[1].state == "empty", "occupied and empty bridgeheads differ")
+	check(report.advice.contains("I5") and not report.advice.contains("D5"), "only the missing bridgehead needs a new unit")
+	report.points[0].label = "changed"
+	check(Orders.describe(battle).points[0].label == "D5", "caller owns a detached point list")
+	Fixture.troop(battle, "sword", RIGHT)
+	battle.end_turn()
+	report = inspect(battle)
+	check(report.remaining == 3 and report.progress == "连续 0/2" and report.advice.contains("结算"), "standing on both cells during enemy turn is not yet a credit")
+	battle.end_turn()
+	report = inspect(battle)
+	check(report.progress == "连续 1/2" and report.urgent and report.remaining == 2 and report.points[0].active, "next blue turn gives one credit and still needs both guards")
+	var interrupted := round_trip(battle)
+	check(interrupted.apply_action({"type": "move", "unit_id": left.id, "target": LEFT + Vector2i.DOWN}).ok, "guard leaves the point by legal movement")
+	report = inspect(interrupted)
+	check(report.progress == "连续 1/2" and report.advice.contains("D5"), "vacating a cell is not an immediate reset")
+	full_round(interrupted)
+	report = inspect(interrupted)
+	check(report.progress == "连续 0/2" and report.remaining == 1 and report.advice.contains("敌方指挥官"), "insufficient checks suggest alternate victory")
+	full_round(interrupted)
+	report = inspect(interrupted)
+	check(interrupted.winner == 1 and report.remaining == 0 and report.advice.contains("D5"), "timeout review names the absent guard")
+	full_round(battle)
+	report = inspect(battle)
+	check(battle.winner == 0 and report.points[0].state == "done" and report.points[1].state == "done", "full streak completes both points")
+	battle = hold(2)
+	full_round(battle)
+	Fixture.troop(battle, "sword", LEFT)
+	Fixture.troop(battle, "spear", RIGHT)
+	full_round(battle)
+	report = inspect(battle)
+	check(battle.winner == 1 and report.advice.contains("1/2") and report.points[0].state == "held", "both cells on deadline can still be one check short")
+	battle = hold(0)
+	full_round(battle)
+	check(inspect(battle).remaining == -1, "no artificial deadline after a full round")
+	for side: int in [0, 1]:
+		var ended := hold(3)
+		ended.commander(side).hp = 0
+		ended._cleanup()
+		ended._check_winner()
+		report = inspect(ended)
+		check(report.advice.contains("我方指挥官" if side == 0 else "敌方指挥官") and report.progress == "连续 0/2", "commander defeat is distinct from timeout or objective completion")
+
+func test_relay() -> void:
+	var battle := Model.new(17031, "lamplanding")
+	var goal: Dictionary = scenarios.c17_runner.control.duplicate(true)
+	goal.round_limit = 4
+	check(battle.configure_objective(goal).ok, "configure a short relay on the authored route")
+	var second := Fixture.troop(battle, "sword", Vector2i(8, 6))
+	full_round(battle)
+	var report := inspect(battle)
+	check(report.kind == "relay" and report.detail.contains("E4 → I6 → L8") and report.progress == "接应 0/3", "pre-positioning at a later station earns nothing")
+	check(report.points[0].active and report.points[1].state == "later" and not report.points[1].active and report.points[1].occupant == second.name, "public occupant does not change the specified order")
+	check(report.urgent and report.remaining == 3 and report.advice.contains("E4"), "three stations left in three checks")
+	var first := Fixture.troop(battle, "spear", Vector2i(4, 8))
+	full_round(battle)
+	report = inspect(battle)
+	check(report.progress == "接应 1/3" and report.points[0].state == "done" and report.points[1].state == "held" and report.advice.contains("I6"), "one credit even with multiple stations occupied")
+	var late := round_trip(battle)
+	check(late.apply_action({"type":"move", "unit_id":second.id, "target":Vector2i(9, 6)}).ok, "leave next station")
+	full_round(late)
+	report = inspect(late)
+	check(report.progress == "接应 1/3" and report.advice.contains("敌方指挥官"), "missed station keeps prior progress but too few checks remain")
+	full_round(late)
+	check(late.winner == 1 and inspect(late).advice.contains("I6"), "timeout identifies next uncompleted station")
+	check(battle.apply_action({"type":"move", "unit_id":first.id, "target":Vector2i(4, 9)}).ok, "leave completed station")
+	full_round(battle)
+	report = inspect(battle)
+	check(report.points[0].state == "done" and report.points[0].occupant.is_empty() and report.points[2].active, "completed station can be vacated")
+	Fixture.troop(battle, "archer", Vector2i(11, 4))
+	full_round(battle)
+	report = inspect(battle)
+	check(battle.winner == 0 and report.remaining == 0 and report.progress == "接应 3/3" and report.points[2].state == "done", "delivery on final check precedes timeout")
+
+func escort() -> Battle:
+	var battle := Model.new(7410, "greenwood")
+	check(battle.configure_objective({"mode":"escort", "escort_start":[5, 8], "cells":[[4, 8]], "required":1, "round_limit":1}).ok, "one-round escort")
+	return battle
+
+func test_escort() -> void:
+	var exit := Vector2i(4, 8)
+	var blocked := escort()
+	Fixture.troop(blocked, "sword", exit)
+	var report := inspect(blocked)
+	check(blocked.winner == -1 and report.points[0].state == "held" and report.advice.contains("让出"), "ordinary ally must vacate the exit")
+	full_round(blocked)
+	check(blocked.winner == 1 and inspect(blocked).advice.contains("超时"), "other troops cannot deliver the patient")
+	var lost := escort()
+	Fixture.troop(lost, "sword", exit, 1)
+	report = inspect(lost)
+	check(report.points[0].state == "enemy" and report.advice.contains("守敌"), "enemy at exit must be cleared")
+	lost.escort_unit().hp = 0
+	lost._cleanup()
+	lost._check_winner()
+	check(lost.winner == 1 and inspect(lost).advice.contains("担架队倒下"), "escort loss takes priority over the deadline")
+	var short_route := escort()
+	check(short_route.apply_action({"type":"move", "unit_id":short_route.escort_unit().id, "target":exit}).ok, "move marked team onto exit")
+	report = inspect(short_route)
+	check(short_route.turn == 1 and short_route.winner == 0 and report.points[0].state == "done" and report.progress.contains("已抵达"), "arrival resolves immediately on the last playable turn")
+	var prepared := Session.create_encounter(scenarios.c07_saltlane_school)
+	if not check(prepared.ok, "real salt lane escort starts"): return
+	var battle: Battle = prepared.battle
+	report = inspect(battle)
+	check(report.progress == "H9 → C3" and report.remaining == 8 and report.urgent == false, "actual rescue starts at the authored coordinates")
+	var actions := 0
+	while battle.winner == -1 and actions < 150:
+		var decision := AI.choose(battle)
+		if not check(battle.apply_action(decision).ok, "legal escort action"): return
+		actions += 1
+		report = inspect(battle)
+		if battle.winner == -1:
+			check(report.progress.begins_with(battle.cell_name(battle.escort_unit().pos)), "escort progress follows the marked unit")
+	check(battle.winner == 0 and battle.objective.streak == 1 and report.progress == "已抵达 C3", "the real rescue ends by delivery")
+	print("Salt lane rescue: %d actions, turn %d, %s" % [actions, battle.turn, report.progress])
+
+func test_hidden() -> void:
+	var battle := Model.new(74, "greenwood", "warden", "warden", "balanced", "ambush")
+	check(battle.configure_objective({"cells":[[6, 1], [6, 0]], "required":1, "round_limit":0}).ok, "objective in enemy casting range")
+	battle.end_turn()
+	if battle.players[1].mana < 2: full_round(battle)
+	var card := Fixture.give(battle, "anchor_snare", 1)
+	var before := inspect(battle)
+	check(battle.apply_action({"type":"play", "card_uid":card.uid, "target":Vector2i(6, 1)}).ok, "enemy plays a real hidden trap on the point")
+	check(battle.visible_traps(1).size() == 1 and battle.visible_traps(0).is_empty() and inspect(battle) == before, "trap and hand information cannot leak into orders")
+	var hidden := Fixture.troop(battle, "sword", Vector2i(6, 1), 1)
+	hidden.hidden = true
+	check(inspect(battle) == before, "a non-public unit cannot expose its name or occupation")

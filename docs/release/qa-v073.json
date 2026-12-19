@@ -1,0 +1,194 @@
+{
+  "version": "0.73.0-dev",
+  "source": "Godot 4.7.2 stable, Windows x64, isolated profiles",
+  "native": {
+    "test_field_guide_ui": 110,
+    "test_order_markers": 62,
+    "test_campaign_field_ui": 123,
+    "test_rival_portraits": 450,
+    "test_deck_shelf_ui": 68,
+    "test_muster_ui": 85,
+    "test_settings_dialog": 29,
+    "test_home_lobby": 176,
+    "test_ui": 594,
+    "test_opening_flow": 107,
+    "test_personal_chapter_ui": 72
+  },
+  "headless": {
+    "test_field_orders": 752,
+    "test_campaign_field": 35,
+    "test_battle_snapshot": 841,
+    "test_campaign_session": 218,
+    "test_campaign_store": 63,
+    "test_battle_save": 44,
+    "test_battle": 76,
+    "test_rival_portraits": 450,
+    "test_control_objective": 43
+  },
+  "failures": 0,
+  "objective_trace": {
+    "scope": "Pre-existing complete game records. First replay before the cosmetic portrait update. Only the six target victories also reselect enemy moves in this source check.",
+    "checks": 155423,
+    "failures": 0,
+    "standard": {
+      "actions": 11165,
+      "observations": 11212,
+      "restores": 47,
+      "source_sha256": "8fe67dd4beae3fdcd10c2aa10d6f765c5dce002161a6c98dae046d41a4c8fe01",
+      "recomputed_enemy": 125,
+      "games": 47,
+      "objective_games": 34,
+      "victories": [
+        {
+          "actions": 27,
+          "index": 14,
+          "kind": "escort",
+          "milestones": [
+            [
+              27,
+              7,
+              1
+            ]
+          ],
+          "progress": "已抵达 C3",
+          "review": "担架队抵达 C3。护送时记得为担架队留出出口。",
+          "scenario": "c07_saltlane_school",
+          "turn": 7,
+          "winner": 0
+        },
+        {
+          "actions": 130,
+          "index": 21,
+          "kind": "hold",
+          "milestones": [
+            [
+              116,
+              21,
+              1
+            ],
+            [
+              130,
+              23,
+              2
+            ]
+          ],
+          "progress": "连续 2/2",
+          "review": "双点驻守达标。两路都要守到己方回合开始。",
+          "scenario": "c08_isolate",
+          "turn": 23,
+          "winner": 0
+        },
+        {
+          "actions": 106,
+          "index": 46,
+          "kind": "relay",
+          "milestones": [
+            [
+              12,
+              5,
+              1
+            ],
+            [
+              20,
+              7,
+              2
+            ],
+            [
+              106,
+              17,
+              3
+            ]
+          ],
+          "progress": "接应 3/3",
+          "review": "全线接应完成。接力时可让前站守军继续向前支援。",
+          "scenario": "c17_runner",
+          "turn": 17,
+          "winner": 0
+        }
+      ]
+    },
+    "story": {
+      "actions": 8791,
+      "observations": 8834,
+      "restores": 42,
+      "source_sha256": "6db145391770434da7bcebca39b1225c4e62e782bf56b49feb9d83fa4e9ac44e",
+      "recomputed_enemy": 105,
+      "games": 43,
+      "objective_games": 32,
+      "victories": [
+        {
+          "actions": 32,
+          "index": 13,
+          "kind": "escort",
+          "milestones": [
+            [
+              32,
+              7,
+              1
+            ]
+          ],
+          "progress": "已抵达 C3",
+          "review": "担架队抵达 C3。护送时记得为担架队留出出口。",
+          "scenario": "c07_saltlane_school",
+          "turn": 7,
+          "winner": 0
+        },
+        {
+          "actions": 128,
+          "index": 26,
+          "kind": "hold",
+          "milestones": [
+            [
+              116,
+              21,
+              1
+            ],
+            [
+              128,
+              23,
+              2
+            ]
+          ],
+          "progress": "连续 2/2",
+          "review": "双点驻守达标。两路都要守到己方回合开始。",
+          "scenario": "c08_isolate",
+          "turn": 23,
+          "winner": 0
+        },
+        {
+          "actions": 68,
+          "index": 42,
+          "kind": "relay",
+          "milestones": [
+            [
+              7,
+              3,
+              1
+            ],
+            [
+              15,
+              5,
+              2
+            ],
+            [
+              68,
+              13,
+              3
+            ]
+          ],
+          "progress": "接应 3/3",
+          "review": "全线接应完成。接力时可让前站守军继续向前支援。",
+          "scenario": "c17_runner",
+          "turn": 13,
+          "winner": 0
+        }
+      ]
+    }
+  },
+  "playable_fixture": "tests/fixtures/field-orders-routes.json",
+  "limits": [
+    "Automated control events in the real engine. No independent players.",
+    "Replaying existing matches does not measure the effect of the new guidance on human success rates.",
+    "Release binary and installer observations are published separately."
+  ]
+}

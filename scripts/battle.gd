@@ -283,8 +283,11 @@ func hero(side: int) -> Dictionary:
 	if players[side].has("hero_display"): return players[side].hero_display
 	return HEROES.find(players[side].hero_id)
 
+func commander_art_id(side: int) -> String:
+	return preload("res://scripts/rival_portraits.gd").resolve(hero(side))
+
 func unit_art_id(unit: Dictionary) -> String:
-	if unit.kind == "commander": return str(hero(unit.side).portrait)
+	if unit.kind == "commander": return commander_art_id(unit.side)
 	return str(unit.get("card", {}).get("card_id", unit.kind))
 
 func set_commander_identity(side: int, display_name: String, portrait_id: String) -> void:

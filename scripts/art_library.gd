@@ -3,6 +3,7 @@ extends RefCounted
 ## Texture cache and native atlas/crop presentation; generated source files stay intact.
 
 static var textures: Dictionary = {}
+const Rivals = preload("res://scripts/rival_portraits.gd")
 const Redrawn = preload("res://scripts/character_art.gd")
 const UNIT_ORDER: Array[String] = ["sword", "spear", "cavalry", "archer", "mage", "healer"]
 const HERO_ORDER: Array[String] = ["warden", "pyromancer", "grove"]
@@ -117,6 +118,10 @@ const CARD_ATLASES: Dictionary = {
 
 static func get_texture(asset_id: String) -> Texture2D:
 	if textures.has(asset_id): return textures[asset_id]
+	if asset_id.begins_with(Rivals.PREFIX):
+		var face := Rivals.texture(asset_id)
+		if face != null: textures[asset_id] = face
+		return face
 	var miniature: bool = asset_id.begins_with("sprite_")
 	var redesigned: Texture2D = Redrawn.texture(asset_id.trim_prefix("sprite_") if miniature else asset_id, miniature)
 	if redesigned != null:
@@ -279,8 +284,10 @@ static func card_focus(card: Dictionary) -> Vector2:
 static func draw_round_portrait(canvas: CanvasItem, texture: Texture2D, center: Vector2, radius: float, tint: Color = Color.WHITE) -> void:
 	var points := PackedVector2Array()
 	var uv := PackedVector2Array()
+	var bust := texture != null and texture.has_meta("rival_bust")
+	var pivot := Vector2(0.5, 0.48) if bust else Vector2(0.5, 0.36)
 	for step: int in range(40):
 		var direction: Vector2 = Vector2.from_angle(step * TAU / 40)
 		points.append(center + direction * radius)
-		uv.append(Vector2(0.5, 0.36) + direction * Vector2(0.34, 0.34))
+		uv.append(pivot + direction * (0.46 if bust else 0.34))
 	canvas.draw_polygon(points, PackedColorArray([tint]), uv, texture)

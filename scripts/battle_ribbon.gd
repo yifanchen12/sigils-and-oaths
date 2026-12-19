@@ -55,7 +55,7 @@ func _draw() -> void:
 		var portrait_radius: float = 22 if narrow else 26
 		var center: Vector2 = origin + Vector2(portrait_radius + 3, 32)
 		draw_circle(center, portrait_radius + 3, Color("0c1a2b"))
-		Art.draw_round_portrait(self, Art.get_texture(battle.hero(side).portrait), center, portrait_radius)
+		Art.draw_round_portrait(self, Art.get_texture(battle.commander_art_id(side)), center, portrait_radius)
 		draw_arc(center, portrait_radius + 2, 0, TAU, 48, Color("c5ad77"), 1.5, true)
 		var start_x: float = portrait_radius * 2 + 15
 		var reserve: float = 67 if side == 1 else 0

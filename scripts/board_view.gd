@@ -15,11 +15,15 @@ const EnemyReach = preload("res://scripts/enemy_reach.gd")
 const BLUE := Color("70d3ba")
 const RED := Color("ef8c79")
 const GOLD := Color("c6ab72")
+const ORDER_INK := Color("122032")
+const ORDER_GILT := Color("ffe094")
+const ORDER_FOCUS_TIME := 1.55
 
 var battle: Battle:
 	set(value):
 		if battle != null and battle.changed.is_connected(_refresh_enemy_reach):
 			battle.changed.disconnect(_refresh_enemy_reach)
+		if battle != value: _clear_order_focus()
 		battle = value
 		if battle != null: battle.changed.connect(_refresh_enemy_reach)
 		_refresh_enemy_reach()
@@ -55,6 +59,8 @@ var font: Font
 var grid_visible: bool = false
 var zoom: float = 1.0
 var pan: Vector2 = Vector2.ZERO
+var order_focus_cell := Vector2i(-1, -1)
+var order_focus_left := 0.0
 var dragging: bool = false
 var visual_time: float = 0.0
 var redraw_clock: float = 0.0
@@ -89,6 +95,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not reduced_motion: visual_time += delta
+	if order_focus_left > 0:
+		order_focus_left -= delta
+		if order_focus_left <= 0: _clear_order_focus()
+		if not reduced_motion or order_focus_left == 0: queue_redraw()
 	redraw_clock += delta
 	presentation_remaining = maxf(0, presentation_remaining - delta)
 	if not combat.is_empty():
@@ -159,6 +169,18 @@ func reveal_cell(cell: Vector2i) -> void:
 	var destination: Vector2 = at.clamp(inset, size - inset)
 	pan_by(destination - at)
 
+func focus_order_cell(cell: Vector2i) -> void:
+	if battle == null or not battle.inside(cell) or not grid_rect().has_area(): return
+	# A camera hint only. Do not move the player's keyboard cursor or start an action.
+	if zoom > 1.0: pan_by(size * 0.5 - cell_center(cell))
+	order_focus_cell = cell
+	order_focus_left = ORDER_FOCUS_TIME
+	queue_redraw()
+
+func _clear_order_focus() -> void:
+	order_focus_cell = Vector2i(-1, -1)
+	order_focus_left = 0.0
+
 func cell_center(cell: Vector2i) -> Vector2:
 	var grid: Rect2 = grid_rect()
 	return grid.position + (Vector2(cell) + Vector2(0.5, 0.5)) * (grid.size.x / battle.width)
@@ -182,6 +204,7 @@ func set_reduced_motion(value: bool) -> void:
 	queue_redraw()
 
 func reset_effects() -> void:
+	_clear_order_focus()
 	if motion_tween != null and motion_tween.is_valid(): motion_tween.kill()
 	if flash_tween != null and flash_tween.is_valid(): flash_tween.kill()
 	effects.clear()
@@ -466,9 +489,6 @@ func _draw() -> void:
 			var rect := Rect2(grid.position + Vector2(x, y) * tile, Vector2.ONE * tile)
 			_draw_terrain(cell, rect, painted)
 			if enemy_reach.has(cell): _draw_enemy_reach(cell, rect, focus_id)
-			if not battle.objective.is_empty():
-				var index: int = battle.objective.cells.find([x, y])
-				if index >= 0: _draw_objective_cell(rect, cell, index)
 			if cast_reach.has(cell):
 				draw_rect(rect.grow(-1), Color(0.34, 0.61, 0.90, 0.12))
 			if deploy.has(cell):
@@ -504,6 +524,13 @@ func _draw() -> void:
 			var area := Rect2(grid.position + Vector2(covered) * tile, Vector2.ONE * tile)
 			draw_rect(area.grow(-4.0 - float(order.side) * 3.0), Color(order_color, 0.14))
 			draw_rect(area.grow(-5.0 - float(order.side) * 3.0), Color(order_color, 0.88), false, 2.0)
+	# Paint orders above terrain overlays but below traps, troops and their health bars.
+	if not battle.objective.is_empty():
+		for index: int in range(battle.objective.cells.size()):
+			var cell := battle.ControlObjective.position(battle.objective.cells[index])
+			_draw_objective_cell(Rect2(grid.position + Vector2(cell) * tile, Vector2.ONE * tile), cell, index)
+	if order_focus_left > 0:
+		_draw_order_focus(Rect2(grid.position + Vector2(order_focus_cell) * tile, Vector2.ONE * tile))
 	if training_route.size() > 1:
 		for index: int in range(1, training_route.size()):
 			var start: Vector2 = cell_center(training_route[index - 1])
@@ -584,24 +611,81 @@ func _draw_enemy_reach(cell: Vector2i, rect: Rect2, focus_id: int) -> void:
 		draw_polyline(mark, ink, 1.8, true)
 
 func _draw_objective_cell(rect: Rect2, cell: Vector2i, index: int) -> void:
+	var goal := battle.objective
+	var relay := battle.ControlObjective.is_relay(goal)
+	var escort := battle.ControlObjective.is_escort(goal)
+	var done: bool = goal.streak >= goal.required or (relay and index < goal.streak)
+	var later: bool = relay and index > goal.streak
 	var label: String = "守"
-	var accent: Color = GOLD
-	var active: bool = true
-	if battle.ControlObjective.is_relay(battle.objective):
-		label = str(index + 1)
-		active = index == int(battle.objective.streak)
-		if index < battle.objective.streak: accent = Color("8cd1bd")
-		if index > battle.objective.streak: accent = Color("b3bed3")
-	elif battle.ControlObjective.is_escort(battle.objective):
-		label = "撤"
-		accent = Color("98e3ce")
+	if relay: label = str(index + 1)
+	elif escort: label = "撤"
 	elif battle.map_definition.id == "northbank": label = "量" if cell.x == 5 else "装"
 	elif battle.map_definition.id == "spillway": label = "量" if cell.x == 5 else "闸"
-	draw_rect(rect.grow(-2), Color(accent, 0.24 if active else 0.10))
-	draw_rect(rect.grow(-2), Color("172638"), false, 4)
-	draw_rect(rect.grow(-5), accent, false, 2)
-	draw_circle(rect.position + Vector2(rect.size.x * 0.5, 15), 13, Color("142337"))
-	_text(label, rect.position + Vector2(rect.size.x * 0.5, 20), 14, accent)
+	var accent := ORDER_GILT
+	var silk := Color("80363a")
+	if done or escort:
+		accent = Color("96f4d5")
+		silk = Color("135051")
+	elif later:
+		accent = Color("d3e1ed")
+		silk = Color("354564")
+	var tile := rect.size.x
+	var frame := rect.grow(-2.0)
+	var target := moves.has(cell) or deploy.has(cell) or spell_targets.has(cell) or attacks.has(cell)
+	draw_rect(frame, Color(accent, 0.08 if later or done else 0.18))
+	if later:
+		draw_rect(frame, Color(ORDER_INK, 0.78), false, 3.0)
+		var corners := [frame.position, Vector2(frame.end.x, frame.position.y), frame.end, Vector2(frame.position.x, frame.end.y)]
+		for i: int in range(4):
+			draw_dashed_line(corners[i], corners[(i + 1) % 4], accent, 1.5, maxf(4, tile * 0.12))
+	else:
+		draw_rect(frame, ORDER_INK, false, 4)
+		draw_rect(frame, accent, false, 2)
+		if not done and not target: draw_rect(frame.grow(-3), Color(accent, 0.75), false, 1)
+	var raise_pin := target or not battle.unit_at(cell).is_empty()
+	var radius := clampf(tile * 0.25, 10, 18)
+	if later or done or raise_pin: radius *= 0.86
+	var pin := Vector2(rect.get_center().x, rect.position.y + radius * 0.88)
+	if raise_pin:
+		# Clear the piece, move dot or deployment cross. Use the right seam in a packed formation.
+		if rect.position.y > 2.0 * radius and battle.unit_at(cell + Vector2i.UP).is_empty():
+			pin.y = rect.position.y - radius * 0.8
+		else:
+			pin.x = rect.end.x - radius * 0.16
+	_draw_order_pennant(pin.round(), radius, label, accent, silk, done)
+
+func _draw_order_pennant(at: Vector2, r: float, label: String, rim: Color, silk: Color, done: bool) -> void:
+	var crest := PackedVector2Array()
+	for point: Vector2 in [Vector2(-1, -0.88), Vector2(1, -0.88), Vector2(0.87, 0.59), Vector2(0, 1.14), Vector2(-0.87, 0.59), Vector2(-1, -0.88)]:
+		crest.append(at + point * r)
+	draw_colored_polygon(crest, silk)
+	draw_polyline(crest, ORDER_INK, 4.5, true)
+	draw_polyline(crest, rim, 1.6, true)
+	for side: int in [-1, 1]:
+		var tip := at + Vector2(r * side * 1.08, -r * 0.88)
+		draw_circle(tip, 2.5, ORDER_INK)
+		draw_circle(tip, 1.6, rim)
+	if done:
+		var tick := PackedVector2Array([at + Vector2(-0.53, -0.05) * r, at + Vector2(-0.13, 0.36) * r, at + Vector2(0.55, -0.43) * r])
+		draw_polyline(tick, Color("eaffeb"), maxf(2.5, r * 0.22), true)
+	else:
+		var text_size := roundi(r * (1.15 if label.length() > 1 else 1.36))
+		_text(label, at + Vector2(0, roundf(text_size * 0.32)), text_size, Color("fff5db"))
+
+func _draw_order_focus(rect: Rect2) -> void:
+	var age := ORDER_FOCUS_TIME - order_focus_left
+	var settle := 0.0 if reduced_motion else 1.0 - smoothstep(0.0, 0.3, age)
+	var opacity := 1.0 if reduced_motion else smoothstep(0, 0.32, order_focus_left)
+	var inset := rect.size.x * 0.5 + 4.0 + settle * minf(rect.size.x * 0.24, 14.0)
+	var arm := clampf(rect.size.x * 0.28, 10.0, 25.0)
+	for sign_xy: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		var at := rect.get_center() + sign_xy * inset
+		var x := Vector2(-sign_xy.x, 0)
+		var y := Vector2(0, -sign_xy.y)
+		var bracket := PackedVector2Array([at + x * arm, at + x * 4, at + y * 4, at + y * arm])
+		draw_polyline(bracket, Color(ORDER_INK, opacity), 7.0, true)
+		draw_polyline(bracket, Color(ORDER_GILT, opacity), 3.5, true)
+		draw_polyline(bracket, Color(Color.WHITE, opacity), 1.4, true)
 
 func _draw_terrain(cell: Vector2i, rect: Rect2, painted: bool = false) -> void:
 	var ground_type: String = battle.ground(cell)

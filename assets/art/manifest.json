@@ -4896,6 +4896,38 @@
       "prompt_file": "assets/art/prompt-home-harbor-v071.txt",
       "processing": "Unedited generation, cropped to the viewport in Godot.",
       "status": "Generated for v071. Native presentation reviewed separately."
+    },
+    {
+      "id": "rivals_a_v073",
+      "path": "assets/art/rivals-a-v073.png",
+      "source_filename": "exec-61bfdeb7-ed1e-4cae-ab90-74ba20ae77e2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "8006740d79e33be1ed700f630d5a9e5ebd4d11df94cbad2627343441342b13a8",
+      "role": "Nine original campaign commander portraits.",
+      "tool": "native image_gen",
+      "model": "not exposed by runtime",
+      "prompt_file": "assets/art/prompt-rivals-a-v073.txt",
+      "processing": "Unmodified source. Godot extracts standalone portraits on demand for circular UI and board tokens.",
+      "status": "Generated for v073. Panel order follows scripts/rival_portraits.gd."
+    },
+    {
+      "id": "rivals_b_v073",
+      "path": "assets/art/rivals-b-v073.png",
+      "source_filename": "exec-32396666-35b8-438b-bed9-6e84fe60e8cb.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5b4e05edb0b34db75f05b06c84ee4cd8c041028ed88405cf25f0787632814588",
+      "role": "Eight original campaign commander portraits and a fallback garrison emblem.",
+      "tool": "native image_gen",
+      "model": "not exposed by runtime",
+      "prompt_file": "assets/art/prompt-rivals-b-v073.txt",
+      "processing": "Unmodified source. Godot extracts standalone portraits on demand for circular UI and board tokens.",
+      "status": "Generated for v073. Panel order follows scripts/rival_portraits.gd."
     }
   ]
 }

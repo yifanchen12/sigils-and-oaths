@@ -1,0 +1,177 @@
+extends "res://tests/test_home_lobby.gd"
+
+const Guide = preload("res://scripts/field_guide.gd")
+const Campaign = preload("res://scripts/campaign.gd")
+var scenarios: Dictionary = Campaign.new().index.scenarios
+var routes: Dictionary
+
+func run() -> void:
+	root.gui_embed_subwindows = true
+	root.size = Vector2i(1920, 1080)
+	slot = "user://field-guide-%d.json" % OS.get_process_id()
+	game = MainScene.instantiate()
+	game.deck_store = Store.new(slot + ".deck")
+	game.settings_store = Settings.new(slot + ".settings")
+	game.campaign_session = Session.new(slot)
+	root.add_child(game)
+	current_scene = game
+	await settle()
+	game.audio.stop_playback()
+	game.council.hide()
+	game.has_started = true
+	game.set_process(false)
+	if not game.expanded_battlefield: game._toggle_battlefield()
+	var guide: Control = game.field_guide
+	await mount(Session.create_encounter(scenarios.c08_isolate, "", {}, "standard", true).battle)
+	await key(KEY_T)
+	check(not guide.visible and game.battle.opening_pending(), "opening cannot be bypassed")
+	await mount(Session.create_encounter(scenarios.c08_isolate).battle)
+	var before := Snapshot.capture(game.battle)
+	check(game.order_strip.visible and not game.order_strip.guide.disabled, "live strip ready")
+	await key(KEY_T)
+	check(guide.visible and not game._player_can_act(), "keyboard opens and blocks play")
+	game._process(7.0)
+	await key(KEY_SPACE)
+	await key(KEY_F10)
+	await key(KEY_1)
+	check(not game.options.visible and Snapshot.capture(game.battle) == before, "no timer, play or settings behind guide")
+	await key(KEY_ESCAPE)
+	check(not guide.visible and game.board.has_focus(), "escape returns focus to board")
+	game._process(0.5)
+	check(game.battle.time_remaining == float(before.time_remaining) - 0.5, "resume clock")
+	routes = JSON.parse_string(FileAccess.get_file_as_string(fixture_root.path_join("field-orders-routes.json")))
+	await play("hold_deploy", "c08_isolate", 18, Vector2i(7, 5), "deploy", 1)
+	await play("hold_attack", "c08_isolate", 52, Vector2i(4, 4), "attack", 73)
+	await play("hold_move", "c08_isolate", 101, Vector2i(4, 4), "move", 71)
+	await play("relay_move", "c17_runner", 5, Vector2i(4, 8), "move", 65)
+	await play("relay_deploy", "c17_runner", 93, Vector2i(11, 4), "deploy", 6)
+	await play("escort_move", "c07_saltlane_school", 26, Vector2i(2, 9), "move", 65)
+	check(game.battle.winner == 0, "arrival settles escort victory")
+	root.size = Vector2i(1008, 672)
+	game.settings.values.reading_size = 130
+	if game.expanded_battlefield: game._toggle_battlefield()
+	await mount(Session.create_encounter(scenarios.c17_runner).battle)
+	await settle()
+	check(game.order_strip.pins.size() == 3 and game.order_strip.pins.back().is_visible_in_tree(), "three relay stations")
+	check(game.unit_skill_button.get_global_rect().end.x <= game.board.get_global_rect().end.x + 1, "split view controls fit")
+	await click(game.order_strip.guide)
+	await check_panel("relay")
+	await click(guide.point_buttons.back())
+	check(guide.choices_box.get_child_count() == 0, "later relay station offers no action")
+	await screenshot("field-small")
+	await key(KEY_ESCAPE)
+	await mount(Session.create_encounter(scenarios.c07_saltlane_school).battle)
+	await key(KEY_T)
+	await check_panel("escort")
+	await key(KEY_ESCAPE)
+	game._new_match(42)
+	await key(KEY_T)
+	check(not game.order_strip.visible and not guide.visible, "skirmish has no mission UI")
+	print("FIELD GUIDE UI: %d CHECKS | %d FAILURES | DISPLAY: %s" % [checks, failures, DisplayServer.get_name()])
+	game.queue_free()
+	await settle()
+	quit(0 if failures == 0 else 1)
+
+func mount(field: Battle) -> void:
+	game._new_match(field.match_seed, field)
+	await settle()
+
+func check_panel(title: String) -> void:
+	await settle()
+	var guide: Control = game.field_guide
+	check(guide.visible and guide.report.kind == title, "correct mission", title)
+	check(game.get_global_rect().encloses(guide.main_panel.get_global_rect()), "panel fits", title)
+	check(guide.rules.get_global_rect().end.y <= guide.back.get_global_rect().position.y, "rules fit", title)
+	for i: int in range(12):
+		await key(KEY_TAB)
+		check(guide.is_ancestor_of(root.gui_get_focus_owner()), "focus trapped", title)
+
+func play(id: String, scenario: String, n: int, cell: Vector2i, kind: String, expected: int) -> void:
+	var checkpoint := replay(scenario, n)
+	check(checkpoint.ok, "legal replay", id)
+	if not checkpoint.ok: return
+	var saved := Snapshot.capture(checkpoint.battle)
+	var field: Battle = Snapshot.restore(saved).battle
+	check(Snapshot.capture(field) == saved, "restored match", id)
+	await mount(field)
+	var guide: Control = game.field_guide
+	var before := Snapshot.capture(field)
+	await click(game.order_strip.guide)
+	check(guide.visible, "strip opens", id)
+	if not guide.visible: return
+	var idx := -1
+	for i: int in guide.report.points.size():
+		if guide.report.points[i].cell == cell: idx = i
+	check(idx >= 0, "target is an actual station", id)
+	if idx < 0: return
+	await click(guide.point_buttons[idx])
+	var choices := Guide.choices(field, cell)
+	var match_index := -1
+	for i: int in choices.size():
+		if choices[i].kind == kind and choices[i].get("uid", choices[i].get("unit")) == expected:
+			match_index = i
+	check(match_index >= 0, "legal choice listed", [id, choices])
+	if match_index < 0: return
+	if id == "hold_deploy": await screenshot("field-guide")
+	if id == "escort_move": await screenshot("field-escort")
+	var button: Button = guide.choices_box.get_child(match_index)
+	button.grab_focus()
+	await settle()
+	await click(button)
+	check(not guide.visible and (game.selected_card if kind == "deploy" else game.selected_unit) == expected, "select without committing", id)
+	check(Snapshot.capture(field) == before, "no mutation on select", id)
+	await key(KEY_T)
+	await click(guide.locate)
+	check(game.board.order_focus_cell == cell and Snapshot.capture(field) == before, "locate only", id)
+	await click(game.order_strip.pins[idx])
+	check((game.selected_card if kind == "deploy" else game.selected_unit) == expected and Snapshot.capture(field) == before, "pin preserves selection", id)
+	if id == "relay_deploy": await screenshot("field-relay")
+	var point: Vector2 = game.board.global_position + game.board.cell_center(cell)
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.position = point
+		event.global_position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		event.pressed = down
+		root.push_input(event, true)
+	await settle()
+	check(not game.error_message and Snapshot.capture(field) != before, "confirm on live board", id)
+	if kind != "attack": check(field.unit_at(cell).get("side") == 0, "occupies requested point", id)
+
+# [type, card uid or unit id, x, y]. Hero actions use 0. End turn has no target.
+static func action_at(entry: Array) -> Dictionary:
+	var action := {"type": str(entry[0])}
+	if action.type == "end_turn": return action
+	if action.type == "play": action.card_uid = int(entry[1])
+	elif action.type != "hero": action.unit_id = int(entry[1])
+	action.target = Vector2i(int(entry[2]), int(entry[3]))
+	return action
+
+# n = completed actions. Return the live battle and the next unplayed action.
+func replay(scenario: String, n: int) -> Dictionary:
+	var route: Dictionary = routes[scenario]
+	if n < 0 or n > route.actions.size(): return {"ok":false, "message":"Invalid action index"}
+	var campaign := Campaign.new()
+	var setup: Dictionary = campaign.index.scenarios[scenario]
+	# The chapter-eight checkpoint carries the school rescue from chapter seven.
+	# Use the actual campaign resolver so the earned supply gets its original UID.
+	if route.has("cursor"):
+		var loaded := campaign._source(route.chapter)
+		if not loaded.ok: return loaded
+		campaign.story = Campaign.Story.new(loaded.source)
+		var restored: Dictionary = campaign.story.restore(route.cursor)
+		if not restored.ok: return restored
+		setup = campaign.scenario()
+	var start := Session.create_encounter(setup, route.get("requisition", ""), {}, "standard", true)
+	if not start.ok: return start
+	var battle: Battle = start.battle
+	for side: int in range(2):
+		var hand := battle.confirm_opening(side, route.opening[side])
+		if not hand.ok: return hand
+	for i: int in range(n):
+		battle.advance_clock(0.35)
+		var result := battle.apply_action(action_at(route.actions[i]))
+		if not result.ok: return {"ok":false,"message":"%s #%d %s" % [scenario, i, result.message]}
+	var next := action_at(route.actions[n]) if n < route.actions.size() else {}
+	return {"ok": true, "battle": battle, "next": next}

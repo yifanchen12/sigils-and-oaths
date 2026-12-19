@@ -54,9 +54,7 @@ func bridge() -> void:
 	var launched: Dictionary = session.begin_battle(session.token())
 	if not check(launched.ok, "launch the displayed field"): return
 	var deployed := Snap.capture(launched.battle)
-	# The read-only preview has no preparation phase; all original battle fields must match.
-	before.erase("opening")
-	deployed.erase("opening")
+	check(opening.battle.opening_pending() and launched.battle.opening_pending(), "both preview and deployment retain the exchange phase")
 	check(deployed == before and session.last_attempt.is_empty(), "deploying uses exactly the displayed field, including hand, clock and mana")
 	check(not session.inspect_field(session.token(),true).ok, "a live battle cannot open a previous defeat")
 

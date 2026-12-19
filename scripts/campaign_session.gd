@@ -309,7 +309,7 @@ func inspect_field(expected: Dictionary, previous: bool) -> Dictionary:
 		field = Snapshot.restore(last_attempt.battle)
 		mode = last_attempt.get("difficulty", Difficulty.STANDARD)
 	else:
-		field = create_encounter(setup, campaign.requisition, campaign.armory, mode)
+		field = create_encounter(setup, campaign.requisition, campaign.armory, mode, true)
 	if field.ok:
 		field["difficulty"] = mode
 		field["scenario"] = setup

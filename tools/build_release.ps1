@@ -185,6 +185,8 @@ func _initialize() -> void:
         "res://assets/art/narrative/personal-lorn-shed-v070.png",
         "res://assets/art/home-harbor-v071.png", "res://scripts/muster_view.gd", "res://scripts/muster_store.gd",
         "res://scripts/deck_store.gd", "res://scripts/deck_shelf.gd", "res://scripts/deck_editor.gd",
+        "res://scripts/field_orders.gd", "res://scripts/field_guide.gd", "res://scripts/order_strip.gd",
+        "res://scripts/rival_portraits.gd", "res://assets/art/rivals-a-v073.png", "res://assets/art/rivals-b-v073.png",
         "res://assets/art/home-sanctuary-v069.png", "res://assets/fonts/SourceHanSerifCN-SemiBold.otf",
         "res://scripts/personal_campaign.gd"]
     var display_font = load("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
