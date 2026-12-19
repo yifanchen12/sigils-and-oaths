@@ -87,8 +87,8 @@ func screenshot(label: String) -> void:
 
 func home_buttons() -> Array:
 	var council: Control = game.council
-	return [council.home_tab, council.skirmish_tab, council.campaign_button, council.new_campaign_button,
-		council.home_library_button, council.home_editor_button, council.character_stories_button,
+	return [council.home_tab, council.exit_button, council.skirmish_tab, council.campaign_button, council.new_campaign_button,
+		council.muster_button, council.home_library_button, council.home_editor_button, council.character_stories_button,
 		council.lore_button, council.replay_button, council.training_button, council.settings_button,
 		council.resume_button] + Array(council.home_hero_buttons)
 
@@ -130,7 +130,7 @@ func geometry(label: String) -> void:
 	var sheet: Control = game.council.campaign_frame
 	var covered: Array[String] = []
 	for target: Button in [game.council.lore_button,game.council.replay_button,game.council.character_stories_button,
-		game.council.home_library_button,game.council.home_editor_button,game.council.skirmish_tab]:
+		game.council.muster_button,game.council.home_library_button,game.council.home_editor_button,game.council.skirmish_tab]:
 		if target.is_visible_in_tree() and sheet.get_global_rect().grow(-1).intersects(target.get_global_rect().grow(-1)):
 			covered.append(target.text if not target.text.is_empty() else target.tooltip_text)
 	check(covered.is_empty(),label + " campaign sheet does not cover other clickable navigation",{"sheet":str(sheet.get_global_rect()),"covered":covered})

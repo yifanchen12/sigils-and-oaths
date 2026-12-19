@@ -74,6 +74,10 @@ func all_origins(primary: RefCounted) -> void:
 
 func play(branch: RefCounted, capture_trace: bool) -> Dictionary:
 	var battle: Battle = branch.encounter
+	if not check(battle.opening_pending(), "new branch encounter starts with hand preparation"): return {}
+	for side: int in range(2):
+		if not check(battle.confirm_opening(side, Opponent.choose_opening(battle, side)).ok, "branch policy confirms its own opening hand"): return {}
+	if not check(not battle.opening_pending() and battle.time_remaining == 90, "first action starts with both hands confirmed and a full clock"): return {}
 	var initial: Dictionary = Snapshot.capture(battle)
 	var trace: Array[Dictionary] = []
 	var checkpoint: int = -1

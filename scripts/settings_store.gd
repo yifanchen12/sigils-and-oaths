@@ -2,9 +2,10 @@ extends RefCounted
 
 const VERSION: int = 1
 const READING_SIZES: Array[int] = [100, 115, 130]
+const FPS_LIMITS: Array[int] = [30, 60, 120, 0]
 const DEFAULTS: Dictionary = {
 	"fullscreen": false, "reading_size": 100, "reduce_motion": false,
-	"music": 55, "effects": 70,
+	"music": 55, "effects": 70, "fps_limit": 60, "mute_unfocused": false,
 }
 
 var path: String
@@ -14,10 +15,12 @@ func _init(settings_path: String = "user://settings.cfg") -> void:
 
 static func normalize(values: Dictionary) -> Dictionary:
 	var result: Dictionary = DEFAULTS.duplicate()
-	for key: String in ["fullscreen", "reduce_motion"]:
+	for key: String in ["fullscreen", "reduce_motion", "mute_unfocused"]:
 		if values.get(key) is bool: result[key] = values[key]
 	var reading: Variant = values.get("reading_size")
 	if reading is int and READING_SIZES.has(reading): result.reading_size = reading
+	var limit: Variant = values.get("fps_limit")
+	if limit is int and FPS_LIMITS.has(limit): result.fps_limit = limit
 	for key: String in ["music", "effects"]:
 		if values.get(key) is int: result[key] = clampi(values[key], 0, 100)
 	return result
@@ -38,16 +41,19 @@ func _read(source: String) -> Dictionary:
 
 func load_preferences() -> Dictionary:
 	var current: Dictionary = _read(path)
-	if current.state == "valid": return {"values": current.values, "notice": "", "writable": true}
 	if current.state == "future":
 		return {"values": DEFAULTS.duplicate(), "notice": "设置来自较新版本。本次使用默认值，原文件已保留。", "writable": false}
 	var backup: Dictionary = _read(path + ".bak")
+	if backup.state == "future":
+		return {"values": current.get("values", DEFAULTS.duplicate()), "notice": "设置备份来自较新版本，本次仅可查看，原文件已保留。", "writable": false}
+	if current.state == "valid": return {"values": current.values, "notice": "", "writable": true}
 	if backup.state == "valid": return {"values": backup.values, "notice": "已读取上次有效设置。", "writable": true}
 	return {"values": DEFAULTS.duplicate(), "notice": "设置文件无法读取，已使用默认值。" if current.state == "invalid" else "", "writable": true}
 
 func save_preferences(values: Dictionary) -> Dictionary:
 	var current: Dictionary = _read(path)
 	if current.state == "future": return {"ok": false, "message": "设置来自较新版本，原文件已保留。"}
+	if _read(path + ".bak").state == "future": return {"ok": false, "message": "设置备份来自较新版本，原文件已保留。"}
 	var config := ConfigFile.new()
 	var normalized: Dictionary = normalize(values)
 	config.set_value("settings", "version", VERSION)

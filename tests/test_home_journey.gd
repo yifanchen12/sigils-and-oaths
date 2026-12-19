@@ -152,7 +152,7 @@ func native_sizes() -> void:
 		DisplayServer.window_set_size(size)
 		await settle()
 		await settle()
-		bounds([game.council.home_tab, game.council.skirmish_tab, game.council.campaign_button, game.council.character_stories_button, game.council.home_library_button, game.council.home_editor_button, game.council.replay_button], "home")
+		bounds([game.council.exit_button, game.council.muster_button, game.council.skirmish_tab, game.council.campaign_button, game.council.character_stories_button, game.council.home_library_button, game.council.home_editor_button, game.council.replay_button], "home")
 		await capture("home-%dx%d" % [size.x,size.y])
 		await click(game.council.skirmish_tab)
 		bounds([game.council.start_button,game.council.deck_choice,game.council.opponent_choice], "skirmish")

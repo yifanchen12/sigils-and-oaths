@@ -134,6 +134,9 @@ func feedback(action: Dictionary, battle: Battle, acting_side: int) -> void:
 func play_trap_contact() -> void:
 	_play("trap")
 
+func play_muster(cue: String) -> void:
+	_play("sprout" if cue == "draw" else "paperlights")
+
 func _play(cue: String) -> void:
 	if stopping or DisplayServer.get_name() == "headless" or AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")): return
 	if sfx.get_child_count() >= 8: return

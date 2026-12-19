@@ -10,6 +10,8 @@ const GameTheme = preload("res://scripts/game_theme.gd")
 const Art = preload("res://scripts/art_library.gd")
 const PeekControl = preload("res://scripts/battle_peek.gd")
 const Store = preload("res://scripts/deck_store.gd")
+const MusterStore = preload("res://scripts/muster_store.gd")
+const MusterView = preload("res://scripts/muster_view.gd")
 const DeckEditorControl = preload("res://scripts/deck_editor.gd")
 const Effects = preload("res://scripts/effect_forecast.gd")
 const LoreBook = preload("res://scripts/lore_book.gd")
@@ -59,6 +61,14 @@ var battle_peek: BattlePeek
 var battle_brief: BattlePeek
 var deck_store: DeckStore = Store.new()
 var deck_editor: DeckEditor
+var muster_store: RefCounted
+var muster_view: Control
+var muster_error: AcceptDialog
+var muster_match: Battle
+var muster_match_id := ""
+var muster_reward := ""
+var unpaid_wins: Array[String] = []
+var application_focused := true
 var custom_deck: Dictionary = {}
 var custom_load_notice: String = ""
 var grid_button: Button
@@ -83,6 +93,7 @@ var replay_confirmation: ConfirmationDialog
 var pending_replay_chapter: String = ""
 var pending_replay_covenant := false
 var campaign_confirmation: ConfirmationDialog
+var exit_prompt: ConfirmationDialog
 var quit_confirmation: ConfirmationDialog
 var exiting: bool = false
 var settings_store: RefCounted = SettingsStore.new()
@@ -225,6 +236,17 @@ func _ready() -> void:
 	%MapName.hide()
 	%MapType.hide()
 	%BattleSummary.hide()
+	if muster_store == null:
+		muster_store = MusterStore.new(campaign_session.store.path.get_basename()+"_muster.json")
+	muster_view = MusterView.new()
+	add_child(muster_view)
+	muster_view.closed.connect(_close_muster)
+	muster_view.build_requested.connect(_build_from_collection)
+	muster_error = AcceptDialog.new()
+	muster_error.title = "军令招募"
+	add_child(muster_error)
+	muster_error.visibility_changed.connect(func() -> void:
+		if not muster_error.visible and council.visible: council.muster_button.grab_focus())
 	deck_editor = DeckEditorControl.new()
 	deck_editor.theme = theme
 	deck_editor.store = deck_store
@@ -281,6 +303,7 @@ func _ready() -> void:
 	armory_view.submitted.connect(_save_armory)
 	armory_view.cancelled.connect(_close_armory)
 	audio = AudioDirector.new()
+	muster_view.cue_requested.connect(audio.play_muster)
 	add_child(audio)
 	draw_presentation = DrawPresentation.new()
 	draw_presentation.name = "CardDrawPresentation"
@@ -340,6 +363,21 @@ func _ready() -> void:
 			var origin: Control = lore_book if personal_origin == "lore" else character_archive
 			if origin.visible: origin.personal_button.grab_focus.call_deferred())
 	add_child(personal_confirmation)
+	exit_prompt = ConfirmationDialog.new()
+	exit_prompt.title = "离开营地"
+	exit_prompt.ok_button_text = "退出游戏"
+	exit_prompt.cancel_button_text = "留下"
+	exit_prompt.confirmed.connect(_request_exit)
+	exit_prompt.canceled.connect(func() -> void: council.exit_button.grab_focus.call_deferred())
+	add_child(exit_prompt)
+	council.exit_requested.connect(func() -> void:
+		exit_prompt.dialog_text = "确定退出游戏？"
+		if has_started and not campaign_active and battle.winner == -1:
+			exit_prompt.dialog_text += "\n进行中的自由对战不会保留。"
+		elif campaign_session.campaign.story != null:
+			exit_prompt.dialog_text += "\n退出前将保存当前战役。"
+		exit_prompt.popup_centered()
+		exit_prompt.get_cancel_button().grab_focus())
 	quit_confirmation = ConfirmationDialog.new()
 	quit_confirmation.title = "战役进度尚未保存"
 	quit_confirmation.ok_button_text = "仍然退出"
@@ -418,6 +456,9 @@ func _ready() -> void:
 	council.resume_requested.connect(_resume_battle)
 	council.library_requested.connect(_open_library)
 	council.deck_editor_requested.connect(_open_deck_editor)
+	council.muster_requested.connect(_open_muster)
+	council.visibility_changed.connect(func() -> void:
+		if council.visible: _muster_summary())
 	council.lore_requested.connect(_open_lore_book)
 	council.character_stories_requested.connect(_open_character_archive)
 	council.new_campaign_requested.connect(_request_new_campaign)
@@ -428,6 +469,77 @@ func _ready() -> void:
 	_new_match(1)
 	_refresh_home_campaign()
 	council.open(current_map, current_hero, false, current_deck, current_opponent)
+	_muster_summary()
+
+func _muster_summary() -> void:
+	var loaded: Dictionary = muster_store.load_state()
+	if not loaded.ok:
+		council.set_muster_summary("收藏暂不可读")
+		return
+	var saved: Dictionary = muster_store.state
+	var due: int = maxi(0, int(council.campaign_summary.get("completed",0)) - int(saved.chapters)) * MusterStore.CHAPTER_REWARD
+	if _main_campaign_session().unsaved: due=0
+	var label := "继续揭晓" if not saved.pending.is_empty() else "招募令  ×  %d" % (saved.tickets+due)
+	council.set_muster_summary(label)
+
+func _sync_muster_progress(before_reset: bool = false) -> Dictionary:
+	# Only a validated, durable main slot earns chapter rewards. No branch or in-memory preview.
+	var saved: Dictionary = _main_campaign_session().store.load_progress()
+	var completed := 0
+	if saved.ok:
+		var main := CampaignSession.Campaign.new()
+		if main.restore(saved.progress).ok: completed = main.completed_chapter_count()
+	if before_reset and completed == 0: return {"ok":true,"awarded":0}
+	var loaded: Dictionary = muster_store.load_state()
+	if not loaded.ok: return loaded
+	for id: String in unpaid_wins.duplicate():
+		var retry: Dictionary = muster_store.award_win(id)
+		if not retry.ok: return retry
+		unpaid_wins.erase(id)
+	return muster_store.sync_chapters(completed)
+
+func _open_muster() -> void:
+	if not council.visible or council.page_id != "home" or muster_view.visible: return
+	var result := _sync_muster_progress()
+	if not result.ok:
+		muster_error.dialog_text=result.notice
+		muster_error.popup_centered()
+		return
+	council.hide()
+	muster_view.open(muster_store, settings.values.reduce_motion)
+	_refresh()
+
+func _close_muster() -> void:
+	council.show()
+	council.muster_button.grab_focus()
+	_refresh()
+
+func _build_from_collection(owned: Dictionary) -> void:
+	var starting: Dictionary = custom_deck if not custom_deck.is_empty() else _deck_definition(council.selected_deck)
+	deck_editor.open_collection(starting, owned)
+	_queue_fit_card_windows()
+	_refresh()
+
+func _award_skirmish() -> String:
+	if campaign_active or training != null or battle.winner != 0 or not has_started: return ""
+	if battle != muster_match: return ""
+	if not muster_reward.is_empty(): return muster_reward
+	var result: Dictionary = muster_store.load_state()
+	if result.ok: result = muster_store.award_win(muster_match_id)
+	if result.ok:
+		unpaid_wins.erase(muster_match_id)
+		muster_reward="自由对战胜利  ·  招募令 +1"
+		return muster_reward
+	if not unpaid_wins.has(muster_match_id): unpaid_wins.append(muster_match_id)
+	return "招募令未保存，请在本次退出前打开军令招募重试。\n" + str(result.notice)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		application_focused = what == NOTIFICATION_APPLICATION_FOCUS_IN
+		if is_node_ready(): _refresh_mute()
+
+func _refresh_mute() -> void:
+	AudioServer.set_bus_mute(0, not application_focused and settings.values.get("mute_unfocused",false))
 
 func _refresh_home_campaign() -> void:
 	# A read-only preview of the MAIN slot; never mount, advance or save it.
@@ -455,7 +567,7 @@ func _refresh_home_campaign() -> void:
 	var page: Dictionary = home_campaign.story.current()
 	var phase: String = {"dialogue":"剧情进行中", "choice":"等待你的抉择", "battle":"等待出征", "end":"本章已完成"}.get(page.type, "继续旅程")
 	var detail := "继续已经保存的故事与选择。"
-	var completed: int = home_campaign.completed.size()
+	var completed: int = home_campaign.completed_chapter_count()
 	if page.type == "battle":
 		var scenario: Dictionary = home_campaign.scenario()
 		phase = "战斗进行中" if encounter_present else "等待出征"
@@ -547,10 +659,10 @@ func _start_from_council(map_id: String, hero_id: String, deck_id: String, oppon
 	board.grab_focus()
 
 func _modal_open() -> bool:
-	return council.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
+	return council.visible or (muster_view != null and muster_view.visible) or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or character_archive.visible or story_view.visible or options.visible or replay_view.visible or armory_view.visible or (opening_view != null and opening_view.visible)
 
 func _open_settings() -> void:
-	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or quit_confirmation.visible or (personal_confirmation != null and personal_confirmation.visible): return
+	if options == null or options.visible or %CardsDialog.visible or %RulesDialog.visible or deck_editor.visible or lore_book.visible or replay_view.visible or armory_view.visible or campaign_confirmation.visible or exit_prompt.visible or quit_confirmation.visible or (personal_confirmation != null and personal_confirmation.visible): return
 	settings_focus = get_viewport().gui_get_focus_owner()
 	options.open_preferences(settings.values, settings.notice, settings.writable)
 
@@ -565,6 +677,8 @@ func _save_settings(values: Dictionary) -> void:
 
 func _apply_settings() -> void:
 	var values: Dictionary = settings.values
+	Engine.max_fps = int(values.get("fps_limit",60))
+	_refresh_mute()
 	if DisplayServer.get_name() != "headless":
 		if values.fullscreen: get_window().mode = Window.MODE_FULLSCREEN
 		elif get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]: get_window().mode = Window.MODE_WINDOWED
@@ -691,6 +805,12 @@ func _new_campaign() -> void:
 	council.set_process_unhandled_key_input(true)
 	if parked_main_campaign != null and not _flush_campaign_for_switch(): return
 	var primary: RefCounted = _main_campaign_session()
+	if _has_campaign_file(primary.store.path):
+		var grant := _sync_muster_progress(true)
+		if not grant.ok:
+			muster_error.dialog_text="尚未保存旧战役的招募奖励，已为你保留原进度。\n"+str(grant.notice)+" 修复后可再次选择另开新战役。"
+			muster_error.popup_centered()
+			return
 	var result: Dictionary = primary.new_campaign()
 	if not result.ok:
 		council.campaign_notice.text = result.message
@@ -923,7 +1043,12 @@ func _show_story(focus_requisition: bool = false) -> void:
 	var page: Dictionary = shown_session.current()
 	if campaign_mode == "replay": page["chapter"] = "分支 · " + str(page.get("chapter", "战役"))
 	if campaign_mode == "personal": page["context_kind"] = "personal"
-	story_view.open(page, shown_session.token(), setup, shown_session.backlog(), shown_session.notice, shown_session.unsaved)
+	var story_notice: String = shown_session.notice
+	if campaign_mode == "main" and page.type == "end" and not shown_session.unsaved:
+		var grant := _sync_muster_progress()
+		if grant.ok and grant.get("awarded",0) > 0: story_notice += "   招募令 +%d" % grant.awarded
+		if not grant.ok: story_notice += "   招募令待补领，请在营地重试。"
+	story_view.open(page, shown_session.token(), setup, shown_session.backlog(), story_notice, shown_session.unsaved)
 	if focus_requisition and story_view.requisition_panel.visible: story_view.requisition_choice.grab_focus()
 	_refresh()
 
@@ -1277,6 +1402,10 @@ func _new_match(seed_value: int, prepared: Battle = null, opening_deal: bool = f
 	var enemy_deck: String = "balanced" if current_deck == "custom" else current_deck
 	if not current_opponent.is_empty(): enemy_deck = current_opponent
 	battle = prepared if prepared != null else BattleModel.new(seed_value, current_map, current_hero, enemy_id, current_deck, enemy_deck, 90, custom_deck, opening_deal)
+	if prepared == null and opening_deal and not campaign_active and training == null:
+		muster_match = battle
+		muster_match_id = Crypto.new().generate_random_bytes(16).hex_encode()
+		muster_reward = ""
 	board.battle = battle
 	battle.changed.connect(_on_battle_changed)
 	board.fit_map()
@@ -1297,7 +1426,7 @@ func _opening_blocks_play() -> bool:
 func _show_opening_preparation(token: int) -> void:
 	if token != generation or battle == null or not has_started or exiting or training != null: return
 	if not battle.opening_pending() and battle != opening_save_blocked_for: return
-	if council.visible or story_view.visible or options.visible: return
+	if council.visible or muster_view.visible or story_view.visible or options.visible: return
 	var selected: Array = opening_view.selected_uids.duplicate() if opening_view_battle == battle else []
 	opening_view_battle = battle
 	var eligible: Dictionary = {}
@@ -1415,7 +1544,7 @@ func _refresh() -> void:
 	if battle == null: return
 	if draw_presentation != null and _draw_presentation_blocked(): draw_presentation.reset()
 	training_panel.update_step(training, battle)
-	audio.set_battle_music(has_started and not council.visible and not story_view.visible)
+	audio.set_battle_music(has_started and not council.visible and not muster_view.visible and not story_view.visible)
 	if campaign_active and battle.winner != -1 and campaign_session.encounter == battle:
 		var resolved: Dictionary = campaign_session.finish_battle(battle)
 		if not resolved.ok: campaign_session.notice = resolved.message
@@ -1518,6 +1647,9 @@ func _refresh() -> void:
 		%ResultDetail.text = "%s\n%s · 种子 %d" % [battle.result_reason(), rounds, battle.match_seed]
 		%PlayAgain.text = ("继续剧情" if battle.winner == 0 else "返回战前 · 重新部署") if campaign_active else "再来一局"
 		if campaign_active: %ResultDetail.text += "\n" + campaign_session.notice
+		else:
+			var reward := _award_skirmish()
+			if not reward.is_empty(): %ResultDetail.text += "\n" + reward
 		if not already_visible: %PlayAgain.grab_focus()
 
 func _mana_dots(player: Dictionary) -> String:
@@ -2194,6 +2326,7 @@ func _run_ai(token: int) -> void:
 	_refresh()
 
 func _input(event: InputEvent) -> void:
+	if muster_view != null and muster_view.visible: return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if event.keycode == KEY_F10:
 		_open_settings()

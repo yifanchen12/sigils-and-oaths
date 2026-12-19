@@ -2,6 +2,7 @@ extends SceneTree
 const Model = preload("res://scripts/battle.gd")
 const Campaign = preload("res://scripts/campaign.gd")
 const Snapshot = preload("res://scripts/battle_snapshot.gd")
+const CardNames = preload("res://scripts/card_names.gd")
 const PATH: String = "res://tests/fixtures/campaign_v017_replays.json"
 var checks: int = 0
 var failures: int = 0
@@ -70,6 +71,10 @@ func run() -> void:
 			if not migrated.ok: continue
 			expected = Snapshot.capture(migrated.battle)
 			expected = JSON.parse_string(JSON.stringify(expected, "", true, true))
+			# Old saves preserve the original log verbatim, but replaying the same
+			# actions prints today's card names. Translate only the expected prose.
+			for index: int in range(expected.log.size()):
+				expected.log[index] = CardNames.display_text(expected.log[index])
 		check(absf(battle.time_remaining - float(expected.time_remaining)) < 0.00001, "recorded action cadence preserves clock")
 		expected.erase("time_remaining")
 		check(state_without_clock(battle) == expected, "entire final state including cards, units, RNG and objective reproduces")

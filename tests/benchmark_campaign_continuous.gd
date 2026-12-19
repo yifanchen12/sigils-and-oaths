@@ -22,6 +22,7 @@ var attempts_by_scenario: Dictionary = {}
 var nursery_focus: bool = false
 var court_focus: bool = false
 var late_route_focus: bool = false
+var platform_focus := false
 var saltlane: String = "skip"
 var difficulty: String = Session.Difficulty.STANDARD
 var requisitions: Dictionary = {}
@@ -57,6 +58,7 @@ func fight() -> bool:
 	if pump_focus and scenario == "c04_pump": pilot = HarborPilot
 	if nursery_focus and scenario == "c05_nursery": pilot = FocusPilot
 	if court_focus and scenario == "c06_court": pilot = HarborPilot
+	if platform_focus and scenario == "c08_isolate": pilot = RidgePilot
 	if late_route_focus and scenario == "c12_depot": pilot = FocusPilot
 	if late_route_focus and scenario == "c14_channel": pilot = ChannelPilot
 	var candidates: Array[Script] = [pilot]
@@ -78,6 +80,27 @@ func fight() -> bool:
 	var before: Dictionary = session.campaign.snapshot()
 	if not check(session.begin_battle(session.token()).ok, "begin actual encountered battle " + scenario): return false
 	var row: Dictionary = {"scenario": scenario, "story_before": before, "trace": [], "reload_at_action": -1}
+	row["opening"] = []
+	if not check(session.encounter.opening_pending(), "new campaign encounter offers hand preparation"): return false
+	for side: int in range(2):
+		var chosen: Array = AI.choose_opening(session.encounter,side)
+		if bridge_focus and scenario == "c01_bridge" and side == 0:
+			# This player wants early bodies on the bridge. Only inspect visible, replaceable cards.
+			chosen = []
+			for instance: Dictionary in session.encounter.opening_eligible(side):
+				var card: Dictionary = session.encounter.definition(instance.card_id)
+				if card.type != "unit" or card.cost > 3: chosen.append(instance.uid)
+			row["opening_policy"] = "player keeps units costing three or less"
+		if platform_focus and scenario == "c08_isolate" and side == 0:
+			chosen = []
+			for instance: Dictionary in session.encounter.opening_eligible(side):
+				if instance.card_id == "healer": chosen.append(instance.uid)
+			row["opening_policy"] = "exchange eligible healers on the split platforms"
+		if not check(session.encounter.confirm_opening(side,chosen).ok, "confirm eligible hand for side %d" % side): return false
+		row.opening.append(chosen.duplicate())
+		if not check(session.save().ok, "persist confirmed hand"): return false
+	if not check(not session.encounter.opening_pending() and session.encounter.time_remaining == 90, "both sides ready with a full clock"): return false
+	row["initial_after_opening"] = Snapshot.capture(session.encounter)
 	var played_requisition: bool = false
 	var gear_uids: Dictionary = {}
 	if not picks.is_empty():
@@ -155,6 +178,7 @@ func run() -> void:
 		if arg.begins_with("--saltlane="): saltlane = arg.trim_prefix("--saltlane=")
 		if arg.begins_with("--difficulty="): difficulty = arg.trim_prefix("--difficulty=")
 		if arg == "--pump-focus": pump_focus = true
+		if arg == "--platform-focus": platform_focus = true
 		if arg == "--bridge-focus": bridge_focus = true
 		if arg == "--retry-tactics": retry_tactics = true
 		if arg == "--nursery-focus": nursery_focus = true
@@ -202,13 +226,30 @@ func run() -> void:
 	if retry_tactics:
 		report["retry_tactics"] = true
 		report.note = "Every defeat stays in its chapter and uses the ordinary retry path. Retries select a different public-board player policy; opponent decisions and cards always come from the shipped game. All attempts are recorded."
+	report["platform_focus"] = platform_focus
 	report["saltlane"] = saltlane
 	if saltlane != "skip": save_path = "res://.tools/continuous_diagnostic_saltlane_" + saltlane + ".json"
 	if not requisition_report.is_empty(): save_path = requisition_report + ".save"
-	for suffix: String in ["", ".bak", ".tmp"]:
-		if FileAccess.file_exists(save_path + suffix): DirAccess.remove_absolute(save_path + suffix)
-	session = Session.new(save_path)
-	if not check(session.new_campaign().ok, "start a genuine new campaign"): quit(1); return
+	var source := ""
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--resume-report="): source = arg.trim_prefix("--resume-report=")
+	if not source.is_empty():
+		if not check(source.simplify_path().begins_with("res://.tools/") and not requisition_report.is_empty() and requisition_report.simplify_path().begins_with("res://.tools/") and not FileAccess.file_exists(requisition_report) and not FileAccess.file_exists(save_path), "dedicated fresh destination for genuine resume"): quit(1); return
+		var prior: Variant = JSON.parse_string(FileAccess.get_file_as_string(source))
+		if not check(prior is Dictionary and prior.get("games") is Array and not prior.games.is_empty(), "prior report contains battles"): quit(1); return
+		if not check(prior.stop=="defeat" and prior.difficulty==difficulty and prior.failures==0 and prior.route==report.route and prior.priority==report.priority and prior.saltlane==saltlane, "only continue a recorded defeat on the same difficulty"): quit(1); return
+		if not check(DirAccess.copy_absolute(source+".save",save_path)==OK,"copy earned save"): quit(1); return
+		session = Session.new(save_path)
+		if not check(session.load_campaign().ok and session.current().type=="battle" and session.current().scenario==prior.games.back().scenario, "resume the same failed battle"): quit(1); return
+		if not check(JSON.parse_string(JSON.stringify(session.campaign.snapshot(), "", true, true)) == prior.progress, "full earned story including decisions and history is unchanged"): quit(1); return
+		report["resume_hash"] = FileAccess.get_sha256(source+".save")
+		report["prior_report_hash"] = FileAccess.get_sha256(source)
+		for key: String in ["games","choices","chapters_entered","dialogue_ids"]: report[key]=prior[key]
+	else:
+		for suffix: String in ["", ".bak", ".tmp"]:
+			if FileAccess.file_exists(save_path + suffix): DirAccess.remove_absolute(save_path + suffix)
+		session = Session.new(save_path)
+		if not check(session.new_campaign().ok, "start a genuine new campaign"): quit(1); return
 	var pages: int = 0
 	while failures == 0 and pages < 5000:
 		pages += 1

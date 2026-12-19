@@ -3,6 +3,8 @@ extends Control
 
 signal start_requested(map_id: String, hero_id: String, deck_id: String, opponent_id: String)
 signal resume_requested
+signal exit_requested
+signal muster_requested
 signal library_requested
 signal deck_editor_requested
 signal lore_requested
@@ -57,6 +59,7 @@ var home_background: Texture2D
 var reduced_motion := false
 var skirmish_page: VBoxContainer
 var home_tab: Button
+var exit_button: Button
 var skirmish_tab: Button
 var campaign_button: Button
 var new_campaign_button: Button
@@ -67,6 +70,8 @@ var campaign_progress: ProgressBar
 var campaign_art: TextureRect
 var campaign_frame: PanelContainer
 var campaign_scroll: ScrollContainer
+var muster_button: Button
+var drift: Control
 var home_library_button: Button
 var home_editor_button: Button
 var character_stories_button: Button
@@ -75,8 +80,16 @@ var campaign_summary: Dictionary = {}
 
 class HeroPortrait extends Control:
 	var texture: Texture2D
+	var face := Vector2.ZERO
 	func _draw() -> void:
-		if texture != null: Art.draw_cover(self, texture, Rect2(Vector2.ZERO, size), Vector2(0.5, 0.24))
+		if texture == null: return
+		if face == Vector2.ZERO:
+			Art.draw_cover(self, texture, Rect2(Vector2.ZERO, size), Vector2(0.5, 0.24))
+			return
+		var region := Vector2(texture.get_width()*.36,texture.get_width()*.36*size.y/maxf(size.x,1))
+		var origin := face*texture.get_size()-region*.5
+		origin.y=maxf(0,origin.y)
+		draw_texture_rect_region(texture,Rect2(Vector2.ZERO,size),Rect2(origin,region))
 
 class HeroShowcase extends Control:
 	var texture: Texture2D
@@ -90,6 +103,12 @@ class HeroShowcase extends Control:
 			draw_line(center + direction * radius * 0.94, center + direction * radius * 1.05, Color("bdac7a"), 2)
 		if texture != null:
 			var target := Rect2(Vector2(0, 5), size - Vector2(0, 10))
+			if has_meta("lobby"):
+				# Anchor the face to the top of a portrait stage. The cape can continue below the viewport.
+				var height := minf(size.y * 1.46, size.x * texture.get_height() / texture.get_width())
+				var width := height * texture.get_width() / texture.get_height()
+				draw_texture_rect(texture,Rect2((size.x-width)/2,0,width,height),false)
+				return
 			var ratio: float = minf(target.size.x / texture.get_width(), target.size.y / texture.get_height())
 			var extent: Vector2 = texture.get_size() * ratio
 			draw_texture_rect(texture, Rect2(target.position + (target.size - extent) / 2, extent), false)
@@ -126,8 +145,8 @@ class MapSwatch extends Control:
 func _ready() -> void:
 	map_options = BattleModel.MAPS.available()
 	background = Art.get_texture("menu")
-	if ResourceLoader.exists("res://assets/art/home-sanctuary-v069.png"):
-		home_background = load("res://assets/art/home-sanctuary-v069.png")
+	if ResourceLoader.exists("res://assets/art/home-harbor-v071.png"):
+		home_background = load("res://assets/art/home-harbor-v071.png")
 	elif ResourceLoader.exists("res://assets/art/home-camp-v067.png"):
 		home_background = load("res://assets/art/home-camp-v067.png")
 	else: home_background = background
@@ -328,7 +347,7 @@ func _display_font() -> Font:
 
 func _quiet(button: Button) -> void:
 	for state: String in ["normal","hover","pressed","focus","disabled"]:
-		var fill := Color("30253080") if state == "normal" else Color("59434ab0")
+		var fill := Color("0b213bd2") if state == "normal" else Color("235376e0")
 		var border := Color("d9b98430") if state == "normal" else Color("e7c99c")
 		if state == "disabled":
 			fill=Color("30283299")
@@ -345,28 +364,29 @@ func _quiet(button: Button) -> void:
 
 func _build_header() -> void:
 	var header := HBoxContainer.new()
-	_anchor(header,self,Rect2(0,0,1,0),Vector4(44,24,-44,105))
+	_anchor(header,self,Rect2(0,0,1,0),Vector4(56,29,-56,118))
 	header.add_theme_constant_override("separation",14)
-	var mark := Lobby.Crest.new()
-	mark.custom_minimum_size=Vector2(48,60)
+	var mark := Lobby.Compass.new()
+	mark.custom_minimum_size=Vector2(82,82)
 	mark.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-	mark.color=Color("e5c695")
+	mark.tint=Color("f6dda1")
 	header.add_child(mark)
 	var brand := VBoxContainer.new()
 	brand.add_theme_constant_override("separation",0)
 	brand.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	header.add_child(brand)
-	var title := _label("纹章与誓约",40,Color("fff0d5"))
+	var title := _label("纹章与誓约",51,Color("fff0d5"))
 	title.add_theme_font_override("font",_display_font())
 	title.add_theme_constant_override("outline_size",2)
 	title.add_theme_color_override("font_outline_color",Color("372631"))
 	brand.add_child(title)
-	brand.add_child(_label("S I G I L S   &   O A T H S",11,Color("d5bd9f")))
+	brand.add_child(_label("S I G I L S     &     O A T H S",14,Color("d5bd9f")))
 	home_tab = _action("营地大厅",func() -> void: show_page("home"))
 	training_button = _action("实战教程",training_requested.emit)
 	settings_button = _action("设置 F10",settings_requested.emit)
 	resume_button = _action("返回当前战斗",resume_requested.emit)
-	for button: Button in [home_tab,training_button,settings_button,resume_button]:
+	exit_button = _action("退出游戏",exit_requested.emit)
+	for button: Button in [home_tab,training_button,settings_button,resume_button,exit_button]:
 		button.size_flags_horizontal=Control.SIZE_SHRINK_END
 		button.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 		_quiet(button)
@@ -382,12 +402,16 @@ func _build_home() -> void:
 	home_showcase=HeroShowcase.new()
 	home_showcase.set_meta("lobby",true)
 	home_showcase.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	_anchor(home_showcase,home_page,Rect2(.035,.12,.51,.78))
+	_anchor(home_showcase,home_page,Rect2(.404,.126,.58,.874))
+	drift=Lobby.Drift.new()
+	_anchor(drift,home_page,Rect2(0,0,1,1))
+	var shade_hero := Lobby.MantleShade.new()
+	_anchor(shade_hero,home_page,Rect2(0,.715,1,.285))
 	var signature := VBoxContainer.new()
 	signature.add_theme_constant_override("separation",5)
-	_anchor(signature,home_page,Rect2(.045,.735,.30,.16))
-	home_hero_title=_label("",15,Color("ecd2a7"))
-	home_hero_name=_label("",33,Color("fff1db"))
+	_anchor(signature,home_page,Rect2(.78,.779,.21,.19))
+	home_hero_title=_label("",18,Color("ecd2a7"))
+	home_hero_name=_label("",38,Color("fff1db"))
 	home_hero_name.add_theme_font_override("font",_display_font())
 	for label: Label in [home_hero_title,home_hero_name]:
 		label.add_theme_constant_override("outline_size",3)
@@ -405,27 +429,30 @@ func _build_home() -> void:
 		selectors.add_child(button)
 		home_hero_buttons.append(button)
 		var portrait := HeroPortrait.new()
-		portrait.texture=Art.get_texture(hero.portrait)
+		portrait.texture=Art.get_narrative_portrait(hero.id)
+		portrait.face={"warden":Vector2(.43,.105),"pyromancer":Vector2(.57,.09),"grove":Vector2(.50,.141)}[hero.id]
+		portrait.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		portrait.clip_contents=true
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		_inset(button,3).add_child(portrait)
 	var sheet := Lobby.ChapterFrame.new()
 	campaign_frame=sheet
-	_anchor(sheet,home_page,Rect2(.565,.16,.39,.30))
-	var paper := _style(Color("f0e4cf"),Color("d9bd8d"))
+	_anchor(sheet,home_page,Rect2(.043,.16,.35,.312))
+	var paper := _style(Color("0a2036d4"),Color.TRANSPARENT)
 	paper.set_corner_radius_all(1)
-	paper.shadow_color=Color("1e152b65"); paper.shadow_size=12
-	paper.content_margin_left=18; paper.content_margin_right=18
-	paper.content_margin_top=16; paper.content_margin_bottom=16
+	paper.set_border_width_all(0)
+	paper.content_margin_left=14; paper.content_margin_right=14
+	paper.content_margin_top=13; paper.content_margin_bottom=13
 	sheet.add_theme_stylebox_override("panel",paper)
 	var card := VBoxContainer.new()
 	card.add_theme_constant_override("separation",9)
 	sheet.add_child(card)
 	var banner := Control.new()
-	banner.custom_minimum_size.y=80
+	banner.custom_minimum_size.y=87
 	banner.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	card.add_child(banner)
 	campaign_art=TextureRect.new()
+	campaign_art.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	campaign_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	campaign_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	campaign_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -437,11 +464,11 @@ func _build_home() -> void:
 	banner_copy.alignment=BoxContainer.ALIGNMENT_END
 	banner_copy.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_anchor(banner_copy,banner,Rect2(0,0,1,1),Vector4(16,6,-16,-6))
-	banner_copy.add_child(_label("主 线 战 役",12,Color("f3d6ab")))
-	campaign_heading=_label("河门来信",27,Color("fff3df"),true)
+	banner_copy.add_child(_label("主 线 战 役",15,Color("f3d6ab")))
+	campaign_heading=_label("河门来信",29,Color("fff3df"),true)
 	campaign_heading.add_theme_font_override("font",_display_font())
 	banner_copy.add_child(campaign_heading)
-	# The paper ticket has a bounded text viewport; the action row never scrolls.
+	# The action row remains anchored while objectives and notices scroll.
 	campaign_scroll=Lobby.CampaignScroll.new()
 	campaign_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	campaign_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -454,34 +481,34 @@ func _build_home() -> void:
 	reading.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	reading.add_theme_constant_override("separation",7)
 	campaign_scroll.add_child(reading)
-	campaign_phase=_label("尚未开始 · 从第一章出发",18,Color("765539"),true)
+	campaign_phase=_label("尚未开始 · 从第一章出发",18,Color("efce8f"),true)
 	reading.add_child(campaign_phase)
 	campaign_progress=ProgressBar.new()
 	campaign_progress.show_percentage=false
 	campaign_progress.max_value=18
 	campaign_progress.custom_minimum_size.y=3
 	campaign_progress.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	campaign_progress.add_theme_stylebox_override("background",_style(Color("d3c5ad"),Color.TRANSPARENT))
-	campaign_progress.add_theme_stylebox_override("fill",_style(Color("936744"),Color.TRANSPARENT))
+	campaign_progress.add_theme_stylebox_override("background",_style(Color("3d5466"),Color.TRANSPARENT))
+	campaign_progress.add_theme_stylebox_override("fill",_style(Color("f7cf8b"),Color.TRANSPARENT))
 	reading.add_child(campaign_progress)
-	campaign_detail=_label("",18,Color("463a3a"),true)
+	campaign_detail=_label("",18,Color("eff5f5"),true)
 	campaign_detail.custom_minimum_size.y=25
 	reading.add_child(campaign_detail)
-	campaign_notice=_label("",16,Color("73645b"),true)
+	campaign_notice=_label("",16,Color("b7cde0"),true)
 	reading.add_child(campaign_notice)
-	branch_notice=_label("",16,Color("884f42"),true)
+	branch_notice=_label("",16,Color("ffd499"),true)
 	reading.add_child(branch_notice)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation",10)
 	card.add_child(actions)
 	campaign_button=_action("开始战役  →",_activate_campaign,true)
-	campaign_button.custom_minimum_size.y=50
-	campaign_button.add_theme_font_size_override("font_size",23)
+	campaign_button.custom_minimum_size.y=55
+	campaign_button.add_theme_font_size_override("font_size",25)
 	campaign_button.add_theme_font_override("font",_display_font())
 	for state: String in ["normal","hover","pressed","focus","disabled"]:
-		var fill := Color("59404c") if state in ["normal","focus"] else Color("76515c")
+		var fill := Color("963f35") if state in ["normal","focus"] else Color("bb5840")
 		if state == "disabled": fill=Color("a49892")
-		var box := _style(fill,Color("a9795e") if state != "focus" else Color("fff1cc"))
+		var box := _style(fill,Color("deb578") if state != "focus" else Color("fff1cc"))
 		box.set_corner_radius_all(1)
 		box.content_margin_left=20; box.content_margin_right=20
 		box.content_margin_top=6; box.content_margin_bottom=6
@@ -493,45 +520,33 @@ func _build_home() -> void:
 	new_campaign_button.size_flags_horizontal=Control.SIZE_SHRINK_END
 	new_campaign_button.custom_minimum_size.y=44
 	new_campaign_button.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-	new_campaign_button.add_theme_font_size_override("font_size",13)
+	new_campaign_button.add_theme_font_size_override("font_size",16)
 	for state: String in ["normal","hover","pressed","focus"]:
-		var box := _style(Color("f0e4cf") if state == "normal" else Color("decbaa"),Color("b69a79"))
+		var box := _style(Color("153349") if state == "normal" else Color("25496a"),Color("b69a79"))
 		box.content_margin_left=12; box.content_margin_right=12
 		box.content_margin_top=8; box.content_margin_bottom=8
 		new_campaign_button.add_theme_stylebox_override(state,box)
-	for state: String in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]: new_campaign_button.add_theme_color_override(state,Color("5b4140"))
+	for state: String in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]: new_campaign_button.add_theme_color_override(state,Color("f4daba"))
 	actions.add_child(new_campaign_button)
-	var destinations := HBoxContainer.new()
-	destinations.add_theme_constant_override("separation",14)
-	_anchor(destinations,home_page,Rect2(.565,.50,.39,.36))
-	var companions_and_army := VBoxContainer.new()
-	companions_and_army.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	companions_and_army.size_flags_stretch_ratio=1.22
-	companions_and_army.add_theme_constant_override("separation",14)
-	destinations.add_child(companions_and_army)
-	var cards_and_battles := VBoxContainer.new()
-	cards_and_battles.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	cards_and_battles.size_flags_stretch_ratio=1.0
-	cards_and_battles.add_theme_constant_override("separation",14)
-	destinations.add_child(cards_and_battles)
-	character_stories_button=_destination("memory","人物记忆","重温同伴的故事",character_stories_requested.emit)
-	home_library_button=_destination("cards","军团牌库","249 张卡牌 · 战术图鉴",library_requested.emit)
-	home_editor_button=_destination("banner","军势整备","编成你的三十张军势",deck_editor_requested.emit)
-	skirmish_tab=_destination("swords","自由对战","自选战场 · 即刻出征",func() -> void: show_page("skirmish"))
-	for button: Button in [character_stories_button,home_editor_button]: companions_and_army.add_child(button)
-	for button: Button in [home_library_button,skirmish_tab]: cards_and_battles.add_child(button)
-	home_library_button.size_flags_stretch_ratio=1.18
+	var destinations := VBoxContainer.new()
+	destinations.add_theme_constant_override("separation",0)
+	_anchor(destinations,home_page,Rect2(.043,.487,.35,.367))
+	skirmish_tab=_destination("swords","自由对战","自选战场与对手",func() -> void: show_page("skirmish"))
+	muster_button=_destination("muster","军令招募","招募与收藏",muster_requested.emit)
+	home_editor_button=_destination("banner","军势整备","自由组牌",deck_editor_requested.emit)
+	home_library_button=_destination("cards","军团牌库","战术图鉴",library_requested.emit)
+	character_stories_button=_destination("memory","人物记忆","同伴与往事",character_stories_requested.emit)
+	for button: Button in [skirmish_tab,muster_button,home_editor_button,home_library_button,character_stories_button]:
+		destinations.add_child(button)
 	var secondary := HBoxContainer.new()
-	secondary.add_theme_constant_override("separation",12)
-	_anchor(secondary,home_page,Rect2(.565,.915,.39,0),Vector4(0,0,0,40))
+	secondary.add_theme_constant_override("separation",15)
+	_anchor(secondary,home_page,Rect2(.043,.893,.35,0),Vector4(0,0,0,53))
 	lore_button=_action("人物档案",lore_requested.emit)
 	replay_button=_action("章节重走",chapter_replay_requested.emit)
 	for button: Button in [lore_button,replay_button]:
 		_quiet(button)
 		button.custom_minimum_size.y=40
 		secondary.add_child(button)
-	var motto := _label("以卡为令 · 落子成军",15,Color("d6b995"))
-	_anchor(motto,home_page,Rect2(.045,.915,.4,0),Vector4(0,0,0,40))
 	set_campaign_summary({})
 
 func _destination(icon: String, caption: String, subtitle: String, callback: Callable) -> Button:
@@ -539,17 +554,19 @@ func _destination(icon: String, caption: String, subtitle: String, callback: Cal
 	button.ornament=icon; button.caption=caption; button.subtitle=subtitle
 	button.tooltip_text=caption+" · "+subtitle
 	button.display_font=_display_font()
-	button.emphasized=icon in ["memory","banner"]
-	var destination_art := {"memory":"chapter_replay_archive","cards":"requisition_desk","banner":"campaign_armory","swords":"battlefield_ridgepass"}
-	button.artwork=Art.get_texture(destination_art.get(icon,"menu"))
 	button.pressed.connect(callback)
 	return button
 
+func set_muster_summary(value: String) -> void:
+	muster_button.subtitle=value
+	muster_button.tooltip_text="军令招募 · "+value
+	muster_button.queue_redraw()
+
 func _wire_home_focus() -> void:
 	if home_tab == null or page_id != "home": return
-	var candidates: Array = [campaign_button,new_campaign_button,character_stories_button,home_library_button,home_editor_button,skirmish_tab]
+	var candidates: Array = [campaign_button,new_campaign_button,skirmish_tab,muster_button,home_editor_button,home_library_button,character_stories_button]
 	candidates.append_array(home_hero_buttons)
-	candidates.append_array([lore_button,replay_button,home_tab,training_button,settings_button,resume_button,campaign_scroll])
+	candidates.append_array([lore_button,replay_button,home_tab,training_button,settings_button,resume_button,exit_button,campaign_scroll])
 	var ordered: Array[Control] = []
 	for control: Control in candidates:
 		if not control.is_visible_in_tree(): continue
@@ -566,6 +583,7 @@ func _finish_portrait_transition() -> void:
 
 func set_reduced_motion(value: bool) -> void:
 	reduced_motion=value
+	if drift != null: drift.visible=not value
 	if value and hero_fade != null:
 		hero_fade.kill()
 		hero_showcase.modulate.a=1.0
@@ -600,10 +618,12 @@ func show_page(value: String, focus: bool = true) -> void:
 	_finish_portrait_transition()
 	page_id = "skirmish" if value == "skirmish" else "home"
 	home_page.visible = page_id == "home"
+	home_tab.visible = page_id != "home"
+	exit_button.visible = page_id == "home"
 	skirmish_page.visible = page_id == "skirmish"
 	skirmish_shell.visible = page_id == "skirmish"
 	queue_redraw()
-	var tab_style := _style(Color("65464a90") if page_id == "home" else Color("30253080"), Color("b99874") if page_id == "home" else Color("765e66"))
+	var tab_style := _style(Color("0b213bd2"),Color("b99874"))
 	tab_style.content_margin_left=16; tab_style.content_margin_right=16
 	tab_style.content_margin_top=8; tab_style.content_margin_bottom=8
 	home_tab.add_theme_stylebox_override("normal",tab_style)
@@ -684,7 +704,7 @@ func _refresh_selection() -> void:
 		map_buttons[index].add_theme_stylebox_override("normal", _style(Color("263e39") if selected else Color("13242d"), GOLD if selected else Color("425454")))
 	for index: int in range(home_hero_buttons.size()):
 		var selected: bool = BattleModel.HEROES.heroes[index].id == selected_hero
-		home_hero_buttons[index].add_theme_stylebox_override("normal",_style(Color("6b4a49") if selected else Color("31232d"),Color("efd3a6") if selected else Color("a38266")))
+		home_hero_buttons[index].add_theme_stylebox_override("normal",_style(Color("a85a33") if selected else Color("132c44"),Color("efd3a6") if selected else Color("a38266")))
 	for index: int in range(hero_buttons.size()):
 		var selected: bool = BattleModel.HEROES.heroes[index].id == selected_hero
 		hero_buttons[index].add_theme_stylebox_override("normal", _style(Color("263e39") if selected else Color("13242d"), GOLD if selected else Color("425454")))

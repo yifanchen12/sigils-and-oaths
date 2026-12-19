@@ -4880,6 +4880,22 @@
       "prompt_file": "assets/art/narrative/personal-lorn-prompt-v070.txt",
       "processing": "Original output copied without pixel edits; runtime Godot cover crop.",
       "status": "Inspected source image; native integration recorded in v070 release QA."
+    },
+    {
+      "id": "home_harbor_v071",
+      "path": "assets/art/home-harbor-v071.png",
+      "source_filename": "exec-248a7243-a4bc-4d05-8b41-f7ab2e86d6b8.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "f1017496f1dbc4156eea018bce5854c449b1f966edf5de94ee122642907a1bf8",
+      "role": "Original sunrise port and naval loggia for the home and recruitment screens.",
+      "tool": "native image_gen",
+      "model": "not exposed by runtime",
+      "prompt_file": "assets/art/prompt-home-harbor-v071.txt",
+      "processing": "Unedited generation, cropped to the viewport in Godot.",
+      "status": "Generated for v071. Native presentation reviewed separately."
     }
   ]
 }

@@ -12,6 +12,13 @@ var draft: Dictionary = {}
 var rows: Dictionary = {}
 var source_choice: OptionButton
 var copy_button: Button
+var collection_mode := false
+var owned: Dictionary = {}
+var owned_only: CheckButton
+var reset_button: Button
+var _initial_cards: Dictionary
+var _heading: Label
+var _instructions: Label
 var summary: Label
 var status: Label
 var details: Label
@@ -46,7 +53,7 @@ class CostCurve extends Control:
 func _ready() -> void:
 	title = "纹章与誓约 · 自定义组牌"
 	size = Vector2i(1100, 820)
-	min_size = Vector2i(900, 620)
+	min_size = Vector2i(900, 590)
 	exclusive = true
 	dialog_hide_on_ok = false
 	get_ok_button().text = "保存套牌"
@@ -72,8 +79,10 @@ func _build() -> void:
 	content.offset_right = -20
 	content.offset_bottom = -65
 	content.add_theme_constant_override("separation", 12)
-	content.add_child(_label("编 成 军 势    /    DECK WORKSHOP", 25))
-	content.add_child(_label("30张 · 每种最多4张 · 至少1张部队 · 点击卡面加入军势", 13))
+	_heading = _label("编 成 军 势    /    DECK WORKSHOP", 25)
+	content.add_child(_heading)
+	_instructions = _label("", 13)
+	content.add_child(_instructions)
 	var tools := HBoxContainer.new()
 	tools.add_theme_constant_override("separation", 12)
 	content.add_child(tools)
@@ -85,10 +94,15 @@ func _build() -> void:
 	tools.add_child(source_choice)
 	copy_button = Button.new()
 	copy_button.text = "复制预组牌"
-	copy_button.pressed.connect(func() -> void:
-		draft = DECKS.find(source_choice.get_selected_metadata()).cards.duplicate(true)
-		_refresh("已复制预组牌，尚未保存。"))
+	copy_button.pressed.connect(_copy_preset)
 	tools.add_child(copy_button)
+	reset_button = Button.new()
+	reset_button.text = "还原草稿"
+	reset_button.tooltip_text = "恢复本次打开时的牌组，不影响已保存的套牌。"
+	reset_button.pressed.connect(func() -> void:
+		draft = _initial_cards.duplicate()
+		_refresh("已还原本次打开时的牌组。"))
+	tools.add_child(reset_button)
 	summary = _label("", 16)
 	summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -128,6 +142,10 @@ func _build() -> void:
 	search_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search_input.text_changed.connect(_apply_filters.unbind(1))
 	search_row.add_child(search_input)
+	owned_only = CheckButton.new()
+	owned_only.text = "仅看已获"
+	owned_only.toggled.connect(_apply_filters.unbind(1))
+	search_row.add_child(owned_only)
 	included_only = CheckButton.new()
 	included_only.text = "仅看已编入"
 	included_only.tooltip_text = "只显示当前军势中的卡牌，点击 − 移除。"
@@ -167,7 +185,12 @@ func _build() -> void:
 		view.configure(card, -1, 10, false, false)
 		view.pressed.connect(_change.bind(String(card.id), 1))
 		view.mouse_entered.connect(_inspect.bind(card))
+		view.focus_entered.connect(_inspect.bind(card))
 		cell.add_child(view)
+		var stock := _label("", 13)
+		stock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stock.visible = false
+		cell.add_child(stock)
 		var controls := HBoxContainer.new()
 		controls.alignment = BoxContainer.ALIGNMENT_CENTER
 		cell.add_child(controls)
@@ -185,7 +208,7 @@ func _build() -> void:
 		plus.custom_minimum_size.x = 42
 		plus.pressed.connect(_change.bind(String(card.id), 1))
 		controls.add_child(plus)
-		rows[card.id] = {"cell": cell, "card": card, "minus": minus, "plus": plus, "count": count, "view": view}
+		rows[card.id] = {"cell": cell, "card": card, "minus": minus, "plus": plus, "count": count, "view": view, "stock":stock}
 	var sidebar := PanelContainer.new()
 	sidebar.custom_minimum_size.x = 280
 	sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -241,6 +264,7 @@ func _apply_filters() -> void:
 		row.cell.visible = ((selected_kind == "all" or row.card.type == selected_kind)
 			and (set_id.is_empty() or row.card.get("set_id", "") == set_id)
 			and (cost == 0 or row.card.cost == cost)
+			and (not owned_only.button_pressed or _limit(row.card.id) > 0)
 			and (not included_only.button_pressed or int(draft.get(row.card.id, 0)) > 0)
 			and CardSearch.matches(row.card, search_input.text))
 		if row.cell.visible: found += 1
@@ -249,6 +273,8 @@ func _apply_filters() -> void:
 	empty_label.visible = found == 0
 	empty_label.text = ("当前筛选下，没有已编入的卡牌。取消“仅看已编入”可寻找新卡，或清除筛选查看全部。"
 		if included_only.button_pressed else "没有匹配的卡牌。试试缩短关键词，或清除筛选查看全部。")
+	if owned_only.button_pressed and not included_only.button_pressed:
+		empty_label.text = "收藏中没有符合条件的卡牌。取消“仅看已获”可查找未获卡，或清除筛选查看全部。"
 
 func _clear_filters() -> void:
 	selected_kind = "all"
@@ -257,6 +283,7 @@ func _clear_filters() -> void:
 	cost_choice.select(0)
 	search_input.text = ""
 	included_only.set_pressed_no_signal(false)
+	owned_only.set_pressed_no_signal(false)
 	_apply_filters()
 
 func _search_shortcut(event: InputEvent) -> void:
@@ -270,18 +297,69 @@ func _adjust_columns() -> void:
 	if grid != null: grid.columns = 4 if size.x >= 1060 else 3
 
 func open_deck(starting: Dictionary, notice: String = "") -> void:
-	draft = starting.cards.duplicate(true)
+	collection_mode = false
+	owned.clear()
+	_open(starting, notice)
+
+func open_collection(starting: Dictionary, collection: Dictionary) -> void:
+	collection_mode = true
+	owned = collection.duplicate()
+	var notice := "按已获份数组牌。保存不会消耗收藏。"
+	if not DECKS.validate_counts(starting.get("cards"), CATALOG.cards).is_empty() or not _ownership_error(starting.cards).is_empty():
+		starting = DECKS.find("balanced")
+		notice = "收藏不足以编成原套牌，已从「均衡军势」起步。原套牌仍保留。"
+	_open(starting, notice)
+
+func _open(starting: Dictionary, notice: String) -> void:
+	title = "纹章与誓约 · 收藏组牌" if collection_mode else "纹章与誓约 · 自定义组牌"
+	_heading.text = "收 藏 组 牌    /    FIELD ROSTER" if collection_mode else "编 成 军 势    /    DECK WORKSHOP"
+	_instructions.text = ("30张 · 至少1张部队 · 按已获份数编入，每种最多4张 · 保存将写入自由组牌共用的自定义套牌栏"
+		if collection_mode else "30张 · 每种最多4张 · 至少1张部队 · 点击卡面加入军势")
+	get_ok_button().text = "保存套牌"
+	if collection_mode:
+		get_ok_button().text = "覆盖自定义套牌" if FileAccess.file_exists(store.path) or FileAccess.file_exists(store.path + ".bak") else "保存为自定义套牌"
+	details.text = "悬停查看卡牌，点击卡面或 + 加入，− 移除。"
+	owned_only.visible = collection_mode
+	reset_button.visible = collection_mode
+	_initial_cards = starting.cards.duplicate()
+	draft = _initial_cards.duplicate()
 	_clear_filters()
+	owned_only.set_pressed_no_signal(collection_mode)
+	var selected_index := 0
 	for index: int in range(source_choice.item_count):
-		if source_choice.get_item_metadata(index) == starting.id: source_choice.select(index)
+		var preset: Dictionary = DECKS.find(source_choice.get_item_metadata(index))
+		var error := _ownership_error(preset.cards)
+		source_choice.set_item_disabled(index, not error.is_empty())
+		source_choice.get_popup().set_item_tooltip(index, error)
+		if preset.id == starting.id: selected_index = index
+	source_choice.select(selected_index)
 	_refresh(notice if not notice.is_empty() else "修改仅在保存后生效。")
-	var requested := Vector2i(mini(1100, int(get_parent().get_viewport_rect().size.x) - 40), mini(820, int(get_parent().get_viewport_rect().size.y) - 40))
+	var requested := Vector2i(mini(1100, int(get_parent().get_viewport_rect().size.x) - 40), mini(820, int(get_parent().get_viewport_rect().size.y) - 80))
 	popup_centered(requested)
 	_adjust_columns()
 	# Wrapped labels need their final widths before Window can shrink its minimum.
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if visible: popup_centered(requested)
+
+func _limit(card_id: String) -> int:
+	return clampi(int(owned.get(card_id, 0)), 0, DECKS.COPY_LIMIT) if collection_mode else DECKS.COPY_LIMIT
+
+func _ownership_error(counts: Dictionary) -> String:
+	if collection_mode:
+		for card_id: String in counts:
+			if counts[card_id] > _limit(card_id):
+				return "「%s」需要%d张，收藏中有%d张。" % [rows[card_id].card.name, counts[card_id], _limit(card_id)]
+	return ""
+
+func _copy_preset() -> void:
+	var preset: Dictionary = DECKS.find(source_choice.get_selected_metadata())
+	var error := _ownership_error(preset.cards)
+	if not error.is_empty():
+		status.text = error
+		return
+	draft = preset.cards.duplicate()
+	_refresh("已复制预组牌，尚未保存。")
 
 func _total() -> int:
 	var result: int = 0
@@ -290,7 +368,10 @@ func _total() -> int:
 
 func _change(card_id: String, amount: int) -> void:
 	var next: int = int(draft.get(card_id, 0)) + amount
-	if next < 0 or next > DECKS.COPY_LIMIT or (amount > 0 and _total() >= DECKS.DECK_SIZE): return
+	if next < 0 or next > _limit(card_id): return
+	if amount > 0 and _total() + amount > DECKS.DECK_SIZE:
+		status.text = "套牌已满，请先点 − 移除一张。"
+		return
 	draft[card_id] = next
 	_refresh("尚未保存。")
 
@@ -307,9 +388,16 @@ func _refresh(notice: String) -> void:
 		var count: int = int(draft.get(card.id, 0))
 		if card.type == "unit": troops += count
 		cost_curve.counts[int(card.cost)] += count
-		rows[card.id].count.text = "%d / 4" % count
+		var limit := _limit(card.id)
+		var stock: Label = rows[card.id].stock
+		stock.visible = collection_mode
+		if collection_mode:
+			stock.text = "已获 %d  ·  剩余 %d" % [limit, maxi(0, limit - count)] if limit > 0 else "尚未获得"
+			stock.add_theme_color_override("font_color", Color("9cd9c4") if limit > count else Color("b1bfd2"))
+		rows[card.id].view.disabled = limit == 0
+		rows[card.id].count.text = "%d / %d" % [count, limit]
 		rows[card.id].minus.disabled = count == 0
-		rows[card.id].plus.disabled = count >= DECKS.COPY_LIMIT or total >= DECKS.DECK_SIZE
+		rows[card.id].plus.disabled = count >= limit or total >= DECKS.DECK_SIZE
 		rows[card.id].view.chosen = count > 0
 		rows[card.id].view.deck_copies = count
 		rows[card.id].view.queue_redraw()
@@ -317,13 +405,22 @@ func _refresh(notice: String) -> void:
 	cost_curve.queue_redraw()
 	summary.text = "%d / 30张  ·  部队%d  ·  其他%d" % [total, troops, total - troops]
 	selected_list.text = selected
-	var invalid: String = DECKS.validate_counts(draft, CATALOG.cards)
+	var invalid := _validation_error()
 	get_ok_button().disabled = not invalid.is_empty()
 	status.text = invalid if not invalid.is_empty() else notice
 	status.add_theme_color_override("font_color", Color("ef8c79") if not invalid.is_empty() else Color("a7c3b4"))
 	_apply_filters()
 
+func _validation_error() -> String:
+	var error: String = DECKS.validate_counts(draft, CATALOG.cards)
+	return _ownership_error(draft) if error.is_empty() else error
+
 func _save() -> void:
+	var invalid := _validation_error()
+	if not invalid.is_empty():
+		status.text = invalid
+		status.add_theme_color_override("font_color", Color("ef8c79"))
+		return
 	var result: Dictionary = store.save_deck(draft)
 	if not result.ok:
 		status.text = result.message

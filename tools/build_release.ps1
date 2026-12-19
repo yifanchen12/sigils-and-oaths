@@ -183,6 +183,7 @@ func _initialize() -> void:
         "res://assets/audio/angevin.ogg", "res://assets/audio/trap.wav", "res://assets/audio/hammer.wav",
         "res://assets/art/actions/hollow-hammer-v1.png", "res://assets/audio/victory.wav",
         "res://assets/art/narrative/personal-lorn-shed-v070.png",
+        "res://assets/art/home-harbor-v071.png", "res://scripts/muster_view.gd", "res://scripts/muster_store.gd",
         "res://assets/art/home-sanctuary-v069.png", "res://assets/fonts/SourceHanSerifCN-SemiBold.otf",
         "res://scripts/personal_campaign.gd"]
     var display_font = load("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")

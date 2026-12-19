@@ -1,0 +1,236 @@
+{
+  "version": "0.71.0-dev",
+  "scope": "Windows harbor home, persistent free recruitment, collection-only deckbuilding, skirmish payout, settings and campaign replay compatibility.",
+  "native_checks": 1333,
+  "native_suites": [
+    {
+      "script": "tests/test_muster_ui.gd",
+      "checks": 55,
+      "failures": 0,
+      "log_sha256": "0910f7229c231abb168bfcbf85c110b08f3aeb1991cfd8a6cb7d78e2e52df90d",
+      "script_sha256": "726255b34a48660503a116eff745cc040302bf80b0b4d2bdb84c55463277c570"
+    },
+    {
+      "script": "tests/test_home_lobby.gd",
+      "checks": 176,
+      "failures": 0,
+      "log_sha256": "41456b625aecae6f4b5fd3b66c8435c0eee6f8432b4a1e79e922f6e58e791c03",
+      "script_sha256": "f9af68bb9dc1b1052ffcacda1fb55faa5ffb257b55ddc7fed12b4c70edd30215"
+    },
+    {
+      "script": "tests/test_home_presentation.gd",
+      "checks": 144,
+      "failures": 0,
+      "log_sha256": "d51188b343cd39f9f4a39850313497218de42571499051469540ab0564e321ab",
+      "script_sha256": "73695d3f9adfb9d410aebaa15f4dd8f41667b6ab32a48be778bffb6df6457380"
+    },
+    {
+      "script": "tests/test_settings_dialog.gd",
+      "checks": 29,
+      "failures": 0,
+      "log_sha256": "751c230c838e705537ed4122a93c556839b5cf8f6875114f7c26be927d9f0bbc",
+      "script_sha256": "97e684db2f3760768c5693fb509467ba4f1437737778a3d146308c184cfd779e"
+    },
+    {
+      "script": "tests/test_home_journey.gd",
+      "checks": 156,
+      "failures": 0,
+      "log_sha256": "81d2a38890c1a945ca9d18fa5922d58e9311e948f5b1e710f133d9326ad59a1f",
+      "script_sha256": "f4e1c4c1a067bd9921a1d8c4d3cb0c3968ec15bcd3bac28f1ebd56be7e9e4977"
+    },
+    {
+      "script": "tests/test_opening_flow.gd",
+      "checks": 107,
+      "failures": 0,
+      "log_sha256": "879760a3ebc1415c24de6eb9ac77395da78f11bf999b4d35fa0fa8d81c24e76e",
+      "script_sha256": "55b940ad863ab0eb0721f25f49e40269016bbdb7e02eba1d380e3631bc3560e2"
+    },
+    {
+      "script": "tests/test_personal_chapter_ui.gd",
+      "checks": 72,
+      "failures": 0,
+      "log_sha256": "3d0727990e61c99b6caf5422c0c349d05b5e3648896e93605f56455d7029b525",
+      "script_sha256": "1c672226ff594117cab8891915074541d3d19a85968422e9a3a78c98d39cfd63"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "checks": 594,
+      "failures": 0,
+      "log_sha256": "e7f646b5b3beaed59171f3140bc05d4af2d48b5d98cac8ea74101bfa81e1e412",
+      "script_sha256": "ebec7b72306edac7e50f62d3d2f4985aa2c976ab3bcbd0a876a63ee6f03675a2"
+    }
+  ],
+  "headless_checks": 4622,
+  "headless_suites": [
+    {
+      "script": "tests/test_muster_store.gd",
+      "checks": 102,
+      "failures": 0,
+      "log_sha256": "2593c26c610becd7c853d2234ad592c27a76933631811b8394d7966def60f504",
+      "script_sha256": "74af2a65114a7f9718ae3dced5ac8bd857b24b515614beb344a15a44b7fdc52c"
+    },
+    {
+      "script": "tests/test_muster_store.gd",
+      "checks": 2,
+      "failures": 0,
+      "log_sha256": "12972c21ceb45ca641391c266a6d96c3fad0c8e765b271e0abb9e872d916fff0",
+      "script_sha256": "74af2a65114a7f9718ae3dced5ac8bd857b24b515614beb344a15a44b7fdc52c"
+    },
+    {
+      "script": "tests/test_muster_store.gd",
+      "checks": 3,
+      "failures": 0,
+      "log_sha256": "8b8e9646a632dd4d6ea73b914bcaf1692f57f66377d4be3f297059b8f54b6506",
+      "script_sha256": "74af2a65114a7f9718ae3dced5ac8bd857b24b515614beb344a15a44b7fdc52c"
+    },
+    {
+      "script": "tests/test_muster_match.gd",
+      "checks": 391,
+      "failures": 0,
+      "log_sha256": "5a6d8694290d60b3627c84542da66a80e656babaed5611019e7c009b172e2c2a",
+      "script_sha256": "354a53cd4c4095927d2f5c920a7e90440de41069a732c62d91eb1f56a5c6b404"
+    },
+    {
+      "script": "tests/test_muster_match.gd",
+      "checks": 4,
+      "failures": 0,
+      "log_sha256": "2a81319d0b081f6ec0f47bad3a9525dc97e0ad4a48f0ba788fa4fd2746f1b51e",
+      "script_sha256": "354a53cd4c4095927d2f5c920a7e90440de41069a732c62d91eb1f56a5c6b404"
+    },
+    {
+      "script": "tests/test_campaign_replays.gd",
+      "checks": 3203,
+      "failures": 0,
+      "log_sha256": "114fa486e74b421bdda4ef6c3a3be90106ea6e35d2f92714815faca3cbdd0489",
+      "script_sha256": "d4ea6f3eca4cba4e63d4e3edf0a6ae1ffb7439f2973c0cd97cbb659f0ec7dd0b"
+    },
+    {
+      "script": "tests/test_campaign_replay.gd",
+      "checks": 786,
+      "failures": 0,
+      "log_sha256": "55c4d9276ab99848c66fc7c916976422bdee77381e2fbef2921c8c6322e4d03d",
+      "script_sha256": "0c796107307332a990165054ecf1df9953de0962a8abef473ebbe7dc67cfc9cb"
+    },
+    {
+      "script": "tests/test_muster_deck.gd",
+      "checks": 37,
+      "failures": 0,
+      "log_sha256": "45f5b83b1abc9fd4b65a5c0ede0435d2d43cb84bf54ab7ef241c059124e84984",
+      "script_sha256": "b8592a5d74c0dd55cf5ad0e048192c3f7cb2c0f65c05b1892da868de179202d6"
+    },
+    {
+      "script": "tests/test_deck_search.gd",
+      "checks": 61,
+      "failures": 0,
+      "log_sha256": "0194bddb123d7809b92499f78e4aff145eeaceb3a23ecebe12b72e795df37758",
+      "script_sha256": "49eaa4b852f2ba406948e4eae496c4985ac315fe8142ebeff82a5184a9dd1af4"
+    },
+    {
+      "script": "tests/test_settings_store.gd",
+      "checks": 33,
+      "failures": 0,
+      "log_sha256": "2e1402356e1696659f8967609f7091c1c5c545d5baafa1f3a2b11df930f19a18",
+      "script_sha256": "e9a21c57ac1842b31d0fac60abb351f8032898a28fb3b254cea422090b301d2b"
+    }
+  ],
+  "opening_and_restart": "The native test uses mouse/keyboard input, removes a commander only to isolate reward presentation, and injects focus notifications. A separate headless test plays a full policy game with normal actions and rechecks the save in another process.",
+  "actual_skirmish": {
+    "pack_seed": 710042,
+    "recruit": "night_surveyor",
+    "replaced": "trail",
+    "match_seed": 1,
+    "map": "greenwood",
+    "hero": "pyromancer",
+    "opponent": "grove",
+    "deployed_at_action": 69,
+    "actions": 368,
+    "winner": "player policy",
+    "tickets": [
+      3,
+      2,
+      3
+    ],
+    "limitations": "Deterministic AI exercise, not a measure of human win rate."
+  },
+  "concurrency_probe": {
+    "platform": "Windows",
+    "collection_only": true,
+    "wins_retried": 25,
+    "concurrent_pack_openings": 25,
+    "crash_recovery": "A terminated holder left the existing receipt recoverable. Not a general multi-instance guarantee for other save slots."
+  },
+  "replay_maintenance": "8 historical log name differences translated with the existing card rename table. The 1576 replayed actions and 3/8 outcomes are unchanged. Branch tests now confirm both opening hands before any normal action.",
+  "limits": [
+    "MSI installation and removal not covered by source tests.",
+    "External human playtesting, hardware coverage and Steam review remain open.",
+    "Match rewards cannot be persisted if the save location stays unwritable through exit.",
+    "The two deck editors share a single custom slot."
+  ],
+  "runs": [
+    {
+      "difficulty": "standard",
+      "bridge_opening": "production policy",
+      "chapters": 1,
+      "stop": "defeat",
+      "actions": 2077,
+      "won": 1,
+      "attempts": 7,
+      "last_scenario": "c01_bridge",
+      "reached_end": false,
+      "failures": 0,
+      "evidence_sha256": "56176c9f390d66015f656a9a98facc0eabbacaa06145995355a17dfb4e1afb97"
+    },
+    {
+      "difficulty": "story",
+      "bridge_opening": "production policy",
+      "chapters": 1,
+      "stop": "defeat",
+      "actions": 2105,
+      "won": 1,
+      "attempts": 7,
+      "last_scenario": "c01_bridge",
+      "reached_end": false,
+      "failures": 0,
+      "evidence_sha256": "6e72daeec858a26d91c2519046ad388cc7cacf088bf42f713282321ca748372f"
+    },
+    {
+      "difficulty": "standard",
+      "bridge_opening": "low-cost units only",
+      "chapters": 8,
+      "stop": "defeat",
+      "actions": 4681,
+      "won": 10,
+      "attempts": 21,
+      "last_scenario": "c08_isolate",
+      "reached_end": false,
+      "failures": 0,
+      "evidence_sha256": "9f64417a0799fdfdb7a3d556a4c48fd4a638e31e5d12513c48f34d219154f938"
+    },
+    {
+      "difficulty": "story",
+      "bridge_opening": "low-cost units only",
+      "chapters": 8,
+      "stop": "defeat",
+      "actions": 3674,
+      "won": 10,
+      "attempts": 20,
+      "last_scenario": "c08_isolate",
+      "reached_end": false,
+      "failures": 0,
+      "evidence_sha256": "cddb67fc1311ebf3c77fc167f8d907f08ec4b6ce0aabcab01b4a648a1b01814f"
+    }
+  ],
+  "runs_scope": "Fresh runs through the recorded stop, with losses and ordinary retries retained. The follow-up starts at the exact saved defeat, without changing the seed or declaring a win.",
+  "standard_platform_retry": {
+    "start": "six losses at c08_isolate, unchanged support and equipment",
+    "opening": "exchange only the eligible healer",
+    "player_policy": "sunspire_focus_pilot",
+    "opponent": "production",
+    "actions": 130,
+    "turn": 23,
+    "objective": "hold E6 and H5 on consecutive blue turns",
+    "after_reload": "c08.after.01",
+    "resume_option": "--platform-focus --resume-report=res://.tools/v071/standard-run.json",
+    "independent_log_sha256": "e8e2e5e6e313211e27661d7f9cba19b96510ad0c46548208b6403beb2c828275"
+  }
+}
