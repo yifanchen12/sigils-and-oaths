@@ -1,0 +1,292 @@
+{
+  "version": "0.73.2-dev",
+  "checks_scope": "Source checks except for the explicit earlier build runs. Packaged verification is provided separately with the release.",
+  "source_conflict_test": {
+    "checks_including_subprocess": 50,
+    "two_process_races": 15,
+    "accepted_saves": 15,
+    "rejected_saves": 15,
+    "scope": "Simultaneous writes using this revision on Windows. No interlock in old builds. Intentional replacement starts a new campaign."
+  },
+  "objective_replay_source": {
+    "actions": 19956,
+    "advice_choices": 212,
+    "errors": 0,
+    "expired": 37,
+    "expired_pin_checks": 502,
+    "games": 90,
+    "records": {
+      "standard 15 114": "本轮必须同时夺取 E6、H5，两处都要守住。",
+      "standard 15 125": "还需 2 次，只剩 1 次检查。可改攻敌方指挥官。",
+      "standard 21 116": "守住 E6、H5 到下次己方回合，断守就来不及了。",
+      "standard 40 205": "本轮必须夺取第2站 I6，守到下次己方回合。",
+      "standard 40 218": "还需 2 次，只剩 1 次检查。可改攻敌方指挥官。",
+      "story 14 166": "本轮必须同时夺取 E6、H5，两处都要守住。",
+      "story 14 180": "还需 2 次，只剩 1 次检查。可改攻敌方指挥官。",
+      "story 36 255": "本轮必须夺取第3站 L8，守到下次己方回合。"
+    },
+    "states_warned": 520,
+    "warnings": 45,
+    "warnings_due_reset": 2
+  },
+  "prior_build": {
+    "tag": "v0.73.1-dev",
+    "source": "d2511c68f3346c4e471e570707b54fb69f424b26",
+    "installed_upgrade_from_072": {
+      "previous": "0.72.0-dev",
+      "current": "0.73.1-dev",
+      "non_elevated": true,
+      "language": "zh-CN",
+      "fresh_install": true,
+      "native_starts": 3,
+      "current_installed_files": 8,
+      "start_menu": true,
+      "upgraded_in_place": true,
+      "downgrade_blocked": true,
+      "uninstalled": true,
+      "reinstalled": true,
+      "preserved_profile_files": [
+        "campaign_autosave.json",
+        "custom_deck.json",
+        "settings.cfg",
+        "campaign_autosave_branch.json",
+        "campaign_autosave_personal_lorn_01.json",
+        "muster.json"
+      ],
+      "retired_product_removed": true,
+      "unrelated_file_preserved": true,
+      "status": "passed"
+    },
+    "standard_routes": [
+      {
+        "ending": "hold",
+        "route": "river",
+        "priority": "seed",
+        "saltlane": "kiln",
+        "difficulty": "standard",
+        "chapters": 18,
+        "actions": 9536,
+        "wins": 16,
+        "losses": 15,
+        "reloaded_attempts": 31,
+        "end_save_sha256": "4d9621efba4c3700be997c6c77578f6033c186689254ea8f34fd4f1e60092b41",
+        "checks_after_restart": 16507,
+        "checks_before_restart": 5049,
+        "losses_by_scenario": [
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c02_seed_bridge",
+          "c04_dock",
+          "c04_pump",
+          "c04_pump",
+          "c04_pump",
+          "c05_channel",
+          "c06_court",
+          "c12_depot",
+          "c16_bridge"
+        ],
+        "all_wins": [
+          "c01_river",
+          "c01_bridge",
+          "c02_seed_bridge",
+          "c02_dispatch",
+          "c03_ridge",
+          "c04_dock",
+          "c04_pump",
+          "c05_channel",
+          "c06_court",
+          "c07_saltlane_kiln",
+          "c08_buffer",
+          "c10_gate",
+          "c12_depot",
+          "c14_channel",
+          "c16_bridge",
+          "c17_runner"
+        ]
+      },
+      {
+        "ending": "joint",
+        "route": "road",
+        "priority": "relief",
+        "saltlane": "school",
+        "difficulty": "standard",
+        "chapters": 18,
+        "actions": 7612,
+        "wins": 16,
+        "losses": 13,
+        "reloaded_attempts": 29,
+        "end_save_sha256": "985fb73b8fb138e48b79f7e568c4bcdf8af8b8195b3b08d0e2a12bb42f3f4f20",
+        "checks_after_restart": 13240,
+        "checks_before_restart": 4402,
+        "losses_by_scenario": [
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c04_dock",
+          "c04_pump",
+          "c04_pump",
+          "c04_pump",
+          "c06_court",
+          "c12_depot",
+          "c16_bridge"
+        ],
+        "all_wins": [
+          "c01_road",
+          "c01_bridge",
+          "c02_relief_bridge",
+          "c02_dispatch",
+          "c03_vent",
+          "c04_dock",
+          "c04_pump",
+          "c05_nursery",
+          "c06_court",
+          "c07_saltlane_school",
+          "c08_isolate",
+          "c10_gate",
+          "c12_depot",
+          "c14_channel",
+          "c16_bridge",
+          "c17_runner"
+        ]
+      },
+      {
+        "ending": "split",
+        "route": "river",
+        "priority": "relief",
+        "saltlane": "school",
+        "difficulty": "standard",
+        "chapters": 18,
+        "actions": 7681,
+        "wins": 16,
+        "losses": 12,
+        "reloaded_attempts": 28,
+        "end_save_sha256": "0d4b366d0dd356fdaccb949cb6467cf33f3363622709347705474c24e7fcc2df",
+        "checks_after_restart": 12715,
+        "checks_before_restart": 5048,
+        "losses_by_scenario": [
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c01_bridge",
+          "c04_dock",
+          "c04_pump",
+          "c04_pump",
+          "c04_pump",
+          "c06_court",
+          "c16_bridge"
+        ],
+        "all_wins": [
+          "c01_river",
+          "c01_bridge",
+          "c02_relief_bridge",
+          "c02_dispatch",
+          "c03_vent",
+          "c04_dock",
+          "c04_pump",
+          "c05_nursery",
+          "c06_court",
+          "c07_saltlane_school",
+          "c08_isolate",
+          "c10_gate",
+          "c12_depot",
+          "c14_channel",
+          "c16_bridge",
+          "c17_screen"
+        ]
+      }
+    ],
+    "scope": "External harness with fixture imports relocated and resume guard pointed at a dedicated directory. Started the production campaign from the beginning. Preserved all six bridge losses per route and resumed the earned save. Changed the test player opening strategy, loadouts and provisions on retry. No rule changes. Repeated deterministic battles are not independent human trials."
+  },
+  "source_readback": {
+    "checks": 9849,
+    "failures": 0,
+    "routes": [
+      {
+        "ending": "c18.hold_end.text",
+        "han": 87481,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5541,
+            "percent": 100,
+            "shown_entries": 1569,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6309,
+            "percent": 130,
+            "shown_entries": 1569,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1569,
+        "save_sha256": "4d9621efba4c3700be997c6c77578f6033c186689254ea8f34fd4f1e60092b41"
+      },
+      {
+        "ending": "c18.joint_end.text",
+        "han": 87276,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5531,
+            "percent": 100,
+            "shown_entries": 1568,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6295,
+            "percent": 130,
+            "shown_entries": 1568,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1568,
+        "save_sha256": "985fb73b8fb138e48b79f7e568c4bcdf8af8b8195b3b08d0e2a12bb42f3f4f20"
+      },
+      {
+        "ending": "c18.split_end.text",
+        "han": 87994,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5581,
+            "percent": 100,
+            "shown_entries": 1579,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6340,
+            "percent": 130,
+            "shown_entries": 1579,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1579,
+        "save_sha256": "0d4b366d0dd356fdaccb949cb6467cf33f3363622709347705474c24e7fcc2df"
+      }
+    ],
+    "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+    "sentence_han": 107291,
+    "unique_han": 107558,
+    "unique_paragraphs": 1920,
+    "unique_sentences": 6077
+  }
+}

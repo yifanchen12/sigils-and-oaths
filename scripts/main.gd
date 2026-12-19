@@ -1473,7 +1473,18 @@ func _show_opening_preparation(token: int) -> void:
 		var card: Dictionary = battle.definition(instance.card_id)
 		cards.append({"uid": int(instance.uid), "definition": card, "exchangeable": eligible.has(int(instance.uid)),
 			"lock_reason": "起手已确认" if battle.opening.confirmed[0] else ("后手优势" if card.id == "initiative" else "关卡增援")})
-	var context: String = "%s · %s · 每方可免费换牌一次；同名的另一张牌仍可能被抽到。" % [battle.map_definition.name, battle.hero(0).name]
+	var context: String = "%s · %s" % [battle.map_definition.name, battle.hero(0).name]
+	if campaign_active and campaign_session.encounter == battle and not battle.opening.confirmed[0]:
+		var scenario := str(campaign_session.current().get("scenario", ""))
+		if scenario == "c01_bridge":
+			var early := 0
+			for entry: Dictionary in cards:
+				if entry.definition.type == "unit" and entry.definition.cost <= 3: early += 1
+			context += " · 桥头抢位　手中有 %d 张 3 费以内的部队牌。可留低费部队，沿友军身旁接力增援。" % early if early > 0 else " · 桥头抢位　手中没有 3 费以内的部队牌。可换走高费牌，争取尽早增援。"
+		elif scenario == "c08_isolate":
+			context += " · 两座外台要同时驻守。留几支能尽早出场的部队，分头占位。"
+		elif scenario == "c17_runner":
+			context += " · 留下能快速赶路的部队。每次只接应一站，完成后就能往前走。"
 	if campaign_active and not battle.opening.reserved_draws[0].is_empty(): context += " 军备仍按原定抽牌次序到达。"
 	opening_view.open({"cards": cards, "context": context, "seconds": battle.turn_time_limit,
 		"confirmed": bool(battle.opening.confirmed[0]), "notice": campaign_session.notice if battle == opening_save_blocked_for else ""}, selected)
@@ -1859,10 +1870,13 @@ func _update_unit_skill_ui() -> void:
 	unit_action_label.tooltip_text = unit_skill_button.tooltip_text
 	var report := Orders.describe(battle)
 	order_strip.display(report, _player_can_act())
-	unit_action_label.add_theme_color_override("font_color", RED if report.get("urgent", false) and skill.is_empty() else GOLD)
-	if not report.is_empty() and skill.is_empty():
+	var deadline: bool = report.get("last_chance", false) or report.get("too_late", false)
+	var show_orders := not report.is_empty() and (skill.is_empty() or deadline)
+	unit_action_label.add_theme_font_size_override("font_size", 16 if deadline else 13)
+	unit_action_label.add_theme_color_override("font_color", RED if report.get("urgent", false) and show_orders else GOLD)
+	if show_orders:
 		unit_action_label.text = report.advice
-		unit_action_label.tooltip_text = report.detail
+		unit_action_label.tooltip_text = report.detail if skill.is_empty() else report.detail + "\n" + unit_skill_button.tooltip_text
 
 func _review(field: Battle) -> String:
 	var reason := field.result_reason()

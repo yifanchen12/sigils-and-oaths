@@ -19,6 +19,9 @@ var suspended: bool = false
 var autosave_elapsed: float = 0.0
 var mode: String = "main"
 var personal_id: String = ""
+# Home, recruitment and replay previews also read the store. Only mounting
+# progress or completing our own write can advance this session's baseline.
+var _stamp := ""
 
 func _init(save_path: String = "user://campaign_autosave.json", chapter_id: String = "") -> void:
 	personal_id = chapter_id
@@ -41,6 +44,7 @@ func token() -> Dictionary:
 func _guard(expected: Dictionary) -> Dictionary:
 	if expected != token() or campaign.story == null: return {"ok": false, "message": "页面已更新，请按当前页面操作。"}
 	if encounter != null: return {"ok": false, "message": "请先完成当前战斗。"}
+	if store.changed_since(_stamp): return {"ok": false, "conflict": true, "message": Store.CONFLICT}
 	return {"ok": true}
 
 func new_campaign() -> Dictionary:
@@ -116,8 +120,9 @@ func start_replay_from(primary: RefCounted, chapter_id: String, at_covenant: boo
 
 func _start_saved_campaign(candidate: RefCounted, saved_notice: String) -> Dictionary:
 	# A failed/newer-version save must not replace the running campaign either.
-	var result: Dictionary = store.save_progress(candidate.snapshot())
+	var result: Dictionary = store.save_progress(candidate.snapshot(), {}, {}, "")
 	if not result.ok: return result
+	_stamp = result.stamp
 	campaign = candidate
 	epoch += 1
 	encounter = null
@@ -140,6 +145,7 @@ func load_campaign() -> Dictionary:
 		result = Snapshot.restore(loaded.encounter.battle)
 		if not result.ok: return result
 		loaded_battle = result.battle
+	_stamp = loaded.stamp
 	campaign = candidate
 	epoch += 1
 	encounter = loaded_battle
@@ -152,12 +158,17 @@ func load_campaign() -> Dictionary:
 	if encounter != null and encounter.winner != -1: return finish_battle(encounter)
 	return {"ok": true}
 
+func _persist(progress: Dictionary, active: Dictionary = {}, previous: Dictionary = {}) -> Dictionary:
+	var result: Dictionary = store.save_progress(progress, active, previous, _stamp)
+	if result.ok: _stamp = result.stamp
+	return result
+
 func save() -> Dictionary:
 	var saved_encounter: Dictionary = {}
 	if encounter != null:
 		saved_encounter = {"scenario": current().get("scenario", ""), "revision": encounter_revision, "battle": Snapshot.capture(encounter)}
 		if campaign.difficulty != Difficulty.STANDARD: saved_encounter["difficulty"] = campaign.difficulty
-	var result: Dictionary = store.save_progress(campaign.snapshot(), saved_encounter, last_attempt)
+	var result: Dictionary = _persist(campaign.snapshot(), saved_encounter, last_attempt)
 	unsaved = not result.ok
 	autosave_elapsed = 0.0
 	notice = ("战局已保存，可从当前局面继续。" if encounter != null else "剧情进度已保存。") if result.ok else result.message
@@ -213,7 +224,7 @@ func choose_difficulty(mode: String, expected: Dictionary) -> Dictionary:
 	var progress: Dictionary = campaign.snapshot()
 	if mode == Difficulty.STANDARD: progress.erase("difficulty")
 	else: progress["difficulty"] = mode
-	result = store.save_progress(progress, {}, last_attempt)
+	result = _persist(progress, {}, last_attempt)
 	if not result.ok: return result
 	campaign.difficulty = mode
 	epoch += 1
@@ -234,7 +245,7 @@ func configure_armory(picks: Dictionary, expected: Dictionary) -> Dictionary:
 	var progress: Dictionary = campaign.snapshot()
 	if picks.is_empty(): progress.erase("armory")
 	else: progress["armory"] = picks.duplicate()
-	result = store.save_progress(progress, {}, last_attempt)
+	result = _persist(progress, {}, last_attempt)
 	if not result.ok: return result
 	campaign.armory = picks.duplicate()
 	epoch += 1
@@ -260,7 +271,7 @@ func next_chapter(expected: Dictionary) -> Dictionary:
 	if not result.ok: return result
 	result = candidate.advance_chapter()
 	if not result.ok: return result
-	result = store.save_progress(candidate.snapshot())
+	result = _persist(candidate.snapshot())
 	if not result.ok:
 		unsaved = true
 		notice = result.message

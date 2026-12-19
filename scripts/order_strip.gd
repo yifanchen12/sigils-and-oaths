@@ -21,6 +21,9 @@ func display(report: Dictionary, enabled: bool) -> void:
 	points = report.get("points", [])
 	if not visible: return
 	guide.text = "战术指引  T"
+	if report.get("last_chance", false): guide.text = "最后机会  T"
+	if report.get("too_late", false): guide.text = "转攻敌将  T"
+	guide.add_theme_color_override("font_color", Color("ff9a86") if report.urgent else Color("ffe1a4"))
 	guide.tooltip_text = report.detail
 	guide.disabled = not enabled
 	while pins.size() < points.size():

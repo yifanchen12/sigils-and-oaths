@@ -8,8 +8,10 @@ const Snapshot = preload("res://scripts/battle_snapshot.gd")
 const Difficulty = preload("res://scripts/campaign_difficulty.gd")
 const VERSION: int = 7
 const MAX_BYTES: int = 1048576
+const CONFLICT := "存档已变更。请退出此窗口，重新打开游戏读取最新进度。"
 var path: String
 var personal_id: String = ""
+var _last_read := ""
 
 func _init(save_path: String = "user://campaign_autosave.json", chapter_id: String = "") -> void:
 	path = save_path
@@ -26,8 +28,9 @@ func _read_path(source: String) -> Dictionary:
 		file.close()
 		return {"ok": false, "message": "战役存档过大，未载入。"}
 	var parser := JSON.new()
-	var error: Error = parser.parse(file.get_as_text())
+	var contents := file.get_as_text()
 	file.close()
+	var error: Error = parser.parse(contents)
 	if error != OK or not parser.data is Dictionary: return {"ok": false, "message": "战役存档格式损坏。"}
 	var data: Dictionary = parser.data
 	var version: Variant = data.get("version")
@@ -45,6 +48,8 @@ func _read_path(source: String) -> Dictionary:
 	if int(version) < 7 and data.has("last_attempt"):
 		return {"ok": false, "message": "旧版战役档不能包含战局复盘。"}
 	var validated: Dictionary = _validate(progress, encounter, data.get("last_attempt", {}))
+	# Stamp the exact read, not a second open which might see another writer.
+	if validated.ok: validated["stamp"] = contents.sha256_text()
 	if validated.ok and int(data.version) < VERSION: validated["migrated"] = true
 	return validated
 
@@ -124,11 +129,17 @@ func _field(campaign: RefCounted, encounter: Dictionary, mode: String, requisiti
 	return {"ok": true, "record": saved_encounter}
 
 func load_progress() -> Dictionary:
+	var loaded := _read_slot()
+	_last_read = loaded.get("stamp", "missing" if loaded.get("missing", false) else "")
+	return loaded
+
+func _read_slot() -> Dictionary:
 	var primary: Dictionary = _read_path(path)
 	if primary.ok or _protected(primary): return primary
 	var backup: Dictionary = _read_path(path + ".bak")
 	if _protected(backup): return backup
 	if backup.ok:
+		backup.stamp = "backup:" + backup.stamp
 		backup["recovered"] = true
 		backup["message"] = "已从上次有效备份恢复战役进度。"
 		return backup
@@ -138,13 +149,40 @@ func load_progress() -> Dictionary:
 func _protected(result: Dictionary) -> bool:
 	return result.get("future", false) or result.get("protected", false)
 
-func save_progress(progress: Variant, encounter: Dictionary = {}, last_attempt: Dictionary = {}) -> Dictionary:
+# Reject stale page actions before changing the story. The check under the
+# writer lock is still authoritative, including for autosaves and recovery.
+func changed_since(stamp: String) -> bool:
+	if stamp.is_empty(): return false
+	if stamp.begins_with("backup:"): return _read_slot().get("stamp", "") != stamp
+	if not FileAccess.file_exists(path): return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null: return false
+	var changed := file.get_length() > MAX_BYTES or file.get_as_text().sha256_text() != stamp
+	file.close()
+	return changed
+
+func save_progress(progress: Variant, encounter: Dictionary = {}, last_attempt: Dictionary = {}, expected: String = _last_read) -> Dictionary:
 	var validated: Dictionary = _validate(progress, encounter, last_attempt)
 	if not validated.ok: return validated
+	# Reuse the Windows directory lock with this slot's path, not the deck path.
+	var lock := DeckStore.new(path)
+	var writer := lock._claim_writer()
+	if writer == null: return {"ok": false, "message": "暂时无法写入战役存档，请关闭其他游戏窗口后重试。"}
+	var result := _save_locked(validated, expected)
+	lock._release_writer(writer)
+	if result.ok: _last_read = result.stamp
+	return result
+
+func _save_locked(validated: Dictionary, expected: String) -> Dictionary:
 	var primary: Dictionary = _read_path(path)
 	var backup: Dictionary = _read_path(path + ".bak")
 	if _protected(primary): return primary
 	if _protected(backup): return backup
+	var current: String = primary.get("stamp", "")
+	if primary.get("missing", false) and backup.get("missing", false): current = "missing"
+	if not primary.ok and backup.ok: current = "backup:" + backup.stamp
+	if not expected.is_empty() and expected != current:
+		return {"ok": false, "conflict": true, "message": CONFLICT}
 	if not personal_id.is_empty() and not primary.ok and not backup.ok and (not primary.get("missing", false) or not backup.get("missing", false)):
 		return {"ok": false, "protected": true, "message": "人物篇章存档损坏且没有有效备份，原文件已保留。"}
 	var envelope := {"version": VERSION, "progress": validated.progress, "encounter": validated.encounter}
@@ -163,4 +201,4 @@ func save_progress(progress: Variant, encounter: Dictionary = {}, last_attempt: 
 		if backup_error != OK: return {"ok": false, "message": "保存失败：无法备份，原档保留。"}
 	var rename_error: Error = DirAccess.rename_absolute(path + ".tmp", path)
 	if rename_error != OK: return {"ok": false, "message": "保存失败：无法替换文件，仍可从备份恢复。"}
-	return {"ok": true}
+	return {"ok": true, "stamp": encoded.sha256_text()}

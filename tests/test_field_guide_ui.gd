@@ -47,9 +47,16 @@ func run() -> void:
 	await play("relay_deploy", "c17_runner", 93, Vector2i(11, 4), "deploy", 6)
 	await play("escort_move", "c07_saltlane_school", 26, Vector2i(2, 9), "move", 65)
 	check(game.battle.winner == 0, "arrival settles escort victory")
+	var last_stand: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(fixture_root.path_join("last-stand.json")))
+	routes.c08_isolate.opening = last_stand.opening
+	routes.c08_isolate.actions = last_stand.actions
+	await deadline(114, "最后机会", "last-stand")
+	await deadline(125, "转攻敌将", "counter")
 	root.size = Vector2i(1008, 672)
 	game.settings.values.reading_size = 130
 	if game.expanded_battlefield: game._toggle_battlefield()
+	await deadline(114, "最后机会", "last-small")
+	await deadline(125, "转攻敌将", "counter-small")
 	await mount(Session.create_encounter(scenarios.c17_runner).battle)
 	await settle()
 	check(game.order_strip.pins.size() == 3 and game.order_strip.pins.back().is_visible_in_tree(), "three relay stations")
@@ -67,10 +74,73 @@ func run() -> void:
 	game._new_match(42)
 	await key(KEY_T)
 	check(not game.order_strip.visible and not guide.visible, "skirmish has no mission UI")
+	root.size = Vector2i(1920, 1080)
+	game.settings.values.reading_size = 100
+	await bridge_opening(last_stand.bridge)
 	print("FIELD GUIDE UI: %d CHECKS | %d FAILURES | DISPLAY: %s" % [checks, failures, DisplayServer.get_name()])
 	game.queue_free()
 	await settle()
 	quit(0 if failures == 0 else 1)
+
+func deadline(steps: int, title: String, capture: String) -> void:
+	var checkpoint := replay("c08_isolate", steps)
+	check(checkpoint.ok, "legal deadline replay", checkpoint.get("message", ""))
+	if not checkpoint.ok: return
+	var field: Battle = checkpoint.battle
+	await mount(field)
+	var before := Snapshot.capture(field)
+	var hint: String = game.unit_action_label.text
+	check(game.order_strip.guide.text.begins_with(title), "deadline shortcut", capture)
+	var selected := false
+	for unit: Dictionary in field.units:
+		if unit.side != 0 or field.unit_skill(unit).is_empty(): continue
+		game._on_cell_clicked(unit.pos, MOUSE_BUTTON_LEFT)
+		selected = game.selected_unit == unit.id
+		break
+	await settle()
+	check(selected and game.unit_action_label.text == hint and not hint.is_empty(), "skill selection keeps the deadline", capture)
+	check(game.unit_skill_button.tooltip_text in game.unit_action_label.tooltip_text, "skill details preserved", capture)
+	check(game.unit_skill_button.get_global_rect().end.x <= game.board.get_global_rect().end.x + 1, "deadline controls fit", capture)
+	await screenshot(capture + "-strip")
+	await key(KEY_T)
+	check(game.field_guide.visible and game.field_guide.report.advice == hint, "same advice on panel", capture)
+	check(game.field_guide.rival.visible == (steps == 125), "commander shortcut follows objective deadline")
+	if steps == 125:
+		check(game.field_guide.choices_box.get_child_count() == 0, "no obsolete target suggestions")
+		var label: Label = game.field_guide.rival_info
+		check(label.position.x >= 90 and label.get_parent().get_global_rect().encloses(label.get_global_rect()), "rival text clears portrait")
+		check(field.hero(1).name in label.text and field.cell_name(field.commander(1).pos) in label.text, "rival identity and location")
+	await screenshot(capture)
+	if steps == 125:
+		var selection: int = game.selected_unit
+		await click(game.field_guide.rival)
+		check(game.board.order_focus_cell == field.commander(1).pos and selection == game.selected_unit, "find the commander without deselecting or attacking")
+	else: await key(KEY_ESCAPE)
+	check(before == Snapshot.capture(field), "deadline UI leaves board untouched", capture)
+
+func bridge_opening(progress: Dictionary) -> void:
+	var session = Session.new(slot + ".bridge")
+	check(session.store.save_progress(progress).ok and session.load_campaign().ok, "load earned bridge checkpoint")
+	var started: Dictionary = session.begin_battle(session.token())
+	check(started.ok, "start bridge from preflight")
+	if not started.ok: return
+	game.campaign_session = session
+	game.campaign_active = true
+	game._mount_campaign_encounter(started)
+	await settle()
+	var view: Control = game.opening_view
+	var early := 0
+	for instance: Dictionary in game.battle.players[0].hand:
+		var card: Dictionary = game.battle.definition(instance.card_id)
+		if card.type == "unit" and card.cost <= 3: early += 1
+	check(view.visible and "桥头抢位" in view.context_label.text and ("%d 张" % early if early else "没有") in view.context_label.text, "bridge briefing counts the visible hand")
+	check(view.selected_uids.is_empty(), "briefing leaves all mulligans to the player")
+	await screenshot("bridge")
+	root.size = Vector2i(1008, 672)
+	view.set_reading_size(130)
+	await settle()
+	check(view.context_label.get_global_rect().end.y <= view.rule_label.get_global_rect().position.y, "minimum size bridge advice fits")
+	await screenshot("bridge-small")
 
 func mount(field: Battle) -> void:
 	game._new_match(field.match_seed, field)

@@ -81,12 +81,13 @@ func test_storage_and_migration() -> bool:
 	wrong = data.encounter.duplicate(true); wrong.battle.players[0].hero_id = "grove"
 	check(not Store.new(PATH).save_progress(data.progress, wrong).ok, "wrong hero class rejected")
 	# Save a last-good copy, then break the newest board rather than its JSON syntax.
-	check(session.save().ok, "last-good full board backup created")
+	check(session.save().get("conflict", false) and FileAccess.get_file_as_string(PATH) == valid_file, "pre-migration session cannot overwrite a migrated battle with different tactics")
+	check(fresh.save().ok, "last-good full board backup created")
 	data = JSON.parse_string(valid_file); data.encounter.battle.units[0].pos = [-1, 0]
 	write_raw(PATH, data)
 	loaded = Store.new(PATH).load_progress()
 	check(loaded.ok and loaded.get("recovered", false) and loaded.encounter.battle == old_board, "invalid newest board recovers the full migrated backup including its original tactics")
-	check(session.save().ok, "repaired snapshot can replace corrupt primary")
+	check(session.load_campaign().ok and session.save().ok, "repaired snapshot can replace corrupt primary after loading the backup")
 	data = JSON.parse_string(FileAccess.get_file_as_string(PATH)); data.encounter.battle.version = 1000000001
 	write_raw(PATH, data)
 	var protected_file: String = FileAccess.get_file_as_string(PATH)

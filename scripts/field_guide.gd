@@ -26,6 +26,8 @@ var commander := Control.new()
 var rules := Label.new()
 var caption := Label.new()
 var tabs := HBoxContainer.new()
+var rival := Button.new()
+var rival_info := Label.new()
 var locate := Button.new()
 var back := Button.new()
 var scroll := ScrollContainer.new()
@@ -36,6 +38,7 @@ static func choices(battle: Battle, cell: Vector2i) -> Array[Dictionary]:
 	var direct: Array[Dictionary] = []
 	if battle == null or battle.active_side != 0 or battle.winner != -1 or battle.opening_pending(): return direct
 	var status := Orders.describe(battle)
+	if status.get("too_late", false): return direct
 	var point: Dictionary = {}
 	var occupied: Array[Vector2i] = []
 	for entry: Dictionary in status.get("points", []):
@@ -143,6 +146,25 @@ func _ready() -> void:
 	_label(dispatch, advice, 20, PAPER, true)
 	right.add_child(HSeparator.new())
 	_label(right, caption, 17, GOLD, true)
+	right.add_child(rival)
+	rival.custom_minimum_size.y = 94
+	_label(rival, rival_info, 18, Color("ffb496"))
+	rival_info.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rival_info.offset_left = 98
+	rival_info.offset_right = -8
+	rival_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rival_info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	rival_info.add_theme_constant_override("line_spacing", 7)
+	rival.draw.connect(func() -> void:
+		if field == null: return
+		var portrait := Art.get_texture(field.commander_art_id(1))
+		if portrait == null: return
+		var face_at := Vector2(48, rival.size.y * 0.5)
+		rival.draw_circle(face_at, 37, Color("ffb496"))
+		Art.draw_round_portrait(rival, portrait, face_at, 35))
+	rival.pressed.connect(func() -> void:
+		var enemy := field.commander(1)
+		if not enemy.is_empty() and not enemy.get("hidden", false): located.emit(enemy.pos))
 	right.add_child(scroll)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -186,6 +208,16 @@ func present(battle: Battle, reading: int, preferred: Vector2i) -> void:
 	rules.add_theme_font_size_override("font_size", roundi(16.0 * reading / 100.0))
 	rules.text = report.detail.trim_suffix("\n" + report.advice)
 	advice.text = report.advice
+	var enemy := field.commander(1)
+	rival.visible = report.too_late and not enemy.is_empty() and not enemy.get("hidden", false)
+	if rival.visible:
+		var ready := 0
+		for unit: Dictionary in field.units:
+			if unit.side == 0 and enemy.pos in field.attack_targets(unit): ready += 1
+		var distance_hint := "暂无部队可普攻" if ready == 0 else "可普攻的部队 %d 支" % ready
+		rival_info.text = "定位敌将   %s   ·   %s\n生命 %d / %d    护盾 %d    ·    %s" % [field.hero(1).name, field.cell_name(enemy.pos), enemy.hp, enemy.max_hp, enemy.shield, distance_hint]
+		rival.accessibility_name = rival_info.text
+		rival.tooltip_text = "只移动视野，保留当前选择。普攻仍可能被援护。"
 	_clear(tabs)
 	point_buttons.clear()
 	var initial: int = 0
@@ -219,14 +251,16 @@ func _inspect(point: Dictionary) -> void:
 	scroll.scroll_vertical = 0
 	var options := choices(field, point.cell)
 	var title := "%s    %s" % [point.label, point.occupant]
-	if not point.active:
+	if report.too_late:
+		caption.text = title + "    余下轮次不足，仍可定位查看战场。"
+	elif not point.active:
 		caption.text = title + ("    已完成接应，可离开此处。" if point.state == "done" else "    请先接应前一站。")
 	elif point.state == "held" and report.kind != "escort":
 		caption.text = title + "    请守到下次己方回合开始。"
 	elif options.is_empty():
 		caption.text = title + "    暂无可选部队，先查看战场和手牌。"
 	elif options[0].kind in ["approach", "reinforce"]:
-		caption.text = title + "    暂不能直接抵达，可先向目标推进。"
+		caption.text = title + ("    推进后仍须本轮到位。" if report.last_chance else "    暂不能直接抵达，可先向目标推进。")
 	elif point.state == "enemy":
 		caption.text = title + "    敌军占位，普攻可能被援护。"
 	else:
@@ -249,6 +283,7 @@ func _inspect(point: Dictionary) -> void:
 		choices_box.add_child(button)
 	# Keep keyboard and controller navigation inside this modal even after changing tabs.
 	var focus: Array = point_buttons.duplicate()
+	if rival.visible: focus.append(rival)
 	focus.append_array(choices_box.get_children())
 	focus.append_array([locate, back])
 	for i: int in focus.size():

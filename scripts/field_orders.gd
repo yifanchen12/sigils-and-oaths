@@ -14,6 +14,12 @@ static func describe(battle: Battle) -> Dictionary:
 	var remaining := -1
 	if Objective.has_deadline(goal):
 		remaining = maxi(0, int(goal.round_limit) - floori((battle.turn - 1) / 2.0))
+	# A missed hold resets the whole streak. A missed relay only costs one check.
+	# Escorts win on arrival and can still reach the exit during the final round.
+	var timed := not ended and remaining >= 0
+	var too_late := timed and kind != "escort" and remaining < needed
+	var required_after_miss: int = goal.required if kind == "hold" else needed
+	var last_chance := timed and not too_late and remaining - 1 < required_after_miss
 	var deadline := "剩 %d 轮" % remaining if remaining >= 0 else "不限轮次"
 	var points: Array[Dictionary] = []
 	var labels: PackedStringArray = []
@@ -46,7 +52,7 @@ static func describe(battle: Battle) -> Dictionary:
 			if escort.is_empty(): progress = "担架队倒下"
 			elif needed == 0: progress = "已抵达 " + labels[0]
 			rules = "护送担架队到出口 %s。担架队可移动和治疗，不能普攻或反击。担架队须在行动结算后存活并停在出口，届时立即获胜。其他友军不能代替它。担架队倒下即败。" % labels[0]
-			if not ended: advice = _escort_advice(points[0], location, escort, battle.active_side)
+			if not ended: advice = _escort_advice(points[0], location, escort, battle.active_side, last_chance)
 	if remaining >= 0:
 		rules += "\n限 %d 轮，%s。" % [goal.round_limit, deadline]
 		rules += "最后一轮结束后仍未送达即超时。" if kind == "escort" else "最后一次检查先判达标，再判超时。"
@@ -55,12 +61,13 @@ static func describe(battle: Battle) -> Dictionary:
 	if ended:
 		advice = _review(battle, kind, points)
 	elif kind != "escort":
-		if remaining >= 0 and remaining < needed:
+		if too_late:
 			advice = "还需 %d 次，只剩 %d 次检查。可改攻敌方指挥官。" % [needed, remaining]
 		else:
-			advice = _station_advice(points, battle.active_side, kind == "relay", goal.streak)
+			advice = _station_advice(points, battle.active_side, kind == "relay", goal.streak, last_chance)
 	return {"kind": kind, "title": TITLES[kind], "progress": progress, "deadline": deadline,
-		"remaining": remaining, "urgent": not ended and remaining >= 0 and remaining <= maxi(needed, 2),
+		"remaining": remaining, "urgent": timed and (remaining <= 2 or last_chance or too_late),
+		"last_chance": last_chance, "too_late": too_late,
 		"advice": advice, "detail": rules + "\n" + advice, "points": points}
 
 static func _review(battle: Battle, kind: String, points: Array[Dictionary]) -> String:
@@ -85,7 +92,7 @@ static func _review(battle: Battle, kind: String, points: Array[Dictionary]) -> 
 	if not missing.is_empty(): return "到期时 %s 缺守军。下次提前补位，避免断守。" % "、".join(missing)
 	return "到期时仅连守 %d/%d 次。下次更早同时占稳双点。" % [goal.streak, goal.required]
 
-static func _station_advice(points: Array[Dictionary], side: int, relay: bool, streak: int) -> String:
+static func _station_advice(points: Array[Dictionary], side: int, relay: bool, streak: int, last_chance: bool) -> String:
 	var missing: PackedStringArray = []
 	var targets: PackedStringArray = []
 	var contested := false
@@ -96,14 +103,27 @@ static func _station_advice(points: Array[Dictionary], side: int, relay: bool, s
 		if point.state == "enemy": contested = true
 	var station := "第%d站 " % (streak + 1) if relay else ""
 	if missing.is_empty():
+		if last_chance:
+			if relay: return "本轮必须守住%s%s，等下次己方回合接应。" % [station, targets[0]]
+			return "守住 %s 到下次己方回合，断守就来不及了。" % "、".join(targets)
 		return "守住%s%s，等下个己方回合开始时结算。" % [station, "、".join(targets)]
 	var destination := station + "、".join(missing)
+	if last_chance and side == 1: return "敌方行动中，%s 缺守军，本次检查不能落空。" % destination
 	if side == 1: return "敌方行动中，%s 尚缺友军，下回合初检查。" % destination
 	var order := "夺取" if contested else "占住"
+	if last_chance:
+		if relay: return "本轮必须%s%s，守到下次己方回合。" % [order, destination]
+		if missing.size() == 1: return "本轮必须%s %s，另一处也不能断守。" % [order, destination]
+		return "本轮必须同时%s %s，两处都要守住。" % [order, destination]
 	return "%s%s，守到下个己方回合开始。" % [order, destination]
 
-static func _escort_advice(exit_point: Dictionary, location: String, escort: Dictionary, side: int) -> String:
+static func _escort_advice(exit_point: Dictionary, location: String, escort: Dictionary, side: int, last_chance: bool) -> String:
 	var target: String = exit_point.label
+	if last_chance:
+		if side == 1: return "敌方行动中，担架队尚未抵达 %s，轮末将超时。" % target
+		if exit_point.state == "held": return "最后一轮，友军须让出出口 %s，送担架队撤离。" % target
+		if exit_point.state == "enemy": return "最后一轮，须清除 %s 的守敌，送担架队撤离。" % target
+		return "本轮须让担架队抵达 %s，或击败敌方指挥官。" % target
 	if side == 1: return "敌方行动中，留意 %s 的担架队和出口 %s。" % [location, target]
 	if exit_point.state == "held": return "请友军让出出口 %s，再让 %s 的担架队进入。" % [target, location]
 	if exit_point.state == "enemy": return "清除出口 %s 的守敌，再让 %s 的担架队进入。" % [target, location]

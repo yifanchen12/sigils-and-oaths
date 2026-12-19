@@ -43,7 +43,14 @@ func enter_branch(session: RefCounted, route: String, requisition: String = "") 
 	if not check(session.choose(route, session.token()).ok and until_page(session, scenario), "reach chosen escort briefing"): return false
 	if not check(not session.current().can_retreat and not session.retreat(session.token()).ok, "cannot withdraw before fighting"): return false
 	if not requisition.is_empty() and not check(session.choose_requisition(requisition, session.token()).ok, "choose a real optional-escort requisition"): return false
-	return check(session.begin_battle(session.token()).ok, "start authored escort with normal opening resources")
+	if not check(session.begin_battle(session.token()).ok, "start authored escort with normal opening resources"): return false
+	return prepare_hand(session.encounter)
+
+func prepare_hand(battle: Battle) -> bool:
+	for side: int in range(2):
+		var swaps: Array = [] if side == 0 else AI.choose_opening(battle, side)
+		if not check(battle.confirm_opening(side, swaps).ok, "confirm escort opening hand"): return false
+	return true
 
 func test_rules() -> void:
 	var session = Session.new("res://.tools/v046-saltlane-rules.json")
@@ -128,14 +135,14 @@ func test_withdrawal() -> void:
 	var battle: Battle = session.encounter
 	var original: Dictionary = Snapshot.capture(battle)
 	while battle.winner == -1 and battle.turn <= 20:
-		battle.end_turn()
+		if not check(battle.end_turn().ok, "the escort deadline advances on a legal end turn"): return
 	check(battle.winner == 1 and not battle.escort_unit().is_empty() and battle.log_lines.any(func(line: String) -> bool: return line.contains("护送时限已到")), "deadline causes defeat even when crew stays alive")
 	if not check(session.save().ok, "save terminal timeout before returning to story"): return
 	session = Session.new(path)
 	if not check(session.load_campaign().ok and session.encounter == null and session.current().can_retreat and session.current().attempts == 1, "loading terminal battle restores retry exactly once"): return
 	check(session.campaign.requisition == "chalk_spike", "losing preserves the selected escort requisition")
 	var stale: Dictionary = session.token()
-	if not check(session.begin_battle(stale).ok and Snapshot.capture(session.encounter) == original, "retry rebuilds same authored force and seed"): return
+	if not check(session.begin_battle(stale).ok and prepare_hand(session.encounter) and Snapshot.capture(session.encounter) == original, "retry rebuilds same authored force and seed"): return
 	battle = session.encounter
 	for step: int in range(120):
 		if battle.winner != -1: break
