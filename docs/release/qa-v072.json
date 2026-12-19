@@ -1,0 +1,152 @@
+{
+  "version": "0.72.0-dev",
+  "engine": "Godot 4.7.2 stable on Windows",
+  "scope": "Source project. For tests on the packed game see release-verification-v072.json in the release assets.",
+  "headless": [
+    {
+      "script": "tests/test_deck_store.gd",
+      "phase": "deck_store",
+      "checks": 116,
+      "failures": 0,
+      "log_sha256": "a5a231bafd3f36c1f52b1f293328105c0fdffbdddfc8ae41e6ba9be8970ed4ff"
+    },
+    {
+      "script": "tests/test_deck_store.gd",
+      "phase": "write",
+      "checks": 3,
+      "failures": 0,
+      "log_sha256": "af626f210ac34491a937f7279f95e8ac5f00ceeea6867a55ebc63c7804087a41"
+    },
+    {
+      "script": "tests/test_deck_store.gd",
+      "phase": "read",
+      "checks": 5,
+      "failures": 0,
+      "log_sha256": "2f7341d547c790c247804588446280cfbe84a6caee920f3902b440404cb26e74"
+    },
+    {
+      "script": "tests/test_deck_rotation.gd",
+      "phase": "deck_rotation",
+      "checks": 484,
+      "failures": 0,
+      "log_sha256": "87c034de769335b477d4df44bb806db2aa636cb0cf2e45cb92fa46e2c19c8757"
+    },
+    {
+      "script": "tests/test_deck_rotation.gd",
+      "phase": "reload",
+      "checks": 14,
+      "failures": 0,
+      "log_sha256": "a3e525178a16995641bbcb9387480a988f4421a2f37765c56722bf1c72fe6e51"
+    },
+    {
+      "script": "tests/test_muster_deck.gd",
+      "phase": "muster_deck",
+      "checks": 38,
+      "failures": 0,
+      "log_sha256": "4d7e7d0ca33c258e9697586d9033a84ddb985deffcd8cf106525b66bc1531b99"
+    },
+    {
+      "script": "tests/test_deck_editor_edges.gd",
+      "phase": "deck_editor_edges",
+      "checks": 46,
+      "failures": 0,
+      "log_sha256": "43494f4723a4ad892912433b28e5ed54ea23584aa323fd6365410513d28841cc"
+    },
+    {
+      "script": "tests/test_deck_search.gd",
+      "phase": "deck_search",
+      "checks": 61,
+      "failures": 0,
+      "log_sha256": "0194bddb123d7809b92499f78e4aff145eeaceb3a23ecebe12b72e795df37758"
+    },
+    {
+      "script": "tests/test_muster_match.gd",
+      "phase": "muster_match",
+      "checks": 391,
+      "failures": 0,
+      "log_sha256": "abc773e9223545e9c091f99d4f37f7a49ca7f7c483a2e627580fd2c761b82dbd"
+    }
+  ],
+  "native": [
+    {
+      "script": "tests/test_deck_shelf_ui.gd",
+      "phase": "native",
+      "checks": 68,
+      "failures": 0,
+      "log_sha256": "4707ddd55040e7af4d2e2b2eea4dc1c8fd3897f7f7ca156f4bf285632fdf2ba4"
+    },
+    {
+      "script": "tests/test_muster_ui.gd",
+      "phase": "native",
+      "checks": 85,
+      "failures": 0,
+      "log_sha256": "f812d628f73ca7f3d51b4ac57d99529b569dcf584b55ce8494d63ddce990ca9c"
+    },
+    {
+      "script": "tests/test_settings_dialog.gd",
+      "phase": "native",
+      "checks": 29,
+      "failures": 0,
+      "log_sha256": "751c230c838e705537ed4122a93c556839b5cf8f6875114f7c26be927d9f0bbc"
+    },
+    {
+      "script": "tests/test_home_lobby.gd",
+      "phase": "native",
+      "checks": 176,
+      "failures": 0,
+      "log_sha256": "41456b625aecae6f4b5fd3b66c8435c0eee6f8432b4a1e79e922f6e58e791c03"
+    },
+    {
+      "script": "tests/test_ui.gd",
+      "phase": "native",
+      "checks": 594,
+      "failures": 0,
+      "log_sha256": "e7f646b5b3beaed59171f3140bc05d4af2d48b5d98cac8ea74101bfa81e1e412"
+    },
+    {
+      "script": "tests/test_opening_flow.gd",
+      "phase": "native",
+      "checks": 107,
+      "failures": 0,
+      "log_sha256": "879760a3ebc1415c24de6eb9ac77395da78f11bf999b4d35fa0fa8d81c24e76e"
+    },
+    {
+      "script": "tests/test_personal_chapter_ui.gd",
+      "phase": "native",
+      "checks": 72,
+      "failures": 0,
+      "log_sha256": "3d0727990e61c99b6caf5422c0c349d05b5e3648896e93605f56455d7029b525"
+    }
+  ],
+  "headless_checks": 1158,
+  "native_checks": 1131,
+  "screenshots_sha256": {
+    "v072-deck-editor.png": "29da37ae94320541fa662c08b0fa00bddc4f33068cd7b66e041f1597e361a694",
+    "v072-deck-shelf.png": "6080840040fa6be3c6a8866e51b455678408735fbf265c2464ee083b58a9710a",
+    "v072-deck-small.png": "041657ec2e65f8948cc6e1175b6e0a02fd7695f05d5399e15e5c1711073057f6"
+  },
+  "deck_rotation": {
+    "source": "tests/test_deck_rotation.gd",
+    "preset_adversary": "balanced",
+    "new_unit": "night_surveyor",
+    "first_deployment_action": 69,
+    "winner_side": 0,
+    "actions": 368,
+    "turn": 50,
+    "scope": "Single scripted integration game with real rules and automated choices. Not a balance sample."
+  },
+  "contention": {
+    "rounds": 12,
+    "exclusive_writes": 12,
+    "by_process": [
+      6,
+      6
+    ],
+    "scope": "Supplementary local Windows check. Two independent Godot processes each read revision zero of a fresh path before a shared start signal. Each round verifies one accepted write, the selected slot and name, revision one, 30 cards and an empty losing slot."
+  },
+  "limits": [
+    "The six-slot screenshot uses four preloaded example decks. A fresh profile starts with all slots empty.",
+    "The original save stays readable until a successful mutation writes format 2. Downgrading after that is unsupported.",
+    "Automated checks count assertions, not unique matches or human play sessions."
+  ]
+}

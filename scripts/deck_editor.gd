@@ -1,5 +1,7 @@
 class_name DeckEditor
-extends ConfirmationDialog
+extends Window
+
+signal confirmed
 
 signal deck_saved(definition: Dictionary)
 
@@ -8,6 +10,19 @@ const DECKS = preload("res://data/decks.tres")
 const CardControl = preload("res://scripts/card_view.gd")
 const CardSearch = preload("res://scripts/card_search.gd")
 var store: DeckStore
+var library: Dictionary
+var shelf := preload("res://scripts/deck_shelf.gd").new()
+var shelf_button := Button.new()
+var slot_index := -1
+var slot_name := LineEdit.new()
+var guard := ConfirmationDialog.new()
+var _after_confirm: Callable
+var _workshop := VBoxContainer.new()
+var _save_as := Button.new()
+var _ok := Button.new()
+var _cancel := Button.new()
+var _initial_name := ""
+var _new_copy := false
 var draft: Dictionary = {}
 var rows: Dictionary = {}
 var source_choice: OptionButton
@@ -22,7 +37,8 @@ var _instructions: Label
 var summary: Label
 var status: Label
 var details: Label
-var selected_list: RichTextLabel
+var selected_list: ScrollContainer
+var _overview: Label
 var grid: GridContainer
 var filter_buttons: Dictionary = {}
 var set_choice: OptionButton
@@ -50,12 +66,30 @@ class CostCurve extends Control:
 			if counts[index] > 0: draw_string(font, Vector2(x + 3, 46 - height), str(counts[index]), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("e6d7b4"))
 
 
+func _init() -> void:
+	visible = false
+
+func get_ok_button() -> Button:
+	return _ok
+
+func get_cancel_button() -> Button:
+	return _cancel
+
 func _ready() -> void:
 	title = "纹章与誓约 · 自定义组牌"
 	size = Vector2i(1100, 820)
 	min_size = Vector2i(900, 590)
 	exclusive = true
-	dialog_hide_on_ok = false
+	transient = true
+	close_requested.connect(_cancel_edit)
+	_cancel.pressed.connect(_cancel_edit)
+	_ok.pressed.connect(confirmed.emit)
+	guard.confirmed.connect(func() -> void:
+		var action := _after_confirm
+		_after_confirm = Callable()
+		if action.is_valid(): action.call_deferred())
+	guard.canceled.connect(func() -> void: _after_confirm = Callable())
+	add_child(guard)
 	get_ok_button().text = "保存套牌"
 	get_cancel_button().text = "取消"
 	confirmed.connect(_save)
@@ -71,16 +105,48 @@ func _label(text: String, font_size: int = 15) -> Label:
 	return label
 
 func _build() -> void:
-	var content := VBoxContainer.new()
-	add_child(content)
-	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	content.offset_left = 20
-	content.offset_top = 18
-	content.offset_right = -20
-	content.offset_bottom = -65
-	content.add_theme_constant_override("separation", 12)
-	_heading = _label("编 成 军 势    /    DECK WORKSHOP", 25)
-	content.add_child(_heading)
+	var frame := PanelContainer.new()
+	add_child(frame)
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var trim := StyleBoxFlat.new()
+	trim.bg_color = Color("0b1c30")
+	trim.border_color = Color("bda16b")
+	trim.set_border_width_all(1)
+	trim.content_margin_left = 16
+	trim.content_margin_right = 16
+	trim.content_margin_bottom = 10
+	trim.content_margin_top = 10
+	frame.add_theme_stylebox_override("panel", trim)
+	var page := VBoxContainer.new()
+	frame.add_child(page)
+	var content := _workshop
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 7)
+	page.add_child(content)
+	shelf.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shelf.requested.connect(_on_shelf_requested)
+	shelf.hide()
+	page.add_child(shelf)
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 12)
+	content.add_child(heading)
+	_heading = _label("", 22)
+	_heading.add_theme_font_override("font", preload("res://assets/fonts/SourceHanSerifCN-SemiBold.otf"))
+	_heading.add_theme_color_override("font_color", Color("f4cf89"))
+	_heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(_heading)
+	slot_name.placeholder_text = "给套牌命名"
+	slot_name.max_length = DeckStore.MAX_NAME
+	slot_name.custom_minimum_size.x = 242
+	slot_name.tooltip_text = "最多 12 个字，六册不能重名。"
+	slot_name.text_changed.connect(func(_value: String) -> void: _refresh("修改仅在保存后生效。"))
+	heading.add_child(slot_name)
+	_save_as.text = "另存新册"
+	_save_as.tooltip_text = "把当前修改转到一个空位，保留原册。"
+	_save_as.pressed.connect(_save_as_new)
+	heading.add_child(_save_as)
+	shelf_button.pressed.connect(_open_shelf)
+	heading.add_child(shelf_button)
 	_instructions = _label("", 13)
 	content.add_child(_instructions)
 	var tools := HBoxContainer.new()
@@ -100,6 +166,7 @@ func _build() -> void:
 	reset_button.text = "还原草稿"
 	reset_button.tooltip_text = "恢复本次打开时的牌组，不影响已保存的套牌。"
 	reset_button.pressed.connect(func() -> void:
+		slot_name.text = _initial_name
 		draft = _initial_cards.duplicate()
 		_refresh("已还原本次打开时的牌组。"))
 	tools.add_child(reset_button)
@@ -180,6 +247,7 @@ func _build() -> void:
 	for card: Dictionary in CATALOG.cards:
 		if card.get("generated_only", false): continue
 		var cell := VBoxContainer.new()
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(cell)
 		var view: CardView = CardControl.new()
 		view.configure(card, -1, 10, false, false)
@@ -230,7 +298,9 @@ func _build() -> void:
 	sidebar.add_child(side)
 	side.custom_minimum_size.x = 250
 	side.add_theme_constant_override("separation", 10)
-	side.add_child(_label("自定义军势", 22))
+	_overview = _label("", 18)
+	_overview.add_theme_color_override("font_color", Color("efd095"))
+	side.add_child(_overview)
 	side.add_child(_label("MANA CURVE  /  法力分布", 11))
 	cost_curve = CostCurve.new()
 	cost_curve.custom_minimum_size.y = 74
@@ -240,17 +310,46 @@ func _build() -> void:
 	details.custom_minimum_size = Vector2(250, 92)
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	side.add_child(details)
-	selected_list = RichTextLabel.new()
-	selected_list.bbcode_enabled = true
+	side.add_child(_label("当前套牌    /    点击条目移除一张", 13))
+	selected_list = ScrollContainer.new()
+	selected_list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	selected_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	selected_list.custom_minimum_size.y = 180
 	side.add_child(selected_list)
-	var note := _label("保存后在战前菜单选用，可以自选对手预组。", 13)
+	var entries := VBoxContainer.new()
+	entries.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	entries.add_theme_constant_override("separation", 1)
+	selected_list.add_child(entries)
+	for cost: int in range(11):
+		for row: Dictionary in rows.values():
+			var card: Dictionary = row.card
+			if card.cost != cost: continue
+			var entry := Button.new()
+			entry.flat = true
+			entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			entry.clip_text = true
+			entry.add_theme_font_size_override("font_size", 14)
+			entry.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			entry.tooltip_text = "从套牌中移除一张「%s」" % card.name
+			entry.mouse_entered.connect(_inspect.bind(card))
+			entry.focus_entered.connect(_inspect.bind(card))
+			entry.pressed.connect(_change.bind(String(card.id), -1))
+			entries.add_child(entry)
+			row.entry = entry
+	var note := _label("战役使用剧情指定的出战编制。", 13)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	side.add_child(note)
 	status = _label("", 14)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(status)
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	page.add_child(footer)
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(status)
+	for button: Button in [_cancel, _ok]:
+		button.custom_minimum_size = Vector2(110, 38)
+		footer.add_child(button)
+	_ok.add_theme_color_override("font_color", Color("ffdb8c"))
 
 func _filter(kind: String) -> void:
 	selected_kind = kind
@@ -287,7 +386,12 @@ func _clear_filters() -> void:
 	_apply_filters()
 
 func _search_shortcut(event: InputEvent) -> void:
-	if not visible: return
+	if not visible or guard.visible: return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		set_input_as_handled()
+		_cancel_edit()
+		return
+	if shelf.visible: return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F and event.ctrl_pressed:
 		search_input.grab_focus()
 		search_input.select_all()
@@ -304,36 +408,29 @@ func open_deck(starting: Dictionary, notice: String = "") -> void:
 func open_collection(starting: Dictionary, collection: Dictionary) -> void:
 	collection_mode = true
 	owned = collection.duplicate()
-	var notice := "按已获份数组牌。保存不会消耗收藏。"
-	if not DECKS.validate_counts(starting.get("cards"), CATALOG.cards).is_empty() or not _ownership_error(starting.cards).is_empty():
-		starting = DECKS.find("balanced")
-		notice = "收藏不足以编成原套牌，已从「均衡军势」起步。原套牌仍保留。"
-	_open(starting, notice)
+	_open(starting, "按已获份数组牌，保存不会消耗收藏。")
 
 func _open(starting: Dictionary, notice: String) -> void:
 	title = "纹章与誓约 · 收藏组牌" if collection_mode else "纹章与誓约 · 自定义组牌"
-	_heading.text = "收 藏 组 牌    /    FIELD ROSTER" if collection_mode else "编 成 军 势    /    DECK WORKSHOP"
-	_instructions.text = ("30张 · 至少1张部队 · 按已获份数编入，每种最多4张 · 保存将写入自由组牌共用的自定义套牌栏"
-		if collection_mode else "30张 · 每种最多4张 · 至少1张部队 · 点击卡面加入军势")
-	get_ok_button().text = "保存套牌"
-	if collection_mode:
-		get_ok_button().text = "覆盖自定义套牌" if FileAccess.file_exists(store.path) or FileAccess.file_exists(store.path + ".bak") else "保存为自定义套牌"
-	details.text = "悬停查看卡牌，点击卡面或 + 加入，− 移除。"
+	_instructions.text = ("30 张  ·  至少 1 张部队  ·  按已获份数编入，每种最多 4 张  ·  收藏组牌与自由组牌共用六册"
+		if collection_mode else "30 张  ·  至少 1 张部队  ·  每种最多 4 张  ·  点击卡面加入军势")
 	owned_only.visible = collection_mode
-	reset_button.visible = collection_mode
-	_initial_cards = starting.cards.duplicate()
-	draft = _initial_cards.duplicate()
-	_clear_filters()
-	owned_only.set_pressed_no_signal(collection_mode)
-	var selected_index := 0
-	for index: int in range(source_choice.item_count):
-		var preset: Dictionary = DECKS.find(source_choice.get_item_metadata(index))
-		var error := _ownership_error(preset.cards)
-		source_choice.set_item_disabled(index, not error.is_empty())
-		source_choice.get_popup().set_item_tooltip(index, error)
-		if preset.id == starting.id: selected_index = index
-	source_choice.select(selected_index)
-	_refresh(notice if not notice.is_empty() else "修改仅在保存后生效。")
+	library = store.load_library()
+	var index := -1
+	if library.ok:
+		if starting.get("id") == "custom" and library.active >= 0:
+			starting = library.definition
+			index = library.active
+		if collection_mode and (not DECKS.validate_counts(starting.get("cards"), CATALOG.cards).is_empty() or not _ownership_error(starting.cards).is_empty()):
+			starting = DECKS.find("balanced")
+			index = -1
+			notice = "收藏不足，已从「均衡军势」起步。原套牌仍保留。"
+		if index < 0: index = _free_slot()
+		if library.has("message"): notice = library.message + " " + notice
+	else:
+		notice = library.message
+	_load_draft(index, starting, notice)
+	if index < 0 and library.ok: _open_shelf()
 	var requested := Vector2i(mini(1100, int(get_parent().get_viewport_rect().size.x) - 40), mini(820, int(get_parent().get_viewport_rect().size.y) - 80))
 	popup_centered(requested)
 	_adjust_columns()
@@ -341,6 +438,152 @@ func _open(starting: Dictionary, notice: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if visible: popup_centered(requested)
+
+func _free_slot() -> int:
+	return library.slots.find({}) if library.ok else -1
+
+func _suggest_name(index: int) -> String:
+	var label := "军势 %02d" % (index + 1)
+	var counter := 1
+	var names := {}
+	for entry: Dictionary in library.slots:
+		if not entry.is_empty(): names[entry.name] = true
+	while names.has(label):
+		counter += 1
+		label = "军势 %02d · %d" % [index + 1, counter]
+	return label
+
+func _load_draft(index: int, starting: Dictionary, notice: String, copied := false) -> void:
+	slot_index = index
+	_new_copy = copied
+	_initial_name = "" if index < 0 else (_suggest_name(index) if library.slots[index].is_empty() else library.slots[index].name)
+	slot_name.text = _initial_name
+	details.text = "悬停查看卡牌，点击卡面或 + 加入，− 移除。"
+	_initial_cards = starting.cards.duplicate()
+	draft = _initial_cards.duplicate()
+	selected_list.scroll_vertical = 0
+	_clear_filters()
+	owned_only.set_pressed_no_signal(collection_mode)
+	var selected_index := 0
+	for i: int in range(source_choice.item_count):
+		var preset: Dictionary = DECKS.find(source_choice.get_item_metadata(i))
+		var error := _ownership_error(preset.cards)
+		source_choice.set_item_disabled(i, not error.is_empty())
+		source_choice.get_popup().set_item_tooltip(i, error)
+		if preset.id == starting.id: selected_index = i
+	source_choice.select(selected_index)
+	_show_draft(notice)
+
+func _show_draft(notice := "") -> void:
+	shelf.hide()
+	_workshop.show()
+	_cancel.show()
+	_ok.show()
+	_heading.text = ("收 藏 组 牌" if collection_mode else "编 成 军 势") + ("    /    第 %02d 册" % (slot_index + 1) if slot_index >= 0 else "")
+	shelf_button.disabled = not library.ok
+	shelf_button.text = "我的套牌  %d / 6" % (library.slots.size() - library.slots.count({}) if library.ok else 0)
+	_save_as.disabled = slot_index < 0 or _free_slot() < 0 or library.slots[slot_index].is_empty()
+	_refresh(notice if not notice.is_empty() else "保存后设为下次自由对战的出战套牌。")
+
+func _save_as_new() -> void:
+	var free := _free_slot()
+	if free < 0 or slot_index < 0 or library.slots[slot_index].is_empty(): return
+	var keep_name := slot_name.text != _initial_name and not slot_name.text.strip_edges().is_empty()
+	slot_index = free
+	_initial_name = _suggest_name(free)
+	_initial_cards = draft.duplicate()
+	if not keep_name: slot_name.text = _initial_name
+	_new_copy = true
+	_show_draft("已转至空册，原册未改动。请命名后保存。")
+	slot_name.grab_focus()
+	slot_name.select_all()
+
+func _dirty() -> bool:
+	return _new_copy or slot_name.text != _initial_name or DECKS.canonical_counts(draft, CATALOG.cards) != DECKS.canonical_counts(_initial_cards, CATALOG.cards)
+
+func _ask(title_text: String, message: String, verb: String, action: Callable) -> void:
+	_after_confirm = action
+	guard.title = title_text
+	guard.dialog_text = message
+	guard.ok_button_text = verb
+	guard.cancel_button_text = "取消"
+	guard.popup_centered(Vector2i(440, 160))
+	guard.get_cancel_button().grab_focus()
+
+func _cancel_edit() -> void:
+	if guard.visible: return
+	if shelf.visible and slot_index >= 0:
+		_show_draft()
+		shelf_button.grab_focus()
+	elif _dirty():
+		_ask("放弃修改", "「%s」的修改还没有保存。确定要放弃吗？" % slot_name.text, "放弃修改", hide)
+	else: hide()
+
+func _open_shelf() -> void:
+	if not library.ok: return
+	_workshop.hide()
+	_cancel.hide()
+	_ok.hide()
+	shelf.present(library, slot_index if slot_index >= 0 else library.active, collection_mode, owned)
+	shelf.back_button.text = "返回组牌" if slot_index >= 0 else "关闭"
+	status.text = "六册已满。请选一册编辑，或删除一册腾出空位。" if slot_index < 0 else ("返回组牌可继续编辑未保存的草稿。" if _dirty() else "出战选择会保留到下次启动，进行中的对局不受影响。")
+	status.add_theme_color_override("font_color", Color("c7d8e4"))
+
+func _on_shelf_requested(action: String, index: int) -> void:
+	if not shelf.visible or guard.visible or not library.ok: return
+	if action == "back":
+		_cancel_edit()
+		return
+	if index < 0 or index >= library.slots.size(): return
+	var entry: Dictionary = library.slots[index]
+	if action == "delete" and not entry.is_empty():
+		var warning := "同时放弃本册未保存的修改。" if index == slot_index and _dirty() else "其他套牌和正在进行的对局不受影响。"
+		_ask("删除套牌", "确定删除第 %d 册「%s」？\n%s" % [index + 1, entry.name, warning], "删除", _delete_slot.bind(index))
+		return
+	if action not in ["edit", "copy", "equip"] or (entry.is_empty() and action != "edit"): return
+	if action == "copy" and _free_slot() < 0: return
+	if action == "edit" and index == slot_index:
+		_cancel_edit()
+		return
+	if not entry.is_empty():
+		var error := _ownership_error(entry.cards)
+		if not error.is_empty():
+			_error(error)
+			return
+	if _dirty():
+		_ask("切换套牌", "「%s」有未保存的修改。放弃并继续吗？" % slot_name.text, "放弃修改", _switch.bind(action, index))
+	else: _switch(action, index)
+
+func _switch(action: String, index: int) -> void:
+	var entry: Dictionary = library.slots[index]
+	match action:
+		"equip":
+			var result := store.select_slot(index, library.revision)
+			if result.ok:
+				deck_saved.emit(result.definition)
+				hide()
+			else: _error(result.message)
+		"copy":
+			_load_draft(_free_slot(), entry, "已复制「%s」。保存后才会写入新册。" % entry.name, true)
+		"edit":
+			_load_draft(index, DECKS.find("balanced") if entry.is_empty() else entry, "修改仅在保存后生效。")
+	if visible and not shelf.visible: slot_name.grab_focus()
+
+func _delete_slot(index: int) -> void:
+	var result := store.delete_slot(index, library.revision)
+	if not result.ok:
+		_error(result.message)
+		return
+	library = result
+	deck_saved.emit(result.definition)
+	if slot_index == index or slot_index < 0:
+		_load_draft(index, DECKS.find("balanced"), "")
+	_open_shelf()
+	status.text = "第 %d 册已清空。" % (index + 1)
+
+func _error(message: String) -> void:
+	status.text = message
+	status.add_theme_color_override("font_color", Color("ef8c79"))
 
 func _limit(card_id: String) -> int:
 	return clampi(int(owned.get(card_id, 0)), 0, DECKS.COPY_LIMIT) if collection_mode else DECKS.COPY_LIMIT
@@ -382,7 +625,7 @@ func _refresh(notice: String) -> void:
 	cost_curve.counts.fill(0)
 	var total: int = _total()
 	var troops: int = 0
-	var selected: String = ""
+	var mana := 0
 	for card: Dictionary in CATALOG.cards:
 		if card.get("generated_only", false): continue
 		var count: int = int(draft.get(card.id, 0))
@@ -401,10 +644,12 @@ func _refresh(notice: String) -> void:
 		rows[card.id].view.chosen = count > 0
 		rows[card.id].view.deck_copies = count
 		rows[card.id].view.queue_redraw()
-		if count > 0: selected += "[color=#d0b579]%d费[/color]  %s  ×%d\n" % [card.cost, card.name, count]
+		mana += int(card.cost) * count
+		rows[card.id].entry.visible = count > 0
+		if count > 0: rows[card.id].entry.text = "−   %d费   ×%d   %s" % [card.cost, count, card.name]
 	cost_curve.queue_redraw()
 	summary.text = "%d / 30张  ·  部队%d  ·  其他%d" % [total, troops, total - troops]
-	selected_list.text = selected
+	_overview.text = "套牌概览    /    均费 %.1f" % (float(mana) / maxi(1, total))
 	var invalid := _validation_error()
 	get_ok_button().disabled = not invalid.is_empty()
 	status.text = invalid if not invalid.is_empty() else notice
@@ -412,19 +657,21 @@ func _refresh(notice: String) -> void:
 	_apply_filters()
 
 func _validation_error() -> String:
+	if not library.ok: return library.message
+	if slot_index < 0: return "请从我的套牌中选择一册。"
+	if slot_name.text.strip_edges().is_empty(): return "请填写套牌名称。"
 	var error: String = DECKS.validate_counts(draft, CATALOG.cards)
 	return _ownership_error(draft) if error.is_empty() else error
 
 func _save() -> void:
+	if shelf.visible or guard.visible: return
 	var invalid := _validation_error()
 	if not invalid.is_empty():
-		status.text = invalid
-		status.add_theme_color_override("font_color", Color("ef8c79"))
+		_error(invalid)
 		return
-	var result: Dictionary = store.save_deck(draft)
+	var result := store.save_slot(slot_index, slot_name.text, draft, library.revision)
 	if not result.ok:
-		status.text = result.message
-		status.add_theme_color_override("font_color", Color("ef8c79"))
+		_error(result.message)
 		return
 	deck_saved.emit(result.definition)
 	hide()

@@ -5,7 +5,7 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.1-dev" src="https://img.shields.io/badge/version-0.71.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.72.0-dev" src="https://img.shields.io/badge/version-0.72.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
@@ -13,13 +13,21 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.71.1-dev · Choose Your Recruit** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [Release notes](docs/release/v0711.md) · [Validation](docs/release/qa-v0711.json)
+**0.72.0-dev · Six Decks at Dawn** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [Release notes](docs/release/v072.md) · [Validation](docs/release/qa-v072.json)
+
+Use the deck workshop to name your first list. Click an expensive card in the right-hand column to remove a copy, then add an infantry unit to contest a bridge early. Save as a new deck to compare the two openings without losing the original.
+
+![Selecting a deck before a skirmish](docs/release/v072-deck-shelf.png)
+
+Keep up to six 30-card decks. Each cover features a unit from the list, its average mana cost and a breakdown of card types. Existing decks load in the first slot. After writing the new format, keep using this or a newer build. Pick a deck and an opponent preset independently before a skirmish. Campaign battles keep their authored rosters.
+
+**[Recruitment](docs/release/v0711.md)**
 
 Open your three starting orders to choose a card. Every order reveals five cards and grants one seal. Copies beyond four give additional seals. After the third reveal, jump straight to missing cards, search, and confirm your pick for three seals.
 
 Earn three orders per new chapter and one per skirmish win. Unfinished reveals resume from disk. [Harbor Muster](docs/release/v071.md) saves receive the seals for past orders, including a pending reveal. After saving, open the collection with the updated game.
 
-Collection builds use only the copies you own. Free deckbuilding still includes all 248 legal cards. Both editors share one custom deck slot. Press F10 for the frame cap, background mute, reading size and reduced motion settings.
+Collection builds use only the copies you own. Free deckbuilding still includes all 248 legal cards. Both editors share six named slots. Press F10 for the frame cap, background mute, reading size and reduced motion settings.
 
 ![Harbor home](docs/release/v071-home.png)
 

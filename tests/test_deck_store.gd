@@ -3,8 +3,8 @@ extends SceneTree
 const BattleModel = preload("res://scripts/battle.gd")
 const Store = preload("res://scripts/deck_store.gd")
 const EnemyAI = preload("res://scripts/opponent.gd")
-const PATH: String = "res://.tools/test_custom_deck.json"
-const CROSS_PATH: String = "res://.tools/cross_process_deck.json"
+const PATH: String = "user://__test_custom_deck.json"
+const CROSS_PATH: String = "user://__test_cross_process_deck.json"
 var checks: int = 0
 var failures: int = 0
 
@@ -18,7 +18,7 @@ func check(condition: bool, message: String) -> void:
 		push_error("FAIL: " + message)
 
 func cleanup(path: String) -> void:
-	for suffix: String in ["", ".bak", ".tmp"]:
+	for suffix: String in ["", ".bak", ".tmp", ".bak.tmp"]:
 		if FileAccess.file_exists(path + suffix): DirAccess.remove_absolute(path + suffix)
 
 func counts() -> Dictionary:
@@ -34,10 +34,21 @@ func run() -> void:
 	var arguments: PackedStringArray = OS.get_cmdline_user_args()
 	if arguments.has("--write-fixture"):
 		cleanup(CROSS_PATH)
-		check(Store.new(CROSS_PATH).save_deck(custom_counts()).ok, "first process saves complete deck")
+		var store := Store.new(CROSS_PATH)
+		check(store.save_deck(custom_counts()).ok, "first process saves complete deck")
+		check(store.save_slot(5, "渡口 Beta", counts(), 1).ok and store.select_slot(0, 2).ok, "first process reselects its original deck")
+		var legacy_path := CROSS_PATH + ".v1"
+		cleanup(legacy_path)
+		write_raw(legacy_path, JSON.stringify({"version": 1, "cards": counts()}))
+		check(Store.new(legacy_path).save_slot(3, "远征", custom_counts(), 0).ok, "first process adds a deck beside a v1 deck")
 	elif arguments.has("--read-fixture"):
 		var loaded: Dictionary = Store.new(CROSS_PATH).load_deck()
 		check(loaded.ok and loaded.definition.cards == custom_counts(), "fresh process reads identical saved counts")
+		check(loaded.active == 0 and loaded.revision == 3 and loaded.slots[5].name == "渡口 Beta" and loaded.slots[5].cards == counts(), "fresh process retains the inactive deck and selection")
+		var legacy_path := CROSS_PATH + ".v1"
+		var migrated := Store.new(legacy_path).load_library()
+		check(migrated.ok and migrated.active == 3 and migrated.slots[0].cards == counts() and migrated.definition.cards == custom_counts(), "fresh process retains both decks after v1 upgrade")
+		cleanup(legacy_path)
 		var main = load("res://scenes/main.tscn").instantiate()
 		main.deck_store = Store.new(CROSS_PATH)
 		root.add_child(main)
@@ -53,6 +64,11 @@ func run() -> void:
 	else:
 		test_validation()
 		test_storage()
+		test_slots()
+		test_boundaries()
+		test_upgrade_and_recovery()
+		test_conflicts()
+		test_damaged_library()
 		test_battle_snapshot()
 		test_custom_matches()
 	print("DECK STORE CHECKS: %d | FAILURES: %d" % [checks, failures])
@@ -106,11 +122,148 @@ func test_storage() -> void:
 	check(recovered.ok and recovered.get("recovered", false) and recovered.definition.cards == counts(), "corrupt primary falls back to valid backup")
 	check(store.save_deck(custom_counts()).ok, "saving after recovery repairs primary")
 	check(Store.new(PATH + ".bak").load_deck().definition.cards == counts(), "corrupt primary never replaces valid backup")
-	var future: String = JSON.stringify({"version": 2, "cards": counts()})
+	var future: String = JSON.stringify({"version": Store.VERSION + 1, "cards": counts()})
 	write_raw(PATH, future)
 	check(store.load_deck().get("future", false), "future schema is reported instead of silently loading old backup")
 	check(not store.save_deck(counts()).ok and FileAccess.get_file_as_string(PATH) == future, "future schema cannot be overwritten")
-	check(not Store.new("res://.tools/__deck_store_uncreated__/deck.json").save_deck(counts()).ok, "write error is returned to caller")
+	check(not Store.new("user://__deck_store_uncreated__/deck.json").save_deck(counts()).ok, "write error is returned to caller")
+	cleanup(PATH)
+
+func test_slots() -> void:
+	cleanup(PATH)
+	var store := Store.new(PATH)
+	var library := store.load_library()
+	check(library.ok and library.active == -1 and library.revision == 0 and library.definition.is_empty(), "an empty library has no active deck")
+	check(library.slots.size() == 6 and library.slots.count({}) == 6 and not FileAccess.file_exists(PATH), "six blank slots require no file")
+	var source := custom_counts()
+	library = store.save_slot(5, "  冰原 Alpha  ", source, 0)
+	source.mage = 0
+	check(library.ok and library.active == 5 and library.revision == 1 and library.definition.name == "冰原 Alpha", "first save may target the last slot and trims its name")
+	check(library.definition.slot == 5 and library.definition.id == "custom" and library.definition.cards == custom_counts(), "new deck is independent from the draft")
+	library = store.save_slot(1, "复制", library.slots[5].cards, 1)
+	check(library.active == 1 and library.slots[1].cards == library.slots[5].cards, "another slot may copy the first deck")
+	library.definition.cards.sword = 0
+	library.slots[1].cards.mage = 0
+	check(library.slots[1].cards.sword == 2 and library.slots[5].cards.mage == 4 and store.load_deck().definition.cards == custom_counts(), "returned slots and active copy are independent")
+	library = store.save_slot(1, "改编", counts(), 2)
+	check(library.active == 1 and library.slots[5].cards == custom_counts() and library.definition.cards == counts(), "editing and renaming the copy leaves the source unchanged")
+	library = store.select_slot(5, 3)
+	check(library.revision == 4 and library.definition.cards == custom_counts() and store.load_deck().definition == library.definition, "selection persists for legacy readers")
+	check(store.select_slot(5, 4).revision == 4, "selecting the current deck is a no-op")
+	library = store.save_slot(3, "试阵", counts(), 4)
+	check(library.active == 3 and library.revision == 5, "saving always activates that slot")
+	library = store.delete_slot(3, 5)
+	check(library.active == 1 and library.definition.name == "改编" and library.slots[3].is_empty(), "deleting active selects the first nonempty slot without shifting")
+	library = store.delete_slot(5, 6)
+	check(library.active == 1 and library.definition.slot == 1 and library.slots[5].is_empty(), "deleting an inactive slot preserves selection")
+	library = store.delete_slot(1, 7)
+	check(library.active == -1 and library.definition.is_empty() and library.slots.count({}) == 6, "deleting the final deck leaves a valid empty library")
+	check(Store.new(PATH).load_library() == library and not store.load_deck().ok, "empty library revision survives restart without reviving the backup")
+	check(store.save_slot(2, "补编", counts(), 8).revision == 9, "slots can be reused after deleting the last entry")
+	cleanup(PATH)
+
+func test_boundaries() -> void:
+	cleanup(PATH)
+	var store := Store.new(PATH)
+	for index: int in [-1, 6]:
+		check(not store.save_slot(index, "A", counts(), 0).ok and not store.select_slot(index, 0).ok and not store.delete_slot(index, 0).ok, "out-of-range slot rejected")
+	check(not store.select_slot(0, 0).ok and not store.delete_slot(0, 0).ok, "empty slots cannot be selected or deleted")
+	for label: String in ["", " 　 ", "字".repeat(13), "[b]甲[/b]", "中\n文", "a\tb", "A\u200bB", "a\u202eb"]:
+		var result := store.save_slot(0, label, counts(), 0)
+		check(not result.ok and not result.message.is_empty(), "invalid name rejected before persistence")
+	check(not FileAccess.file_exists(PATH), "failed edits on blank library create no data")
+	check(store.save_slot(0, "字".repeat(12), counts(), 0).ok, "12 Chinese characters allowed")
+	for index: int in range(1, 6):
+		check(store.save_slot(index, "Deck %d" % index, counts(), index).ok, "fill each slot")
+	var raw := FileAccess.get_file_as_string(PATH)
+	check(not store.save_slot(0, "  DECK 1  ", counts(), 6).ok and not store.save_slot(5, "字".repeat(12), counts(), 6).ok, "trimmed and case-insensitive duplicates rejected")
+	check(not store.save_slot(1, "new", null, 6).ok and not store.save_slot(0, "new", {"mage": 1}, 6).ok, "invalid cards cannot replace a deck")
+	check(FileAccess.get_file_as_string(PATH) == raw, "failed edits preserve all six decks byte for byte")
+	var replaced := store.save_slot(1, "Deck 1", custom_counts(), 6)
+	check(replaced.ok and replaced.active == 1 and replaced.slots[1].cards == custom_counts() and replaced.slots[5].cards == counts(), "same name valid when overwriting its own slot")
+	check(store.save_deck(counts()).ok and store.load_library().slots[1].name == "Deck 1" and store.load_library().slots[0].name == "字".repeat(12), "legacy save only replaces active deck and keeps names")
+	cleanup(PATH)
+
+func test_upgrade_and_recovery() -> void:
+	cleanup(PATH)
+	var store := Store.new(PATH)
+	var v1 := JSON.stringify({"version": 1, "cards": custom_counts()})
+	write_raw(PATH, v1)
+	var first := store.load_library()
+	check(first.active == 0 and first.revision == 0 and first.slots[0].name == "自定义军势" and first.slots[0].cards == custom_counts() and first.slots.count({}) == 5, "v1 maps to slot zero without losing cards")
+	check(store.load_deck().definition == first.definition and FileAccess.get_file_as_string(PATH) == v1 and not FileAccess.file_exists(PATH + ".bak"), "v1 read does not write")
+	check(DirAccess.make_dir_absolute(PATH + ".tmp") == OK, "block v1 upgrade")
+	check(not store.save_slot(4, "破阵", counts(), 0).ok and FileAccess.get_file_as_string(PATH) == v1 and not FileAccess.file_exists(PATH + ".bak"), "failed upgrade preserves original v1 file without a partial backup")
+	DirAccess.remove_absolute(PATH + ".tmp")
+	var migrated := store.save_slot(4, "破阵", counts(), 0)
+	var v2 := FileAccess.get_file_as_string(PATH)
+	check(migrated.active == 4 and migrated.revision == 1 and migrated.slots[0] == first.definition and JSON.parse_string(v2).version == 2, "first edit upgrades the library while keeping the old deck")
+	check(FileAccess.get_file_as_string(PATH + ".bak") == v1 and Store.new(PATH).load_library() == migrated, "v2 primary wins over v1 backup")
+	write_raw(PATH, v1)
+	write_raw(PATH + ".bak", v2)
+	var recovery := store.load_library()
+	check(recovery.get("recovered", false) and recovery.slots == migrated.slots and recovery.active == 4, "higher revision backup outranks older primary")
+	check(store.select_slot(0, 1).ok and FileAccess.get_file_as_string(PATH + ".bak") == v2, "repair never backs up a stale primary over newer data")
+	var future := JSON.stringify({"version": Store.VERSION + 1})
+	for suffix: String in ["", ".bak"]:
+		var original := FileAccess.get_file_as_string(PATH + suffix)
+		write_raw(PATH + suffix, future)
+		check(store.load_library().get("future", false), "a future schema in either slot protects the library")
+		check(not store.delete_slot(0, 2).ok and not store.select_slot(4, 2).ok and not store.save_slot(2, "新编", counts(), 2).ok and FileAccess.get_file_as_string(PATH + suffix) == future, "all edits blocked by future data")
+		write_raw(PATH + suffix, original)
+	write_raw(PATH, "{broken")
+	write_raw(PATH + ".bak", v1)
+	check(store.load_library().get("recovered", false) and store.save_slot(5, "恢复", counts(), 0).ok, "can upgrade directly from a valid v1 backup")
+	check(FileAccess.get_file_as_string(PATH + ".bak") == v1 and store.load_library().slots[0].cards == custom_counts(), "v1 backup preserved during repair")
+	cleanup(PATH)
+
+func test_conflicts() -> void:
+	cleanup(PATH)
+	var first := Store.new(PATH)
+	var stale := Store.new(PATH)
+	var revision: int = stale.load_library().revision
+	check(first.save_slot(1, "甲", counts(), revision).ok, "first writer creates a deck")
+	var original := FileAccess.get_file_as_string(PATH)
+	check(not stale.save_deck(custom_counts()).ok and not stale.save_slot(2, "乙", custom_counts(), revision).ok, "stale legacy and slot writes both fail")
+	check(not stale.select_slot(1, revision).ok and not stale.delete_slot(1, revision).ok and FileAccess.get_file_as_string(PATH) == original, "stale selection and deletion cannot affect a later revision")
+	var writer := first._claim_writer()
+	check(writer != null and not stale.save_slot(2, "乙", custom_counts(), 1).ok, "a live writer excludes even a caller with the right revision")
+	if writer != null: first._release_writer(writer)
+	for suffix: String in [".tmp", ".bak.tmp"]:
+		var obstacle := PATH + suffix
+		check(DirAccess.make_dir_absolute(obstacle) == OK, "block one write destination")
+		check(not first.delete_slot(1, 1).ok and FileAccess.get_file_as_string(PATH) == original, "failed write leaves previous deck and revision intact")
+		DirAccess.remove_absolute(obstacle)
+	check(stale.load_library().revision == 1 and stale.save_slot(2, "乙", custom_counts(), 1).revision == 2, "reread and retry after failure succeeds")
+	check(not DirAccess.dir_exists_absolute(PATH + ".writer") and not FileAccess.file_exists(PATH + ".tmp"), "write lock and temporary file released")
+	cleanup(PATH)
+
+func test_damaged_library() -> void:
+	cleanup(PATH)
+	var store := Store.new(PATH)
+	check(store.save_slot(1, "甲", counts(), 0).ok, "create valid library")
+	var good: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	for defect: String in ["version", "revision", "negative", "short", "long", "slot", "inactive", "missing", "index", "name", "markup", "duplicate", "cards"]:
+		var broken := good.duplicate(true)
+		match defect:
+			"version": broken.version = 1.5
+			"revision": broken.revision = true
+			"negative": broken.revision = -1
+			"short": broken.slots.pop_back()
+			"long": broken.slots.append({})
+			"slot": broken.slots[0] = null
+			"inactive": broken.active = -1
+			"missing": broken.active = 2
+			"index": broken.active = 6
+			"name": broken.slots[1].name = " "
+			"markup": broken.slots[1].name = "[b]甲[/b]"
+			"duplicate": broken.slots[5] = broken.slots[1].duplicate(true)
+			"cards": broken.slots[1].cards.sword = 8
+		var raw := JSON.stringify(broken)
+		write_raw(PATH, raw)
+		check(not store.load_library().ok and not store.save_slot(3, "新建", counts(), 1).ok and FileAccess.get_file_as_string(PATH) == raw, "protect damaged library: " + defect)
+	write_raw(PATH + ".bak", "broken")
+	check(not store.load_deck().ok and not store.save_deck(counts()).ok and FileAccess.get_file_as_string(PATH + ".bak") == "broken", "two invalid files are not treated as a new library")
 	cleanup(PATH)
 
 func test_battle_snapshot() -> void:

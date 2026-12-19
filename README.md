@@ -5,7 +5,7 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.71.1-dev" src="https://img.shields.io/badge/version-0.71.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.72.0-dev" src="https://img.shields.io/badge/version-0.72.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
@@ -13,13 +13,21 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.71.1-dev · 三封一选** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.71.1-dev) · [本版说明](docs/release/v0711.md) · [验证记录](docs/release/qa-v0711.json)
+**0.72.0-dev · 六军成册** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [本版说明](docs/release/v072.md) · [验证记录](docs/release/qa-v072.json)
+
+从晨港进入「军势整备」，给第一套牌取个名字。试试在右侧清单点掉一张高费牌，换成一名能抢桥的步兵，再点「另存新册」。原来的套牌还在，下一局可以直接切换，比较两种起手。
+
+![六册套牌的出战选择](docs/release/v072-deck-shelf.png)
+
+「我的套牌」最多保存六套 30 张构筑。封面从本册部队中选择角色，附上均费和牌型。旧版套牌会出现在第一册。首次成功写入后请继续用当前或更新版本编辑。自由对战可直接选择任意一册，对手预组另选，战役保留剧情编制。
+
+**[军令招募](docs/release/v0711.md)**
 
 首页选择「军令招募」，拆完初始三封就能自选一张卡。每封有五张牌和一枚印记，超出四份的同种卡还会额外转为印记。在第三封揭晓后点「收下并去自选」，可按名称、效果或技能查找想要的卡，确认后才扣三枚印记。
 
 主线每章首通获得三枚招募令，自由对战每胜一场再得一枚。未翻完的牌下次可以接着看。[晨港集结版](docs/release/v071.md)的旧收藏按已拆封数补发印记，写入后需使用新版打开。
 
-收藏组牌给自己一道限制，只带已经招来的牌。想先试完整构筑，直接点「军势整备」即可使用全部 248 种可组牌。两种编辑方式共用一个自定义套牌槽。F10 可设置帧率上限、后台静音、阅读字号和简化动画。
+两种组牌方式共用六册。「收藏组牌」只能带上已经招来的牌，保存不消耗收藏。想先试完整构筑，直接点「军势整备」即可使用全部 248 种可组牌。F10 可设置帧率上限、后台静音、阅读字号和简化动画。
 
 ![晨港首页](docs/release/v071-home.png)
 

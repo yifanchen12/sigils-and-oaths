@@ -301,6 +301,10 @@ func test_custom_deck_ui() -> void:
 	check(editor.rows.last_bell.cell.visible and editor.rows.copper_gate_requiem.cell.visible and not editor.rows.last_hearth.cell.visible and not editor.rows.quay_lantern.cell.visible,
 		"deck editor combines cost and set filters")
 	await click_window(editor, editor.get_cancel_button().get_global_rect().get_center())
+	check(editor.visible and editor.guard.visible, "cancel asks before discarding draft changes")
+	editor.guard.get_ok_button().pressed.emit()
+	await settle()
+	check(not editor.visible, "discard closes editor")
 	loaded = Store.new(DECK_TEST_PATH).load_deck()
 	check(loaded.ok and loaded.definition.cards.sword == 2, "cancel discards unsaved draft changes")
 	game._resume_battle()

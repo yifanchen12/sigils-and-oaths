@@ -71,6 +71,7 @@ var unpaid_wins: Array[String] = []
 var application_focused := true
 var custom_deck: Dictionary = {}
 var custom_load_notice: String = ""
+var deck_revision := 0
 var grid_button: Button
 var reach_button: Button
 var unit_skill_button: Button
@@ -247,6 +248,13 @@ func _ready() -> void:
 	add_child(muster_error)
 	muster_error.visibility_changed.connect(func() -> void:
 		if not muster_error.visible and council.visible: council.muster_button.grab_focus())
+	var deck_shade := ColorRect.new()
+	deck_shade.color = Color("020916be")
+	deck_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deck_shade.z_index = 200
+	deck_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	deck_shade.hide()
+	add_child(deck_shade)
 	deck_editor = DeckEditorControl.new()
 	deck_editor.theme = theme
 	deck_editor.store = deck_store
@@ -254,6 +262,7 @@ func _ready() -> void:
 	deck_editor.deck_saved.connect(_on_deck_saved)
 	deck_editor.visibility_changed.connect(_refresh)
 	deck_editor.visibility_changed.connect(func() -> void:
+		deck_shade.visible = deck_editor.visible
 		if not deck_editor.visible and council.visible:
 			(council.home_editor_button if council.page_id == "home" else council.editor_button).grab_focus())
 	lore_book = LoreBook.new()
@@ -384,9 +393,8 @@ func _ready() -> void:
 	quit_confirmation.cancel_button_text = "返回游戏"
 	quit_confirmation.confirmed.connect(_quit_game)
 	add_child(quit_confirmation)
-	var loaded: Dictionary = deck_store.load_deck()
-	if loaded.ok: custom_deck = loaded.definition
-	custom_load_notice = loaded.get("message", "")
+	var loaded: Dictionary = deck_store.load_library()
+	if loaded.ok and loaded.active >= 0: current_deck = "custom"
 	battle_peek = PeekControl.new()
 	board.add_child(battle_peek)
 	battle_brief = PeekControl.new()
@@ -428,7 +436,8 @@ func _ready() -> void:
 	%DeckChoice.item_selected.connect(func(index: int) -> void:
 		current_deck = %DeckChoice.get_item_metadata(index)
 		_restart())
-	_sync_custom_options()
+	council.deck_slot_requested.connect(_choose_slot)
+	_sync_custom_options(loaded)
 	%CardLibrary.pressed.connect(_open_library)
 	%LibraryArtButton.pressed.connect(_open_character_art)
 	%LibrarySet.add_item("全部来源")
@@ -619,7 +628,8 @@ func _open_council(save_active: bool = true) -> void:
 	character_archive.hide()
 	council.set_process_unhandled_key_input(true)
 	_refresh_home_campaign()
-	council.open(current_map, current_hero, has_started and battle.winner == -1, current_deck, current_opponent)
+	var next_deck := "custom" if council.selected_deck == "custom" else current_deck
+	council.open(current_map, current_hero, has_started and battle.winner == -1, next_deck, current_opponent)
 	_refresh()
 
 func _resume_battle() -> void:
@@ -1233,7 +1243,7 @@ func _fit_card_windows() -> void:
 
 func _show_library_cards() -> void:
 	var deck_id: String = council.selected_deck if council.visible else current_deck
-	var selected: Dictionary = _deck_definition(deck_id)
+	var selected: Dictionary = _deck_definition(deck_id) if council.visible else battle.deck(0)
 	var set_id: String = "" if %LibrarySet.selected == 0 else str(%LibrarySet.get_selected_metadata())
 	var cost: int = %LibraryCost.get_selected_id() - 1
 	var kind: String = str(%LibraryKind.get_selected_metadata())
@@ -1282,21 +1292,32 @@ func _open_deck_editor() -> void:
 	_queue_fit_card_windows()
 	_refresh()
 
-func _sync_custom_options() -> void:
-	if custom_deck.is_empty(): return
-	var found: bool = false
-	for index: int in range(%DeckChoice.item_count):
-		if %DeckChoice.get_item_metadata(index) == "custom": found = true
-	if not found:
-		%DeckChoice.add_item("自定义军势")
+func _sync_custom_options(library: Dictionary) -> void:
+	custom_load_notice = library.get("message", "")
+	custom_deck = library.definition.duplicate(true) if library.ok else {}
+	deck_revision = library.get("revision", 0)
+	for index: int in range(%DeckChoice.item_count - 1, -1, -1):
+		if %DeckChoice.get_item_metadata(index) == "custom": %DeckChoice.remove_item(index)
+	if not custom_deck.is_empty():
+		%DeckChoice.add_item(custom_deck.name)
 		%DeckChoice.set_item_metadata(%DeckChoice.item_count - 1, "custom")
-	council.set_custom_deck(custom_deck)
+		%DeckChoice.select(%DeckChoice.item_count - 1)
+	else:
+		%DeckChoice.select(0)
+		if current_deck == "custom": current_deck = "balanced"
+	council.set_custom_decks(custom_deck, library.get("slots", []))
 
-func _on_deck_saved(definition: Dictionary) -> void:
-	custom_deck = definition.duplicate(true)
-	custom_load_notice = ""
-	_sync_custom_options()
-	council.set_custom_deck(custom_deck, true)
+func _choose_slot(index: int) -> void:
+	var result := deck_store.select_slot(index, deck_revision)
+	if result.ok:
+		_sync_custom_options(result)
+	else:
+		_sync_custom_options(deck_store.load_library())
+		_open_deck_editor()
+		deck_editor._error(result.message)
+
+func _on_deck_saved(_definition: Dictionary) -> void:
+	_sync_custom_options(deck_store.load_library())
 
 func _library_details(card: Dictionary, copies: int) -> void:
 	library_character_id = str(card.id) if card.type == "unit" else ""

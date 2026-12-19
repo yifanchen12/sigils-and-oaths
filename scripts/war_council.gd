@@ -7,6 +7,7 @@ signal exit_requested
 signal muster_requested
 signal library_requested
 signal deck_editor_requested
+signal deck_slot_requested(index: int)
 signal lore_requested
 signal character_stories_requested
 signal new_campaign_requested
@@ -276,13 +277,18 @@ func _build() -> void:
 	deck_row.add_theme_constant_override("separation", 10)
 	layout.add_child(deck_row)
 	deck_choice = OptionButton.new()
+	deck_choice.fit_to_longest_item = false
 	deck_choice.custom_minimum_size = Vector2(160, 42)
 	deck_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for deck: Dictionary in BattleModel.DECKS.decks:
 		deck_choice.add_item(deck.name)
 		deck_choice.set_item_metadata(deck_choice.item_count - 1, deck.id)
 	deck_choice.item_selected.connect(func(index: int) -> void:
-		selected_deck = deck_choice.get_item_metadata(index)
+		var key: String = deck_choice.get_item_metadata(index)
+		if key.begins_with("slot_"):
+			deck_slot_requested.emit(key.trim_prefix("slot_").to_int())
+			return
+		selected_deck = key
 		deck_choice.tooltip_text = _deck_description())
 	deck_row.add_child(deck_choice)
 	library_button = Button.new()
@@ -636,9 +642,9 @@ func show_page(value: String, focus: bool = true) -> void:
 func open(map_id: String, hero_id: String, can_resume: bool, deck_id: String = "balanced", opponent_id: String = "") -> void:
 	selected_map = map_id
 	selected_hero = hero_id
-	selected_deck = deck_id
+	selected_deck = "balanced" if deck_id == "custom" and custom_definition.is_empty() else deck_id
 	for index: int in range(deck_choice.item_count):
-		if deck_choice.get_item_metadata(index) == deck_id: deck_choice.select(index)
+		if deck_choice.get_item_metadata(index) == selected_deck: deck_choice.select(index)
 	selected_opponent = opponent_id
 	for index: int in range(opponent_choice.item_count):
 		if opponent_choice.get_item_metadata(index) == opponent_id: opponent_choice.select(index)
@@ -656,19 +662,20 @@ func _deck_description() -> String:
 func _update_opponent_description() -> void:
 	opponent_choice.tooltip_text = "使用与玩家相同的预组。玩家使用自定义军势时，对手使用均衡军势。" if selected_opponent.is_empty() else preload("res://scripts/card_names.gd").display_text(BattleModel.DECKS.find(selected_opponent).description)
 
-func set_custom_deck(definition: Dictionary, choose: bool = false) -> void:
+func set_custom_decks(definition: Dictionary, slots: Array) -> void:
 	custom_definition = definition.duplicate(true)
-	var custom_index: int = -1
+	var preset_count: int = BattleModel.DECKS.decks.size()
+	while deck_choice.item_count > preset_count:
+		deck_choice.remove_item(deck_choice.item_count - 1)
+	selected_deck = "custom" if not definition.is_empty() else "balanced"
+	for deck: Dictionary in slots:
+		if deck.is_empty(): continue
+		var index := deck_choice.item_count
+		deck_choice.add_item("%02d  ·  %s" % [deck.slot + 1, deck.name])
+		deck_choice.set_item_metadata(index, "custom" if definition.slot == deck.slot else "slot_%d" % deck.slot)
 	for index: int in range(deck_choice.item_count):
-		if deck_choice.get_item_metadata(index) == "custom": custom_index = index
-	if custom_index == -1:
-		deck_choice.add_item("自定义军势")
-		custom_index = deck_choice.item_count - 1
-		deck_choice.set_item_metadata(custom_index, "custom")
-	if choose:
-		selected_deck = "custom"
-		deck_choice.select(custom_index)
-		deck_choice.tooltip_text = _deck_description()
+		if deck_choice.get_item_metadata(index) == selected_deck: deck_choice.select(index)
+	deck_choice.tooltip_text = _deck_description()
 
 func _choose_map(map_id: String) -> void:
 	selected_map = map_id

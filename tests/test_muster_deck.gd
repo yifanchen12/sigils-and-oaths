@@ -49,7 +49,7 @@ func run() -> void:
 	await settle()
 	check(editor.collection_mode and editor.visible, "Collection editor opens")
 	check(editor.draft == balanced.cards and editor.status.text.contains("均衡"), "Explain fallback to a playable deck")
-	check(editor.get_ok_button().text.contains("覆盖"), "Warn about replacing an existing deck")
+	check(editor.slot_index == 1 and editor.status.text.contains("原套牌仍保留"), "Use a free slot and tell the player the original deck is safe")
 	check(editor.source_choice.is_item_disabled(1), "Unavailable preset is disabled")
 	check(editor.owned_only.button_pressed and editor.rows.onslaught.cell.visible and not editor.rows.repulse.cell.visible, "Initial filter includes new acquisitions only alongside starter cards")
 	check(editor.rows.onslaught.stock.text.contains("剩余 1"), "Available count is correct")
@@ -95,6 +95,7 @@ func run() -> void:
 	var loaded: Dictionary = Store.new(path).load_deck().definition
 	check(not editor.visible and saves.size() == 1 and saves[0] == loaded and loaded.cards.onslaught == 1, "One save signal matches a fresh load")
 	check(owned.sword == 3 and owned.onslaught == 1 and FileAccess.get_sha256(path + ".bak") == previous, "Saving spends no copies and keeps the old deck backup")
+	check(loaded.slot == 1 and editor.store.load_library().slots[0].cards == old_deck.cards, "An unavailable deck survives the collection save in slot one")
 	editor.open_collection(loaded, owned)
 	await settle()
 	check(editor.draft == loaded.cards and editor.source_choice.selected == 0, "Compatible saved deck restored; stale preset selection cleared")
