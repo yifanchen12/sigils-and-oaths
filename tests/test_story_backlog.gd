@@ -103,7 +103,12 @@ func run() -> void:
 	var entries: Array[Dictionary] = completed.replay_chapters()
 	replay.open(entries, "", false, "")
 	replay._select(16)
-	check(replay.detail.get_parsed_text().contains(Cards.find("march").name) and not replay.detail.get_parsed_text().contains("疾行军令"), "chapter replay shows the same earned card name as the choice and hand")
+	var earned_kit: String = fixture.progress.completed[16].story.decisions.kit
+	check(earned_kit in ["runner", "screen"], "completed save records a valid chapter seventeen kit")
+	var earned_card := "march" if earned_kit == "runner" else "oath_ward"
+	var legacy_name := "疾行军令" if earned_kit == "runner" else "回誓屏障"
+	var replay_text: String = replay.detail.get_parsed_text()
+	check(replay_text.contains(Cards.find(earned_card).name) and not replay_text.contains(legacy_name), "chapter replay names the card earned on the saved route: " + earned_kit)
 	check(completed.snapshot() == completed_state and FileAccess.get_file_as_bytes(completed_save) == fixture_bytes, "viewing choices does not change the legacy save or main route")
 
 	var literal := "[b]保留括号[/b]"
@@ -117,7 +122,7 @@ func run() -> void:
 	replay.open([presentation_entry], "", false, "")
 	check(replay.detail.get_parsed_text().contains(literal + " " + Cards.find("march").name), "replay rendering keeps bracket text literal while resolving card display names")
 
-	if not proof_dir.is_empty(): await capture_native_reading(view, replay, campaign, completed)
+	if not proof_dir.is_empty(): await capture_native_reading(view, replay, campaign, completed, earned_card)
 	view.queue_free()
 	replay.queue_free()
 	await process_frame
@@ -143,7 +148,7 @@ func capture(name: String, expected_pixels: Vector2i) -> void:
 	if check(picture.save_png(path) == OK, "save native reading proof " + name):
 		proof_frames.append({"file": name + ".png", "width": picture.get_width(), "height": picture.get_height(), "sha256": FileAccess.get_sha256(path)})
 
-func capture_native_reading(view: StoryView, replay: ReplayView, beginning: RefCounted, completed: RefCounted) -> void:
+func capture_native_reading(view: StoryView, replay: ReplayView, beginning: RefCounted, completed: RefCounted, earned_card: String) -> void:
 	var saved: Dictionary = completed.snapshot()
 	# Only the supplied output directory is written. Campaign fixtures are read
 	# into memory; no CampaignStore, settings, or user save slot is opened here.
@@ -159,7 +164,7 @@ func capture_native_reading(view: StoryView, replay: ReplayView, beginning: RefC
 	view._toggle_history()
 	await scroll_to_text(view.text_body, "—— %s ——" % completed.index.chapters[1].title, 3)
 	await capture("02-completed-cross-chapter", Vector2i(1920, 1080))
-	await scroll_to_text(view.text_body, "开局手牌加入「%s」" % Cards.find("march").name, 3)
+	await scroll_to_text(view.text_body, "开局手牌加入「%s」" % Cards.find(earned_card).name, 3)
 	await capture("03-history-current-card-name", Vector2i(1920, 1080))
 
 	view.hide()

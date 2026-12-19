@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.63.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.72.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -10,7 +10,8 @@
 
 在《纹章与誓约》中，牌从哪里打出和手上有什么同样重要。每名友军都能成为增援点。相邻格能接上新兵，森林和高地会改变防御、射程和移动费用。战线推进后，更多地格进入法师的施法范围。走得太紧凑，也给了对面的范围法术机会。
 
-- 在 248 种可组牌中挑选部队、法术、手牌陷阱与环境牌。用二十三套预组开局，或编辑自己的 30 张牌组。用低费牌抢位，按站位切换军令攻守，或在后期从牌库征召援军。
+- 在 248 种可组牌中挑选部队、法术、手牌陷阱与环境牌。用二十三套预组开局，或存下六套各有 30 张牌的自定义军势。用低费牌抢位，按站位切换军令攻守，或在后期从牌库征召援军。
+- 用战役首通和自由对战胜利赢得的军令招募。每封揭晓五张牌，三枚印记可自选一张。收藏组牌考验你如何用好手中的牌，自由组牌开放全部卡池。
 - 可在战役出征前选择标准或剧情难度。剧情难度增加开局支援，在桥头、港口和部分关卡提供可争夺的驻守目标。战役可退出后继续，已通过的章节可从独立存档重走。
 - 攻下桥头、在盐布巷护送担架队，或按序接应撤离处。六种兵种各有主动技能，指挥官也有独立的主动与被动。
 - 在河门来信开始十八章单人战役。故事记录关于救济、修渠和同伴去留的选择，通向三个结局。随战役推进开放三个军备位，战前挑选哪几张牌随军。第四章起有 20 场简报可另选一张起手军需。
@@ -24,7 +25,8 @@ Play cards onto a tactical battlefield. Deploy beside allies, hide traps at cros
 
 In *Sigils & Oaths*, the ground determines what your hand can do. Every ally can anchor reinforcements. Forests and hills change defense, range, and movement. Advance a mage to extend your casting reach, or spread your forces before an enemy spell catches them together.
 
-- Build a thirty-card deck from 248 collectible cards or start with one of twenty-three presets. Use cheap cards to claim ground, switch between offensive and defensive orders, set traps from hand, and call reinforcements directly from your deck.
+- Save up to six thirty-card decks built from 248 cards, or start with one of twenty-three presets. Use cheap cards to claim ground, switch between offensive and defensive orders, set traps from hand, and call reinforcements directly from your deck.
+- Earn recruitment orders from campaign milestones and skirmish wins. Each order reveals five cards. Trade three seals for a card of your choice. Try building from your collection or experiment with every card in the free workshop.
 - Select Standard or Story difficulty before a campaign battle. Story difficulty offers extra opening resources and alternative objectives in several encounters. Resume saved battles or revisit a completed chapter in a separate save.
 - Fight over crossings, escort a stretcher crew across Saltcloth Lane, and reach evacuation points in order. Six unit roles have their own active abilities, and each commander has active and passive powers.
 - Begin with a letter from Rivergate and finish one of three endings in the eighteen-chapter solo campaign. Your choices affect relief, repairs, and the future of the company. Unlock three armory slots to bring chosen cards into upcoming battles. Requisition one opening-hand replacement in twenty engagements from chapter four onward.
@@ -40,9 +42,11 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 三十三张游戏画面（本版三张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 三十五张游戏画面（本版两张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
+
+第 35、36 张来自 0.72 发行包。测试通过游戏的存储接口给四组预组命名，进入首页「军势整备」后在两个界面取景。新玩家第一次打开时六册均为空。在对应版本的源工程中向 [套牌界面测试](../../../tests/test_deck_shelf_ui.gd) 传入 `--store-captures` 和 `--proof-dir=<绝对路径>` 可以重拍。 [六册选择](gameplay/35-deck-shelf.png) · [编成军势](gameplay/36-deck-editor.png)
 
 第 32—34 张为 0.64 的实际渲染，展示战斗界面、牌库和正常新局的抽牌瞬间；编号 31 是小窗口验证图，没有放入商店截图目录。抽牌画面在真实场景中暂停演出时钟取景，没有改变手牌结果。第 27—30 张保留 0.63 的角色与立绘浏览画面，第 1—26 张保留更早版本的玩法取景，角色与牌名可能与当前版本不同。 [本版抽牌与界面](../v064.md)
 

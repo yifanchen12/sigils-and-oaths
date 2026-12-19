@@ -1,5 +1,7 @@
 # 内容披露与来源清单
 
+0.72 六册封面按实际牌表选取既有部队立绘和场景图，名称、费用和张数由 Godot 控件绘制。两张新增商店候选图来自发行包实机，四册示例由现有预组存成。0.71.1 与 0.72 没有新增生成式立绘、剧情正文或音乐，游戏不接入运行时生成服务。自选与套牌栏均使用本地进度，不涉及支付。[套牌说明](../v072.md)
+
 0.71 新增一张用于首页与招募的原创晨港背景。开发期间以会话内置 image_gen 生成，未提供具体模型名称。保留生成原图，游戏内由 Godot 裁景、叠加已有角色与可操作控件。招募使用本地既有卡牌，游戏运行时不调用生成服务，不涉及支付。[原始提示](../../../assets/art/prompt-home-harbor-v071.txt) · [来源和校验值](../../../assets/art/manifest.json)
 
 0.70新增独立洛恩人物篇正文和一张原创货棚／面包铺背景。正文经AI辅助串行创作、独立代理编辑与修订复查；人类整篇阅读反馈尚未完成。背景用会话原生image_gen制作，模型名称未由运行时暴露，原始PNG直接复制入工程，没有运行时生成服务。[生成提示](../../../assets/art/narrative/personal-lorn-prompt-v070.txt) · [制作清单](../../../assets/art/manifest.json) · [编辑记录](../../narrative/personal-lorn-plan.md)
@@ -8,7 +10,7 @@
 
 0.68起手准备界面沿用已有卡牌立绘、军械营地背景与原生Godot控件。本轮没有新生成图片、增加叙事正文或加入运行时生成服务；只新增换牌、保存与界面逻辑。[本版说明](../v068.md)
 
-面向 Windows 0.71.0-dev，保留历版制作记录。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
+面向 Windows 0.72.0-dev，保留历版制作记录。此表用于核对送审版本实际文件和商店页面。提交内容调查和确定地区评级需要发行方查看最终构建与 Steamworks 表单。Steamworks 把开发期间生成并交付给玩家的内容与运行中生成的内容分别调查。 [Steamworks 内容调查](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
 
 0.67 为营地大厅新增一张原创河谷城堡露台背景，使用会话可用的原生图片生成工具在开发期间生成，工具没有向会话暴露具体模型名称。1672×941输出原图直接保存到工程，Godot运行时按窗口比例裁切覆盖；背景不包含菜单文字或人物。大厅将已有成年指挥官立绘与该背景组合，章节状态、文字、切角导航、原创线形图标、悬停和键盘焦点由Godot代码绘制，不使用运行时生成服务。Fire Emblem Heroes、Hearthstone与Langrisser的官方资料仅用于研究布局和表现原则，第三方商业游戏图片未加入资源。[本版改动与参考](../v067.md) · [完整背景提示词](../../../assets/art/prompt-home-camp-v067.txt) · [原图文件](../../../assets/art/home-camp-v067.png) · [来源文件名、尺寸与SHA-256](../../../assets/art/manifest.json) · [原生界面绘制](../../../scripts/home_lobby.gd)
 

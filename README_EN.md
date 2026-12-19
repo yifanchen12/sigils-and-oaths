@@ -13,7 +13,7 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.72.0-dev · Six Decks at Dawn** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [Release notes](docs/release/v072.md) · [Validation](docs/release/qa-v072.json)
+**0.72.0-dev · Six Decks at Dawn** · [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [Release notes](docs/release/v072.md) · [Validation](docs/release/qa-v072.json) · [Match and story checks](docs/release/v072-followup.md)
 
 Use the deck workshop to name your first list. Click an expensive card in the right-hand column to remove a copy, then add an infantry unit to contest a bridge early. Save as a new deck to compare the two openings without losing the original.
 

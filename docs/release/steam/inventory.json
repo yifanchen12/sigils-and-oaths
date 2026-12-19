@@ -1,5 +1,5 @@
 {
-  "version": "0.64.0-dev",
+  "version": "0.72.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,30 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/35-deck-shelf.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1802591,
+      "sha256": "337214e3c3eb6717bac59f1e7ccccef7a940b794433b1c00c5cde099aea0cb89",
+      "capture": "0.72: Four example decks and two empty slots. The test saved four named presets through the in-game store. Viewport captured from the Windows PCK."
+    },
+    {
+      "path": "gameplay/36-deck-editor.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1422807,
+      "sha256": "f040429475d84ef8129f8d2174e7b7298b211e5a2b688d2882183aad26d8567f",
+      "capture": "0.72: The first saved deck, its mana distribution and controls for removing cards in cost order. Viewport captured from the Windows PCK."
     },
     {
       "path": "gameplay/32-battle-ui.png",
@@ -519,6 +543,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 33,
+  "viewport_screenshots": 35,
   "store_and_library_graphics_including_icons": 10
 }

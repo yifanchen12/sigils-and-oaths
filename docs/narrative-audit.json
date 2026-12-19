@@ -1,5 +1,5 @@
 {
-  "scope": "All registered chapter graphs, including the three endings, and the separately readable archive. Native source hashes identify rendered page catalogues.",
+  "scope": "Main campaign graphs and separately readable archive; personal post-campaign chapters are reported separately and excluded from the main campaign lengths and release-target counts. Native source hashes identify rendered main page catalogues.",
   "counting_method": "Counts distinct Han characters in authored body paragraphs, excluding punctuation, summaries, headings, UI, plans and prompts. Equivalent inherited facts retain route multiplicity and the shortest and longest prefixes. Campaign route lengths include chapter endings and exclude the archive.",
   "entries": 18,
   "paragraphs": 52,
@@ -270,6 +270,132 @@
   "authored_total_characters": 115970,
   "native_rendered_chapter_characters": 110412,
   "pending_ui_verification_characters": 0,
+  "personal_chapters": [
+    {
+      "id": "personal_lorn_01",
+      "character_id": "sword",
+      "source": "res://data/narrative/chapters/personal_lorn_01.json",
+      "source_sha256": "700a837b7933225fde4c2685fbfe76e4239871c292dde4a0beaea03e40a87465",
+      "body_paragraphs": 118,
+      "all_string_entries": 124,
+      "nodes": 11,
+      "authored_unique_characters": 4835,
+      "graph_reachable_unique_characters": 4835,
+      "frozen_main_facts": [
+        "camp_company",
+        "covenant",
+        "harbor_shelter"
+      ],
+      "reachable_main_context_count": 18,
+      "reachable_main_contexts": [
+        {
+          "camp_company": "bridge",
+          "covenant": "hold",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "bridge",
+          "covenant": "hold",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "bridge",
+          "covenant": "joint",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "bridge",
+          "covenant": "joint",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "bridge",
+          "covenant": "split",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "bridge",
+          "covenant": "split",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "hold",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "hold",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "joint",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "joint",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "split",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "clinic",
+          "covenant": "split",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "hold",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "hold",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "joint",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "joint",
+          "harbor_shelter": "warehouse"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "split",
+          "harbor_shelter": "households"
+        },
+        {
+          "camp_company": "watch",
+          "covenant": "split",
+          "harbor_shelter": "warehouse"
+        }
+      ],
+      "context_and_local_route_count": 72,
+      "distinct_local_choice_routes": 4,
+      "reachable_ending_nodes": [
+        "return_end",
+        "stay_end"
+      ],
+      "shortest_personal_route_han": 2834,
+      "longest_personal_route_han": 3143,
+      "status": "Graph reachability from main-ending facts only. Unlock UI, runtime save isolation, native rendering and editorial quality require separate evidence."
+    }
+  ],
+  "personal_totals": {
+    "chapters": 1,
+    "body_paragraphs": 118,
+    "authored_unique_characters": 4835,
+    "graph_reachable_unique_characters": 4835
+  },
   "limitations": "Graph enumeration counts authored text after choices, victories, and allowed withdrawals. Separate runtime playthroughs use legal actions to earn campaign endings. Human editorial review, difficulty, and a single route with 100,000 Han characters remain open.",
   "errors": []
 }

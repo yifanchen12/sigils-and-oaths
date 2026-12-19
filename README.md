@@ -13,7 +13,7 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.72.0-dev · 六军成册** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [本版说明](docs/release/v072.md) · [验证记录](docs/release/qa-v072.json)
+**0.72.0-dev · 六军成册** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.72.0-dev) · [本版说明](docs/release/v072.md) · [验证记录](docs/release/qa-v072.json) · [实战与剧情复核](docs/release/v072-followup.md)
 
 从晨港进入「军势整备」，给第一套牌取个名字。试试在右侧清单点掉一张高费牌，换成一名能抢桥的步兵，再点「另存新册」。原来的套牌还在，下一局可以直接切换，比较两种起手。
 

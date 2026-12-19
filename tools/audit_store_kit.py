@@ -22,6 +22,8 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "35-deck-shelf.png": "0.72: Four example decks and two empty slots. The test saved four named presets through the in-game store. Viewport captured from the Windows PCK.",
+    "36-deck-editor.png": "0.72: The first saved deck, its mana distribution and controls for removing cards in cost order. Viewport captured from the Windows PCK.",
     "32-battle-ui.png": "0.64: Rivergate skirmish after 65 legal actions, with the updated card frames, real deck/discard piles, HUD and highlighted end-turn control. The original illustrated card identities and matching chibi figures remain in the production scene.",
     "33-card-library-ui.png": "0.64: The native library with full-width card portraits, role and cost hierarchy, themed window border and full-illustration action. Captured after verifying all 249 card details and 81 troop full illustrations.",
     "34-opening-draw.png": "0.64: The actual opening deal of a normal Rivergate Balanced vs Balanced skirmish entered through the council, seed 1. The native animation is captured at 0.50 seconds; its visual clock is paused for reproducibility, without altering the dealt cards or RNG.",

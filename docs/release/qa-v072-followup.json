@@ -1,0 +1,1309 @@
+{
+  "version": "0.72.0-dev",
+  "runtime": "4ec28ba26424150f370d6482216f88b4103870eb",
+  "scope": "Supplementary validation after export. Scripted inputs and a single seed per encounter. No human win-rate estimate.",
+  "read_history": {
+    "distinct_ending_pages": 3,
+    "saves": [
+      {
+        "chapters": 18,
+        "final_id": "c18.hold_end.text",
+        "han": 87481,
+        "paragraphs": 1569,
+        "save_sha256": "9a2a30a7a60ed99a69e2dbb34e0df7f81a3cbafc1d817336cec5af8ce5779500"
+      },
+      {
+        "chapters": 18,
+        "final_id": "c18.joint_end.text",
+        "han": 87276,
+        "paragraphs": 1568,
+        "save_sha256": "3668f55b222e5880c3079d701f2c9bf7755213ed32248b10767e825eae8a1e5c"
+      },
+      {
+        "chapters": 18,
+        "final_id": "c18.split_end.text",
+        "han": 87994,
+        "paragraphs": 1579,
+        "save_sha256": "d37aa291d46587d0aa0fa2ec451a3156cf915012edff5cb48d257abc163510e3"
+      }
+    ],
+    "unique_han": 107558,
+    "unique_paragraphs": 1920
+  },
+  "chapter_17_kit": [
+    {
+      "save": "fixture",
+      "sha256": "7408f3dc7eefdda531b9ccf860b453ddeb39268b4a8863a12965af97c57ee225",
+      "checks": 51,
+      "kit": "runner",
+      "save_unchanged": true
+    },
+    {
+      "save": "standard-joint",
+      "sha256": "3668f55b222e5880c3079d701f2c9bf7755213ed32248b10767e825eae8a1e5c",
+      "checks": 51,
+      "kit": "runner",
+      "save_unchanged": true
+    },
+    {
+      "save": "hold-complete",
+      "sha256": "9a2a30a7a60ed99a69e2dbb34e0df7f81a3cbafc1d817336cec5af8ce5779500",
+      "checks": 51,
+      "kit": "runner",
+      "save_unchanged": true
+    },
+    {
+      "save": "standard-split",
+      "sha256": "d37aa291d46587d0aa0fa2ec451a3156cf915012edff5cb48d257abc163510e3",
+      "checks": 51,
+      "kit": "screen",
+      "save_unchanged": true
+    }
+  ],
+  "chapter_17_screen_native_checks": 74,
+  "store_capture_hashes": {
+    "deck-editor.png": "f040429475d84ef8129f8d2174e7b7298b211e5a2b688d2882183aad26d8567f",
+    "deck-shelf.png": "337214e3c3eb6717bac59f1e7ccccef7a940b794433b1c00c5cde099aea0cb89"
+  },
+  "replay": {
+    "scope": "0.72 PCK replay of two 0.71 automated runs on one decision path. One fixed seed per encounter. The replay used recorded player actions and post-opening states and recomputed enemy actions. All saved final states matched.",
+    "route": {
+      "opening": "road",
+      "priority": "relief",
+      "saltlane": "school"
+    },
+    "limits": "Retries changed policies, opening exchanges, gear or requisitions. The two difficulties used different retry sequences. These records cannot establish player win rates or isolate card effects.",
+    "method": {
+      "count": "One recorded game per row of the original trace, including retries. Every encounter ends with one win. Attempt counters can reset across resumes.",
+      "policy_reuses": "Repeat of a player-policy label in the same encounter, even after setup changes. Different labels can take identical actions.",
+      "distinct": "Within difficulty and encounter, count each full post-opening state plus ordered action trace once. Labels omitted, integer-valued numbers normalized. Duplicates were losses.",
+      "terminal_turn": "One-based side turn at resolution. A full round is two side turns. Round limit R resolves at turn 2R+1. Not elapsed time.",
+      "loss_order": [
+        "hold_limit",
+        "relay_limit",
+        "commander_defeated"
+      ]
+    },
+    "summary": {
+      "standard": {
+        "games": 47,
+        "wins": 16,
+        "losses": 31,
+        "draws": 0,
+        "distinct_traces": 39,
+        "distinct_losses": 23,
+        "policy_reuses": 4,
+        "loss_causes": [
+          19,
+          6,
+          6
+        ],
+        "distinct_loss_causes": [
+          14,
+          4,
+          5
+        ],
+        "median_terminal_turn": {
+          "all": 33,
+          "wins": 27.0,
+          "losses": 37
+        },
+        "actions": 11165,
+        "enemy_recomputed": 5572,
+        "restores": 47
+      },
+      "story": {
+        "games": 43,
+        "wins": 16,
+        "losses": 27,
+        "draws": 0,
+        "distinct_traces": 38,
+        "distinct_losses": 22,
+        "policy_reuses": 7,
+        "loss_causes": [
+          12,
+          6,
+          9
+        ],
+        "distinct_loss_causes": [
+          10,
+          5,
+          7
+        ],
+        "median_terminal_turn": {
+          "all": 31,
+          "wins": 17.0,
+          "losses": 32
+        },
+        "actions": 8791,
+        "enemy_recomputed": 4502,
+        "restores": 42
+      }
+    },
+    "row_columns": [
+      "encounter",
+      "games",
+      "losses",
+      "distinct_losses",
+      "policy_labels",
+      "post_opening_states",
+      "loss_terminal_turns_in_order",
+      "win_terminal_turn"
+    ],
+    "rows": {
+      "standard": [
+        [
+          "c01_road",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          29
+        ],
+        [
+          "c01_bridge",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          62
+        ],
+        [
+          "c02_relief_bridge",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          23
+        ],
+        [
+          "c02_dispatch",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          62
+        ],
+        [
+          "c03_vent",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          11
+        ],
+        [
+          "c04_dock",
+          2,
+          1,
+          1,
+          2,
+          1,
+          [
+            63
+          ],
+          62
+        ],
+        [
+          "c04_pump",
+          4,
+          3,
+          2,
+          4,
+          1,
+          [
+            55,
+            61,
+            55
+          ],
+          27
+        ],
+        [
+          "c05_nursery",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          15
+        ],
+        [
+          "c06_court",
+          2,
+          1,
+          1,
+          2,
+          1,
+          [
+            28
+          ],
+          56
+        ],
+        [
+          "c07_saltlane_school",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          7
+        ],
+        [
+          "c08_isolate",
+          7,
+          6,
+          5,
+          6,
+          2,
+          [
+            25,
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          23
+        ],
+        [
+          "c10_gate",
+          7,
+          6,
+          4,
+          6,
+          2,
+          [
+            37,
+            37,
+            37,
+            37,
+            37,
+            37
+          ],
+          27
+        ],
+        [
+          "c12_depot",
+          2,
+          1,
+          1,
+          2,
+          1,
+          [
+            41
+          ],
+          21
+        ],
+        [
+          "c14_channel",
+          7,
+          6,
+          4,
+          6,
+          2,
+          [
+            45,
+            45,
+            45,
+            45,
+            45,
+            45
+          ],
+          31
+        ],
+        [
+          "c16_bridge",
+          2,
+          1,
+          1,
+          2,
+          1,
+          [
+            60
+          ],
+          66
+        ],
+        [
+          "c17_runner",
+          7,
+          6,
+          4,
+          6,
+          2,
+          [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          17
+        ]
+      ],
+      "story": [
+        [
+          "c01_road",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          57
+        ],
+        [
+          "c01_bridge",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          25
+        ],
+        [
+          "c02_relief_bridge",
+          2,
+          1,
+          1,
+          2,
+          1,
+          [
+            31
+          ],
+          29
+        ],
+        [
+          "c02_dispatch",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          9
+        ],
+        [
+          "c03_vent",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          17
+        ],
+        [
+          "c04_dock",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          7
+        ],
+        [
+          "c04_pump",
+          4,
+          3,
+          2,
+          4,
+          1,
+          [
+            51,
+            59,
+            51
+          ],
+          17
+        ],
+        [
+          "c05_nursery",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          9
+        ],
+        [
+          "c06_court",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          54
+        ],
+        [
+          "c07_saltlane_school",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          7
+        ],
+        [
+          "c08_isolate",
+          13,
+          12,
+          10,
+          7,
+          2,
+          [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            22
+          ],
+          23
+        ],
+        [
+          "c10_gate",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          23
+        ],
+        [
+          "c12_depot",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          9
+        ],
+        [
+          "c14_channel",
+          1,
+          0,
+          0,
+          1,
+          1,
+          [],
+          13
+        ],
+        [
+          "c16_bridge",
+          6,
+          5,
+          4,
+          6,
+          1,
+          [
+            38,
+            65,
+            65,
+            32,
+            52
+          ],
+          66
+        ],
+        [
+          "c17_runner",
+          7,
+          6,
+          5,
+          6,
+          2,
+          [
+            39,
+            39,
+            39,
+            39,
+            39,
+            39
+          ],
+          13
+        ]
+      ]
+    },
+    "follow_up": {
+      "standard": {
+        "c08_isolate": {
+          "hold_limit_losses": 6,
+          "winning_post_opening_mages": 2,
+          "winning_policy": "sunspire_focus_pilot"
+        },
+        "c16_bridge": {
+          "commander_losses": 1,
+          "winning_policy": "bridge_focus_pilot"
+        },
+        "c17_runner": {
+          "relay_limit_losses": 6,
+          "relay_progress_at_loss": {
+            "1": 6
+          },
+          "winning_requisition_played": "cinder_runner"
+        }
+      },
+      "story": {
+        "c08_isolate": {
+          "hold_limit_losses": 11,
+          "winning_post_opening_mages": 2,
+          "winning_policy": "pace"
+        },
+        "c16_bridge": {
+          "commander_losses": 5,
+          "winning_policy": "pace"
+        },
+        "c17_runner": {
+          "relay_limit_losses": 6,
+          "relay_progress_at_loss": {
+            "2": 5,
+            "1": 1
+          },
+          "winning_requisition_played": "cinder_runner"
+        }
+      }
+    }
+  },
+  "isolate": {
+    "scenario": "c08_isolate",
+    "seed": 8317,
+    "opening_bonus": "lantern_stretcher",
+    "armory": {},
+    "requisition": "",
+    "method": "Two blue policies, two difficulties, four player exchanges. PCK from a saved chapter 8 setup, source from the scenario catalog. All 16 records matched. Blue wins when winner_side is 0. No attempts omitted.",
+    "actions": 2346,
+    "rows": [
+      {
+        "actions": 154,
+        "exchange": "none",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 130,
+        "exchange": "healer",
+        "hand": [
+          "mage",
+          "rain",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 2,
+        "turn": 23,
+        "winner_side": 0
+      },
+      {
+        "actions": 128,
+        "exchange": "second_mage",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "rain",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 1,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 141,
+        "exchange": "both_mages",
+        "hand": [
+          "rain",
+          "healer",
+          "sword",
+          "archer",
+          "spear",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 178,
+        "exchange": "none",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 1,
+        "turn": 31,
+        "winner_side": 1
+      },
+      {
+        "actions": 176,
+        "exchange": "healer",
+        "hand": [
+          "mage",
+          "rain",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 1,
+        "turn": 31,
+        "winner_side": 1
+      },
+      {
+        "actions": 163,
+        "exchange": "second_mage",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "rain",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 31,
+        "winner_side": 1
+      },
+      {
+        "actions": 179,
+        "exchange": "both_mages",
+        "hand": [
+          "rain",
+          "healer",
+          "sword",
+          "archer",
+          "spear",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "focus",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 31,
+        "winner_side": 1
+      },
+      {
+        "actions": 156,
+        "exchange": "none",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 131,
+        "exchange": "healer",
+        "hand": [
+          "mage",
+          "rain",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 1,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 97,
+        "exchange": "second_mage",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "rain",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 2,
+        "turn": 19,
+        "winner_side": 0
+      },
+      {
+        "actions": 138,
+        "exchange": "both_mages",
+        "hand": [
+          "rain",
+          "healer",
+          "sword",
+          "archer",
+          "spear",
+          "lantern_stretcher"
+        ],
+        "mode": "standard",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 25,
+        "winner_side": 1
+      },
+      {
+        "actions": 126,
+        "exchange": "none",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 2,
+        "turn": 21,
+        "winner_side": 0
+      },
+      {
+        "actions": 176,
+        "exchange": "healer",
+        "hand": [
+          "mage",
+          "rain",
+          "sword",
+          "archer",
+          "mage",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 0,
+        "turn": 31,
+        "winner_side": 1
+      },
+      {
+        "actions": 83,
+        "exchange": "second_mage",
+        "hand": [
+          "mage",
+          "healer",
+          "sword",
+          "archer",
+          "rain",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 2,
+        "turn": 17,
+        "winner_side": 0
+      },
+      {
+        "actions": 190,
+        "exchange": "both_mages",
+        "hand": [
+          "rain",
+          "healer",
+          "sword",
+          "archer",
+          "spear",
+          "lantern_stretcher"
+        ],
+        "mode": "story",
+        "pilot": "base",
+        "red_swaps": [
+          50,
+          52
+        ],
+        "streak": 1,
+        "turn": 31,
+        "winner_side": 1
+      }
+    ]
+  },
+  "relay": {
+    "scenario": "c17_runner",
+    "seed": 17031,
+    "opening_bonus": "march",
+    "armory": {},
+    "method": "PCK from the scenario catalog. Use the default Opponent policy for both sides. Hold all eligible cards (keep) or repeat the winning opening swaps [15,29] from the campaign trace (trace). Red always exchanged [59,46]. Only the UID 10 cavalry slot changes within each group. Commander defeat can resolve a game before checkpoint three. play_at_turn 0 means not played. Blue wins when winner_side is 0.",
+    "actions": 2113,
+    "rows": [
+      {
+        "actions": 239,
+        "checkpoint_turns": [
+          5
+        ],
+        "chosen": "cavalry",
+        "hand": [
+          "healer",
+          "archer",
+          "cavalry",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "trace",
+        "play_at_turn": 7,
+        "turn": 33,
+        "uid": 10,
+        "winner_side": 1
+      },
+      {
+        "actions": 106,
+        "checkpoint_turns": [
+          5,
+          7,
+          17
+        ],
+        "chosen": "cinder_runner",
+        "hand": [
+          "healer",
+          "archer",
+          "cinder_runner",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "trace",
+        "play_at_turn": 3,
+        "turn": 17,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 218,
+        "checkpoint_turns": [
+          5,
+          31
+        ],
+        "chosen": "lantern_stretcher",
+        "hand": [
+          "healer",
+          "archer",
+          "lantern_stretcher",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "trace",
+        "play_at_turn": 11,
+        "turn": 33,
+        "uid": 10,
+        "winner_side": 1
+      },
+      {
+        "actions": 229,
+        "checkpoint_turns": [
+          5
+        ],
+        "chosen": "troop_receipt",
+        "hand": [
+          "healer",
+          "archer",
+          "troop_receipt",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "trace",
+        "play_at_turn": 13,
+        "turn": 33,
+        "uid": 10,
+        "winner_side": 1
+      },
+      {
+        "actions": 265,
+        "checkpoint_turns": [
+          5,
+          7
+        ],
+        "chosen": "cavalry",
+        "hand": [
+          "healer",
+          "archer",
+          "cavalry",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "trace",
+        "play_at_turn": 3,
+        "turn": 39,
+        "uid": 10,
+        "winner_side": 1
+      },
+      {
+        "actions": 68,
+        "checkpoint_turns": [
+          3,
+          5,
+          13
+        ],
+        "chosen": "cinder_runner",
+        "hand": [
+          "healer",
+          "archer",
+          "cinder_runner",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "trace",
+        "play_at_turn": 1,
+        "turn": 13,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 120,
+        "checkpoint_turns": [
+          5,
+          7,
+          19
+        ],
+        "chosen": "lantern_stretcher",
+        "hand": [
+          "healer",
+          "archer",
+          "lantern_stretcher",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "trace",
+        "play_at_turn": 9,
+        "turn": 19,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 89,
+        "checkpoint_turns": [
+          5,
+          7,
+          15
+        ],
+        "chosen": "troop_receipt",
+        "hand": [
+          "healer",
+          "archer",
+          "troop_receipt",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "trace",
+        "play_at_turn": 7,
+        "turn": 15,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 200,
+        "checkpoint_turns": [
+          5,
+          11,
+          33
+        ],
+        "chosen": "cavalry",
+        "hand": [
+          "mage",
+          "onslaught",
+          "cavalry",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "keep",
+        "play_at_turn": 5,
+        "turn": 33,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 192,
+        "checkpoint_turns": [
+          5,
+          7
+        ],
+        "chosen": "cinder_runner",
+        "hand": [
+          "mage",
+          "onslaught",
+          "cinder_runner",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "keep",
+        "play_at_turn": 3,
+        "turn": 31,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 92,
+        "checkpoint_turns": [
+          5,
+          11,
+          17
+        ],
+        "chosen": "lantern_stretcher",
+        "hand": [
+          "mage",
+          "onslaught",
+          "lantern_stretcher",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "keep",
+        "play_at_turn": 0,
+        "turn": 17,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 92,
+        "checkpoint_turns": [
+          5,
+          11,
+          17
+        ],
+        "chosen": "troop_receipt",
+        "hand": [
+          "mage",
+          "onslaught",
+          "troop_receipt",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "standard",
+        "plan": "keep",
+        "play_at_turn": 0,
+        "turn": 17,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 47,
+        "checkpoint_turns": [
+          5,
+          7,
+          11
+        ],
+        "chosen": "cavalry",
+        "hand": [
+          "mage",
+          "onslaught",
+          "cavalry",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "keep",
+        "play_at_turn": 1,
+        "turn": 11,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 25,
+        "checkpoint_turns": [
+          3,
+          5,
+          7
+        ],
+        "chosen": "cinder_runner",
+        "hand": [
+          "mage",
+          "onslaught",
+          "cinder_runner",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "keep",
+        "play_at_turn": 1,
+        "turn": 7,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 65,
+        "checkpoint_turns": [
+          5,
+          7,
+          13
+        ],
+        "chosen": "lantern_stretcher",
+        "hand": [
+          "mage",
+          "onslaught",
+          "lantern_stretcher",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "keep",
+        "play_at_turn": 0,
+        "turn": 13,
+        "uid": 10,
+        "winner_side": 0
+      },
+      {
+        "actions": 66,
+        "checkpoint_turns": [
+          5,
+          7,
+          13
+        ],
+        "chosen": "troop_receipt",
+        "hand": [
+          "mage",
+          "onslaught",
+          "troop_receipt",
+          "sword",
+          "cavalry",
+          "march"
+        ],
+        "mode": "story",
+        "plan": "keep",
+        "play_at_turn": 11,
+        "turn": 13,
+        "uid": 10,
+        "winner_side": 0
+      }
+    ]
+  }
+}
