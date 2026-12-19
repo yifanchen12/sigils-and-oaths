@@ -7,9 +7,9 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.73.2-dev《守住战线》**　开局用低费部队抢桥，战中按 **T** 查看本轮必须守住的格子。错过驻守时机，还能点头像定位敌将。在已读回看中按 **Ctrl+F** 找到一路读过的对白。本版的两个窗口同时打开一个战役时，过期窗口无法覆盖新进度。更新前请先关闭旧版。 [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.73.2-dev) · [45 秒实机](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.73.2-dev/SigilsAndOaths-0.73.2-dev-Hold-the-Line.mp4) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.73.2-dev/docs/release/v0732.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.73.2-dev/README.md) · [战役与安装验证](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.73.2-dev/release-verification-v0732.json)
+**试玩 0.74.0-dev《南桥换防》**　医师站上南桥 G3，法师接到 H3，最后从法师身旁把枪兵送到东岸 I3。守住两头，掩护船工下船。牌库见底时，先看抽牌预警再决定是否冒险。请关闭旧版本后续玩。[Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.74.0-dev) · [24 秒实机](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.74.0-dev/SigilsAndOaths-0.74.0-dev-South-Bridge.mp4) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.74.0-dev/docs/release/v074.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/v0.74.0-dev/README.md) · [三线通关与界面检查](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.74.0-dev/release-verification-v074.json) · [实机画面](https://github.com/yifanchen12/sigils-and-oaths/tree/a66216a53c220b2d6bf44eece92d31d79a05df3c/docs/release/steam)
 
-![守住战线 · 第八章双点驻守的最后机会](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/v0.73.2-dev/docs/release/v0732-last-stand.png)
+![南桥换防 · 把折锋·芙蕾部署到东岸](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/a66216a53c220b2d6bf44eece92d31d79a05df3c/docs/release/steam/gameplay/45-east-bank.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
