@@ -13,7 +13,7 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.77.0-dev · 双桥换防** · [第七课图解](docs/release/v077.md) · [实机及读档检查](docs/release/qa-v077.json) · [Windows 发行页](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
+**0.77.0-dev · 双桥换防** · [第七课图解](docs/release/v077.md) · [25 秒实机演示](docs/release/v077-relief.mp4) · [第八章攻略与剧情难度通关](docs/release/v077-story.md) · [实机及读档检查](docs/release/qa-v077.json) · [Windows 发行页](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
 
 东桥的骑兵只剩 1 点生命。西桥还在，下一轮开始时两边都要有人。你可以先让她撤到南岸，借她身旁的空格，把手里的医师派上桥头。主界面打开「实战教程」，直接选第七课试试。练习不限时，退出后可以接着玩原来的战斗。
 

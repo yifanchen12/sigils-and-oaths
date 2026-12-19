@@ -1,0 +1,72 @@
+{
+  "version": "0.77.0-dev",
+  "pck_sha256": "578a313192f4f85b87e25d301d916e13d72564bd0f4d0bd031a595048a8d1f56",
+  "difficulty": "story",
+  "campaigns": [
+    {
+      "ending": "hold",
+      "route": "river",
+      "priority": "seed",
+      "escort": "kiln",
+      "games": 17,
+      "actions": 2719,
+      "failed": [
+        "c06_court"
+      ],
+      "midpoint_checkpoint_added_for": [
+        "c04_dock",
+        "c05_channel"
+      ],
+      "report_sha256": "f39a5184b189e4466f894e8cfdd0689f2c7e5aff6cd5c14cd04f8884293def99"
+    },
+    {
+      "ending": "joint",
+      "route": "road",
+      "priority": "relief",
+      "escort": "school",
+      "games": 24,
+      "actions": 3622,
+      "failed": [
+        "c01_road",
+        "c06_court",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate"
+      ],
+      "midpoint_checkpoint_added_for": [
+        "c04_dock"
+      ],
+      "report_sha256": "7b0711c2fedccd6232984b61ac76ca872b4df9bfb177305d93414af2a0717896"
+    },
+    {
+      "ending": "split",
+      "route": "river",
+      "priority": "relief",
+      "escort": "school",
+      "games": 23,
+      "actions": 3422,
+      "failed": [
+        "c06_court",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate",
+        "c08_isolate"
+      ],
+      "midpoint_checkpoint_added_for": [
+        "c04_dock"
+      ],
+      "report_sha256": "cb976fd7b39dc6e11edfd5474ff62e01d5ca60a97389dc803e0080256bf8cd32"
+    }
+  ],
+  "notes": [
+    "三份剧情难度新档，共用部分战斗。使用预设选择和自动策略，包含败局与重试。不能用来估计真人通过率。",
+    "两条学堂路线第八章失败后从自己的存档换装再战，战斗结果正常解锁后文。",
+    "四场在第七个行动回合就结束的战斗，严格回放时在第 13 步补测快照恢复。其余六十场按原记录的时点恢复。",
+    "窗口操作从第八章重新出征前开始。49 步状态比较不含剩余秒数。"
+  ]
+}

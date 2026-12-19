@@ -13,7 +13,7 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.77.0-dev · Bridge Relief** · [Lesson and release notes](docs/release/v077.md) · [Windows checks](docs/release/qa-v077.json) · [Release page](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
+**0.77.0-dev · Bridge Relief** · [Lesson and release notes](docs/release/v077.md) · [25 s gameplay clip](docs/release/v077-relief.mp4) · [Chapter 8 walkthrough and Story difficulty runs](docs/release/v077-story.md) · [Windows checks](docs/release/qa-v077.json) · [Release page](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
 
 Your rider has one health left. Withdraw her to the south bank, then deploy a medic onto the bridge beside her. Both positions must stay occupied through the enemy turn. Select the seventh drill from the tutorial menu to try it without a timer. The game is in Simplified Chinese.
 
