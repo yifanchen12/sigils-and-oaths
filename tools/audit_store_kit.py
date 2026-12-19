@@ -22,6 +22,8 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "45-east-bank.png": "0.74.0 Windows PCK, standard c04_dock, seed 4317. After 50 legal actions, a lancer can deploy on I3 from H3.",
+    "46-defend-bridge.png": "0.74.0 Windows PCK, same match after 69 actions. Both positions held once. Cavalry attack preview at J4.",
     "40-bridge-opening.png": "0.73.2 Windows PCK, frame 258. Bridge defense after the mulligan.",
     "41-outer-platform.png": "0.73.2 Windows PCK, frame 342. Engagement on the outer platform.",
     "42-shield-deployment.png": "0.73.2 Windows PCK, frame 540. Adjacent reinforcements on H5.",

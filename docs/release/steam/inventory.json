@@ -1,5 +1,5 @@
 {
-  "version": "0.73.2-dev",
+  "version": "0.74.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,30 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/45-east-bank.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1429524,
+      "sha256": "db9fd113833c3a9f9c506e3b5176c68be06d5ca548a89ddbf22725ea1d8c1108",
+      "capture": "0.74.0 Windows PCK, standard c04_dock, seed 4317. After 50 legal actions, a lancer can deploy on I3 from H3."
+    },
+    {
+      "path": "gameplay/46-defend-bridge.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1446027,
+      "sha256": "4ad41cb2c4561c8af587e61812849279f8748d0aac0327ad4a28d0c6adf4ab31",
+      "capture": "0.74.0 Windows PCK, same match after 69 actions. Both positions held once. Cavalry attack preview at J4."
     },
     {
       "path": "gameplay/40-bridge-opening.png",
@@ -639,6 +663,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 43,
+  "viewport_screenshots": 45,
   "store_and_library_graphics_including_icons": 10
 }

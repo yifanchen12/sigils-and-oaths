@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.73.2-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.74.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -8,7 +8,9 @@
 
 ### 关于游戏
 
-在《纹章与誓约》中，牌从哪里打出和手上有什么同样重要。每名友军都能成为增援点。相邻格能接上新兵，森林和高地会改变防御、射程和移动费用。战线推进后，更多地格进入法师的施法范围。走得太紧凑，也给了对面的范围法术机会。
+船工还没下完船，雇卫已经到了桥头。让医师守在桥上，把法师派到她身旁，再借法师的位置把枪兵送上对岸。守到下一轮，枪兵就能替同伴挡下攻击。眼下，谁来保护刚刚站稳脚跟的她？
+
+每名友军都能成为增援点，刚刚部署的新兵也能接应下一张部队牌。森林和高地会改变防御、射程和移动费用。阵线推进后，更多地格进入法师的施法范围。走得太紧凑，也给了对面的范围法术机会。
 
 - 在 248 种可组牌中挑选部队、法术、手牌陷阱与环境牌。用二十三套预组开局，或存下六套各有 30 张牌的自定义军势。用低费牌抢位，按站位切换军令攻守，或在后期从牌库征召援军。
 - 用战役首通和自由对战胜利赢得的军令招募。每封揭晓五张牌，三枚印记可自选一张。收藏组牌考验你如何用好手中的牌，自由组牌开放全部卡池。
@@ -23,7 +25,9 @@ Play cards onto a tactical battlefield. Deploy beside allies, hide traps at cros
 
 ### About this game
 
-In *Sigils & Oaths*, the ground determines what your hand can do. Every ally can anchor reinforcements. Forests and hills change defense, range, and movement. Advance a mage to extend your casting reach, or spread your forces before an enemy spell catches them together.
+The crew is still coming ashore when the guards reach the bridge. Leave a healer on the crossing. Deploy a mage beside her, then use that position to put a lancer on the far bank. Next turn the lancer can shield her allies. Who will protect her until then?
+
+Every ally can call in reinforcements, even one you just played. Forests and hills change defense, range and movement costs. Advance a mage to extend your casting reach, or spread your forces before an enemy spell catches them together.
 
 - Save up to six thirty-card decks built from 248 cards, or start with one of twenty-three presets. Use cheap cards to claim ground, switch between offensive and defensive orders, set traps from hand, and call reinforcements directly from your deck.
 - Earn recruitment orders from campaign milestones and skirmish wins. Each order reveals five cards. Trade three seals for a card of your choice. Try building from your collection or experiment with every card in the free workshop.
@@ -56,7 +60,11 @@ Game interface and story text are in Simplified Chinese.
 
 第九至十二张记录断脊隘口、日陨遗城、古堡棋庭和星火箭命中的瞬间。第十三张记录双桥河谷第九轮在 I6 部署守桥老枪，接应 I5 的芦汊巡弓。第十四张截自日陨遗城，维洛施放烈焰裁决后的半秒。 [桥头实机](gameplay/13-frost-front.png) · [裁决命中](gameplay/14-river-signatures.png) · [0.57 实战演示](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.57.0-dev/SigilsAndOaths-0.57.0-dev-River-Signatures.mp4)
 
-## 本版实机画面与短片
+## 第四章的两步棋
+
+先看[从桥上向东岸增援](gameplay/45-east-bank.png)，再看[骑兵从桥头出击](gameplay/46-defend-bridge.png)。两个画面均来自 0.74.0 Windows 发行数据包，第四章标准难度《返潮靠岸》，种子 4317。开局按默认规则换牌，用桥头策略进行合法对战。第一张为第 50 个动作后，正在选择枪兵落点，第二张为第 69 个动作后，驻守进度为 1/2，正在预览向 J4 发动的普攻。本场在第 88 个动作后完成双点驻守。画面没有外加文字。
+
+## 0.73.2 实机画面与短片
 
 可按[夜间接应](gameplay/43-lantern-relay.png)、[外台增援](gameplay/42-shield-deployment.png)、[盐布巷撤离](gameplay/44-school-exit.png)、[桥头开局](gameplay/40-bridge-opening.png)、[外台交战](gameplay/41-outer-platform.png)的顺序预览。五张图均从 Windows 发行包的原始录像取帧，未叠加文案。原始帧号见 [inventory.json](inventory.json)，录像开头裁去的一秒计入原始帧号。
 
