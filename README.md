@@ -5,13 +5,19 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.76.0-dev" src="https://img.shields.io/badge/version-0.76.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.77.0-dev" src="https://img.shields.io/badge/version-0.77.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
 卡牌决定你手里有什么，棋盘决定它们能做什么。新部队可以部署在任意友军的上下左右相邻格，包括刚召唤的部队。你可以沿着阵线连续增援，抢桥、占领高地，也要防止突进过深，让对手找到反击的空隙。
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
+
+**0.77.0-dev · 双桥换防** · [第七课图解](docs/release/v077.md) · [实机及读档检查](docs/release/qa-v077.json) · [Windows 发行页](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
+
+东桥的骑兵只剩 1 点生命。西桥还在，下一轮开始时两边都要有人。你可以先让她撤到南岸，借她身旁的空格，把手里的医师派上桥头。主界面打开「实战教程」，直接选第七课试试。练习不限时，退出后可以接着玩原来的战斗。
+
+![返灯·米芮准备接防东桥](docs/release/v077-reinforce.png)
 
 **0.76.0-dev · 月下归队** · [Windows 试玩](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.76.0-dev) · [更新与实测](docs/release/v076.md) · [双桥换防图解](docs/release/v076-guide.md) · [同条件对局](docs/release/v076-matchups.json)
 
@@ -300,7 +306,7 @@
 | 选一个指挥官带队 | 艾琳保护阵线，维洛强化火焰，赛菈治疗与林地恢复；各有主动技能和被动能力 |
 | 改变下一轮战局 | 暴雨、浓雾、烈日、寒潮、疾风和灯夜影响双方。可替换或驱散天气，也可铺路、筑垒、击退、定身与换位 |
 | 在有限时间内决策 | 每个行动回合90秒；定向法术限定在友军3格内、法师4格内，天气影响全场 |
-| 熟悉操作和调整体验 | 六节不限时实战教程。F10 调整全屏、剧情字号、战斗动效、音乐和音效 |
+| 熟悉操作和调整体验 | 七节不限时实战教程。F10 调整全屏、剧情字号、战斗动效、音乐和音效 |
 
 ## 0.61 · 桥头射界
 
@@ -678,7 +684,7 @@ git clone https://github.com/yifanchen12/sigils-and-oaths.git
 cd sigils-and-oaths
 ```
 
-Windows x64 发布附件包含 MSI 安装包和 ZIP 便携包。下载 MSI 可双击安装。下载 ZIP 则先解压，把 EXE 和 PCK 留在同一目录，再双击 `SigilsAndOaths.exe`。 [Windows 下载与发行附件](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.76.0-dev)
+Windows x64 发布附件包含 MSI 安装包和 ZIP 便携包。下载 MSI 可双击安装。下载 ZIP 则先解压，把 EXE 和 PCK 留在同一目录，再双击 `SigilsAndOaths.exe`。 [Windows 下载与发行附件](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
 
 从源码运行的步骤如下。
 

@@ -22,6 +22,8 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "51-relief.png": "0.77.0 Windows PCK, guided exercise seven. The rider is south of I5 and the player has selected the medic for deployment.",
+    "52-held.png": "0.77.0 Windows PCK, guided exercise seven. The second objective check has passed on round six after the medic survived the spear attack.",
     "49-renewal.png": "0.76.0 Windows PCK, Rivergate at side turn 59 after 426 actions, seed 83. Opening the commander preview shows the wounded commander and the fallen spear card that will return to hand.",
     "50-blessing.png": "0.76.0 Windows PCK, Greenwood at side turn 17 after 93 actions, seed 307. Hovering a friendly unit previews two points each of healing and shield.",
     "47-miri-archive.png": "0.75.0 Windows PCK, an isolated completed campaign and a partly read Lorn chapter. The player has opened Miri's profile.",

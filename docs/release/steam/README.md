@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.76.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.77.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -18,7 +18,7 @@
 - 可在战役出征前选择标准或剧情难度。剧情难度增加开局支援，在桥头、港口和部分关卡提供可争夺的驻守目标。战役可退出后继续，已通过的章节可从独立存档重走。
 - 攻下桥头、在盐布巷护送担架队，或按序接应撤离处。六种兵种各有主动技能，指挥官也有独立的主动与被动。
 - 在河门来信开始十八章单人战役。故事记录关于救济、修渠和同伴去留的选择，通向三个结局。随战役推进开放三个军备位，战前挑选哪几张牌随军。第四章起有 20 场简报可另选一张起手军需。
-- 从六节不限时教程入门。自由对战使用 90 秒行动回合。按 T 暂停查看驻守、接应或护送目标。战役可在战斗中存档，可调阅读字号，能用 Ctrl+F 搜索读过的对白，也能用独立存档重走已完成章节。
+- 从七节不限时教程入门。自由对战使用 90 秒行动回合。按 T 暂停查看驻守、接应或护送目标。战役可在战斗中存档，可调阅读字号，能用 Ctrl+F 搜索读过的对白，也能用独立存档重走已完成章节。
 
 ## English store copy
 
@@ -36,7 +36,7 @@ Every ally can call in reinforcements, even one you just played. Forests and hil
 - Select Standard or Story difficulty before a campaign battle. Story difficulty offers extra opening resources and alternative objectives in several encounters. Resume saved battles or revisit a completed chapter in a separate save.
 - Fight over crossings, escort a stretcher crew across Saltcloth Lane, and reach evacuation points in order. Six unit roles have their own active abilities, and each commander has active and passive powers.
 - Begin with a letter from Rivergate and finish one of three endings in the eighteen-chapter solo campaign. Your choices affect relief, repairs, and the future of the company. Unlock three armory slots to bring chosen cards into upcoming battles. Requisition one opening-hand replacement in twenty engagements from chapter four onward.
-- Practice in six untimed drills. Skirmishes use ninety-second turns. Press T to pause and inspect defense, relay or escort objectives. Save mid-battle, search dialogue you have read with Ctrl+F, adjust the type size and replay completed chapters in a separate save.
+- Practice in seven untimed drills. Skirmishes use ninety-second turns. Press T to pause and inspect defense, relay or escort objectives. Save mid-battle, search dialogue you have read with Ctrl+F, adjust the type size and replay completed chapters in a separate save.
 
 Game interface and story text are in Simplified Chinese.
 
@@ -48,7 +48,7 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 49 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 51 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
 
@@ -63,6 +63,8 @@ Game interface and story text are in Simplified Chinese.
 第九至十二张记录断脊隘口、日陨遗城、古堡棋庭和星火箭命中的瞬间。第十三张记录双桥河谷第九轮在 I6 部署守桥老枪，接应 I5 的芦汊巡弓。第十四张截自日陨遗城，维洛施放烈焰裁决后的半秒。 [桥头实机](gameplay/13-frost-front.png) · [裁决命中](gameplay/14-river-signatures.png) · [0.57 实战演示](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.57.0-dev/SigilsAndOaths-0.57.0-dev-River-Signatures.mp4)
 
 ## 通关后的两篇人物故事
+
+[第七课的东桥换防](gameplay/51-relief.png)显示莉希退向南岸后，米芮可以部署到 I5。枪卫完成攻击后，第二次驻守检查在己方回合开始时通过。[双桥驻守完成](gameplay/52-held.png)保留了第六轮的局面和重练选项。两张原图来自 0.77.0 Windows PCK 的实战教程。[换防说明](../v077.md)
 
 [双桥河谷的月华回响](gameplay/49-renewal.png)拍在赛菈只剩 3 点生命的时候。手牌有空位，玩家能在支付法力前看到折锋·芙蕾的牌面。[暮林边境的圣盾赐福](gameplay/50-blessing.png)则同时显示治疗和护盾的实际增量。两张图来自 0.76.0 Windows PCK，分别在自由对战第 426 和第 93 个动作后打开预览，点击确认后核对数值。画面保留原始界面。[本版说明](../v076.md)
 

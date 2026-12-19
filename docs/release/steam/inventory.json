@@ -1,5 +1,5 @@
 {
-  "version": "0.76.0-dev",
+  "version": "0.77.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,30 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/51-relief.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1054827,
+      "sha256": "673a0c607fc6d5ee9516b227a7a6dcc369f798fee3f9d38fe4592c8eb0c585a8",
+      "capture": "0.77.0 Windows PCK, guided exercise seven. The rider is south of I5 and the player has selected the medic for deployment."
+    },
+    {
+      "path": "gameplay/52-held.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 859997,
+      "sha256": "bbf724b5e17e200d4de17a6d7302278bb3c0a7e8cb01ad31b9d287c36c4834d9",
+      "capture": "0.77.0 Windows PCK, guided exercise seven. The second objective check has passed on round six after the medic survived the spear attack."
     },
     {
       "path": "gameplay/49-renewal.png",
@@ -711,6 +735,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 49,
+  "viewport_screenshots": 51,
   "store_and_library_graphics_including_icons": 10
 }

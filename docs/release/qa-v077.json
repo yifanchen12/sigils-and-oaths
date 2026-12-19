@@ -1,0 +1,203 @@
+{
+  "status": "passed",
+  "version": "0.77.0-dev",
+  "source_commit": "b343357249646eee727441e47b76faab2118b7a4",
+  "pck_sha256": "578a313192f4f85b87e25d301d916e13d72564bd0f4d0bd031a595048a8d1f56",
+  "windows": {
+    "zip": {
+      "file": "sigils-and-oaths-0.77.0-dev-windows-x64.zip",
+      "bytes": 430196346,
+      "sha256": "e3adf2c5323a2efad7bce7fe45b5f69c42a940a13681113621d346ea69f09b28"
+    },
+    "msi": {
+      "file": "sigils-and-oaths-0.77.0-dev-windows-x64.msi",
+      "bytes": 422985728,
+      "sha256": "75d3a0e8444c433f919453e0919f64dc9ac8815bfe0e2ee3af1be5b4822f534f"
+    },
+    "playtests": {
+      "file": "SigilsAndOaths-0.77.0-dev-Playtests.zip",
+      "bytes": 9497991,
+      "sha256": "ff045e0fb2f05659afb604d09423b43eab4e17c8a1253924bae5d5a2876d7b3f"
+    }
+  },
+  "packaged_startup": "passed",
+  "desktop_startup": "passed",
+  "matched_payload_files": 8,
+  "steam_local_staging_files": 8,
+  "steam_submission": false,
+  "msi_lifecycle": {
+    "previous": "0.76.0-dev",
+    "current": "0.77.0-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "packaged_sources": {
+    "Blender render with project materials": 7,
+    "fixed narrative text, development-time AI assistance disclosed": 21,
+    "font copyright and SIL OFL 1.1 notice": 1,
+    "licensed font, Adobe Source Han Serif, SIL OFL 1.1": 1,
+    "licensed recording, Kevin MacLeod, CC BY 4.0": 2,
+    "music attribution and recording sources": 1,
+    "pre-generated illustration": 278,
+    "project game data": 6,
+    "project-drawn lantern icon": 2,
+    "synthesized sound effect": 25
+  },
+  "packed_tests": {
+    "onboarding_ui": "ONBOARDING UI: 134 CHECKS | FAILURES: 0 | DISPLAY: Windows",
+    "field_guide_ui": "FIELD GUIDE UI: 188 CHECKS | 0 FAILURES | DISPLAY: Windows",
+    "ui": "UI CHECKS: 596 | FAILURES: 0 | DISPLAY: Windows",
+    "card_draw_ui": "CARD DRAW UI: 204 checks, 0 failures",
+    "earned_reading_ui": "EARNED READING 9850 CHECKS | 0 FAILURES | PARAGRAPH HAN 107558 | SENTENCE HAN 107291",
+    "relief": "RELIEF TRAINING: 23 checks, 0 failures"
+  },
+  "source": {
+    "campaign_field": "CAMPAIGN FIELD 35 CHECKS | 0 FAILURES",
+    "field_orders": "FIELD ORDERS CHECKS: 942 | FAILURES: 0"
+  },
+  "windows_lesson": {
+    "1008x672": {
+      "checks": 82,
+      "images": {
+        "01-retreat": "cfae8295077c8cd458f87a8f28e09844a188726f68ea343b0269c6403f32bc88",
+        "02-reinforce": "07b75903401f598a44cbe3f66eb1bb3c7099d3ceb4e2dfa68f660405118e9747",
+        "03-hold": "15d8bb798f55b1a93d9b3313ebfa8dd2b261a60c7d0c06a21fed8ca1484d3a3b",
+        "04-complete": "7d91b26ef0024626100e5d9755cd52eb95fd835139719c9a7f35ee7cdf27f7f8"
+      }
+    },
+    "1920x1080": {
+      "checks": 82,
+      "images": {
+        "01-retreat": "76fb076ce72ab21c8d7700d6ac7a9fdf685eac42eddc437a0308c95e1abcc607",
+        "02-reinforce": "673a0c607fc6d5ee9516b227a7a6dcc369f798fee3f9d38fe4592c8eb0c585a8",
+        "03-hold": "21e1b97fcea8bacc9b75e21aea679b2b13be1f4b85a51cfb654dee587a6a2a7e",
+        "04-complete": "bbf724b5e17e200d4de17a6d7302278bb3c0a7e8cb01ad31b9d287c36c4834d9"
+      }
+    }
+  },
+  "legacy_campaign_replays": {
+    "v075": {
+      "strict_replay": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 58 | ACTIONS 14446 | RELOADS 58 | WINS 48 | LOSSES 10 | DRAWS 0 | LEGACY HEADERS 0",
+      "source_reports": {
+        "hold-complete-next.json": "db6b14abecf4ed67bb1b321b1f6960da50bf3e4b840fe33c4cd26395ae3d0e0f",
+        "standard-joint-next.json": "d95951c9f0eed981815696799bb854437a65337149f2e4f5afc5ec7b4547525c",
+        "standard-split-next.json": "9a259229c509b3a0f67d2e40e3c369a98c77256d349247264192e66b4272444a"
+      }
+    },
+    "v076": {
+      "strict_replay": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 81 | ACTIONS 18014 | RELOADS 81 | WINS 48 | LOSSES 33 | DRAWS 0 | LEGACY HEADERS 0",
+      "source_reports": {
+        "hold-complete-next.json": "5733890e0e4f6261a4f9a55a4199fa7670bea576d78a4cd38eae1743b0ee54ec",
+        "standard-joint-next.json": "5de268609499d6081839c6b2edf65ff1166f154091940c14ba46366e262264d0",
+        "standard-split-next.json": "0032ee4c3d78f94ca7262820d2f00373701fa07c77ecf36c356319d4416bb8b9"
+      }
+    }
+  },
+  "earned_reading": {
+    "checks": 9850,
+    "failures": 0,
+    "routes": [
+      {
+        "ending": "c18.hold_end.text",
+        "han": 87481,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5541,
+            "percent": 100,
+            "shown_entries": 1569,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6309,
+            "percent": 130,
+            "shown_entries": 1569,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1569,
+        "save_sha256": "799f46c8687ab5efb0a7927e8ae9bb6ca59047303f8f95b47531b5e2367d4555"
+      },
+      {
+        "ending": "c18.joint_end.text",
+        "han": 87276,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5531,
+            "percent": 100,
+            "shown_entries": 1568,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6295,
+            "percent": 130,
+            "shown_entries": 1568,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1568,
+        "save_sha256": "aa5af258b71e2803c415dc41e052d3e7172a939b4705a74b5fbb695d175eeadb"
+      },
+      {
+        "ending": "c18.split_end.text",
+        "han": 87994,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5581,
+            "percent": 100,
+            "shown_entries": 1579,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6340,
+            "percent": 130,
+            "shown_entries": 1579,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1579,
+        "save_sha256": "7c6084cc365e991317dcc910e635a537c600c26bdbc2fec31215df7d7c518504"
+      }
+    ],
+    "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+    "sentence_han": 107291,
+    "unique_han": 107558,
+    "unique_paragraphs": 1920,
+    "unique_sentences": 6077
+  },
+  "limits": [
+    "The 139 previous battles are strict replays of runs from 0.75 and 0.76, not independent new playthroughs.",
+    "Reading evidence comes from three 0.76 earned histories reopened on 0.77. Han-only sentence deduplication across the union, not a per-route count.",
+    "No new balance measurement. This preview still needs independent playtests, hardware coverage and publisher review."
+  ]
+}
