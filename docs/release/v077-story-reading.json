@@ -1,0 +1,83 @@
+{
+  "checks": 9850,
+  "failures": 0,
+  "routes": [
+    {
+      "ending": "c18.hold_end.text",
+      "han": 87481,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5541,
+          "percent": 100,
+          "shown_entries": 1569,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6309,
+          "percent": 130,
+          "shown_entries": 1569,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1569,
+      "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0"
+    },
+    {
+      "ending": "c18.joint_end.text",
+      "han": 87276,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5531,
+          "percent": 100,
+          "shown_entries": 1568,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6295,
+          "percent": 130,
+          "shown_entries": 1568,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1568,
+      "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa"
+    },
+    {
+      "ending": "c18.split_end.text",
+      "han": 87994,
+      "layouts": [
+        {
+          "chapters": 18,
+          "height": 1080,
+          "lines": 5581,
+          "percent": 100,
+          "shown_entries": 1579,
+          "width": 1920
+        },
+        {
+          "chapters": 18,
+          "height": 672,
+          "lines": 6340,
+          "percent": 130,
+          "shown_entries": 1579,
+          "width": 1008
+        }
+      ],
+      "paragraphs": 1579,
+      "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974"
+    }
+  ],
+  "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+  "sentence_han": 107291,
+  "unique_han": 107558,
+  "unique_paragraphs": 1920,
+  "unique_sentences": 6077
+}
