@@ -64,7 +64,7 @@
 | 盐布巷地图与对话背景 | 两张开发期生成图，战场地形和可通行范围由游戏规则数据决定 | 保留生成提示、源图编号和 SHA-256。 [盐布巷美术记录](../../../assets/art/narrative/saltlane-source.md) |
 | 叙事与翻译 | 十八章剧情、档案、游戏规则和商店文案。部分文字在开发过程中经 AI 辅助编写和场景编辑 | 游戏正文在已提交的叙事数据中。发行方确认最终编辑与公开文案，真人整篇审读仍待开展。 [正文源](../../../data/narrative) |
 | 音乐及音效 | 《Evening》和《Angevin》由 Kevin MacLeod 作曲并以 CC BY 4.0 授权。25 个游戏事件音效由项目合成。 | [配乐署名、来源与编辑说明](../../../assets/audio/MUSIC-CREDITS.txt) · [音效源码](../../../tools/compose_audio.py) |
-| 字体 | 游戏数据包中没有单独的字体文件，中文使用系统后备字体。商店图片用 Noto Serif SC 成像。Godot 随引擎的第三方声明另列有 Noto Sans 和 Droid Sans 等字体 | Windows 下载附带引擎第三方声明。 [Noto Serif SC 来源和许可证](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [已分发声明及校验值](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.61.0-dev/packed-sources-v061.json) |
+| 字体 | 游戏内嵌 Adobe 思源宋体 CN SemiBold 2.003，系统后备字体用于补字。商店图片使用 Noto Serif SC。Godot 的第三方声明另列有 Noto Sans 和 Droid Sans 等字体 | Windows 下载附带引擎第三方声明和思源宋体 SIL OFL 1.1 许可。[字体与校验值](../../../assets/fonts/sources.json) · [Noto Serif SC 来源和许可证](https://github.com/google/fonts/tree/main/ofl/notoserifsc) |
 | 商店主视觉与图标 | 原图为开发期图像生成，字标和灯笼图标由本地排版脚本完成 | 图像源、提示词和哈希单独留存。 [主视觉记录](key-art-source.md) |
 
 ## 当前可见内容

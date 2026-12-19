@@ -24,6 +24,11 @@ $WindowsInstaller = New-Object -ComObject WindowsInstaller.Installer
 $RawRegistry = 'HKCU:\Software\SigilsAndOaths'
 $Menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Sigils and Oaths'
 $DataNames = @('campaign_autosave.json','custom_deck.json','settings.cfg')
+$ExtraProbeArgs = @()
+if ([version]($OldRelease.version.Split('-')[0]) -ge [version]'0.71.0') {
+    $ExtraProbeArgs += (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'fixtures/v048-completed-main.json')).Path
+    $DataNames += @('campaign_autosave_branch.json','campaign_autosave_personal_lorn_01.json','muster.json')
+}
 $PayloadFiles = @('SigilsAndOaths.exe','SigilsAndOaths.pck','RELEASE_INFO.json','LICENSE.txt',
     'licenses/Godot-LICENSE.txt','licenses/Godot-COPYRIGHT.txt')
 
@@ -95,7 +100,7 @@ function Invoke-Profile([scriptblock]$Action) {
 function Read-GameProfile([string]$Payload, [string]$Version, [string]$Mode, [string]$Step) {
     $Log = Join-Path $Evidence "$Step.log"
     Invoke-Profile {
-        & $Engine --headless --main-pack (Join-Path $Payload 'SigilsAndOaths.pck') --script $Probe --quit-after 800 -- $Mode $Version *> $Log
+        & $Engine --headless --main-pack (Join-Path $Payload 'SigilsAndOaths.pck') --script $Probe --quit-after 800 -- $Mode $Version @ExtraProbeArgs *> $Log
         $RunCode = $LASTEXITCODE
         Assert-Check ($RunCode -eq 0 -and (Select-String -LiteralPath $Log -Pattern '^INSTALLER PROFILE .+ OK' -Quiet)) "Game data test failed during $Step. See $Log"
         Assert-Check (-not (Select-String -LiteralPath $Log -Pattern '^ERROR:|^SCRIPT ERROR:' -Quiet)) "Game data test reported errors during $Step. See $Log"
@@ -149,6 +154,7 @@ function Verify-Installed([string]$ProductCode, [string]$Version, [string]$Paylo
     Assert-Check ((Select-String -LiteralPath $BootLog -Pattern 'OpenGL API' -Quiet) -and
         -not (Select-String -LiteralPath $BootLog -Pattern '^ERROR:|^SCRIPT ERROR:' -Quiet)) "Native launch reported errors during $Step."
     Read-GameProfile $InstallPath $Version 'resume' "$Step-profile"
+    Assert-Check ((Profile-Fingerprint) -eq $SavedProfile) "Player files changed during $Step."
 }
 
 function Verify-Removed([string]$ProductCode) {
@@ -169,8 +175,13 @@ Assert-Check ($OldCode -and $NewCode -and $OldCode -ne $NewCode -and $OldUpgrade
     $NewUpgrade -eq '{9B6B5C43-E52F-4C9B-AC7A-913B6750C4A7}') 'Both packages must be distinct releases of Sigils and Oaths.'
 Assert-Check ([int](Read-MsiProperty $CurrentMsi 'ProductLanguage') -eq 2052) 'Expected a Simplified Chinese installer.'
 Assert-Check (-not (Read-MsiProperty $CurrentMsi 'ALLUSERS') -and -not (Read-MsiProperty $OldMsi 'ALLUSERS')) 'Expected a current-user installer.'
+$Related = $WindowsInstaller.GetType().InvokeMember('RelatedProducts','GetProperty',$null,$WindowsInstaller,@($NewUpgrade))
+try {
+    Assert-Check ($Related.GetType().InvokeMember('Count','GetProperty',$null,$Related,$null) -eq 0) 'An existing release could be upgraded. Use a clean test account.'
+} finally { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($Related) }
 Assert-Check (-not (Read-InstallPath) -and -not (Test-Path -LiteralPath $Menu) -and (Product-State $OldCode) -ne 5 -and
     (Product-State $NewCode) -ne 5) 'The product is already installed. Use a fresh Windows test account.'
+Assert-Check (-not (Test-Path -LiteralPath $RawRegistry) -and -not (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'Programs/Sigils and Oaths'))) 'Unexpected previous installation data.'
 $IsAdmin = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 Assert-Check (-not $IsAdmin) 'Run this test from a non-elevated PowerShell session.'
 $Evidence = (New-Item -ItemType Directory -Path (Join-Path $Project ('.tools/windows-delivery-' + [Guid]::NewGuid().ToString('N')))).FullName
