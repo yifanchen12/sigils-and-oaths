@@ -7,9 +7,9 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**双桥换防 · 0.77 开发进展**　东桥的骑兵只剩 1 点生命。把她撤到南岸，再从手中派医师守桥。看看这一步怎么做。[第七课实机演示](https://github.com/yifanchen12/sigils-and-oaths/blob/22c1b5412f346da3369c18ff6fe9b685b336f7fd/docs/release/v077-relief.mp4) · [第八章图解与三条剧情路线](https://github.com/yifanchen12/sigils-and-oaths/blob/22c1b5412f346da3369c18ff6fe9b685b336f7fd/docs/release/v077-story.md) · [0.77 源码与指南](https://github.com/yifanchen12/sigils-and-oaths/blob/22c1b5412f346da3369c18ff6fe9b685b336f7fd/README.md) · [Windows 公开试玩 0.76.0-dev](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.76.0-dev)
+**试玩 0.77.0-dev《双桥换防》**　莉希还剩 1 点生命。先让她退到岸上，再借她身旁的空格派医师上桥。从主界面的「实战教程」选第七课，亲手试一次换防。[Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev) · [实机影片](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-relief.mp4) · [第八章图解](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-story.md) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/README.md) · [实机验收](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.77.0-dev/release-verification-v077.json)
 
-![双桥换防 · 医师补上东桥的空位](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/22c1b5412f346da3369c18ff6fe9b685b336f7fd/docs/release/v077-reinforce.png)
+![双桥换防 · 补上东桥的空位](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-reinforce.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
