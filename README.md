@@ -13,7 +13,7 @@
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
 
-**0.78.0-dev · 临阵军议** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [费用预览与军备试配](docs/release/v078.md) · [打包版检查](docs/release/qa-v078.json)
+**0.78.0-dev · 临阵军议** · [42 秒战役实机](docs/release/v078-field-council.mp4) · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [费用预览与军备试配](docs/release/v078.md) · [打包版检查](docs/release/qa-v078.json)
 
 手里有 5 点法力，派医师上桥要花 3 点。选中「返灯·米芮」，看顶部金色晶石和手牌旁的「5 → 2」。指向敌军时，右侧可以切换到射程侦察。第八章剧情难度的学堂路线失利后，还可以在军备页试配两名弓手与一张法术。
 
