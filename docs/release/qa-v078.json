@@ -1,0 +1,541 @@
+{
+  "status": "passed",
+  "version": "0.78.0-dev",
+  "source_commit": "9b3a3bbfc1b924164a50d2f50548920e55a3b372",
+  "pck_sha256": "315f038eed7392b4cf5f50aa92c3441fde98cea3244d1aadf7d6d4cd2de77e8f",
+  "windows": {
+    "zip": {
+      "file": "sigils-and-oaths-0.78.0-dev-windows-x64.zip",
+      "bytes": 430203900,
+      "sha256": "81036a2bff7af708b272fd470d37217b3f2943a82d88018bf09b46dfa0683825"
+    },
+    "msi": {
+      "file": "sigils-and-oaths-0.78.0-dev-windows-x64.msi",
+      "bytes": 422993920,
+      "sha256": "041242814b49ae089f633f1314dd21d7d9b4d9ad6363d184084e7743f39a9232"
+    },
+    "playtests": {
+      "file": "SigilsAndOaths-0.78.0-dev-Playtests.zip",
+      "bytes": 35225550,
+      "sha256": "84bd5c8fe9fe38cee0af460334d91e786403e9e3cd5f2f846e7f97b071b736ca"
+    }
+  },
+  "packaged_startup": "passed",
+  "desktop_startup": "passed",
+  "matched_payload_files": 8,
+  "steam_local_staging_files": 8,
+  "steam_submission": false,
+  "msi_lifecycle": {
+    "previous": "0.77.0-dev",
+    "current": "0.78.0-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "packaged_sources": {
+    "Blender render with project materials": 7,
+    "fixed narrative text, development-time AI assistance disclosed": 21,
+    "font copyright and SIL OFL 1.1 notice": 1,
+    "licensed font, Adobe Source Han Serif, SIL OFL 1.1": 1,
+    "licensed recording, Kevin MacLeod, CC BY 4.0": 2,
+    "music attribution and recording sources": 1,
+    "pre-generated illustration": 278,
+    "project game data": 6,
+    "project-drawn lantern icon": 2,
+    "synthesized sound effect": 25
+  },
+  "packed_tests": {
+    "ui": 623,
+    "onboarding_ui": 134,
+    "field_guide_ui": 188,
+    "card_draw_ui": 204,
+    "unit_skills_ui": 44,
+    "earned_reading_ui": 9850
+  },
+  "armory_windows": {
+    "1920x1080": {
+      "checks": 209,
+      "reading_percent": 100
+    },
+    "1008x672": {
+      "checks": 209,
+      "reading_percent": 130
+    }
+  },
+  "source_campaign": {
+    "armory": {
+      "write": 29,
+      "read": 18,
+      "resume": 5,
+      "legacy": 5
+    },
+    "difficulty": {
+      "prepare": 25,
+      "launch": 14,
+      "resume": 7,
+      "legacy": 8
+    }
+  },
+  "additional_replays": {
+    "075": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 58 | ACTIONS 14446 | RELOADS 58 | WINS 48 | LOSSES 10 | DRAWS 0 | LEGACY HEADERS 0",
+    "076": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 81 | ACTIONS 18014 | RELOADS 81 | WINS 48 | LOSSES 33 | DRAWS 0 | LEGACY HEADERS 0"
+  },
+  "skirmish_windows": {
+    "1920x1080": {
+      "checks": 492,
+      "screenshots": 10,
+      "failures": 0
+    },
+    "1366x768": {
+      "checks": 492,
+      "screenshots": 10,
+      "failures": 0
+    },
+    "1008x672": {
+      "checks": 492,
+      "screenshots": 10,
+      "failures": 0
+    }
+  },
+  "windows_lesson": {
+    "1008x672": {
+      "checks": 82,
+      "images": {
+        "01-retreat": "14eed675c14317be80bf09102ebe3cbb2c7896294eb5eab949f126fff5bbec9f",
+        "02-reinforce": "a337c21546b2df9c461bf051b0fb07fb67477227e4c977caa62f99d5f7907c7d",
+        "03-hold": "494e5e3b6b9fe7eb4fc96bf45592fbe675ff1f0c663d6b5be455a8b91dfe1d7a",
+        "04-complete": "67efdfa7b4359128aca969858bbb39248e9ba52909c7b6650007d635a85d684d"
+      }
+    },
+    "1920x1080": {
+      "checks": 82,
+      "images": {
+        "01-retreat": "55d26e1d4b2af1618dbb38c5b69cd3e82ff7a4441988c7fa33c0d026f1f18c44",
+        "02-reinforce": "f51852c3793ef3471f4f189c4824b76581c9fcc1d3d9d77a588d734278cb8e35",
+        "03-hold": "cfdb4d10cb1abf0e6eb38d7cb29179a60f9cf874edbdc7a58862f3cbe90f1730",
+        "04-complete": "2c8d33ffddf9d5f6aff885aad63240861fdb91a5749b3d73119420b9db4374f1"
+      }
+    }
+  },
+  "chapter_eight": {
+    "actions": 49,
+    "armory": {
+      "company": "shoal_arbalest",
+      "reserve": "copper_boltline",
+      "vanguard": "reedglass_bow"
+    },
+    "checks": 443,
+    "comparison": "All 49 game state changes compared to legal replay snapshots including RNG and logs, excluding time_remaining only.",
+    "confirm_button": "更换 1 张并开战",
+    "failures": 0,
+    "opening_names": [
+      "星算·伊瑟",
+      "返灯·米芮",
+      "旧港之盾·洛恩",
+      "月隙·希弥",
+      "星算·伊瑟",
+      "抬过最后一道火"
+    ],
+    "player_inputs": [
+      "1 p archer G1",
+      "1 p sword G2",
+      "1 e",
+      "3 p mage G3",
+      "3 m G1 H2",
+      "3 m G2 F3",
+      "3 e",
+      "5 p mage G4",
+      "5 m H2 H4",
+      "5 m F3 F4",
+      "5 m G3 E3",
+      "5 q F4",
+      "5 e",
+      "7 p spear H5",
+      "7 m E3 E5",
+      "7 p reedglass_bow E6",
+      "7 m E5 E7",
+      "7 m G4 G3",
+      "7 m F4 F6",
+      "7 m H4 F4",
+      "7 p rain",
+      "7 e",
+      "9 m F6 G6",
+      "9 m E5 G5",
+      "9 p lantern_stretcher F6",
+      "9 m F4 G4",
+      "9 m G3 H3",
+      "9 e"
+    ],
+    "report_sha256": "7b0711c2fedccd6232984b61ac76ca872b4df9bfb177305d93414af2a0717896",
+    "result": true,
+    "rules": "1a218d1a00c3094798981ca68599816f2adb63193f838d22ee0ca92894a37bb3",
+    "screenshots": {
+      "01-approach": {
+        "E5": {},
+        "E6": {},
+        "H5": {},
+        "action": 23,
+        "mana": 6,
+        "seconds_left": 88.41666666666649,
+        "sha256": "93206699960e1b84be462ee8c4673aabdb181879bc7adf1e87d1b49bec2121ab",
+        "streak": 0,
+        "turn": 7
+      },
+      "02-two-platforms": {
+        "E5": {
+          "atk": 5,
+          "attacked": false,
+          "card": {
+            "card_id": "mage",
+            "uid": 13,
+            "unit_id": 68
+          },
+          "defense": 0,
+          "guarding": false,
+          "hp": 4,
+          "id": 68,
+          "kind": "mage",
+          "last_move_distance": 2,
+          "max_hp": 4,
+          "move": 2,
+          "moved": true,
+          "name": "星算·伊瑟",
+          "pos": "(4, 5)",
+          "range": 2,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "法",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "E6": {
+          "atk": 3,
+          "attacked": true,
+          "card": {
+            "card_id": "reedglass_bow",
+            "uid": 10,
+            "unit_id": 73
+          },
+          "defense": 0,
+          "guarding": false,
+          "hp": 5,
+          "id": 73,
+          "kind": "archer",
+          "last_move_distance": 0,
+          "max_hp": 5,
+          "move": 2,
+          "moved": true,
+          "name": "澄弦·沐绮",
+          "pos": "(4, 4)",
+          "range": 2,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "弓",
+          "side": 0,
+          "skill_used": false,
+          "summoning": true
+        },
+        "H5": {
+          "atk": 3,
+          "attacked": true,
+          "card": {
+            "card_id": "spear",
+            "uid": 6,
+            "unit_id": 72
+          },
+          "defense": 2,
+          "guarding": false,
+          "hp": 7,
+          "id": 72,
+          "kind": "spear",
+          "last_move_distance": 0,
+          "max_hp": 7,
+          "move": 2,
+          "moved": true,
+          "name": "折锋·芙蕾",
+          "pos": "(7, 5)",
+          "range": 1,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "枪",
+          "side": 0,
+          "skill_used": false,
+          "summoning": true
+        },
+        "action": 26,
+        "mana": 2,
+        "seconds_left": 84.95833333333276,
+        "sha256": "b82a041855be6f37a10742e044d76423f6b01e489b84c56f5ad66d4b1882d64f",
+        "streak": 0,
+        "turn": 7
+      },
+      "03-first-hold": {
+        "E5": {
+          "atk": 5,
+          "attacked": false,
+          "card": {
+            "card_id": "mage",
+            "uid": 13,
+            "unit_id": 68
+          },
+          "defense": 0,
+          "guarding": false,
+          "hp": 4,
+          "id": 68,
+          "kind": "mage",
+          "last_move_distance": 0,
+          "max_hp": 4,
+          "move": 2,
+          "moved": false,
+          "name": "星算·伊瑟",
+          "pos": "(4, 5)",
+          "range": 2,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "法",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "E6": {
+          "atk": 3,
+          "attacked": false,
+          "card": {
+            "card_id": "reedglass_bow",
+            "uid": 10,
+            "unit_id": 73
+          },
+          "defense": 0,
+          "guarding": false,
+          "hp": 5,
+          "id": 73,
+          "kind": "archer",
+          "last_move_distance": 0,
+          "max_hp": 5,
+          "move": 2,
+          "moved": false,
+          "name": "澄弦·沐绮",
+          "pos": "(4, 4)",
+          "range": 2,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "弓",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "H5": {
+          "atk": 3,
+          "attacked": false,
+          "card": {
+            "card_id": "spear",
+            "uid": 6,
+            "unit_id": 72
+          },
+          "defense": 2,
+          "guarding": false,
+          "hp": 7,
+          "id": 72,
+          "kind": "spear",
+          "last_move_distance": 0,
+          "max_hp": 7,
+          "move": 2,
+          "moved": false,
+          "name": "折锋·芙蕾",
+          "pos": "(7, 5)",
+          "range": 1,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "枪",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "action": 38,
+        "mana": 7,
+        "seconds_left": 88.41666666666649,
+        "sha256": "2520942edb0a9f32c2afda2ea6a38ecb56f4731c7488ce68d6b5a55eca90bb3d",
+        "streak": 1,
+        "turn": 9
+      },
+      "04-stand-fast": {
+        "E5": {},
+        "E6": {
+          "atk": 3,
+          "attacked": false,
+          "card": {
+            "card_id": "reedglass_bow",
+            "uid": 10,
+            "unit_id": 73
+          },
+          "defense": 0,
+          "guarding": false,
+          "hp": 5,
+          "id": 73,
+          "kind": "archer",
+          "last_move_distance": 0,
+          "max_hp": 5,
+          "move": 2,
+          "moved": false,
+          "name": "澄弦·沐绮",
+          "pos": "(4, 4)",
+          "range": 2,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "弓",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "H5": {
+          "atk": 3,
+          "attacked": false,
+          "card": {
+            "card_id": "spear",
+            "uid": 6,
+            "unit_id": 72
+          },
+          "defense": 2,
+          "guarding": false,
+          "hp": 7,
+          "id": 72,
+          "kind": "spear",
+          "last_move_distance": 0,
+          "max_hp": 7,
+          "move": 2,
+          "moved": false,
+          "name": "折锋·芙蕾",
+          "pos": "(7, 5)",
+          "range": 1,
+          "rooted_turns": 0,
+          "shield": 0,
+          "short": "枪",
+          "side": 0,
+          "skill_used": false,
+          "summoning": false
+        },
+        "action": 43,
+        "mana": 3,
+        "seconds_left": 82.9999999999992,
+        "sha256": "f838986d7328a3fb7cafe5f180258182a7c547e4e3ea1177cf9202d181f91542",
+        "streak": 1,
+        "turn": 9
+      }
+    },
+    "story_after": "c08.after.01",
+    "story_before_file": "report.json"
+  },
+  "strict_replay": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 64 | ACTIONS 9763 | RELOADS 64 | WINS 48 | LOSSES 16 | DRAWS 0 | LEGACY HEADERS 0",
+  "replayed_source_reports": {
+    "hold-complete-next.json": "f39a5184b189e4466f894e8cfdd0689f2c7e5aff6cd5c14cd04f8884293def99",
+    "standard-joint-bows-finish/report.json": "7b0711c2fedccd6232984b61ac76ca872b4df9bfb177305d93414af2a0717896",
+    "standard-split-bows-finish/report.json": "cb976fd7b39dc6e11edfd5474ff62e01d5ca60a97389dc803e0080256bf8cd32"
+  },
+  "earned_reading": {
+    "checks": 9850,
+    "failures": 0,
+    "routes": [
+      {
+        "ending": "c18.hold_end.text",
+        "han": 87481,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5541,
+            "percent": 100,
+            "shown_entries": 1569,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6309,
+            "percent": 130,
+            "shown_entries": 1569,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1569,
+        "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0"
+      },
+      {
+        "ending": "c18.joint_end.text",
+        "han": 87276,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5531,
+            "percent": 100,
+            "shown_entries": 1568,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6295,
+            "percent": 130,
+            "shown_entries": 1568,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1568,
+        "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa"
+      },
+      {
+        "ending": "c18.split_end.text",
+        "han": 87994,
+        "layouts": [
+          {
+            "chapters": 18,
+            "height": 1080,
+            "lines": 5581,
+            "percent": 100,
+            "shown_entries": 1579,
+            "width": 1920
+          },
+          {
+            "chapters": 18,
+            "height": 672,
+            "lines": 6340,
+            "percent": 130,
+            "shown_entries": 1579,
+            "width": 1008
+          }
+        ],
+        "paragraphs": 1579,
+        "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974"
+      }
+    ],
+    "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+    "sentence_han": 107291,
+    "unique_han": 107558,
+    "unique_paragraphs": 1920,
+    "unique_sentences": 6077
+  },
+  "limits": [
+    "Historical 0.77 campaign replays and native automated UI tests. No new balance measurements or independent human playthroughs.",
+    "Reading coverage counts unique Chinese sentence text across three ending saves, not a single route.",
+    "Outside hardware, publisher rights and Steam account steps remain open."
+  ]
+}

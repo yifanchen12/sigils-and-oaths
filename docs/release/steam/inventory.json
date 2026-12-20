@@ -1,5 +1,5 @@
 {
-  "version": "0.77.0-dev",
+  "version": "0.78.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -121,6 +121,30 @@
       "mode": "RGBA",
       "bytes": 46114,
       "sha256": "99747e3a0247e74364813e1188e966d1b98b6b658e701d89cad115728a351c7e"
+    },
+    {
+      "path": "gameplay/53-council.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1654638,
+      "sha256": "f51852c3793ef3471f4f189c4824b76581c9fcc1d3d9d77a588d734278cb8e35",
+      "capture": "0.78.0 Windows PCK, exercise seven. Selecting the medic highlights the three mana required and the single deployment cell."
+    },
+    {
+      "path": "gameplay/54-platforms.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 2089685,
+      "sha256": "b82a041855be6f37a10742e044d76423f6b01e489b84c56f5ad66d4b1882d64f",
+      "capture": "0.78.0 Windows PCK, Chapter 8. The player holds two platforms during a recorded campaign replay."
     },
     {
       "path": "gameplay/51-relief.png",
@@ -735,6 +759,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 51,
+  "viewport_screenshots": 53,
   "store_and_library_graphics_including_icons": 10
 }

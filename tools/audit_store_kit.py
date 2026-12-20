@@ -22,6 +22,8 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "53-council.png": "0.78.0 Windows PCK, exercise seven. Selecting the medic highlights the three mana required and the single deployment cell.",
+    "54-platforms.png": "0.78.0 Windows PCK, Chapter 8. The player holds two platforms during a recorded campaign replay.",
     "51-relief.png": "0.77.0 Windows PCK, guided exercise seven. The rider is south of I5 and the player has selected the medic for deployment.",
     "52-held.png": "0.77.0 Windows PCK, guided exercise seven. The second objective check has passed on round six after the medic survived the spear attack.",
     "49-renewal.png": "0.76.0 Windows PCK, Rivergate at side turn 59 after 426 actions, seed 83. Opening the commander preview shows the wounded commander and the fallen spear card that will return to hand.",

@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.77.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.78.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -48,7 +48,7 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 51 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 53 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
 
@@ -63,6 +63,8 @@ Game interface and story text are in Simplified Chinese.
 第九至十二张记录断脊隘口、日陨遗城、古堡棋庭和星火箭命中的瞬间。第十三张记录双桥河谷第九轮在 I6 部署守桥老枪，接应 I5 的芦汊巡弓。第十四张截自日陨遗城，维洛施放烈焰裁决后的半秒。 [桥头实机](gameplay/13-frost-front.png) · [裁决命中](gameplay/14-river-signatures.png) · [0.57 实战演示](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.57.0-dev/SigilsAndOaths-0.57.0-dev-River-Signatures.mp4)
 
 ## 通关后的两篇人物故事
+
+[战场费用预览](gameplay/53-council.png)显示选择医师后即将支付的 3 点法力和教程指定的东桥落点。[第八章战场](gameplay/54-platforms.png)显示两处需要同时防守的平台。两张图均来自 0.78.0 的 Windows 资源包，保留游戏界面。
 
 [第七课的东桥换防](gameplay/51-relief.png)显示莉希退向南岸后，米芮可以部署到 I5。枪卫完成攻击后，第二次驻守检查在己方回合开始时通过。[双桥驻守完成](gameplay/52-held.png)保留了第六轮的局面和重练选项。两张原图来自 0.77.0 Windows PCK 的实战教程。[换防说明](../v077.md)
 

@@ -5,13 +5,19 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.77.0-dev" src="https://img.shields.io/badge/version-0.77.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.78.0-dev" src="https://img.shields.io/badge/version-0.78.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.78.0-dev · Field Council** · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [Battle previews and loadouts](docs/release/v078.md) · [Windows checks](docs/release/qa-v078.json)
+
+Select the medic in lesson seven. The gold mana crystals show the price of deployment, and the hand shows how much mana will remain. In Chapter 8, a defeat on the school route at Story difficulty opens an optional three-card loadout preview in the armory.
+
+![A medic prepares to take the eastern bridge](docs/release/v078-reinforce.png)
 
 **0.77.0-dev · Bridge Relief** · [Lesson and release notes](docs/release/v077.md) · [25 s gameplay clip](docs/release/v077-relief.mp4) · [Chapter 8 walkthrough and Story difficulty runs](docs/release/v077-story.md) · [Windows checks](docs/release/qa-v077.json) · [Release page](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev)
 
