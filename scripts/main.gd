@@ -1104,7 +1104,7 @@ func _open_armory(expected: Dictionary) -> void:
 	if not story_view.armory_button.is_visible_in_tree() or expected != campaign_session.token(): return
 	var campaign: RefCounted = campaign_session.campaign
 	story_view.hide()
-	armory_view.open(campaign.scenario(), campaign.requisition, campaign.armory, campaign.completed.size(), expected, settings.values.reading_size)
+	armory_view.open(campaign.scenario(), campaign.requisition, campaign.armory, campaign.completed.size(), expected, settings.values.reading_size, story_view.offer_platform_loadout)
 	_refresh()
 
 func _save_armory(picks: Dictionary, expected: Dictionary) -> void:
@@ -2357,19 +2357,18 @@ func _update_info() -> void:
 
 func _position_battle_peek() -> void:
 	if battle_peek == null: return
+	board.council_view = expanded_battlefield and has_started
 	var grid: Rect2 = board.grid_rect()
 	var allowed: bool = expanded_battlefield and has_started and battle.winner == -1 and not _modal_open() and board.size.y >= 460.0
 	for panel: BattlePeek in [battle_peek, battle_brief]:
 		var left: bool = panel == battle_peek
-		var available: float = grid.position.x - 42.0 if left else board.size.x - grid.end.x - 28.0
-		panel.visible = allowed and available >= 200.0
-		if not panel.visible: continue
-		panel.portrait.custom_minimum_size.y = clampf(board.size.y * 0.22, 105, 175)
-		panel.fit_width(minf(232.0, available))
-		if panel.layout_settled() and panel.size.y > board.size.y - 32.0:
-			panel.hide()
-			continue
-		panel.position = Vector2(12 if left else board.size.x - panel.size.x - 12, maxf(16, (board.size.y - panel.size.y) / 2))
+		var gutter := grid.position.x - 36.0 if left else board.size.x - grid.end.x - 20.0
+		var width := floorf(minf(410, gutter - clampf(gutter * 0.13, 18, 84)))
+		panel.visible = allowed and width >= 200 and panel.fit_space(Vector2(width, board.size.y - 36))
+		if panel.visible:
+			var margin := (gutter - panel.size.x) * 0.5
+			var x := margin if left else board.size.x - panel.size.x - margin
+			panel.position = Vector2(x, (board.size.y - panel.size.y) / 2).floor()
 
 func _combo_status(card: Dictionary) -> String:
 	return "连携已就绪。" if battle.combo_ready(card, 0) else "连携需先从手牌用出另一张牌。"
@@ -2377,13 +2376,40 @@ func _combo_status(card: Dictionary) -> String:
 func _escalation_status(card: Dictionary) -> String:
 	return "法力上限强化已就绪。" if battle.escalation_ready(card, 0) else "法力上限达到 %d 时强化。" % int(card.escalation.threshold)
 
+func _preview_payment(instance: Dictionary) -> void:
+	var cost := -1
+	var caption := ""
+	var subject := ""
+	if _player_can_act():
+		if using_hero:
+			cost = battle.hero(0).cost
+			subject = battle.hero(0).skill
+		elif using_unit_skill:
+			var caster: Dictionary = battle.get_unit(selected_unit)
+			if not caster.is_empty():
+				var skill := battle.unit_skill(caster)
+				cost = skill.get("cost", -1)
+				subject = skill.get("name", "")
+		elif not instance.is_empty():
+			var card := battle.definition(instance.card_id)
+			cost = card.cost
+			subject = card.name
+			if selected_card == -1: caption = "手牌预览"
+			elif card.type == "unit": caption = "可部署 %d 格" % board.deploy.size()
+		if cost > battle.players[0].mana: caption = "法力不足"
+		elif cost >= 0 and caption.is_empty(): caption = "目标 %d 格" % board.spell_targets.size()
+	%MapName.get_parent().preview_cost = cost
+	%CompactHand.get_parent().show_payment(cost, subject, caption)
+
 func _update_battle_peek() -> void:
 	if battle_peek == null: return
 	var uid: int = selected_card if selected_card != -1 else inspected_card
 	var instance: Dictionary = battle.hand_card(0, uid)
+	_preview_payment(instance)
 	if not instance.is_empty():
 		var card: Dictionary = battle.definition(instance.card_id)
 		var body: String = card.text
+		var metrics: Array = []
 		var risk := Effects.fatigue(battle, 0, card)
 		if not risk.is_empty(): body = Effects.fatigue_text(risk) + "\n" + body
 		if card.has("combo"): body += "\n" + _combo_status(card)
@@ -2391,8 +2417,8 @@ func _update_battle_peek() -> void:
 		if card.type == "unit":
 			var skill: Dictionary = battle.definition(card.kind).get("skill", {})
 			if not skill.is_empty(): body += "\n\n主动 · %s（1费）\n%s" % [skill.name, skill.text]
-			body = "攻击%d  生命%d  防御%d\n移动%d  射程%d\n\n%s" % [card.atk, card.hp, card.defense, card.move, card.range, body]
-		battle_peek.present(Art.get_texture(str(card.id)), card.name, "%d 法力 · %s" % [card.cost, card.tag], body, TEAL if card.type == "unit" else GOLD, Art.card_focus(card))
+			metrics = [["攻击", card.atk], ["生命", card.hp], ["防御", card.defense], ["移动", card.move], ["射程", card.range]]
+		battle_peek.present(Art.get_texture(str(card.id)), card.name, "%d 法力 · %s" % [card.cost, card.tag], body, TEAL if card.type == "unit" else GOLD, CardControl.art_focus(card), metrics)
 	elif using_hero:
 		var leader: Dictionary = battle.hero(0)
 		battle_peek.present(Art.get_texture(leader.portrait), leader.skill, "%d 法力 · 冷却%d" % [leader.cost, leader.cooldown], leader.skill_text, GOLD)
@@ -2402,29 +2428,35 @@ func _update_battle_peek() -> void:
 		if unit.is_empty(): unit = battle.commander(0)
 		if not unit.is_empty():
 			var asset_id: String = _portrait_for(unit)
-			var body: String = "生命%d/%d  护盾%d\n攻击%d  防御%d+地形%d\n移动%d  射程%d  施法%d\n\n%s" % [unit.hp, unit.max_hp, unit.shield, unit.atk, unit.defense, battle.terrain_defense(unit), battle.movement_allowance(unit), battle.attack_range(unit), battle.unit_cast_range(unit), _unit_status(unit)]
-			if battle.is_escort_unit(unit.id): body = _escort_profile(unit)
-			elif unit.kind == "commander": body += "\n\n" + str(battle.hero(unit.side).passive_text)
+			var metrics := [["生命", "%d/%d" % [unit.hp, unit.max_hp]], ["护盾", unit.shield],
+				["攻击", unit.atk], ["射程", battle.attack_range(unit)]]
+			var body := "防御 %d  ·  地形 +%d  ·  光环 +%d\n移动 %d  ·  施法 %d\n%s" % [unit.defense, battle.terrain_defense(unit), battle.aura_defense(unit), battle.movement_allowance(unit), battle.unit_cast_range(unit), _unit_status(unit)]
+			if battle.is_escort_unit(unit.id):
+				metrics = []
+				body = _escort_profile(unit)
+			elif unit.kind == "commander":
+				var hero: Dictionary = battle.hero(unit.side)
+				body += "\n\n%s  ·  %d 费\n%s\n%s  ·  %s" % [hero.skill, hero.cost, hero.skill_text, hero.passive, hero.passive_text]
 			elif not battle.unit_skill(unit).is_empty(): body += "\n\n主动 · %s（1费）\n%s" % [battle.unit_skill(unit).name, battle.unit_skill(unit).text]
-			var focus := Vector2(0.5, 0.39 if asset_id == "cavalry" else 0.24)
-			battle_peek.present(Art.get_texture(asset_id), unit.name, "%s · %s" % [battle.side_name(unit.side), battle.cell_name(unit.pos)], body, TEAL if unit.side == 0 else RED, focus)
+			var focus := _portrait_focus(asset_id)
+			battle_peek.present(Art.get_texture(asset_id), unit.name, "%s · %s" % [battle.side_name(unit.side), battle.cell_name(unit.pos)], body, TEAL if unit.side == 0 else RED, focus, metrics)
 	var context: Dictionary = _attack_context()
 	if not context.is_empty():
 		var defender: Dictionary = context.target
 		var prediction: Dictionary = context.prediction
 		var asset: String = _portrait_for(defender)
-		battle_peek.present(Art.get_texture(asset), defender.name, "攻击预估 · " + ("可击杀" if prediction.target_loss >= defender.hp else "目标将存活"), _attack_forecast_text(context), RED)
+		battle_peek.present(Art.get_texture(asset), defender.name, "攻击预估 · " + ("可击杀" if prediction.target_loss >= defender.hp else "目标将存活"), _attack_forecast_text(context), RED, _portrait_focus(asset))
 	var effect: Dictionary = _effect_context()
 	if not effect.is_empty():
 		var target: Dictionary = battle.get_unit(effect.target_id)
 		if effect.effect == "renewal":
 			var portrait: String = _portrait_for(target) if effect.return_id.is_empty() else effect.return_id
-			battle_peek.present(Art.get_texture(portrait), effect.title, "效果预估 · %d 费" % battle.hero(0).cost, Effects.describe(effect, battle, true), TEAL)
+			battle_peek.present(Art.get_texture(portrait), effect.title, "效果预估 · %d 费" % battle.hero(0).cost, Effects.describe(effect, battle, true), TEAL, _portrait_focus(portrait))
 		elif effect.has("cells") or target.is_empty():
 			battle_peek.present(Art.get_texture(str(effect.get("art", effect.effect))), effect.title, "范围预估 · " + battle.cell_name(hovered_cell), Effects.describe(effect, battle, true), RED if effect.amount > 0 else TEAL)
 		else:
 			var asset: String = _portrait_for(target)
-			battle_peek.present(Art.get_texture(asset), effect.title, "效果预估 · " + str(target.name), Effects.describe(effect, battle, true), TEAL if target.side == 0 else RED)
+			battle_peek.present(Art.get_texture(asset), effect.title, "效果预估 · " + str(target.name), Effects.describe(effect, battle, true), TEAL if target.side == 0 else RED, _portrait_focus(asset))
 	elif uid == -1 and not using_hero and context.is_empty():
 		for order: Dictionary in battle.pending_orders:
 			if order.pos != hovered_cell: continue
@@ -2438,9 +2470,14 @@ func _update_battle_peek() -> void:
 		var enemy_hero: Dictionary = battle.hero(1)
 		var enemy_player: Dictionary = battle.players[1]
 		var weather_text: String = battle.WEATHER[battle.weather].name + (" · 剩余%d回合" % battle.weather_remaining if battle.weather_remaining > 0 else "")
-		var body: String = "生命%d/%d  护盾%d\n法力%d/%d  部队%d/6\n手牌%d张  牌库%d张\n\n%s\n%s\n\n%s：%d费 · %s\n%s\n\n%s\n%s" % [enemy.hp, enemy.max_hp, enemy.shield, enemy_player.mana, enemy_player.max_mana, battle.army_count(1), enemy_player.hand.size(), enemy_player.deck.size(), weather_text, battle.WEATHER[battle.weather].description, enemy_hero.skill, enemy_hero.cost, "就绪" if enemy_player.skill_cooldown == 0 else "冷却%d" % enemy_player.skill_cooldown, enemy_hero.skill_text, enemy_hero.passive, enemy_hero.passive_text]
-		var opponent_label: String = "对手预组 · " + str(battle.deck(1).name) if training == null else "演练守军"
-		battle_brief.present(Art.get_texture(battle.commander_art_id(1)), enemy.name, opponent_label, body, RED)
+		var metrics := [["生命", "%d/%d" % [enemy.hp, enemy.max_hp]], ["护盾", enemy.shield],
+			["法力", "%d/%d" % [enemy_player.mana, enemy_player.max_mana]], ["部队", "%d/%d" % [battle.army_count(1), Battle.UNIT_LIMIT]]]
+		var skill_status := "就绪"
+		if enemy_player.skill_cooldown > 0: skill_status = "冷却%d" % enemy_player.skill_cooldown
+		elif enemy_player.mana < enemy_hero.cost: skill_status = "还差%d费" % (enemy_hero.cost - enemy_player.mana)
+		var body := "手牌%d张  ·  牌库%d张\n%s  ·  %s\n\n%s  ·  %d费  ·  %s\n%s\n%s  ·  %s" % [enemy_player.hand.size(), enemy_player.deck.size(), weather_text, battle.WEATHER[battle.weather].description, enemy_hero.skill, enemy_hero.cost, skill_status, enemy_hero.skill_text, enemy_hero.passive, enemy_hero.passive_text]
+		var opponent_label: String = "对手预组 · " + str(battle.deck(1).name) if training == null else "守军指挥官 · " + battle.cell_name(enemy.pos)
+		battle_brief.present(Art.get_texture(battle.commander_art_id(1)), enemy.name, opponent_label, body, RED, Vector2(0.5, 0.24), metrics)
 	_position_battle_peek()
 
 func _show_reach_detail(cell: Vector2i) -> void:
@@ -2449,7 +2486,7 @@ func _show_reach_detail(cell: Vector2i) -> void:
 	var occupant := battle.unit_at(cell)
 	if not occupant.is_empty() and occupant.side == 1:
 		battle_brief.present(Art.get_texture(_portrait_for(occupant)), occupant.name, tag + " · 单队射程",
-			"双齿内可原地攻击。单齿内需要先移动。\n\n指向其他地格，可查看全军有哪些部队够得到那里。", RED)
+			"双齿内可原地攻击。单齿内需要先移动。\n\n指向其他地格，可查看全军有哪些部队够得到那里。", RED, _portrait_focus(_portrait_for(occupant)))
 		return
 	var entry: Dictionary = board.enemy_reach.get(cell,{})
 	if entry.is_empty():
@@ -2463,7 +2500,11 @@ func _show_reach_detail(cell: Vector2i) -> void:
 			var actor := battle.get_unit(id)
 			if portrait.is_empty(): portrait = _portrait_for(actor)
 			rows.append("%s\n%s" % [actor.name, battle.cell_name(actor.pos) + (" 原地可攻" if group == "direct" else " → " + battle.cell_name(entry[group][id]) + " 后可攻")])
-	battle_brief.present(Art.get_texture(portrait), "敌军射程", tag, "\n\n".join(rows), RED)
+	var spacing := "\n" if rows.size() >= 4 else "\n\n"
+	battle_brief.present(Art.get_texture(portrait), "敌军射程", tag, spacing.join(rows), RED, _portrait_focus(portrait))
+
+func _portrait_focus(asset_id: String) -> Vector2:
+	return Vector2(0.5, float(CardControl.FACE_HEIGHTS.get(asset_id, 0.24)))
 
 func _portrait_for(unit: Dictionary) -> String:
 	return battle.unit_art_id(unit)

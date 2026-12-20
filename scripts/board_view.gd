@@ -18,6 +18,19 @@ const GOLD := Color("c6ab72")
 const ORDER_INK := Color("122032")
 const ORDER_GILT := Color("ffe094")
 const ORDER_FOCUS_TIME := 1.55
+const COUNCIL_VIEWS := {
+	"greenwood": "home-camp-v067", "saltlane": "scene_saltlane_yard",
+	"rivergate": "scene_waterpass", "ridgepass": "scene_oldfurnace",
+	"citadel": "scene_council_terrace", "harbor": "scene_harbor_open",
+	"sunspire": "scene_sunspire_camp", "towergate": "scene_tower_valve",
+	"northbank": "scene_northbank_mill", "spillway": "scene_pump_open",
+	"eastbridge": "scene_northbank_mill_morning", "lamplanding": "scene_harbor_locked"
+}
+var council_view: bool = false:
+	set(value):
+		if council_view == value: return
+		council_view = value
+		queue_redraw()
 
 var battle: Battle:
 	set(value):
@@ -454,23 +467,34 @@ func _gui_input(event: InputEvent) -> void:
 			queue_redraw()
 			accept_event()
 
+func _draw_council(grid: Rect2) -> void:
+	var id: String = str(battle.map_definition.id).trim_prefix("classic_")
+	var scene := Art.get_texture(COUNCIL_VIEWS.get(id, "home-camp-v067"))
+	if scene == null: return
+	var bounds := Rect2(Vector2.ZERO, size)
+	Art.draw_cover(self, scene, bounds, Vector2(0.5, 0.42))
+	draw_rect(bounds, Color("08182b99"))
+	# Darken the coordinate gutters independently of the map's current pan.
+	draw_rect(grid.grow_individual(39, 29, 15, 16), Color("081725d9"))
+
 func _draw() -> void:
 	if battle == null or font == null: return
 	var grid: Rect2 = grid_rect()
 	if not grid.has_area(): return
+	if council_view: _draw_council(grid)
 	var tile: float = grid.size.x / battle.width
 	var frame := StyleBoxFlat.new()
 	frame.bg_color = Color("101e23")
-	frame.border_color = Color("465553")
+	frame.border_color = Color("ae9769") if council_view else Color("465553")
 	frame.set_border_width_all(2)
 	frame.set_corner_radius_all(10)
 	frame.shadow_color = Color(0, 0, 0, 0.3)
 	frame.shadow_size = 12
 	frame.draw(get_canvas_item(), grid.grow(10))
 	for x: int in range(battle.width):
-		_text(String.chr(65 + x), Vector2(grid.position.x + tile * (x + 0.5), grid.position.y - 17), 12, Color("81958e"))
+		_text(String.chr(65 + x), Vector2(grid.position.x + tile * (x + 0.5), grid.position.y - 17), 12, Color("cfbf9b"))
 	for y: int in range(battle.height):
-		_text(str(battle.height - y), Vector2(grid.position.x - 25, grid.position.y + tile * (y + 0.5) + 5), 12, Color("81958e"))
+		_text(str(battle.height - y), Vector2(grid.position.x - 25, grid.position.y + tile * (y + 0.5) + 5), 12, Color("cfbf9b"))
 	var painted: bool = Painted.draw_map(self, battle, grid)
 	if not painted:
 		for y: int in range(battle.height):

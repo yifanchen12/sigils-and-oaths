@@ -90,6 +90,8 @@ func run() -> void:
 	await select(archer)
 	await key(KEY_Q)
 	check(game.using_unit_skill and game.board.spell_targets.has(ally.pos), "precise shot target mode uses legal range")
+	var zone: Control = game.get_node("%CompactHand").get_parent()
+	check(zone.preview_cost == game.battle.unit_skill(archer).cost and zone.preview_caption == "目标 %d 格" % game.board.spell_targets.size(), "skill preview matches legal target cells and skill cost")
 	var hover := InputEventMouseMotion.new(); hover.position = game.board.global_position + game.board.cell_center(ally.pos)
 	root.push_input(hover, true); await settle()
 	var forecast: Dictionary = game.attack_prediction(archer, ally)
@@ -100,6 +102,7 @@ func run() -> void:
 	var old_guard_hp: int = guard.hp
 	await click(game.board.global_position + game.board.cell_center(ally.pos))
 	check(guard.hp == old_guard_hp - forecast.target_loss and ally.hp == ally.max_hp, "UI click resolves exactly predicted interception")
+	check(zone.preview_cost == -1, "intercepted attack clears the mana preview")
 	check(not game.board.combat.is_empty() and game.board.combat.forecast.intercepted, "guard creates combat presentation")
 	var frozen: String = immutable_state()
 	await create_timer(0.12).timeout

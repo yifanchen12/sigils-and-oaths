@@ -3,6 +3,10 @@ extends HBoxContainer
 ## Children are not game state; main retains ownership of cards and all input.
 
 const ThemeStyle = preload("res://scripts/game_theme.gd")
+const Display = preload("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
+var preview_cost := -1
+var preview_name := ""
+var preview_caption := ""
 @export var compact: bool = false
 var hand: HBoxContainer
 var pending_layout: bool = false
@@ -14,6 +18,7 @@ func _ready() -> void:
 	hand.child_entered_tree.connect(_children_changed)
 	hand.child_exiting_tree.connect(_children_changed)
 	hand.resized.connect(_schedule_layout)
+	hand.sort_children.connect(queue_redraw)
 	resized.connect(_schedule_layout)
 	get_viewport().size_changed.connect(_schedule_layout)
 	visibility_changed.connect(_schedule_layout)
@@ -73,6 +78,27 @@ func _pile_rect(pile: Control) -> Rect2:
 	var width: float = 44 if compact else 60
 	return Rect2(pile.position + Vector2((pile.size.x - width) / 2, maxf(4, (pile.size.y - height - 30) / 2)), Vector2(width, height))
 
+func show_payment(cost: int, subject: String, caption: String) -> void:
+	if preview_cost == cost and preview_name == subject and preview_caption == caption: return
+	preview_cost = cost
+	preview_name = subject
+	preview_caption = caption
+	queue_redraw()
+
+func _draw_margin(left: float, right: float, title: String, value: String, ink: Color) -> void:
+	var span := right - left - 28
+	var font_size := 22
+	while font_size > 16 and Display.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > span:
+		font_size -= 1
+	if span < 154 or Display.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > span: return
+	var x := left + 14
+	var y := floorf(size.y * 0.5)
+	var mid := x + span * 0.5
+	for direction: int in [-1, 1]:
+		draw_line(Vector2(mid + direction * 56, y - 17), Vector2(mid + direction * minf(132, span / 2), y - 17), Color(ink, 0.4))
+	draw_string(get_theme_default_font(), Vector2(x, y - 12), title, HORIZONTAL_ALIGNMENT_CENTER, span, 14, Color("c1d2dc"))
+	draw_string(Display, Vector2(x, y + 21), value, HORIZONTAL_ALIGNMENT_CENTER, span, font_size, ink)
+
 func _draw() -> void:
 	if hand == null or not is_visible_in_tree(): return
 	var battle: Battle = owner.get("battle") as Battle
@@ -81,6 +107,24 @@ func _draw() -> void:
 	_draw_pile(_pile_rect($DiscardPile), int(player.discard.size()), false)
 	var risk := EffectForecast.fatigue(battle, 0)
 	_draw_pile(_pile_rect($DeckPile), int(player.deck.size()), true, risk)
+	if compact and hand.get_child_count() > 0:
+		var first: Control = hand.get_child(0)
+		var last: Control = hand.get_child(-1)
+		var left := hand.position.x + first.position.x
+		var right := hand.position.x + last.position.x + last.size.x
+		var mana: int = player.mana
+		var ink := Color("8fdcd9")
+		var title := "当前法力"
+		var line := "%d / %d" % [mana, player.max_mana]
+		if preview_cost >= 0:
+			title = "支付 %d 费" % preview_cost
+			line = "%d  →  %d" % [mana, mana - preview_cost]
+			if preview_cost > mana:
+				ink = Color("ff9a91")
+				line = "还差 %d 费" % (preview_cost - mana)
+		_draw_margin($DiscardPile.position.x + $DiscardPile.size.x, left, title, line, ink)
+		_draw_margin(right, $DeckPile.position.x, preview_caption if preview_cost >= 0 else "在场部队",
+			preview_name if preview_cost >= 0 else "%d / %d" % [battle.army_count(0), Battle.UNIT_LIMIT], Color("f3d397"))
 	if hand.get_child_count() == 0:
 		var font: Font = get_theme_default_font()
 		var line := "手牌已空  ·  等待下一次抽牌" if risk.is_empty() else "牌库已空  ·  " + EffectForecast.fatigue_text(risk)

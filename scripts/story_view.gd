@@ -40,6 +40,7 @@ var requisition_art: TextureRect
 var requisition_text: RichTextLabel
 var difficulty_choice: OptionButton
 var armory_button: Button
+var offer_platform_loadout := false
 var field_view: FieldView
 var field_button: Button
 var content_margin: MarginContainer
@@ -332,7 +333,9 @@ func _render_page() -> void:
 	field_button.visible = briefing and not showing_history
 	field_button.text = "战局复盘" if setup.has("last_summary") else "查看战场"
 	armory_button.visible = briefing and not showing_history and int(setup.get("armory_slots", 0)) > 0
-	if armory_button.visible: armory_button.text = "战役军备  %d/%d" % [setup.get("armory_equipped", 0), setup.armory_slots]
+	offer_platform_loadout = armory_button.visible and page.get("scenario") == "c08_isolate" and page.get("last_outcome") == "defeat" and setup.get("difficulty") == Difficulty.STORY and setup.get("bonus_card") == "lantern_stretcher" and setup.armory_slots == 3
+	if armory_button.visible:
+		armory_button.text = ("军备建议" if offer_platform_loadout else "战役军备") + "  %d/%d" % [setup.get("armory_equipped", 0), setup.armory_slots]
 	render_difficulty()
 	render_requisition()
 	text_body.custom_minimum_size.y = 118 if requisition_panel.visible else 160
@@ -386,6 +389,8 @@ func _render_page() -> void:
 			if setup.has("last_summary"):
 				last_result = "上次战果\n%s\n\n" % setup.last_summary
 				retry = ""
+			if offer_platform_loadout:
+				last_result = "学堂援助 · 打开「军备建议」预览外台配装。友军走到 E5 和 H4 后，再派新兵驻守 E6 和 H5。\n\n" + last_result
 			text_body.text = "%s作战目标\n%s%s\n\n%s\n\n敌方指挥：%s\n每回合 90 秒。战斗自动保存，退出后可继续当前局面。%s" % [last_result, Difficulty.objective_for(setup, mode), support, Difficulty.brief_for(setup, mode), setup.get("enemy_name", ""), retry]
 			actions.add_child(_button("重新出征" if page.attempts > 0 else "率军出征", _battle.bind(view_token.duplicate())))
 			if page.get("can_retreat", false):

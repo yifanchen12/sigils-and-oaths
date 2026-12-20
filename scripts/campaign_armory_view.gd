@@ -10,12 +10,15 @@ const INK := Color("e8e7df")
 const MUTED := Color("b0c5cc")
 const GOLD := Color("dfc68e")
 const RED := Color("ffa494")
+const PLATFORM_PICKS := {"vanguard": "reedglass_bow", "company": "shoal_arbalest", "reserve": "copper_boltline"}
 
 var backdrop: Texture2D
 var mission: Label
 var status: Label
 var save_button: Button
 var cancel_button: Button
+var suggest_button: Button
+var previous_draft: Dictionary = {}
 var slots: Dictionary = {}
 var briefing: Dictionary = {}
 var selected_requisition: String = ""
@@ -76,6 +79,10 @@ func _build() -> void:
 	mission.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	mission.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(mission)
+	suggest_button = Button.new()
+	suggest_button.custom_minimum_size = Vector2(162, 45)
+	suggest_button.pressed.connect(_toggle_preview)
+	header.add_child(suggest_button)
 	cancel_button = Button.new()
 	cancel_button.text = "返回简报  Esc"
 	cancel_button.custom_minimum_size = Vector2(144, 45)
@@ -112,11 +119,18 @@ func _build_slot(rack: HBoxContainer, slot: Dictionary) -> void:
 	content.add_child(_label(slot.name, 23, GOLD))
 	var band: String = "%d–%d 费  /  牌库第 %d 张" % [slot.min_cost, slot.max_cost, slot.draw]
 	content.add_child(_label(band, 16, MUTED))
+	var picker := HBoxContainer.new()
+	content.add_child(picker)
+	var previous := _step_button(picker, slot.id, -1)
 	var choice := OptionButton.new()
+	# A long embedded popup can overlap its opener. Release must not pick a row.
+	choice.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	choice.fit_to_longest_item = false
+	choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	choice.custom_minimum_size.y = 42
 	choice.item_selected.connect(_change.bind(str(slot.id)))
-	content.add_child(choice)
+	picker.add_child(choice)
+	var next := _step_button(picker, slot.id, 1)
 	var picture := TextureRect.new()
 	picture.custom_minimum_size.y = 138
 	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -133,15 +147,32 @@ func _build_slot(rack: HBoxContainer, slot: Dictionary) -> void:
 	rules.add_theme_constant_override("line_separation", 4)
 	rules.add_theme_color_override("default_color", INK)
 	content.add_child(rules)
-	slots[slot.id] = {"choice": choice, "picture": picture, "swap": swap, "rules": rules}
+	slots[slot.id] = {"choice": choice, "previous": previous, "next": next, "picture": picture, "swap": swap, "rules": rules}
 
-func open(setup: Dictionary, requisition: String, selected: Dictionary, completed: int, expected: Dictionary, reading_size: int) -> void:
+func _step_button(picker: HBoxContainer, slot_id: String, direction: int) -> Button:
+	var button := Button.new()
+	button.text = "‹" if direction < 0 else "›"
+	button.tooltip_text = "上一张军备" if direction < 0 else "下一张军备"
+	button.custom_minimum_size.x = 40
+	button.add_theme_font_size_override("font_size", 24)
+	button.pressed.connect(func() -> void:
+		var choice: OptionButton = slots[slot_id].choice
+		if choice.disabled or choice.item_count < 2: return
+		var index := posmod(choice.selected + direction, choice.item_count)
+		choice.select(index)
+		_change(index, slot_id))
+	picker.add_child(button)
+	return button
+
+func open(setup: Dictionary, requisition: String, selected: Dictionary, completed: int, expected: Dictionary, reading_size: int, offer_platform_loadout: bool = false) -> void:
 	briefing = setup.duplicate(true)
 	selected_requisition = requisition
 	starting = selected.duplicate()
 	draft = selected.duplicate()
 	view_token = expected.duplicate()
 	unlocked = Armory.unlocked_count(completed)
+	suggest_button.visible = offer_platform_loadout and Armory.validate(PLATFORM_PICKS, completed).is_empty()
+	previous_draft = draft.duplicate()
 	mission.text = briefing.title
 	for index: int in range(Armory.SLOTS.size()):
 		var slot: Dictionary = Armory.SLOTS[index]
@@ -151,6 +182,8 @@ func open(setup: Dictionary, requisition: String, selected: Dictionary, complete
 		choice.add_theme_font_size_override("font_size", roundi(17.0 * reading_size / 100.0))
 		row.rules.add_theme_font_size_override("normal_font_size", roundi(18.0 * reading_size / 100.0))
 		choice.disabled = index >= unlocked
+		row.previous.visible = not choice.disabled
+		row.next.visible = not choice.disabled
 		choice.add_item("第 %d 章完成后开放" % slot.unlock_after if choice.disabled else "留空 · 使用原定牌库")
 		choice.set_item_metadata(0, "")
 		var selected_index: int = 0
@@ -164,7 +197,23 @@ func open(setup: Dictionary, requisition: String, selected: Dictionary, complete
 	show()
 	queue_redraw()
 	_update_draft()
-	if unlocked > 0: slots[Armory.SLOTS[0].id].choice.grab_focus()
+	if suggest_button.visible and not suggest_button.disabled: suggest_button.grab_focus()
+	elif unlocked > 0: slots[Armory.SLOTS[0].id].choice.grab_focus()
+
+func _toggle_preview() -> void:
+	if not suggest_button.visible: return
+	if draft == PLATFORM_PICKS:
+		draft = previous_draft.duplicate()
+	else:
+		previous_draft = draft.duplicate()
+		draft = PLATFORM_PICKS.duplicate()
+	for slot_id: String in slots:
+		var choice: OptionButton = slots[slot_id].choice
+		for index: int in range(choice.item_count):
+			if choice.get_item_metadata(index) == draft.get(slot_id, ""):
+				choice.select(index)
+				break
+	_update_draft()
 
 func _change(index: int, slot_id: String) -> void:
 	var pick: String = slots[slot_id].choice.get_item_metadata(index)
@@ -173,12 +222,16 @@ func _change(index: int, slot_id: String) -> void:
 	_update_draft()
 
 func _update_draft() -> void:
+	var suggested: bool = suggest_button.visible and draft == PLATFORM_PICKS
+	suggest_button.disabled = suggested and previous_draft == draft
+	suggest_button.text = "已装备外台军备" if suggest_button.disabled else ("撤销预览" if suggested else "预览外台军备")
 	var result: Dictionary = Armory.prepare(briefing, selected_requisition, draft)
 	save_button.disabled = not result.ok or draft == starting
 	var changes: Dictionary = result.get("swaps", {})
 	for slot: Dictionary in Armory.SLOTS:
 		var row: Dictionary = slots[slot.id]
 		var change: Dictionary = changes.get(slot.id, {})
+		row.choice.tooltip_text = row.choice.get_item_text(row.choice.selected)
 		var pick: String = draft.get(slot.id, "")
 		var card: Dictionary = Armory.Model.CATALOG.find(pick)
 		row.picture.texture = null if card.is_empty() else Art.get_texture(pick)
@@ -197,7 +250,11 @@ func _update_draft() -> void:
 			row.rules.text = "选择出征时要加入牌库的一张牌。"
 		row.rules.scroll_to_line(0)
 	if result.ok:
-		set_status("将携带 %d / %d 张军备 · 牌组共 30 张%s" % [draft.size(), unlocked, " · 有待保存的修改" if draft != starting else ""])
+		if suggested:
+			var tip := "起手只换走米芮，留下两名伊瑟。借 E5、H4 的友军增援两座外台。" if selected_requisition.is_empty() else "已保留当前军需。若要按建议换走米芮，请在简报中选「沿用原定军势」。"
+			set_status(("预览中 · 保存后生效。 " if draft != starting else "") + tip)
+		else:
+			set_status("将携带 %d / %d 张军备 · 牌组共 30 张%s" % [draft.size(), unlocked, " · 有待保存的修改" if draft != starting else ""])
 	else: set_status(result.message, true)
 
 func set_status(message: String, failed: bool = false) -> void:

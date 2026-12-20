@@ -178,6 +178,12 @@ func _draw() -> void:
 	var footer_height: float = 0 if compact else 26
 	var art_rect := Rect2(Vector2(5, top + 5), Vector2(size.x - 10, frame.size.y - name_height - footer_height - 8))
 	if illustration != null:
+		if in_hand and card.type == "unit":
+			var inner := Color("548491") if lit else Color("36556c")
+			var outer := Color("162538")
+			draw_polygon(PackedVector2Array([art_rect.position, Vector2(art_rect.end.x, art_rect.position.y), art_rect.end, Vector2(art_rect.position.x, art_rect.end.y)]),
+				PackedColorArray([outer, inner, outer, inner]))
+			draw_arc(art_rect.get_center(), minf(art_rect.size.y, art_rect.size.x) * 0.46, 0, TAU, 48, Color(accent, 0.56), 1.0, true)
 		Art.draw_cover(self, illustration, art_rect, art_focus(card))
 	else:
 		draw_rect(art_rect, Color("233b54"))

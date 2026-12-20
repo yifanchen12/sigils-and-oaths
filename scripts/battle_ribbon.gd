@@ -2,6 +2,12 @@ extends HBoxContainer
 ## Public battle state, rendered as a game HUD rather than a text report.
 
 const Art = preload("res://scripts/art_library.gd")
+const Display = preload("res://assets/fonts/SourceHanSerifCN-SemiBold.otf")
+var preview_cost := -1:
+	set(value):
+		if preview_cost != value:
+			preview_cost = value
+			queue_redraw()
 var battle: Battle
 var hud_visible: bool = false
 var replay_active: bool = false
@@ -52,6 +58,12 @@ func _draw() -> void:
 		var commander: Dictionary = battle.commander(side)
 		var player: Dictionary = battle.players[side]
 		var hp: int = int(commander.get("hp", 0))
+		var maximum := maxi(1, int(commander.get("max_hp", battle.hero(side).hp)))
+		var shield := int(commander.get("shield", 0))
+		var tint := Color(accent, 0.15)
+		var clear := Color(accent, 0)
+		draw_polygon(PackedVector2Array([origin, origin + Vector2(width, 0), origin + Vector2(width, 70), origin + Vector2(0, 70)]),
+			PackedColorArray([tint, clear, clear, tint]) if side == 0 else PackedColorArray([clear, tint, tint, clear]))
 		var portrait_radius: float = 22 if narrow else 26
 		var center: Vector2 = origin + Vector2(portrait_radius + 3, 32)
 		draw_circle(center, portrait_radius + 3, Color("0c1a2b"))
@@ -63,18 +75,29 @@ func _draw() -> void:
 		draw_string(font, origin + Vector2(start_x, 20), _fit_text(battle.hero(side).name, text_width, 14 if narrow else 17), HORIZONTAL_ALIGNMENT_LEFT, text_width, 14 if narrow else 17, Color("f1e7cc"))
 		var bar := Rect2(origin + Vector2(start_x, 30), Vector2(text_width, 7))
 		draw_rect(bar, Color("081524"))
-		draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(hp / 20.0, 0, 1), bar.size.y)), accent)
+		var scale_x := bar.size.x / maximum
+		draw_rect(Rect2(bar.position, Vector2(scale_x * clampi(hp, 0, maximum), bar.size.y)), accent)
 		var risk := EffectForecast.fatigue(battle, side)
 		if not risk.is_empty() and risk.after < hp:
-			draw_rect(Rect2(bar.position + Vector2(bar.size.x * risk.after / 20.0, 0), Vector2(bar.size.x * (hp - risk.after) / 20.0, bar.size.y)), Color("ffba63"))
+			draw_rect(Rect2(bar.position + Vector2(scale_x * risk.after, 0), Vector2(scale_x * (hp - risk.after), bar.size.y)), Color("ffba63"))
+		for step: int in range(5, maximum, 5):
+			var tick := bar.position + Vector2(scale_x * step, 0)
+			draw_line(tick, tick + Vector2(0, bar.size.y), Color("32495c"), 1)
 		draw_rect(bar, Color("596779"), false, 1)
-		var resources: String = "%d/20  ·  %d/%d费" % [hp, player.mana, player.max_mana]
+		var resources := "%d/%d  ·  %d/%d费" % [hp, maximum, player.mana, player.max_mana]
+		if shield > 0 and text_width >= 156: resources += "  ·  盾 %d" % shield
+		if side == 0 and preview_cost >= 0 and text_width >= 215:
+			var delta: int = player.mana - preview_cost
+			var hint := "支付后 %d" % delta if delta >= 0 else "还差 %d" % -delta
+			draw_string(font, origin + Vector2(start_x, 55), hint, HORIZONTAL_ALIGNMENT_RIGHT, text_width, 13, Color("ffda8d") if delta >= 0 else Color("ff9a91"))
 		draw_string(font, origin + Vector2(start_x, 55), resources, HORIZONTAL_ALIGNMENT_LEFT, maxf(text_width, 97), 11 if narrow else 13, Color("c5d5e4"))
 		if not narrow and side == 0:
 			for index: int in range(10):
-				var gem: Vector2 = origin + Vector2(start_x + index * 13, 65)
+				var gem: Vector2 = origin + Vector2(start_x + 4 + index * 15, 64)
 				var color := Color("80c9e6") if index < player.mana else (Color("4e6579") if index < player.max_mana else Color("23344a"))
-				draw_colored_polygon(PackedVector2Array([gem + Vector2(0, -3), gem + Vector2(3, 0), gem + Vector2(0, 3), gem + Vector2(-3, 0)]), color)
+				if preview_cost > 0 and index < player.mana and index >= player.mana - preview_cost:
+					color = Color("ffda8d") if player.mana >= preview_cost else Color("ff9a91")
+				draw_colored_polygon(PackedVector2Array([gem + Vector2(0, -4), gem + Vector2(5, 0), gem + Vector2(0, 4), gem + Vector2(-5, 0)]), color)
 		if side == 1:
 			var hand_rect := Rect2(origin + Vector2(width - 63, 8), Vector2(24, 34))
 			var deck_rect := Rect2(origin + Vector2(width - 28, 8), Vector2(24, 34))
@@ -88,14 +111,20 @@ func _draw() -> void:
 	var center_x: float = size.x / 2
 	var center_width: float = maxf(1.0, size.x - 2.0 * width - 20.0)
 	var turn_text: String = "%s  ·  第 %02d 轮" % ["我方行动" if battle.active_side == 0 else "敌方行动", ceili(float(battle.turn) / 2)]
-	draw_string(font, Vector2(center_x - center_width / 2, 24), turn_text, HORIZONTAL_ALIGNMENT_CENTER, center_width, 15 if narrow else 18, Color("e6cb94") if battle.active_side == 0 else Color("e5aaa1"))
+	var turn_color := Color("ffdf9e") if battle.active_side == 0 else Color("f9aca1")
+	if center_width >= 260:
+		for direction: int in [-1, 1]:
+			var tip := Vector2(center_x + direction * 105, 17)
+			draw_line(tip, tip + Vector2(direction * minf(76, center_width * 0.5 - 108), 0), Color(turn_color, 0.5))
+			draw_colored_polygon(PackedVector2Array([tip + Vector2(0,-4), tip + Vector2(6,0), tip + Vector2(0,4), tip + Vector2(-6,0)]), turn_color)
+	draw_string(Display, Vector2(center_x - center_width / 2, 24), turn_text, HORIZONTAL_ALIGNMENT_CENTER, center_width, 15 if narrow else 19, turn_color)
 	var subtitle: String = subtitle_text()
 	tooltip_text = subtitle
 	draw_string(font, Vector2(center_x - center_width / 2, 48), _fit_text(subtitle, center_width, 12 if narrow else 13), HORIZONTAL_ALIGNMENT_CENTER, center_width, 12 if narrow else 13, Color("b0c1d0"))
 	var clock_width: float = minf(210, center_width - 8)
 	var clock := Rect2(Vector2(center_x - clock_width / 2, 61), Vector2(clock_width, 3))
 	draw_rect(clock, Color("314359"))
-	var remaining: float = clampf(battle.time_remaining / 90.0, 0, 1)
+	var remaining: float = clampf(battle.time_remaining / battle.turn_time_limit, 0, 1)
 	draw_rect(Rect2(clock.position, Vector2(clock_width * remaining, 3)), Color("ef998c") if battle.time_remaining <= 15 else Color("c3ac76"))
 	draw_line(Vector2(0, 71), Vector2(size.x, 71), Color("4c5360"), 1)
 

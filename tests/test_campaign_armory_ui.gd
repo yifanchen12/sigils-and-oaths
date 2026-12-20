@@ -44,7 +44,7 @@ func run() -> void:
 	root.add_child(game)
 	current_scene = game
 	await settle()
-	var continue_button: Button = find_button(game.council, "继续战役")
+	var continue_button: Button = game.council.campaign_button
 	check(continue_button != null and continue_button.is_visible_in_tree(), "normal continue route is available")
 	if continue_button != null:
 		await click(continue_button.get_global_rect().get_center())
@@ -76,13 +76,25 @@ func pick_card(slot: String, card: String) -> void:
 	var index: int = option_index(choice, card)
 	check(index > 0 and not choice.disabled, "desired card is in the unlocked tier")
 	if index <= 0: return
-	await click(choice.get_global_rect().get_center())
-	var popup: PopupMenu = choice.get_popup()
-	check(popup.visible, "real popup opens by pointer")
-	if not popup.visible: return
-	var center := Vector2(popup.size.x * 0.5, popup.size.y * (index + 0.5) / popup.item_count)
-	await click_window(popup, center)
-	check(game.armory_view.draft.get(slot) == card, "real popup click selects the desired card")
+	var row: Dictionary = game.armory_view.slots[slot]
+	if slot == "company":
+		await click(choice.get_global_rect().get_center())
+		var popup := choice.get_popup()
+		check(popup.visible, "a click opens the long menu without immediately picking a row")
+		if not popup.visible: return
+		for i: int in range(choice.item_count + 1):
+			if popup.get_focused_item() == index: break
+			await press_key(KEY_DOWN)
+		await press_key(KEY_ENTER)
+		check(not popup.visible and game.armory_view.draft.get(slot) == card, "keyboard navigation selects the actual card from the popup")
+		return
+	var forward := posmod(index - choice.selected, choice.item_count)
+	var backward := choice.item_count - forward
+	var step: Button = row.next if forward <= backward else row.previous
+	check(step.is_visible_in_tree() and not step.disabled, "unlocked slot can cycle through equipment")
+	for iteration: int in range(mini(forward, backward)):
+		await click(step.get_global_rect().get_center())
+	check(choice.selected == index and game.armory_view.draft.get(slot) == card, "cycling updates the menu and draft together")
 
 func change_equipment() -> void:
 	var story: Control = game.story_view
@@ -114,6 +126,7 @@ func draw_and_use() -> void:
 	var session: RefCounted = game.campaign_session
 	var normal: Dictionary = Session.create_encounter(session.campaign.scenario(), session.campaign.requisition)
 	await click(story.actions.get_child(0).get_global_rect().get_center())
+	if game.battle.opening_pending(): await accept_opening()
 	if not game.expanded_battlefield: game._toggle_battlefield()
 	await settle()
 	check(game.has_started and game.battle.turn == 1 and game.battle.players[0].hand == normal.battle.players[0].hand, "normal mission keeps its exact authored opener")

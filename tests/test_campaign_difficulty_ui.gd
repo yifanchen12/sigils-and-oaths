@@ -32,7 +32,7 @@ func run() -> void:
 	root.add_child(game)
 	current_scene = game
 	await settle()
-	var continue_button: Button = find_button(game.council, "继续战役")
+	var continue_button: Button = game.council.campaign_button
 	check(continue_button != null and continue_button.is_visible_in_tree(), "the main menu presents the normal continue route")
 	if continue_button != null:
 		await click(continue_button.get_global_rect().get_center())
@@ -90,6 +90,7 @@ func launch_story() -> void:
 	check(view.visible and view.difficulty_choice.selected == 1, "a fresh process restores the briefing choice")
 	if not view.visible: return
 	await click(view.actions.get_child(0).get_global_rect().get_center())
+	if game.battle.opening_pending(): await accept_opening()
 	check(game.has_started and not view.visible and game.battle.players[0].mana == 3 and game.battle.commander(0).shield == 2, "the real battle starts with the shown assistance")
 	var goals: Dictionary = game.battle.objective
 	check(goals.cells == [[3, 4], [3, 5]] and goals.round_limit == 0 and game.battle.turn_time_limit == 90, "the two battle objectives have no overall deadline and the clock stays active")

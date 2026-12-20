@@ -553,6 +553,11 @@ func test_large_map_views() -> void:
 	check(game.battle_brief.visible and game.battle_brief.position.x > board.grid_rect().end.x + 10, "public enemy brief stays in right gutter")
 	check(game.battle_brief.details.text.contains("手牌%d张" % game.battle.players[1].hand.size()), "expanded brief reports public hand count")
 	check(game.battle_brief.details.text.contains(game.battle.hero(1).skill_text), "enemy skill effect and range remain readable during expanded battle")
+	if game.battle.players[1].mana < game.battle.hero(1).cost and game.battle.players[1].skill_cooldown == 0:
+		check(game.battle_brief.details.text.contains("还差") and not game.battle_brief.details.text.contains("·  就绪"), "uncastable enemy active is not marked ready")
+	for map: Dictionary in Battle.MAPS.maps:
+		var background: String = BoardView.COUNCIL_VIEWS.get(str(map.id).trim_prefix("classic_"), "")
+		check(not background.is_empty() and BoardView.Art.get_texture(background) != null, "battle backdrop loads for " + str(map.id))
 	check(Rect2(Vector2.ZERO, board.size).encloses(game.battle_brief.get_rect()), "enemy brief fits inside gutter height")
 	check(game.battle_peek.position.x + game.battle_peek.size.x < board.grid_rect().position.x - 20, "portrait inspection stays outside playable cells")
 	var hover := InputEventMouseMotion.new()
@@ -566,6 +571,25 @@ func test_large_map_views() -> void:
 	root.push_input(hover, true)
 	await settle()
 	check(game.battle_peek.heading.text == game.battle.definition(first_card.card_id).name, "compact hand hover exposes full card illustration and rules")
+	var dock: Control = game.get_node("%CompactHand").get_parent()
+	var ribbon: Control = game.get_node("%MapName").get_parent()
+	var preview: Dictionary = game.battle.definition(first_card.card_id)
+	check(dock.preview_cost == preview.cost and ribbon.preview_cost == preview.cost, "both mana previews use the cost of the hovered card")
+	check(dock.preview_name == preview.name and dock.preview_caption == ("法力不足" if preview.cost > game.battle.players[0].mana else "手牌预览"), "hand preview distinguishes shortfall from a playable price")
+	check(game.battle_peek.portrait.focus == CardView.art_focus(preview), "inspection uses the card's own portrait framing")
+	await hover(board.global_position + board.cell_center(game.battle.commander(0).pos))
+	check(dock.preview_cost == -1 and ribbon.preview_cost == -1, "leaving an unselected hand clears the cost preview")
+	for candidate: Dictionary in game.battle.players[0].hand:
+		var unit_card: Dictionary = game.battle.definition(candidate.card_id)
+		if unit_card.type != "unit": continue
+		game._select_card(candidate.uid)
+		await settle()
+		var caption := "法力不足" if unit_card.cost > game.battle.players[0].mana else "可部署 %d 格" % board.deploy.size()
+		check(dock.preview_caption == caption and dock.preview_cost == unit_card.cost, "selection counts actual deployment highlights after restrictions")
+		game._cancel()
+		await settle()
+		check(ribbon.preview_cost == -1 and dock.preview_name.is_empty(), "cancel clears the selected cost and name")
+		break
 	check(snapshot == var_to_str([game.battle.players, game.battle.units, game.battle.turn]), "inspection is read-only")
 	for cell: Vector2i in [Vector2i(0, 0), Vector2i(11, 9), Vector2i(5, 4), Vector2i(2, 8)]:
 		check(board.cell_from_point(board.cell_center(cell)) == cell, "fit projection round trip " + str(cell))
