@@ -13,7 +13,7 @@ Your hand determines what you can field; the board determines what those cards c
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
 
-**0.78.0-dev · Field Council** · [42 s campaign clip](docs/release/v078-field-council.mp4) · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [Battle previews and loadouts](docs/release/v078.md) · [Windows checks](docs/release/qa-v078.json)
+**0.78.0-dev · Field Council** · [42 s campaign clip](docs/release/v078-field-council.mp4) · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [Battle previews and loadouts](docs/release/v078.md) · [Windows checks](docs/release/qa-v078.json) · [216 match records](docs/release/v078-matchups.json)
 
 Select the medic in lesson seven. The gold mana crystals show the price of deployment, and the hand shows how much mana will remain. In Chapter 8, a defeat on the school route at Story difficulty opens an optional three-card loadout preview in the armory.
 

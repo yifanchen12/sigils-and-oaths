@@ -1,6 +1,7 @@
 extends SceneTree
 ## A diagnostic, not a claim that heuristic-AI win rates equal human balance.
 ## Add -- --map 0 --seeds 307,619 --output user://matches.json to run one shard.
+## Use --deck PRESET to give both sides the same preset (default: balanced).
 ## Give concurrent processes separate output paths or isolated user directories.
 
 const BattleModel = preload("res://scripts/battle.gd")
@@ -15,8 +16,12 @@ func _settings(args: PackedStringArray) -> Dictionary:
 	if args.size() % 2: return {}
 	for i: int in range(0, args.size(), 2):
 		var key: String = args[i]
-		if key not in ["--map", "--seeds", "--output"] or options.has(key) or args[i + 1].is_empty(): return {}
+		if key not in ["--map", "--seeds", "--deck", "--output"] or options.has(key) or args[i + 1].is_empty(): return {}
 		options[key] = args[i + 1]
+	var deck_id: String = options.get("--deck", "balanced")
+	var preset: Dictionary = BattleModel.DECKS.find(deck_id)
+	# DeckData.find falls back to the first deck for unknown IDs.
+	if preset.id != deck_id or not BattleModel.DECKS.validate_counts(preset.cards, BattleModel.CATALOG.cards).is_empty(): return {}
 	var available: Array[Dictionary] = BattleModel.MAPS.available()
 	var maps: Array[Dictionary] = []
 	for i: int in range(available.size()):
@@ -30,12 +35,12 @@ func _settings(args: PackedStringArray) -> Dictionary:
 		seeds.append(number)
 	if seeds.is_empty(): return {}
 	var output: String = "res://docs/balance-v08-positioning.json" if args.is_empty() else "user://matches.json"
-	return {"maps": maps, "seeds": seeds, "output": options.get("--output", output)}
+	return {"maps": maps, "seeds": seeds, "deck": deck_id, "output": options.get("--output", output)}
 
 func run() -> void:
 	var settings: Dictionary = _settings(OS.get_cmdline_user_args())
 	if settings.is_empty():
-		push_error("Expected [--map INDEX_OR_ID] [--seeds 307,619] [--output FILE]")
+		push_error("Expected [--map INDEX_OR_ID] [--seeds 307,619] [--deck PRESET] [--output FILE]")
 		quit(2)
 		return
 	var reports: Array[Dictionary] = []
@@ -50,7 +55,7 @@ func run() -> void:
 				for reverse_order: bool in [false, true]:
 					var blue: String = pair[1] if reverse_order else pair[0]
 					var red: String = pair[0] if reverse_order else pair[1]
-					var game: Battle = BattleModel.new(match_seed, map.id, blue, red)
+					var game: Battle = BattleModel.new(match_seed, map.id, blue, red, settings.deck, settings.deck)
 					var actions: int = 0
 					var skills: Array[int] = [0, 0]
 					var weather: Array[int] = [0, 0]
@@ -80,12 +85,16 @@ func run() -> void:
 						if game.winner == side: totals[key].wins += 1
 						totals[key].hero_skills += skills[side]
 						totals[key].weather_cards += weather[side]
-					reports.append({"map": map.id, "seed": match_seed, "blue": blue, "red": red, "winner": game.winner,
+					var row := {"map": map.id, "seed": match_seed, "blue": blue, "red": red, "winner": game.winner,
 						"turn": game.turn, "actions": actions, "skills": skills, "weather": weather, "final_action": final_action,
-						"last_events": game.log_lines.slice(-3)})
+						"last_events": game.log_lines.slice(-3)}
+					if settings.deck != "balanced": row["deck"] = settings.deck
+					reports.append(row)
 	var report: Dictionary = {"note": "Heuristic AI diagnostic with balanced decks, all hero pairings and mirrored sides.",
 		"version": ProjectSettings.get_setting("application/config/version"), "rules": Snapshot.rules_signature(),
 		"matches": reports.size(), "first_player_wins": blue_wins, "heroes": totals, "games": reports}
+	if settings.deck != "balanced":
+		report.note = "Heuristic AI diagnostic with mirrored preset decks, all hero pairings and mirrored sides."
 	var file: FileAccess = FileAccess.open(settings.output, FileAccess.WRITE)
 	if file == null:
 		push_error("Cannot save balance report")
