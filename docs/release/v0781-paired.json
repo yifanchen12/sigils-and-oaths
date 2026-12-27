@@ -1,0 +1,1661 @@
+{
+  "before": "0.78.0-dev",
+  "after": "0.78.1-dev",
+  "matched_keys": [
+    "deck",
+    "seed",
+    "map",
+    "blue",
+    "red"
+  ],
+  "baseline_sha256": "72c3759864208012427b06dc99ab54c657998c85d8032414acb224575720da67",
+  "pck_sha256": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+  "scope": "Both sides use the same preset and heuristic AI. Seeds and mirrored seats are paired. No independent human playtests.",
+  "fatigue_finish": "The final three log entries record fatigue damage, defeat and victory.",
+  "overall": {
+    "all": {
+      "before": {
+        "matches": 216,
+        "blue_wins": 107,
+        "draws": 0,
+        "median_final_turn": 41.0,
+        "actions": 57318,
+        "turn60_or_later": 24,
+        "fatigue_finish_log": 46,
+        "heroes": {
+          "warden": {
+            "games": 144,
+            "wins": 92,
+            "first_wins": 45,
+            "second_wins": 47,
+            "hero_skills": 628,
+            "fatigue_losses": 11
+          },
+          "pyromancer": {
+            "games": 144,
+            "wins": 53,
+            "first_wins": 26,
+            "second_wins": 27,
+            "hero_skills": 289,
+            "fatigue_losses": 24
+          },
+          "grove": {
+            "games": 144,
+            "wins": 71,
+            "first_wins": 36,
+            "second_wins": 35,
+            "hero_skills": 554,
+            "fatigue_losses": 11
+          }
+        }
+      },
+      "after": {
+        "matches": 216,
+        "blue_wins": 105,
+        "draws": 0,
+        "median_final_turn": 41.0,
+        "actions": 58871,
+        "turn60_or_later": 25,
+        "fatigue_finish_log": 48,
+        "heroes": {
+          "warden": {
+            "games": 144,
+            "wins": 87,
+            "first_wins": 43,
+            "second_wins": 44,
+            "hero_skills": 631,
+            "fatigue_losses": 10
+          },
+          "pyromancer": {
+            "games": 144,
+            "wins": 61,
+            "first_wins": 29,
+            "second_wins": 32,
+            "hero_skills": 335,
+            "fatigue_losses": 26
+          },
+          "grove": {
+            "games": 144,
+            "wins": 68,
+            "first_wins": 33,
+            "second_wins": 35,
+            "hero_skills": 574,
+            "fatigue_losses": 12
+          }
+        }
+      },
+      "winner_changes": 24,
+      "win_transitions": {
+        "warden_to_pyromancer": 7,
+        "pyromancer_to_warden": 2,
+        "pyromancer_to_grove": 6,
+        "grove_to_pyromancer": 9
+      },
+      "unchanged_result_rows": 136,
+      "new_fatigue": 12,
+      "removed_fatigue": 10
+    },
+    "pairs": {
+      "warden_vs_pyromancer": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 34,
+          "draws": 0,
+          "median_final_turn": 44.0,
+          "actions": 19559,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 18,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 48,
+              "first_wins": 23,
+              "second_wins": 25,
+              "hero_skills": 334,
+              "fatigue_losses": 5
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 24,
+              "first_wins": 11,
+              "second_wins": 13,
+              "hero_skills": 152,
+              "fatigue_losses": 13
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 35,
+          "draws": 0,
+          "median_final_turn": 44.0,
+          "actions": 19928,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 20,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 43,
+              "first_wins": 21,
+              "second_wins": 22,
+              "hero_skills": 337,
+              "fatigue_losses": 4
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 29,
+              "first_wins": 14,
+              "second_wins": 15,
+              "hero_skills": 168,
+              "fatigue_losses": 16
+            }
+          }
+        },
+        "winner_changes": 9,
+        "win_transitions": {
+          "warden_to_pyromancer": 7,
+          "pyromancer_to_warden": 2
+        },
+        "unchanged_result_rows": 35,
+        "new_fatigue": 6,
+        "removed_fatigue": 4
+      },
+      "warden_vs_grove": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 36,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 18819,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 13,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 44,
+              "first_wins": 22,
+              "second_wins": 22,
+              "hero_skills": 294,
+              "fatigue_losses": 6
+            },
+            "grove": {
+              "games": 72,
+              "wins": 28,
+              "first_wins": 14,
+              "second_wins": 14,
+              "hero_skills": 266,
+              "fatigue_losses": 7
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 36,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 18819,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 13,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 44,
+              "first_wins": 22,
+              "second_wins": 22,
+              "hero_skills": 294,
+              "fatigue_losses": 6
+            },
+            "grove": {
+              "games": 72,
+              "wins": 28,
+              "first_wins": 14,
+              "second_wins": 14,
+              "hero_skills": 266,
+              "fatigue_losses": 7
+            }
+          }
+        },
+        "winner_changes": 0,
+        "win_transitions": {},
+        "unchanged_result_rows": 72,
+        "new_fatigue": 0,
+        "removed_fatigue": 0
+      },
+      "pyromancer_vs_grove": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 37,
+          "draws": 0,
+          "median_final_turn": 41.0,
+          "actions": 18940,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 15,
+          "heroes": {
+            "pyromancer": {
+              "games": 72,
+              "wins": 29,
+              "first_wins": 15,
+              "second_wins": 14,
+              "hero_skills": 137,
+              "fatigue_losses": 11
+            },
+            "grove": {
+              "games": 72,
+              "wins": 43,
+              "first_wins": 22,
+              "second_wins": 21,
+              "hero_skills": 288,
+              "fatigue_losses": 4
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 34,
+          "draws": 0,
+          "median_final_turn": 42.5,
+          "actions": 20124,
+          "turn60_or_later": 9,
+          "fatigue_finish_log": 15,
+          "heroes": {
+            "pyromancer": {
+              "games": 72,
+              "wins": 32,
+              "first_wins": 15,
+              "second_wins": 17,
+              "hero_skills": 167,
+              "fatigue_losses": 10
+            },
+            "grove": {
+              "games": 72,
+              "wins": 40,
+              "first_wins": 19,
+              "second_wins": 21,
+              "hero_skills": 308,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "winner_changes": 15,
+        "win_transitions": {
+          "pyromancer_to_grove": 6,
+          "grove_to_pyromancer": 9
+        },
+        "unchanged_result_rows": 29,
+        "new_fatigue": 6,
+        "removed_fatigue": 6
+      }
+    }
+  },
+  "decks": {
+    "balanced": {
+      "all": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 37,
+          "draws": 0,
+          "median_final_turn": 46.0,
+          "actions": 21379,
+          "turn60_or_later": 13,
+          "fatigue_finish_log": 25,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 29,
+              "first_wins": 15,
+              "second_wins": 14,
+              "hero_skills": 250,
+              "fatigue_losses": 7
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 20,
+              "first_wins": 11,
+              "second_wins": 9,
+              "hero_skills": 97,
+              "fatigue_losses": 13
+            },
+            "grove": {
+              "games": 48,
+              "wins": 23,
+              "first_wins": 11,
+              "second_wins": 12,
+              "hero_skills": 211,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 38,
+          "draws": 0,
+          "median_final_turn": 47.0,
+          "actions": 21469,
+          "turn60_or_later": 13,
+          "fatigue_finish_log": 29,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 28,
+              "first_wins": 15,
+              "second_wins": 13,
+              "hero_skills": 245,
+              "fatigue_losses": 7
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 21,
+              "first_wins": 12,
+              "second_wins": 9,
+              "hero_skills": 112,
+              "fatigue_losses": 17
+            },
+            "grove": {
+              "games": 48,
+              "wins": 23,
+              "first_wins": 11,
+              "second_wins": 12,
+              "hero_skills": 216,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "winner_changes": 5,
+        "win_transitions": {
+          "warden_to_pyromancer": 1,
+          "pyromancer_to_grove": 2,
+          "grove_to_pyromancer": 2
+        },
+        "unchanged_result_rows": 45,
+        "new_fatigue": 7,
+        "removed_fatigue": 3
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 14,
+            "draws": 0,
+            "median_final_turn": 50.5,
+            "actions": 7578,
+            "turn60_or_later": 6,
+            "fatigue_finish_log": 12,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 16,
+                "first_wins": 9,
+                "second_wins": 7,
+                "hero_skills": 141,
+                "fatigue_losses": 3
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 8,
+                "first_wins": 5,
+                "second_wins": 3,
+                "hero_skills": 56,
+                "fatigue_losses": 9
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 15,
+            "draws": 0,
+            "median_final_turn": 50.0,
+            "actions": 7430,
+            "turn60_or_later": 5,
+            "fatigue_finish_log": 13,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 15,
+                "first_wins": 9,
+                "second_wins": 6,
+                "hero_skills": 136,
+                "fatigue_losses": 3
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 9,
+                "first_wins": 6,
+                "second_wins": 3,
+                "hero_skills": 63,
+                "fatigue_losses": 10
+              }
+            }
+          },
+          "winner_changes": 1,
+          "win_transitions": {
+            "warden_to_pyromancer": 1
+          },
+          "unchanged_result_rows": 10,
+          "new_fatigue": 3,
+          "removed_fatigue": 2
+        },
+        "warden_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 42.5,
+            "actions": 6644,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 13,
+                "first_wins": 6,
+                "second_wins": 7,
+                "hero_skills": 109,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 24,
+                "wins": 11,
+                "first_wins": 5,
+                "second_wins": 6,
+                "hero_skills": 94,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 42.5,
+            "actions": 6644,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 13,
+                "first_wins": 6,
+                "second_wins": 7,
+                "hero_skills": 109,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 24,
+                "wins": 11,
+                "first_wins": 5,
+                "second_wins": 6,
+                "hero_skills": 94,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "winner_changes": 0,
+          "win_transitions": {},
+          "unchanged_result_rows": 24,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "pyromancer_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 12,
+            "draws": 0,
+            "median_final_turn": 45.0,
+            "actions": 7157,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 7,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 41,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 24,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 117,
+                "fatigue_losses": 3
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 12,
+            "draws": 0,
+            "median_final_turn": 46.5,
+            "actions": 7395,
+            "turn60_or_later": 5,
+            "fatigue_finish_log": 10,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 49,
+                "fatigue_losses": 7
+              },
+              "grove": {
+                "games": 24,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 122,
+                "fatigue_losses": 3
+              }
+            }
+          },
+          "winner_changes": 4,
+          "win_transitions": {
+            "pyromancer_to_grove": 2,
+            "grove_to_pyromancer": 2
+          },
+          "unchanged_result_rows": 11,
+          "new_fatigue": 4,
+          "removed_fatigue": 1
+        }
+      }
+    },
+    "glassroad_vanguard": {
+      "all": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 38,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 17046,
+          "turn60_or_later": 3,
+          "fatigue_finish_log": 14,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 29,
+              "first_wins": 15,
+              "second_wins": 14,
+              "hero_skills": 206,
+              "fatigue_losses": 4
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 20,
+              "first_wins": 10,
+              "second_wins": 10,
+              "hero_skills": 117,
+              "fatigue_losses": 5
+            },
+            "grove": {
+              "games": 48,
+              "wins": 23,
+              "first_wins": 13,
+              "second_wins": 10,
+              "hero_skills": 192,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 37,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 17480,
+          "turn60_or_later": 3,
+          "fatigue_finish_log": 13,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 28,
+              "first_wins": 15,
+              "second_wins": 13,
+              "hero_skills": 211,
+              "fatigue_losses": 3
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 19,
+              "first_wins": 9,
+              "second_wins": 10,
+              "hero_skills": 134,
+              "fatigue_losses": 5
+            },
+            "grove": {
+              "games": 48,
+              "wins": 25,
+              "first_wins": 13,
+              "second_wins": 12,
+              "hero_skills": 196,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "winner_changes": 11,
+        "win_transitions": {
+          "warden_to_pyromancer": 3,
+          "pyromancer_to_warden": 2,
+          "pyromancer_to_grove": 4,
+          "grove_to_pyromancer": 2
+        },
+        "unchanged_result_rows": 38,
+        "new_fatigue": 5,
+        "removed_fatigue": 6
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 44.0,
+            "actions": 5649,
+            "turn60_or_later": 0,
+            "fatigue_finish_log": 4,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 15,
+                "first_wins": 7,
+                "second_wins": 8,
+                "hero_skills": 103,
+                "fatigue_losses": 2
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 9,
+                "first_wins": 4,
+                "second_wins": 5,
+                "hero_skills": 59,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 12,
+            "draws": 0,
+            "median_final_turn": 37.5,
+            "actions": 5832,
+            "turn60_or_later": 1,
+            "fatigue_finish_log": 5,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 14,
+                "first_wins": 7,
+                "second_wins": 7,
+                "hero_skills": 108,
+                "fatigue_losses": 1
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 10,
+                "first_wins": 5,
+                "second_wins": 5,
+                "hero_skills": 67,
+                "fatigue_losses": 4
+              }
+            }
+          },
+          "winner_changes": 5,
+          "win_transitions": {
+            "warden_to_pyromancer": 3,
+            "pyromancer_to_warden": 2
+          },
+          "unchanged_result_rows": 9,
+          "new_fatigue": 3,
+          "removed_fatigue": 2
+        },
+        "warden_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 14,
+            "draws": 0,
+            "median_final_turn": 37.0,
+            "actions": 5975,
+            "turn60_or_later": 2,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 14,
+                "first_wins": 8,
+                "second_wins": 6,
+                "hero_skills": 103,
+                "fatigue_losses": 2
+              },
+              "grove": {
+                "games": 24,
+                "wins": 10,
+                "first_wins": 6,
+                "second_wins": 4,
+                "hero_skills": 102,
+                "fatigue_losses": 4
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 14,
+            "draws": 0,
+            "median_final_turn": 37.0,
+            "actions": 5975,
+            "turn60_or_later": 2,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 14,
+                "first_wins": 8,
+                "second_wins": 6,
+                "hero_skills": 103,
+                "fatigue_losses": 2
+              },
+              "grove": {
+                "games": 24,
+                "wins": 10,
+                "first_wins": 6,
+                "second_wins": 4,
+                "hero_skills": 102,
+                "fatigue_losses": 4
+              }
+            }
+          },
+          "winner_changes": 0,
+          "win_transitions": {},
+          "unchanged_result_rows": 24,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "pyromancer_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 13,
+            "draws": 0,
+            "median_final_turn": 35.0,
+            "actions": 5422,
+            "turn60_or_later": 1,
+            "fatigue_finish_log": 4,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 11,
+                "first_wins": 6,
+                "second_wins": 5,
+                "hero_skills": 58,
+                "fatigue_losses": 3
+              },
+              "grove": {
+                "games": 24,
+                "wins": 13,
+                "first_wins": 7,
+                "second_wins": 6,
+                "hero_skills": 90,
+                "fatigue_losses": 1
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 39.0,
+            "actions": 5673,
+            "turn60_or_later": 0,
+            "fatigue_finish_log": 2,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 9,
+                "first_wins": 4,
+                "second_wins": 5,
+                "hero_skills": 67,
+                "fatigue_losses": 1
+              },
+              "grove": {
+                "games": 24,
+                "wins": 15,
+                "first_wins": 7,
+                "second_wins": 8,
+                "hero_skills": 94,
+                "fatigue_losses": 1
+              }
+            }
+          },
+          "winner_changes": 6,
+          "win_transitions": {
+            "pyromancer_to_grove": 4,
+            "grove_to_pyromancer": 2
+          },
+          "unchanged_result_rows": 5,
+          "new_fatigue": 2,
+          "removed_fatigue": 4
+        }
+      }
+    },
+    "glassroad_ambush": {
+      "all": {
+        "before": {
+          "matches": 72,
+          "blue_wins": 32,
+          "draws": 0,
+          "median_final_turn": 36.5,
+          "actions": 18893,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 7,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 34,
+              "first_wins": 15,
+              "second_wins": 19,
+              "hero_skills": 172,
+              "fatigue_losses": 0
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 13,
+              "first_wins": 5,
+              "second_wins": 8,
+              "hero_skills": 75,
+              "fatigue_losses": 6
+            },
+            "grove": {
+              "games": 48,
+              "wins": 25,
+              "first_wins": 12,
+              "second_wins": 13,
+              "hero_skills": 151,
+              "fatigue_losses": 1
+            }
+          }
+        },
+        "after": {
+          "matches": 72,
+          "blue_wins": 30,
+          "draws": 0,
+          "median_final_turn": 40.0,
+          "actions": 19922,
+          "turn60_or_later": 9,
+          "fatigue_finish_log": 6,
+          "heroes": {
+            "warden": {
+              "games": 48,
+              "wins": 31,
+              "first_wins": 13,
+              "second_wins": 18,
+              "hero_skills": 175,
+              "fatigue_losses": 0
+            },
+            "pyromancer": {
+              "games": 48,
+              "wins": 21,
+              "first_wins": 8,
+              "second_wins": 13,
+              "hero_skills": 89,
+              "fatigue_losses": 4
+            },
+            "grove": {
+              "games": 48,
+              "wins": 20,
+              "first_wins": 9,
+              "second_wins": 11,
+              "hero_skills": 162,
+              "fatigue_losses": 2
+            }
+          }
+        },
+        "winner_changes": 8,
+        "win_transitions": {
+          "warden_to_pyromancer": 3,
+          "grove_to_pyromancer": 5
+        },
+        "unchanged_result_rows": 53,
+        "new_fatigue": 0,
+        "removed_fatigue": 1
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 9,
+            "draws": 0,
+            "median_final_turn": 38.5,
+            "actions": 6332,
+            "turn60_or_later": 2,
+            "fatigue_finish_log": 2,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 17,
+                "first_wins": 7,
+                "second_wins": 10,
+                "hero_skills": 90,
+                "fatigue_losses": 0
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 7,
+                "first_wins": 2,
+                "second_wins": 5,
+                "hero_skills": 37,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 8,
+            "draws": 0,
+            "median_final_turn": 40.5,
+            "actions": 6666,
+            "turn60_or_later": 2,
+            "fatigue_finish_log": 2,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 14,
+                "first_wins": 5,
+                "second_wins": 9,
+                "hero_skills": 93,
+                "fatigue_losses": 0
+              },
+              "pyromancer": {
+                "games": 24,
+                "wins": 10,
+                "first_wins": 3,
+                "second_wins": 7,
+                "hero_skills": 38,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "winner_changes": 3,
+          "win_transitions": {
+            "warden_to_pyromancer": 3
+          },
+          "unchanged_result_rows": 16,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "warden_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 36.0,
+            "actions": 6200,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 1,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 17,
+                "first_wins": 8,
+                "second_wins": 9,
+                "hero_skills": 82,
+                "fatigue_losses": 0
+              },
+              "grove": {
+                "games": 24,
+                "wins": 7,
+                "first_wins": 3,
+                "second_wins": 4,
+                "hero_skills": 70,
+                "fatigue_losses": 1
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 36.0,
+            "actions": 6200,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 1,
+            "heroes": {
+              "warden": {
+                "games": 24,
+                "wins": 17,
+                "first_wins": 8,
+                "second_wins": 9,
+                "hero_skills": 82,
+                "fatigue_losses": 0
+              },
+              "grove": {
+                "games": 24,
+                "wins": 7,
+                "first_wins": 3,
+                "second_wins": 4,
+                "hero_skills": 70,
+                "fatigue_losses": 1
+              }
+            }
+          },
+          "winner_changes": 0,
+          "win_transitions": {},
+          "unchanged_result_rows": 24,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "pyromancer_vs_grove": {
+          "before": {
+            "matches": 24,
+            "blue_wins": 12,
+            "draws": 0,
+            "median_final_turn": 36.5,
+            "actions": 6361,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 4,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 6,
+                "first_wins": 3,
+                "second_wins": 3,
+                "hero_skills": 38,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 24,
+                "wins": 18,
+                "first_wins": 9,
+                "second_wins": 9,
+                "hero_skills": 81,
+                "fatigue_losses": 0
+              }
+            }
+          },
+          "after": {
+            "matches": 24,
+            "blue_wins": 11,
+            "draws": 0,
+            "median_final_turn": 41.5,
+            "actions": 7056,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 3,
+            "heroes": {
+              "pyromancer": {
+                "games": 24,
+                "wins": 11,
+                "first_wins": 5,
+                "second_wins": 6,
+                "hero_skills": 51,
+                "fatigue_losses": 2
+              },
+              "grove": {
+                "games": 24,
+                "wins": 13,
+                "first_wins": 6,
+                "second_wins": 7,
+                "hero_skills": 92,
+                "fatigue_losses": 1
+              }
+            }
+          },
+          "winner_changes": 5,
+          "win_transitions": {
+            "grove_to_pyromancer": 5
+          },
+          "unchanged_result_rows": 13,
+          "new_fatigue": 0,
+          "removed_fatigue": 1
+        }
+      }
+    }
+  },
+  "seeds": {
+    "4079": {
+      "all": {
+        "before": {
+          "matches": 108,
+          "blue_wins": 57,
+          "draws": 0,
+          "median_final_turn": 39.0,
+          "actions": 28014,
+          "turn60_or_later": 13,
+          "fatigue_finish_log": 23,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 47,
+              "first_wins": 24,
+              "second_wins": 23,
+              "hero_skills": 297,
+              "fatigue_losses": 6
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 29,
+              "first_wins": 16,
+              "second_wins": 13,
+              "hero_skills": 128,
+              "fatigue_losses": 11
+            },
+            "grove": {
+              "games": 72,
+              "wins": 32,
+              "first_wins": 17,
+              "second_wins": 15,
+              "hero_skills": 249,
+              "fatigue_losses": 6
+            }
+          }
+        },
+        "after": {
+          "matches": 108,
+          "blue_wins": 55,
+          "draws": 0,
+          "median_final_turn": 40.0,
+          "actions": 29067,
+          "turn60_or_later": 14,
+          "fatigue_finish_log": 25,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 45,
+              "first_wins": 22,
+              "second_wins": 23,
+              "hero_skills": 301,
+              "fatigue_losses": 5
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 31,
+              "first_wins": 16,
+              "second_wins": 15,
+              "hero_skills": 154,
+              "fatigue_losses": 14
+            },
+            "grove": {
+              "games": 72,
+              "wins": 32,
+              "first_wins": 17,
+              "second_wins": 15,
+              "hero_skills": 264,
+              "fatigue_losses": 6
+            }
+          }
+        },
+        "winner_changes": 8,
+        "win_transitions": {
+          "warden_to_pyromancer": 2,
+          "pyromancer_to_grove": 3,
+          "grove_to_pyromancer": 3
+        },
+        "unchanged_result_rows": 72,
+        "new_fatigue": 6,
+        "removed_fatigue": 4
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 19,
+            "draws": 0,
+            "median_final_turn": 41.5,
+            "actions": 9565,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 10,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 23,
+                "first_wins": 12,
+                "second_wins": 11,
+                "hero_skills": 154,
+                "fatigue_losses": 3
+              },
+              "pyromancer": {
+                "games": 36,
+                "wins": 13,
+                "first_wins": 7,
+                "second_wins": 6,
+                "hero_skills": 68,
+                "fatigue_losses": 7
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 17,
+            "draws": 0,
+            "median_final_turn": 40.5,
+            "actions": 9809,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 10,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 21,
+                "first_wins": 10,
+                "second_wins": 11,
+                "hero_skills": 158,
+                "fatigue_losses": 2
+              },
+              "pyromancer": {
+                "games": 36,
+                "wins": 15,
+                "first_wins": 7,
+                "second_wins": 8,
+                "hero_skills": 76,
+                "fatigue_losses": 8
+              }
+            }
+          },
+          "winner_changes": 2,
+          "win_transitions": {
+            "warden_to_pyromancer": 2
+          },
+          "unchanged_result_rows": 20,
+          "new_fatigue": 3,
+          "removed_fatigue": 3
+        },
+        "warden_vs_grove": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 18,
+            "draws": 0,
+            "median_final_turn": 34.0,
+            "actions": 9481,
+            "turn60_or_later": 5,
+            "fatigue_finish_log": 7,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 24,
+                "first_wins": 12,
+                "second_wins": 12,
+                "hero_skills": 143,
+                "fatigue_losses": 3
+              },
+              "grove": {
+                "games": 36,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 125,
+                "fatigue_losses": 4
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 18,
+            "draws": 0,
+            "median_final_turn": 34.0,
+            "actions": 9481,
+            "turn60_or_later": 5,
+            "fatigue_finish_log": 7,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 24,
+                "first_wins": 12,
+                "second_wins": 12,
+                "hero_skills": 143,
+                "fatigue_losses": 3
+              },
+              "grove": {
+                "games": 36,
+                "wins": 12,
+                "first_wins": 6,
+                "second_wins": 6,
+                "hero_skills": 125,
+                "fatigue_losses": 4
+              }
+            }
+          },
+          "winner_changes": 0,
+          "win_transitions": {},
+          "unchanged_result_rows": 36,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "pyromancer_vs_grove": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 20,
+            "draws": 0,
+            "median_final_turn": 38.5,
+            "actions": 8968,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "pyromancer": {
+                "games": 36,
+                "wins": 16,
+                "first_wins": 9,
+                "second_wins": 7,
+                "hero_skills": 60,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 36,
+                "wins": 20,
+                "first_wins": 11,
+                "second_wins": 9,
+                "hero_skills": 124,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 20,
+            "draws": 0,
+            "median_final_turn": 41.5,
+            "actions": 9777,
+            "turn60_or_later": 5,
+            "fatigue_finish_log": 8,
+            "heroes": {
+              "pyromancer": {
+                "games": 36,
+                "wins": 16,
+                "first_wins": 9,
+                "second_wins": 7,
+                "hero_skills": 78,
+                "fatigue_losses": 6
+              },
+              "grove": {
+                "games": 36,
+                "wins": 20,
+                "first_wins": 11,
+                "second_wins": 9,
+                "hero_skills": 139,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "winner_changes": 6,
+          "win_transitions": {
+            "pyromancer_to_grove": 3,
+            "grove_to_pyromancer": 3
+          },
+          "unchanged_result_rows": 16,
+          "new_fatigue": 3,
+          "removed_fatigue": 1
+        }
+      }
+    },
+    "4793": {
+      "all": {
+        "before": {
+          "matches": 108,
+          "blue_wins": 50,
+          "draws": 0,
+          "median_final_turn": 41.0,
+          "actions": 29304,
+          "turn60_or_later": 11,
+          "fatigue_finish_log": 23,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 45,
+              "first_wins": 21,
+              "second_wins": 24,
+              "hero_skills": 331,
+              "fatigue_losses": 5
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 24,
+              "first_wins": 10,
+              "second_wins": 14,
+              "hero_skills": 161,
+              "fatigue_losses": 13
+            },
+            "grove": {
+              "games": 72,
+              "wins": 39,
+              "first_wins": 19,
+              "second_wins": 20,
+              "hero_skills": 305,
+              "fatigue_losses": 5
+            }
+          }
+        },
+        "after": {
+          "matches": 108,
+          "blue_wins": 50,
+          "draws": 0,
+          "median_final_turn": 43.5,
+          "actions": 29804,
+          "turn60_or_later": 11,
+          "fatigue_finish_log": 23,
+          "heroes": {
+            "warden": {
+              "games": 72,
+              "wins": 42,
+              "first_wins": 21,
+              "second_wins": 21,
+              "hero_skills": 330,
+              "fatigue_losses": 5
+            },
+            "pyromancer": {
+              "games": 72,
+              "wins": 30,
+              "first_wins": 13,
+              "second_wins": 17,
+              "hero_skills": 181,
+              "fatigue_losses": 12
+            },
+            "grove": {
+              "games": 72,
+              "wins": 36,
+              "first_wins": 16,
+              "second_wins": 20,
+              "hero_skills": 310,
+              "fatigue_losses": 6
+            }
+          }
+        },
+        "winner_changes": 16,
+        "win_transitions": {
+          "warden_to_pyromancer": 5,
+          "pyromancer_to_warden": 2,
+          "pyromancer_to_grove": 3,
+          "grove_to_pyromancer": 6
+        },
+        "unchanged_result_rows": 64,
+        "new_fatigue": 6,
+        "removed_fatigue": 6
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 15,
+            "draws": 0,
+            "median_final_turn": 47.0,
+            "actions": 9994,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 8,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 25,
+                "first_wins": 11,
+                "second_wins": 14,
+                "hero_skills": 180,
+                "fatigue_losses": 2
+              },
+              "pyromancer": {
+                "games": 36,
+                "wins": 11,
+                "first_wins": 4,
+                "second_wins": 7,
+                "hero_skills": 84,
+                "fatigue_losses": 6
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 18,
+            "draws": 0,
+            "median_final_turn": 48.5,
+            "actions": 10119,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 10,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 22,
+                "first_wins": 11,
+                "second_wins": 11,
+                "hero_skills": 179,
+                "fatigue_losses": 2
+              },
+              "pyromancer": {
+                "games": 36,
+                "wins": 14,
+                "first_wins": 7,
+                "second_wins": 7,
+                "hero_skills": 92,
+                "fatigue_losses": 8
+              }
+            }
+          },
+          "winner_changes": 7,
+          "win_transitions": {
+            "warden_to_pyromancer": 5,
+            "pyromancer_to_warden": 2
+          },
+          "unchanged_result_rows": 15,
+          "new_fatigue": 3,
+          "removed_fatigue": 1
+        },
+        "warden_vs_grove": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 18,
+            "draws": 0,
+            "median_final_turn": 37.5,
+            "actions": 9338,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 20,
+                "first_wins": 10,
+                "second_wins": 10,
+                "hero_skills": 151,
+                "fatigue_losses": 3
+              },
+              "grove": {
+                "games": 36,
+                "wins": 16,
+                "first_wins": 8,
+                "second_wins": 8,
+                "hero_skills": 141,
+                "fatigue_losses": 3
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 18,
+            "draws": 0,
+            "median_final_turn": 37.5,
+            "actions": 9338,
+            "turn60_or_later": 3,
+            "fatigue_finish_log": 6,
+            "heroes": {
+              "warden": {
+                "games": 36,
+                "wins": 20,
+                "first_wins": 10,
+                "second_wins": 10,
+                "hero_skills": 151,
+                "fatigue_losses": 3
+              },
+              "grove": {
+                "games": 36,
+                "wins": 16,
+                "first_wins": 8,
+                "second_wins": 8,
+                "hero_skills": 141,
+                "fatigue_losses": 3
+              }
+            }
+          },
+          "winner_changes": 0,
+          "win_transitions": {},
+          "unchanged_result_rows": 36,
+          "new_fatigue": 0,
+          "removed_fatigue": 0
+        },
+        "pyromancer_vs_grove": {
+          "before": {
+            "matches": 36,
+            "blue_wins": 17,
+            "draws": 0,
+            "median_final_turn": 43.0,
+            "actions": 9972,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 9,
+            "heroes": {
+              "pyromancer": {
+                "games": 36,
+                "wins": 13,
+                "first_wins": 6,
+                "second_wins": 7,
+                "hero_skills": 77,
+                "fatigue_losses": 7
+              },
+              "grove": {
+                "games": 36,
+                "wins": 23,
+                "first_wins": 11,
+                "second_wins": 12,
+                "hero_skills": 164,
+                "fatigue_losses": 2
+              }
+            }
+          },
+          "after": {
+            "matches": 36,
+            "blue_wins": 14,
+            "draws": 0,
+            "median_final_turn": 44.5,
+            "actions": 10347,
+            "turn60_or_later": 4,
+            "fatigue_finish_log": 7,
+            "heroes": {
+              "pyromancer": {
+                "games": 36,
+                "wins": 16,
+                "first_wins": 6,
+                "second_wins": 10,
+                "hero_skills": 89,
+                "fatigue_losses": 4
+              },
+              "grove": {
+                "games": 36,
+                "wins": 20,
+                "first_wins": 8,
+                "second_wins": 12,
+                "hero_skills": 169,
+                "fatigue_losses": 3
+              }
+            }
+          },
+          "winner_changes": 9,
+          "win_transitions": {
+            "pyromancer_to_grove": 3,
+            "grove_to_pyromancer": 6
+          },
+          "unchanged_result_rows": 13,
+          "new_fatigue": 3,
+          "removed_fatigue": 5
+        }
+      }
+    }
+  }
+}

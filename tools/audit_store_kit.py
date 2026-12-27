@@ -22,6 +22,9 @@ GRAPHICS = {
     "shortcut-icon.png": (512, 512),
 }
 SCREENSHOTS = {
+    "55-east-watch.png": "0.78.1 Windows PCK, lesson seven after the rider retreats and the medic deploys at I5. The hold counter stays at 1/2 until the next friendly turn.",
+    "56-fire-target.png": "0.78.1 Windows PCK, Sunspire, seed 4793, both sides using Glassroad Vanguard. After 116 legal actions the commander previews a strike at F5 on round 12.",
+    "57-measured-strike.png": "0.78.1 Windows PCK, same position as 56. The chosen commander skill is committed on F5 through the game UI. Native combat feedback after 15 steps of 1/30 s, map zoom 116%.",
     "53-council.png": "0.78.0 Windows PCK, exercise seven. Selecting the medic highlights the three mana required and the single deployment cell.",
     "54-platforms.png": "0.78.0 Windows PCK, Chapter 8. The player holds two platforms during a recorded campaign replay.",
     "51-relief.png": "0.77.0 Windows PCK, guided exercise seven. The rider is south of I5 and the player has selected the medic for deployment.",

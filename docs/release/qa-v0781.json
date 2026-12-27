@@ -1,0 +1,1697 @@
+{
+  "version": "0.78.1-dev",
+  "source_commit": "87e421bea7665062c18cb21d965a5bfa6f3f4c6a",
+  "status": "passed",
+  "pck_sha256": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+  "zip_sha256": "5ffb93e977ca55ea75508774a5887e2b866fddcffea3ad0d83019403d8f3068a",
+  "msi_sha256": "584f9dc5d9c99ce54551ee168bda4857ecfac92a700d07b4e74e890c375888aa",
+  "payload_comparison": {
+    "files": 8,
+    "sources": [
+      "portable ZIP",
+      "MSI cabinet",
+      "Steam local content",
+      "desktop folder",
+      "export directory"
+    ]
+  },
+  "msi": {
+    "previous": "0.78.0-dev",
+    "current": "0.78.1-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "packaged_resources": {
+    "Blender render with project materials": 7,
+    "fixed narrative text, development-time AI assistance disclosed": 21,
+    "font copyright and SIL OFL 1.1 notice": 1,
+    "licensed font, Adobe Source Han Serif, SIL OFL 1.1": 1,
+    "licensed recording, Kevin MacLeod, CC BY 4.0": 2,
+    "music attribution and recording sources": 1,
+    "pre-generated illustration": 278,
+    "project game data": 6,
+    "project-drawn lantern icon": 2,
+    "synthesized sound effect": 25
+  },
+  "source_tests": {
+    "ai_hero_choices": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "AI HERO CHOICES: 68 checks, 0 failures"
+      ]
+    },
+    "ai_lethal_plan": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "AI LETHAL PLAN CHECKS: 109 | FAILURES: 0"
+      ]
+    },
+    "tactical_ai": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "TACTICAL AI CHECKS: 182 | FAILURES: 0"
+      ]
+    },
+    "defensive_ai": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "DEFENSIVE AI CHECKS: 59 | FAILURES: 0"
+      ]
+    },
+    "objective_ai": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "OBJECTIVE AI CHECKS: 29 | FAILURES: 0"
+      ]
+    },
+    "battle": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "CHECKS: 79 | FAILURES: 0 | COMPLETE AI MATCHES: 12"
+      ]
+    },
+    "unit_skills": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "UNIT SKILL CHECKS: 54 | FAILURES: 0"
+      ]
+    },
+    "opening_match": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "OPENING MATCH: 1729 checks, 0 failures | matches 4 | unfinished 0 | turn_limit 120 | action_limit 2000 | fixed-fixture regression, not balance evidence"
+      ]
+    },
+    "battle_snapshot": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "BATTLE SNAPSHOT CHECKS: 878 | FAILURES: 0 | DISPLAY: headless"
+      ]
+    },
+    "battle_save": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "FULL BATTLE SAVE CHECKS: 45 | FAILURES: 0 | DISPLAY: headless"
+      ]
+    }
+  },
+  "native_windows": {
+    "test_ui": "UI CHECKS: 621 | FAILURES: 0 | DISPLAY: Windows",
+    "test_onboarding_ui": "ONBOARDING UI: 134 CHECKS | FAILURES: 0 | DISPLAY: Windows",
+    "test_card_draw_ui": "CARD DRAW UI: 204 checks, 0 failures",
+    "test_unit_skills_ui": "UNIT SKILL UI CHECKS: 44 | FAILURES: 0 | DISPLAY: Windows",
+    "test_field_guide_ui": "FIELD GUIDE UI: 188 CHECKS | 0 FAILURES | DISPLAY: Windows"
+  },
+  "lesson_seven": {
+    "resolutions": [
+      "1920x1080",
+      "1008x672"
+    ],
+    "checks_per_size": 82,
+    "failures": 0
+  },
+  "ai_fixtures": {
+    "note": "15 scripted scenarios, including one forced alternative. The same diagnostic ran against both shipped Windows packs.",
+    "before": {
+      "cases": [
+        {
+          "actions": [
+            "initiative",
+            "end_turn"
+          ],
+          "case": "initiative_outside_5",
+          "details": [
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            3
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "initiative_inside_4",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 50.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "initiative_cooldown",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": -1.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            2
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:self",
+            "end_turn"
+          ],
+          "case": "initiative_warden_self",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:self": 16.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "艾琳 · 破晓发动「圣盾赐福」。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:self",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "end_turn"
+          ],
+          "case": "initiative_warden_capped",
+          "details": [
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            3
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:cairn_colossus"
+          ],
+          "case": "fall_lethal_avoid",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 50.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "维洛 · 赤烬倒下了。",
+            "苍蓝军团取得胜利！"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 0,
+          "red_mana": [
+            3,
+            0
+          ],
+          "winner": 0
+        },
+        {
+          "actions": [
+            "hero:cairn_colossus"
+          ],
+          "case": "fall_safe_ai",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 35.0,
+                "hero:cairn_colossus": 50.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "维洛 · 赤烬倒下了。",
+            "苍蓝军团取得胜利！"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 0,
+          "red_mana": [
+            3,
+            0
+          ],
+          "winner": 0
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "fall_safe_manual",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 35.0,
+                "hero:cairn_colossus": 50.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": true,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "case": "fall_outside_radius",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 50.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "safe_lethal",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 50.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:enemy"
+          ],
+          "case": "enemy_commander_finish",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 35.0,
+                "hero:enemy": 2050.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "艾琳 · 破晓倒下了。",
+            "赤曜军团取得胜利！"
+          ],
+          "expected": [
+            "hero:enemy"
+          ],
+          "expected_winner": 1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0
+          ],
+          "winner": 1
+        },
+        {
+          "actions": [
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "case": "finish_unit_over_nonlethal",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 35.0,
+                "hero:cairn_colossus": 50.0
+              }
+            },
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:cairn_colossus"
+          ],
+          "case": "coin_fatal_only",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 50.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "维洛 · 赤烬倒下了。",
+            "苍蓝军团取得胜利！"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 0,
+          "red_mana": [
+            2,
+            3,
+            0
+          ],
+          "winner": 0
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:cairn_colossus"
+          ],
+          "case": "coin_safe_alternative",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 35.0,
+                "hero:cairn_colossus": 50.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "维洛 · 赤烬倒下了。",
+            "苍蓝军团取得胜利！"
+          ],
+          "expected": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": false,
+          "red_hp": 0,
+          "red_mana": [
+            2,
+            3,
+            0
+          ],
+          "winner": 0
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "case": "coin_shield_saves",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 50.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        }
+      ],
+      "checks": 156,
+      "failed": 7,
+      "setup_errors": [],
+      "total": 15,
+      "version": "0.78.0-dev",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "engine_sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+      "driver_sha256": "edc1a01ba8674a0dadfdd23ebd58d50736b6a819f5b658c532ddf0f49ffc0aa1",
+      "pck_sha256": "315f038eed7392b4cf5f50aa92c3441fde98cea3244d1aadf7d6d4cd2de77e8f",
+      "runtime": "9b3a3bbfc1b924164a50d2f50548920e55a3b372",
+      "exit_code": 1,
+      "ai": "shipped",
+      "candidate_sha256": null
+    },
+    "after": {
+      "cases": [
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "initiative_outside_5",
+          "details": [
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": -1.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            2
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "initiative_inside_4",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 90.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "initiative_cooldown",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": -1.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            2
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:self",
+            "end_turn"
+          ],
+          "case": "initiative_warden_self",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:self": 16.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "艾琳 · 破晓发动「圣盾赐福」。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:self",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "initiative_warden_capped",
+          "details": [
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": -1.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            2,
+            2
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "fall_lethal_avoid",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": -2417.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            3
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "fall_safe_ai",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 75.0,
+                "hero:cairn_colossus": -2417.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "fall_safe_manual",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 75.0,
+                "hero:cairn_colossus": -2417.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": true,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "case": "fall_outside_radius",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 90.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "safe_lethal",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 90.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "hero:enemy"
+          ],
+          "case": "enemy_commander_finish",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 75.0,
+                "hero:enemy": 2050.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "艾琳 · 破晓倒下了。",
+            "赤曜军团取得胜利！"
+          ],
+          "expected": [
+            "hero:enemy"
+          ],
+          "expected_winner": 1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0
+          ],
+          "winner": 1
+        },
+        {
+          "actions": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "finish_unit_over_nonlethal",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 75.0,
+                "hero:cairn_colossus": 50.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 20,
+          "red_mana": [
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "end_turn"
+          ],
+          "case": "coin_fatal_only",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": -1.0
+              }
+            }
+          ],
+          "events": [
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            2,
+            2
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "case": "coin_safe_alternative",
+          "details": [
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 2,
+              "values": {
+                "end_turn": 0.0,
+                "hero:archer": 75.0,
+                "hero:cairn_colossus": -2417.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "月隙·希弥倒下了。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:archer",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        },
+        {
+          "actions": [
+            "initiative",
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "case": "coin_shield_saves",
+          "details": [
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "initiative": 20.0
+              }
+            },
+            {
+              "hero_targets": 1,
+              "values": {
+                "end_turn": 0.0,
+                "hero:cairn_colossus": 87.0
+              }
+            },
+            {
+              "hero_targets": 0,
+              "values": {
+                "end_turn": 0.0
+              }
+            }
+          ],
+          "events": [
+            "赤曜军团使用了「慢一步的筹码」。",
+            "维洛 · 赤烬发动「烈焰裁决」。",
+            "界碑·托穆倒下了。",
+            "界碑·托穆结算阵亡效果。",
+            "苍蓝军团回合 · 法力 10/10"
+          ],
+          "expected": [
+            "initiative",
+            "hero:cairn_colossus",
+            "end_turn"
+          ],
+          "expected_winner": -1,
+          "manual_first_action": false,
+          "passed": true,
+          "red_hp": 1,
+          "red_mana": [
+            2,
+            3,
+            0,
+            0
+          ],
+          "winner": -1
+        }
+      ],
+      "checks": 154,
+      "failed": 0,
+      "setup_errors": [],
+      "total": 15,
+      "version": "0.78.1-dev",
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "engine_sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+      "driver_sha256": "edc1a01ba8674a0dadfdd23ebd58d50736b6a819f5b658c532ddf0f49ffc0aa1",
+      "pck_sha256": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+      "runtime": "87e421bea7665062c18cb21d965a5bfa6f3f4c6a",
+      "exit_code": 0,
+      "ai": "shipped",
+      "candidate_sha256": null
+    }
+  },
+  "native_examples": [
+    {
+      "map": "citadel",
+      "deck": "balanced",
+      "seed": 4793,
+      "blue": "pyromancer",
+      "red": "warden",
+      "prefix": 111,
+      "snapshot_sha256": "2158ed27671f897cde03093191f11289faaf9dbc73c1773d3c1602b8e0a852e2",
+      "round": 11,
+      "078": {
+        "first_action": {
+          "target": "(5, 6)",
+          "type": "attack",
+          "unit_id": 76
+        },
+        "turn": 21,
+        "last_events": [
+          "艾琳 · 破晓发动「圣盾赐福」。",
+          "苍蓝军团回合 · 法力 10/10",
+          "折锋·芙蕾攻击返灯·米芮，造成 1 点伤害。",
+          "返灯·米芮反击，造成 1 点伤害。"
+        ],
+        "winner": 1
+      },
+      "0781": {
+        "first_action": {
+          "target": "(5, 6)",
+          "type": "hero"
+        },
+        "turn": 21,
+        "last_events": [
+          "艾琳 · 破晓发动「圣盾赐福」。",
+          "苍蓝军团回合 · 法力 10/10",
+          "维洛 · 赤烬发动「烈焰裁决」。",
+          "返灯·米芮倒下了。"
+        ],
+        "winner": 0
+      }
+    },
+    {
+      "map": "sunspire",
+      "deck": "glassroad_vanguard",
+      "seed": 4793,
+      "blue": "pyromancer",
+      "red": "warden",
+      "prefix": 116,
+      "snapshot_sha256": "8d98dceaf0c9dbac7e26ff8dfe9fadcd71e0b18407d8e1c633d6daf4c753803f",
+      "round": 12,
+      "078": {
+        "first_action": {
+          "card_uid": 24,
+          "target": "(5, 5)",
+          "type": "play"
+        },
+        "turn": 23,
+        "last_events": [
+          "「双旗对誓」执行「截旗封横」。",
+          "苍蓝军团使用了「双旗对誓」。",
+          "余炭领航·索穆倒下了。",
+          "余炭领航·索穆结算阵亡效果。"
+        ],
+        "winner": 1
+      },
+      "0781": {
+        "first_action": {
+          "target": "(5, 5)",
+          "type": "hero"
+        },
+        "turn": 23,
+        "last_events": [
+          "吹响黎明的妮娅发动「精准射击」。",
+          "维洛 · 赤烬发动「烈焰裁决」。",
+          "余炭领航·索穆倒下了。",
+          "余炭领航·索穆结算阵亡效果。"
+        ],
+        "winner": 0
+      }
+    }
+  ],
+  "saves": {
+    "status": "passed",
+    "gameplay": "Standard chapter one and earned Story chapter eight. Automated legal actions through turn five, same complete snapshot, simulated UI pointer input to continue and end turn, opponent response, third process reload.",
+    "backend": "headless",
+    "before": "315f038eed7392b4cf5f50aa92c3441fde98cea3244d1aadf7d6d4cd2de77e8f",
+    "after": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+    "save_pairs": [
+      {
+        "before": {
+          "actions": 11,
+          "board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "cards_played": 5,
+          "chapter": "road",
+          "checks": 40,
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.78.0-dev"
+        },
+        "after": {
+          "board": "806a030cbb0d29d1db3443c5aa8eeb7382304d787217ee23c4612302e1031369",
+          "chapter": "road",
+          "checks": 18,
+          "continued_from_council": true,
+          "failures": 0,
+          "old_board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 7,
+          "version": "0.78.1-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "806a030cbb0d29d1db3443c5aa8eeb7382304d787217ee23c4612302e1031369",
+          "chapter": "road",
+          "checks": 5,
+          "failures": 0,
+          "status": true,
+          "turn": 7,
+          "version": "0.78.1-dev"
+        },
+        "original_sha256": "34a22395f73485776a29ff52ef48c01a2334b916a470c41ed830c3639df47d04",
+        "continued_sha256": "cfc4ca1551deeb5e1ed4f271a14c856cd0b8e54b4f2aa13c561a607309dce375"
+      },
+      {
+        "before": {
+          "actions": 12,
+          "board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "cards_played": 6,
+          "chapter": "platform",
+          "checks": 19,
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.78.0-dev"
+        },
+        "after": {
+          "board": "6ae549b698946e48eb40c807f47c76df913cd9134b410c8e67e54dc28831c07d",
+          "chapter": "platform",
+          "checks": 18,
+          "continued_from_council": true,
+          "failures": 0,
+          "old_board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 7,
+          "version": "0.78.1-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "6ae549b698946e48eb40c807f47c76df913cd9134b410c8e67e54dc28831c07d",
+          "chapter": "platform",
+          "checks": 5,
+          "failures": 0,
+          "status": true,
+          "turn": 7,
+          "version": "0.78.1-dev"
+        },
+        "original_sha256": "d47df2952a67655529804f8d3a0ac8f5cc2a72101bfc0294efc9fcacdf4bc7c8",
+        "continued_sha256": "3253e71288daf0b8e710a0ae5018ad7ef1a835eb3ff31f1190b50e8424afbe8b"
+      }
+    ],
+    "reading": {
+      "checks": 9843,
+      "failures": 0,
+      "routes": [
+        {
+          "ending": "c18.hold_end.text",
+          "han": 87481,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5541,
+              "percent": 100,
+              "shown_entries": 1569,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6309,
+              "percent": 130,
+              "shown_entries": 1569,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1569,
+          "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0"
+        },
+        {
+          "ending": "c18.joint_end.text",
+          "han": 87276,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5531,
+              "percent": 100,
+              "shown_entries": 1568,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6295,
+              "percent": 130,
+              "shown_entries": 1568,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1568,
+          "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa"
+        },
+        {
+          "ending": "c18.split_end.text",
+          "han": 87994,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5581,
+              "percent": 100,
+              "shown_entries": 1579,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6340,
+              "percent": 130,
+              "shown_entries": 1579,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1579,
+          "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974"
+        }
+      ],
+      "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+      "sentence_han": 107291,
+      "unique_han": 107558,
+      "unique_paragraphs": 1920,
+      "unique_sentences": 6077
+    }
+  },
+  "home_endings": {
+    "status": "passed",
+    "sha256": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+    "backend": "headless",
+    "test": "From council, click to continue a copied 0.77 ending save then open and close read history via pointer events. Check visible texts and save integrity.",
+    "reports": [
+      {
+        "body_hash": "ecc7cfd05820464e9392b2aed3227f90be7d63e580eb3690674b9265689f0903",
+        "checks": 12,
+        "ending": "c18.hold_end.text",
+        "failures": 0,
+        "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0",
+        "version": "0.78.1-dev"
+      },
+      {
+        "body_hash": "1cb317a060a91b7996691cdf4d03c8a63c1a2bde5b1fa16027114f795c3f75ea",
+        "checks": 12,
+        "ending": "c18.joint_end.text",
+        "failures": 0,
+        "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa",
+        "version": "0.78.1-dev"
+      },
+      {
+        "body_hash": "acf2ba10e747115ccb871a83847d78b56bec835da2b8db9a07c9941413d9bcc0",
+        "checks": 12,
+        "ending": "c18.split_end.text",
+        "failures": 0,
+        "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974",
+        "version": "0.78.1-dev"
+      }
+    ]
+  },
+  "limits": "UI replay uses generated inputs and isolated profiles. The save and ending checks were headless. Matched AI games are diagnostic. No independent human completion or low-spec hardware approval."
+}

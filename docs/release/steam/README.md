@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.78.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.78.1-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -13,7 +13,7 @@
 每名友军都能成为增援点，刚刚部署的新兵也能接应下一张部队牌。森林和高地会改变防御、射程和移动费用。阵线推进后，更多地格进入法师的施法范围。走得太紧凑，也给了对面的范围法术机会。
 
 - 在 248 种可组牌中挑选部队、法术、手牌陷阱与环境牌。用二十三套预组开局，或存下六套各有 30 张牌的自定义军势。用低费牌抢位，按站位切换军令攻守，或在后期从牌库征召援军。
-- 用战役首通和自由对战胜利赢得的军令招募。每封揭晓五张牌，三枚印记可自选一张。收藏组牌考验你如何用好手中的牌，自由组牌开放全部卡池。
+- 主线每首次完成一章可获 3 枚招募令，每赢一场自由对战可获 1 枚。每次用 1 枚招募令揭晓 5 张牌，另得 1 枚印记。超过 4 张上限的重复牌会转为印记，集齐 3 枚就能自选一张。收藏组牌考验你如何用好手中的牌，自由组牌开放全部卡池。
 - 在通关之后回到港口，分别走进洛恩和米芮的故事。修一座放学后能踢球的棚，或陪一个老戏师演完一出缺了海浪的灯影戏。
 - 可在战役出征前选择标准或剧情难度。剧情难度增加开局支援，在桥头、港口和部分关卡提供可争夺的驻守目标。战役可退出后继续，已通过的章节可从独立存档重走。
 - 攻下桥头、在盐布巷护送担架队，或按序接应撤离处。六种兵种各有主动技能，指挥官也有独立的主动与被动。
@@ -32,7 +32,7 @@ Every ally can call in reinforcements, even one you just played. Forests and hil
 
 - Return to the port after the campaign for two companion stories. Help Lorn put a roof over an improvised football pitch or help Miri stage a shadow play with a broken drum.
 - Save up to six thirty-card decks built from 248 cards, or start with one of twenty-three presets. Use cheap cards to claim ground, switch between offensive and defensive orders, set traps from hand, and call reinforcements directly from your deck.
-- Earn recruitment orders from campaign milestones and skirmish wins. Each order reveals five cards. Trade three seals for a card of your choice. Try building from your collection or experiment with every card in the free workshop.
+- Earn three recruitment orders the first time you finish each campaign chapter and one for each skirmish victory. Each order reveals five cards and gives you one seal. Copies beyond the fourth turn into extra seals. Trade three seals for a card of your choice. Try building from your collection or experiment with every card in the free workshop.
 - Select Standard or Story difficulty before a campaign battle. Story difficulty offers extra opening resources and alternative objectives in several encounters. Resume saved battles or revisit a completed chapter in a separate save.
 - Fight over crossings, escort a stretcher crew across Saltcloth Lane, and reach evacuation points in order. Six unit roles have their own active abilities, and each commander has active and passive powers.
 - Begin with a letter from Rivergate and finish one of three endings in the eighteen-chapter solo campaign. Your choices affect relief, repairs, and the future of the company. Unlock three armory slots to bring chosen cards into upcoming battles. Requisition one opening-hand replacement in twenty engagements from chapter four onward.
@@ -48,7 +48,9 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 53 张游戏画面（本版 2 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 56 张游戏画面（本版 3 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+
+[医师接防](gameplay/55-east-watch.png)展示米芮守住东桥后，为什么还得等到下一轮才算驻守成功。[瞄准 F5](gameplay/56-fire-target.png)和[烈焰裁决命中](gameplay/57-measured-strike.png)来自日陨遗城第 12 轮。双方使用镜道先骑，种子为 4793。重走前 116 次行动后，在 Windows 游戏界面选中技能，点选同一目标。后两张分别在全图和 116% 缩放下截取。
 
 商店封面只带游戏标题，库英雄图无文字，游戏截图直接取自 Godot 实际渲染。规格按核对时的 Steamworks 文档，本地已经检查尺寸和透明通道。发行方仍需核对后台预览的压缩、裁切和适龄截图。[商店图像规格](https://partner.steamgames.com/doc/store/assets/standard) · [库用图像规格](https://partner.steamgames.com/doc/store/assets/libraryassets) · [图标规格](https://partner.steamgames.com/doc/store/assets/community)
 

@@ -1,0 +1,5777 @@
+{
+  "version": "0.78.1-dev",
+  "runtime": "87e421bea7665062c18cb21d965a5bfa6f3f4c6a",
+  "pck_sha256": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+  "rules": "1a218d1a00c3094798981ca68599816f2adb63193f838d22ee0ca92894a37bb3",
+  "driver_sha256": "0610b102f25f5a5042470d722221e51d340c23aee223a6a6ac5e2daee83f9a5c",
+  "engine_sha256": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+  "baseline_sha256": "72c3759864208012427b06dc99ab54c657998c85d8032414acb224575720da67",
+  "runner_sha256": "0bf52e4d08e6cf83e2d80afc78416e3b0f6d48454e7d3dcd2a52c365d77155e0",
+  "seeds": [
+    4079,
+    4793
+  ],
+  "decks": {
+    "balanced": {
+      "summary": {
+        "matches": 72,
+        "blue_wins": 38,
+        "draws": 0,
+        "median_final_turn": 47.0,
+        "actions": 21469,
+        "turn60_or_later": 13,
+        "fatigue_finish_log": 29
+      },
+      "heroes": {
+        "warden": {
+          "games": 48,
+          "wins": 28,
+          "first_wins": 15,
+          "second_wins": 13,
+          "hero_skills": 245,
+          "fatigue_losses": 7
+        },
+        "pyromancer": {
+          "games": 48,
+          "wins": 21,
+          "first_wins": 12,
+          "second_wins": 9,
+          "hero_skills": 112,
+          "fatigue_losses": 17
+        },
+        "grove": {
+          "games": 48,
+          "wins": 23,
+          "first_wins": 11,
+          "second_wins": 12,
+          "hero_skills": 216,
+          "fatigue_losses": 5
+        }
+      },
+      "maps": {
+        "greenwood": {
+          "matches": 12,
+          "blue_wins": 5,
+          "draws": 0,
+          "median_final_turn": 42.5,
+          "actions": 3471,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 2
+        },
+        "rivergate": {
+          "matches": 12,
+          "blue_wins": 5,
+          "draws": 0,
+          "median_final_turn": 60.0,
+          "actions": 4948,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 11
+        },
+        "sunspire": {
+          "matches": 12,
+          "blue_wins": 6,
+          "draws": 0,
+          "median_final_turn": 34.0,
+          "actions": 2761,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 1
+        },
+        "ridgepass": {
+          "matches": 12,
+          "blue_wins": 3,
+          "draws": 0,
+          "median_final_turn": 54.5,
+          "actions": 3677,
+          "turn60_or_later": 3,
+          "fatigue_finish_log": 8
+        },
+        "citadel": {
+          "matches": 12,
+          "blue_wins": 9,
+          "draws": 0,
+          "median_final_turn": 35.0,
+          "actions": 2996,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 1
+        },
+        "harbor": {
+          "matches": 12,
+          "blue_wins": 10,
+          "draws": 0,
+          "median_final_turn": 53.0,
+          "actions": 3616,
+          "turn60_or_later": 2,
+          "fatigue_finish_log": 6
+        }
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "matches": 24,
+          "blue_wins": 15,
+          "draws": 0,
+          "median_final_turn": 50.0,
+          "actions": 7430,
+          "turn60_or_later": 5,
+          "fatigue_finish_log": 13,
+          "wins": {
+            "warden": 15,
+            "pyromancer": 9
+          }
+        },
+        "warden_vs_grove": {
+          "matches": 24,
+          "blue_wins": 11,
+          "draws": 0,
+          "median_final_turn": 42.5,
+          "actions": 6644,
+          "turn60_or_later": 3,
+          "fatigue_finish_log": 6,
+          "wins": {
+            "warden": 13,
+            "grove": 11
+          }
+        },
+        "pyromancer_vs_grove": {
+          "matches": 24,
+          "blue_wins": 12,
+          "draws": 0,
+          "median_final_turn": 46.5,
+          "actions": 7395,
+          "turn60_or_later": 5,
+          "fatigue_finish_log": 10,
+          "wins": {
+            "pyromancer": 12,
+            "grove": 12
+          }
+        }
+      }
+    },
+    "glassroad_vanguard": {
+      "summary": {
+        "matches": 72,
+        "blue_wins": 37,
+        "draws": 0,
+        "median_final_turn": 37.0,
+        "actions": 17480,
+        "turn60_or_later": 3,
+        "fatigue_finish_log": 13
+      },
+      "heroes": {
+        "warden": {
+          "games": 48,
+          "wins": 28,
+          "first_wins": 15,
+          "second_wins": 13,
+          "hero_skills": 211,
+          "fatigue_losses": 3
+        },
+        "pyromancer": {
+          "games": 48,
+          "wins": 19,
+          "first_wins": 9,
+          "second_wins": 10,
+          "hero_skills": 134,
+          "fatigue_losses": 5
+        },
+        "grove": {
+          "games": 48,
+          "wins": 25,
+          "first_wins": 13,
+          "second_wins": 12,
+          "hero_skills": 196,
+          "fatigue_losses": 5
+        }
+      },
+      "maps": {
+        "greenwood": {
+          "matches": 12,
+          "blue_wins": 5,
+          "draws": 0,
+          "median_final_turn": 29.0,
+          "actions": 2277,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 2
+        },
+        "rivergate": {
+          "matches": 12,
+          "blue_wins": 11,
+          "draws": 0,
+          "median_final_turn": 44.0,
+          "actions": 3162,
+          "turn60_or_later": 1,
+          "fatigue_finish_log": 4
+        },
+        "sunspire": {
+          "matches": 12,
+          "blue_wins": 9,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 2568,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 1
+        },
+        "ridgepass": {
+          "matches": 12,
+          "blue_wins": 5,
+          "draws": 0,
+          "median_final_turn": 51.0,
+          "actions": 3517,
+          "turn60_or_later": 1,
+          "fatigue_finish_log": 1
+        },
+        "citadel": {
+          "matches": 12,
+          "blue_wins": 4,
+          "draws": 0,
+          "median_final_turn": 41.0,
+          "actions": 3104,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 3
+        },
+        "harbor": {
+          "matches": 12,
+          "blue_wins": 3,
+          "draws": 0,
+          "median_final_turn": 34.5,
+          "actions": 2852,
+          "turn60_or_later": 1,
+          "fatigue_finish_log": 2
+        }
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "matches": 24,
+          "blue_wins": 12,
+          "draws": 0,
+          "median_final_turn": 37.5,
+          "actions": 5832,
+          "turn60_or_later": 1,
+          "fatigue_finish_log": 5,
+          "wins": {
+            "warden": 14,
+            "pyromancer": 10
+          }
+        },
+        "warden_vs_grove": {
+          "matches": 24,
+          "blue_wins": 14,
+          "draws": 0,
+          "median_final_turn": 37.0,
+          "actions": 5975,
+          "turn60_or_later": 2,
+          "fatigue_finish_log": 6,
+          "wins": {
+            "warden": 14,
+            "grove": 10
+          }
+        },
+        "pyromancer_vs_grove": {
+          "matches": 24,
+          "blue_wins": 11,
+          "draws": 0,
+          "median_final_turn": 39.0,
+          "actions": 5673,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 2,
+          "wins": {
+            "pyromancer": 9,
+            "grove": 15
+          }
+        }
+      }
+    },
+    "glassroad_ambush": {
+      "summary": {
+        "matches": 72,
+        "blue_wins": 30,
+        "draws": 0,
+        "median_final_turn": 40.0,
+        "actions": 19922,
+        "turn60_or_later": 9,
+        "fatigue_finish_log": 6
+      },
+      "heroes": {
+        "warden": {
+          "games": 48,
+          "wins": 31,
+          "first_wins": 13,
+          "second_wins": 18,
+          "hero_skills": 175,
+          "fatigue_losses": 0
+        },
+        "pyromancer": {
+          "games": 48,
+          "wins": 21,
+          "first_wins": 8,
+          "second_wins": 13,
+          "hero_skills": 89,
+          "fatigue_losses": 4
+        },
+        "grove": {
+          "games": 48,
+          "wins": 20,
+          "first_wins": 9,
+          "second_wins": 11,
+          "hero_skills": 162,
+          "fatigue_losses": 2
+        }
+      },
+      "maps": {
+        "greenwood": {
+          "matches": 12,
+          "blue_wins": 0,
+          "draws": 0,
+          "median_final_turn": 42.0,
+          "actions": 3660,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 0
+        },
+        "rivergate": {
+          "matches": 12,
+          "blue_wins": 5,
+          "draws": 0,
+          "median_final_turn": 60.0,
+          "actions": 3919,
+          "turn60_or_later": 8,
+          "fatigue_finish_log": 4
+        },
+        "sunspire": {
+          "matches": 12,
+          "blue_wins": 9,
+          "draws": 0,
+          "median_final_turn": 31.5,
+          "actions": 2805,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 0
+        },
+        "ridgepass": {
+          "matches": 12,
+          "blue_wins": 9,
+          "draws": 0,
+          "median_final_turn": 31.0,
+          "actions": 2740,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 0
+        },
+        "citadel": {
+          "matches": 12,
+          "blue_wins": 3,
+          "draws": 0,
+          "median_final_turn": 41.5,
+          "actions": 3652,
+          "turn60_or_later": 0,
+          "fatigue_finish_log": 1
+        },
+        "harbor": {
+          "matches": 12,
+          "blue_wins": 4,
+          "draws": 0,
+          "median_final_turn": 32.0,
+          "actions": 3146,
+          "turn60_or_later": 1,
+          "fatigue_finish_log": 1
+        }
+      },
+      "pairs": {
+        "warden_vs_pyromancer": {
+          "matches": 24,
+          "blue_wins": 8,
+          "draws": 0,
+          "median_final_turn": 40.5,
+          "actions": 6666,
+          "turn60_or_later": 2,
+          "fatigue_finish_log": 2,
+          "wins": {
+            "warden": 14,
+            "pyromancer": 10
+          }
+        },
+        "warden_vs_grove": {
+          "matches": 24,
+          "blue_wins": 11,
+          "draws": 0,
+          "median_final_turn": 36.0,
+          "actions": 6200,
+          "turn60_or_later": 3,
+          "fatigue_finish_log": 1,
+          "wins": {
+            "warden": 17,
+            "grove": 7
+          }
+        },
+        "pyromancer_vs_grove": {
+          "matches": 24,
+          "blue_wins": 11,
+          "draws": 0,
+          "median_final_turn": 41.5,
+          "actions": 7056,
+          "turn60_or_later": 4,
+          "fatigue_finish_log": 3,
+          "wins": {
+            "pyromancer": 11,
+            "grove": 13
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "summary": {
+      "matches": 216,
+      "blue_wins": 105,
+      "draws": 0,
+      "median_final_turn": 41.0,
+      "actions": 58871,
+      "turn60_or_later": 25,
+      "fatigue_finish_log": 48
+    },
+    "heroes": {
+      "warden": {
+        "games": 144,
+        "wins": 87,
+        "first_wins": 43,
+        "second_wins": 44,
+        "hero_skills": 631,
+        "fatigue_losses": 10
+      },
+      "pyromancer": {
+        "games": 144,
+        "wins": 61,
+        "first_wins": 29,
+        "second_wins": 32,
+        "hero_skills": 335,
+        "fatigue_losses": 26
+      },
+      "grove": {
+        "games": 144,
+        "wins": 68,
+        "first_wins": 33,
+        "second_wins": 35,
+        "hero_skills": 574,
+        "fatigue_losses": 12
+      }
+    },
+    "maps": {
+      "greenwood": {
+        "matches": 36,
+        "blue_wins": 10,
+        "draws": 0,
+        "median_final_turn": 40.0,
+        "actions": 9408,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 4
+      },
+      "rivergate": {
+        "matches": 36,
+        "blue_wins": 21,
+        "draws": 0,
+        "median_final_turn": 58.5,
+        "actions": 12029,
+        "turn60_or_later": 17,
+        "fatigue_finish_log": 19
+      },
+      "sunspire": {
+        "matches": 36,
+        "blue_wins": 24,
+        "draws": 0,
+        "median_final_turn": 34.0,
+        "actions": 8134,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 2
+      },
+      "ridgepass": {
+        "matches": 36,
+        "blue_wins": 17,
+        "draws": 0,
+        "median_final_turn": 46.0,
+        "actions": 9934,
+        "turn60_or_later": 4,
+        "fatigue_finish_log": 9
+      },
+      "citadel": {
+        "matches": 36,
+        "blue_wins": 16,
+        "draws": 0,
+        "median_final_turn": 40.5,
+        "actions": 9752,
+        "turn60_or_later": 0,
+        "fatigue_finish_log": 5
+      },
+      "harbor": {
+        "matches": 36,
+        "blue_wins": 17,
+        "draws": 0,
+        "median_final_turn": 39.5,
+        "actions": 9614,
+        "turn60_or_later": 4,
+        "fatigue_finish_log": 9
+      }
+    },
+    "pairs": {
+      "warden_vs_pyromancer": {
+        "matches": 72,
+        "blue_wins": 35,
+        "draws": 0,
+        "median_final_turn": 44.0,
+        "actions": 19928,
+        "turn60_or_later": 8,
+        "fatigue_finish_log": 20,
+        "wins": {
+          "warden": 43,
+          "pyromancer": 29
+        }
+      },
+      "warden_vs_grove": {
+        "matches": 72,
+        "blue_wins": 36,
+        "draws": 0,
+        "median_final_turn": 37.0,
+        "actions": 18819,
+        "turn60_or_later": 8,
+        "fatigue_finish_log": 13,
+        "wins": {
+          "warden": 44,
+          "grove": 28
+        }
+      },
+      "pyromancer_vs_grove": {
+        "matches": 72,
+        "blue_wins": 34,
+        "draws": 0,
+        "median_final_turn": 42.5,
+        "actions": 20124,
+        "turn60_or_later": 9,
+        "fatigue_finish_log": 15,
+        "wins": {
+          "pyromancer": 32,
+          "grove": 40
+        }
+      }
+    }
+  },
+  "games": [
+    {
+      "actions": 380,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击维洛 · 赤烬，造成 1 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        6,
+        3
+      ],
+      "turn": 49,
+      "weather": [
+        3,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 189,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 6 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        2
+      ],
+      "turn": 27,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 204,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 29,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 172,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 25,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 179,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 25,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 338,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        6,
+        2
+      ],
+      "turn": 48,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 290,
+      "blue": "grove",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 39,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 340,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩反击，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        4,
+        5
+      ],
+      "turn": 44,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 394,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 3 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        7
+      ],
+      "turn": 53,
+      "weather": [
+        4,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 373,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 1 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        6
+      ],
+      "turn": 49,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 208,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 29,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 203,
+      "blue": "warden",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        3,
+        1
+      ],
+      "turn": 28,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 358,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 3 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        5,
+        3
+      ],
+      "turn": 53,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 386,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        4,
+        7
+      ],
+      "turn": 60,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 153,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟反击，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        1,
+        2
+      ],
+      "turn": 22,
+      "weather": [
+        2,
+        1
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 181,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        0,
+        2
+      ],
+      "turn": 27,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 209,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "返灯·米芮攻击赛菈 · 月祷，造成 2 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 31,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 227,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "追信的莉希反击，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        2
+      ],
+      "turn": 34,
+      "weather": [
+        0,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 382,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 3 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        3
+      ],
+      "turn": 52,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 393,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        7,
+        8
+      ],
+      "turn": 61,
+      "weather": [
+        3,
+        2
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 421,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        4,
+        8
+      ],
+      "turn": 61,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 358,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        7
+      ],
+      "turn": 57,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 371,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 3 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        7,
+        6
+      ],
+      "turn": 53,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 360,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        8,
+        2
+      ],
+      "turn": 56,
+      "weather": [
+        4,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 426,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        8,
+        2
+      ],
+      "turn": 60,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 452,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        8,
+        8
+      ],
+      "turn": 61,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 425,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        0,
+        6
+      ],
+      "turn": 62,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 430,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        7
+      ],
+      "turn": 60,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 429,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 5 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        8,
+        7
+      ],
+      "turn": 57,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 397,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        8,
+        2
+      ],
+      "turn": 60,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 157,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "返灯·米芮攻击赛菈 · 月祷，造成 2 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 24,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 179,
+      "blue": "grove",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 26,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 304,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        3,
+        5
+      ],
+      "turn": 44,
+      "weather": [
+        4,
+        2
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 317,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 1 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        6
+      ],
+      "turn": 48,
+      "weather": [
+        4,
+        3
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 134,
+      "blue": "warden",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 21,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 189,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "追信的莉希攻击维洛 · 赤烬，造成 6 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        3,
+        2
+      ],
+      "turn": 27,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 320,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        6,
+        3
+      ],
+      "turn": 47,
+      "weather": [
+        1,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 138,
+      "blue": "grove",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 22,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 289,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        3,
+        5
+      ],
+      "turn": 41,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 312,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击艾琳 · 破晓，造成 1 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        3,
+        6
+      ],
+      "turn": 49,
+      "weather": [
+        1,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 133,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 22,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 342,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 4 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        3
+      ],
+      "turn": 54,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 329,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 46,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 171,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟反击，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 25,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 299,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "追信的莉希攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        4
+      ],
+      "turn": 41,
+      "weather": [
+        3,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 191,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 352,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "返灯·米芮攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        4
+      ],
+      "turn": 46,
+      "weather": [
+        1,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 321,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        5,
+        4
+      ],
+      "turn": 51,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 332,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 1 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        6,
+        4
+      ],
+      "turn": 52,
+      "weather": [
+        3,
+        2
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 352,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        7
+      ],
+      "turn": 59,
+      "weather": [
+        3,
+        3
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 348,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 4 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        6
+      ],
+      "turn": 55,
+      "weather": [
+        1,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 346,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        7
+      ],
+      "turn": 56,
+      "weather": [
+        3,
+        3
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 328,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        6
+      ],
+      "turn": 53,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 396,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        8,
+        5
+      ],
+      "turn": 62,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 152,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟反击，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        0
+      ],
+      "turn": 25,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 195,
+      "blue": "grove",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        3,
+        2
+      ],
+      "turn": 30,
+      "weather": [
+        2,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 157,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 26,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 388,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 6 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        6
+      ],
+      "turn": 59,
+      "weather": [
+        3,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 140,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 24,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 360,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 8 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        8,
+        4
+      ],
+      "turn": 62,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 432,
+      "blue": "grove",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        8,
+        0
+      ],
+      "turn": 61,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 327,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        6,
+        5
+      ],
+      "turn": 46,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 435,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        8
+      ],
+      "turn": 61,
+      "weather": [
+        4,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 419,
+      "blue": "pyromancer",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 8 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        3,
+        9
+      ],
+      "turn": 63,
+      "weather": [
+        3,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 399,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 4 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        7,
+        6
+      ],
+      "turn": 55,
+      "weather": [
+        3,
+        4
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 377,
+      "blue": "warden",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        4
+      ],
+      "turn": 56,
+      "weather": [
+        2,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 130,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟反击，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        0
+      ],
+      "turn": 23,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 288,
+      "blue": "grove",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        5
+      ],
+      "turn": 41,
+      "weather": [
+        1,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 278,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        1,
+        5
+      ],
+      "turn": 41,
+      "weather": [
+        2,
+        3
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 291,
+      "blue": "pyromancer",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 44,
+      "weather": [
+        1,
+        3
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 352,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        4
+      ],
+      "turn": 47,
+      "weather": [
+        1,
+        4
+      ],
+      "winner": 0,
+      "deck": "balanced"
+    },
+    {
+      "actions": 142,
+      "blue": "warden",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        3,
+        1
+      ],
+      "turn": 26,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "deck": "balanced"
+    },
+    {
+      "actions": 329,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        6
+      ],
+      "turn": 44,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 388,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "汲月·清缇反击，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        5,
+        6
+      ],
+      "turn": 49,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 397,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        1,
+        6
+      ],
+      "turn": 51,
+      "weather": [
+        2,
+        1
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 447,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        7
+      ],
+      "turn": 55,
+      "weather": [
+        2,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 343,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 43,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 391,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        5,
+        5
+      ],
+      "turn": 52,
+      "weather": [
+        2,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 350,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        2
+      ],
+      "turn": 44,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 342,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        4,
+        5
+      ],
+      "turn": 44,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 326,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 42,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 318,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "破垛者洛珀攻击维洛 · 赤烬，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        4
+      ],
+      "turn": 44,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 311,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "破垛者洛珀攻击艾琳 · 破晓，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        3,
+        4
+      ],
+      "turn": 40,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 290,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "汲月·清缇攻击艾琳 · 破晓，造成 1 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        0
+      ],
+      "turn": 42,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 335,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        6,
+        2
+      ],
+      "turn": 52,
+      "weather": [
+        2,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 166,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "汲月·清缇攻击赛菈 · 月祷，造成 2 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 24,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 183,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 26,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 183,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 26,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 384,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        6,
+        5
+      ],
+      "turn": 51,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 272,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "银城终盾·瑟薇反击，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        1
+      ],
+      "turn": 41,
+      "weather": [
+        2,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 225,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 30,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 276,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "汲月·清缇攻击赛菈 · 月祷，造成 2 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 36,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 214,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 29,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 241,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "破垛者洛珀攻击维洛 · 赤烬，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 230,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 227,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 267,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        4,
+        0
+      ],
+      "turn": 60,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 276,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        4,
+        5
+      ],
+      "turn": 61,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 270,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        0,
+        3
+      ],
+      "turn": 61,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 272,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        0,
+        5
+      ],
+      "turn": 61,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 282,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        8,
+        3
+      ],
+      "turn": 62,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 270,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        0
+      ],
+      "turn": 60,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 312,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 41,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 224,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "银城终盾·瑟薇攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        1,
+        2
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 308,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 41,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 261,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 36,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 274,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 37,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 297,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "破垛者洛珀攻击艾琳 · 破晓，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 40,
+      "weather": [
+        1,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 197,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "汲月·清缇攻击赛菈 · 月祷，造成 2 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 28,
+      "weather": [
+        1,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 143,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 23,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 295,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        4
+      ],
+      "turn": 40,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 214,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 268,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团的「咒落便成盾」因保护对象离场而失效。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        4
+      ],
+      "turn": 38,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 240,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "澄弦·沐绮攻击艾琳 · 破晓，造成 3 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        4,
+        0
+      ],
+      "turn": 36,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 372,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        6,
+        3
+      ],
+      "turn": 50,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 287,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "银城终盾·瑟薇攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        3,
+        4
+      ],
+      "turn": 40,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 222,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 276,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "银城终盾·瑟薇反击，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        1,
+        4
+      ],
+      "turn": 39,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 225,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 341,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 6 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        6,
+        2
+      ],
+      "turn": 46,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 217,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 216,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 467,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        7,
+        6
+      ],
+      "turn": 60,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 310,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 43,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 209,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        3,
+        2
+      ],
+      "turn": 32,
+      "weather": [
+        1,
+        1
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 204,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "unit_skill",
+      "last_events": [
+        "澄弦·沐绮发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 127,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 23,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 151,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        1,
+        2
+      ],
+      "turn": 25,
+      "weather": [
+        1,
+        1
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 391,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "黑羽枪·鸦珀反击，造成 1 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        6
+      ],
+      "turn": 53,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 351,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        0,
+        7
+      ],
+      "turn": 55,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 115,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        1,
+        0
+      ],
+      "turn": 21,
+      "weather": [
+        0,
+        1
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 192,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 31,
+      "weather": [
+        0,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 430,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        0
+      ],
+      "turn": 62,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 251,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        4
+      ],
+      "turn": 36,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 410,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        0,
+        6
+      ],
+      "turn": 59,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 345,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "银城终盾·瑟薇反击，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        6
+      ],
+      "turn": 53,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 436,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "end_turn",
+      "last_events": [
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        7,
+        7
+      ],
+      "turn": 60,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 410,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团的「咒落便成盾」因保护对象离场而失效。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        6,
+        1
+      ],
+      "turn": 57,
+      "weather": [
+        2,
+        2
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 207,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "旧港之盾·洛恩攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 196,
+      "blue": "grove",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 29,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 205,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 6 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        0,
+        2
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 164,
+      "blue": "pyromancer",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        0,
+        1
+      ],
+      "turn": 27,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 207,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击赛菈 · 月祷，造成 6 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 31,
+      "weather": [
+        1,
+        2
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 150,
+      "blue": "warden",
+      "deck": "glassroad_ambush",
+      "final_action": "attack",
+      "last_events": [
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团的「咒落便成盾」因保护对象离场而失效。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        1,
+        3
+      ],
+      "turn": 25,
+      "weather": [
+        1,
+        1
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 97,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「火越浪头」。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        1,
+        2
+      ],
+      "turn": 17,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 337,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 2 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        6,
+        6
+      ],
+      "turn": 49,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 250,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        4
+      ],
+      "turn": 36,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 165,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        1,
+        2
+      ],
+      "turn": 26,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 220,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 218,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        5,
+        4
+      ],
+      "turn": 35,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 171,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 28,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 193,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 30,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 100,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        0,
+        1
+      ],
+      "turn": 17,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 139,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩反击，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        1
+      ],
+      "turn": 23,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 101,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 17,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 162,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 28,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 169,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 24,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 207,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆反击，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        3
+      ],
+      "turn": 29,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 190,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        2
+      ],
+      "turn": 28,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 316,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        5,
+        8
+      ],
+      "turn": 59,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 211,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击赛菈 · 月祷，造成 5 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 31,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 257,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩反击，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        5,
+        3
+      ],
+      "turn": 38,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 396,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "澄弦·沐绮攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        5
+      ],
+      "turn": 57,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 122,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 19,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 337,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击维洛 · 赤烬，造成 1 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        4,
+        6
+      ],
+      "turn": 52,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 240,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 37,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 196,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 32,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 363,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击艾琳 · 破晓，造成 1 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        2
+      ],
+      "turn": 54,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 388,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        4
+      ],
+      "turn": 58,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 343,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        5,
+        6
+      ],
+      "turn": 51,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 121,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「火越浪头」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        1,
+        0
+      ],
+      "turn": 19,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 336,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击艾琳 · 破晓，造成 1 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        3,
+        7
+      ],
+      "turn": 57,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 121,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        0,
+        0
+      ],
+      "turn": 19,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 342,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        7,
+        5
+      ],
+      "turn": 58,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 57,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        0,
+        1
+      ],
+      "turn": 11,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 182,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        2,
+        3
+      ],
+      "turn": 29,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 91,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「火越浪头」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 17,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 200,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4079,
+      "skills": [
+        1,
+        3
+      ],
+      "turn": 31,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 283,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "澄弦·沐绮发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4079,
+      "skills": [
+        5,
+        6
+      ],
+      "turn": 46,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 57,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4079,
+      "skills": [
+        0,
+        1
+      ],
+      "turn": 11,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 312,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        3
+      ],
+      "turn": 52,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 372,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        9,
+        6
+      ],
+      "turn": 58,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 371,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "桥骨·缇珞攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        7
+      ],
+      "turn": 56,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 271,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        5,
+        5
+      ],
+      "turn": 48,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 306,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 1 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        5
+      ],
+      "turn": 46,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 185,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "吹响黎明的妮娅发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "citadel",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        4,
+        1
+      ],
+      "turn": 34,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 78,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 15,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 209,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "余炭领航·索穆攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        4,
+        3
+      ],
+      "turn": 34,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 291,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 42,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 159,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥反击，造成 2 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 31,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 367,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 6 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        8,
+        7
+      ],
+      "turn": 58,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 307,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 5 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "greenwood",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        4
+      ],
+      "turn": 56,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 116,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "吹响黎明的妮娅攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        2,
+        1
+      ],
+      "turn": 22,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 340,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 6 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        7,
+        7
+      ],
+      "turn": 61,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 306,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        5,
+        5
+      ],
+      "turn": 50,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 286,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟反击，造成 4 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        5,
+        5
+      ],
+      "turn": 53,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 290,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        5
+      ],
+      "turn": 47,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 164,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "harbor",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        3,
+        1
+      ],
+      "turn": 30,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 333,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        5
+      ],
+      "turn": 53,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 303,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "月隙·希弥攻击赛菈 · 月祷，造成 3 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        6,
+        6
+      ],
+      "turn": 50,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 282,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "澄弦·沐绮发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        5
+      ],
+      "turn": 46,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 298,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        5
+      ],
+      "turn": 52,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 303,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "星算·伊瑟攻击艾琳 · 破晓，造成 5 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        6,
+        5
+      ],
+      "turn": 46,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 344,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 7 点疲劳伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "ridgepass",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        8,
+        3
+      ],
+      "turn": 60,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 207,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "澄弦·沐绮攻击赛菈 · 月祷，造成 4 点伤害。",
+        "赛菈 · 月祷倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        4,
+        2
+      ],
+      "turn": 34,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 392,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 8 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        8,
+        7
+      ],
+      "turn": 62,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 388,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "赤曜军团牌库耗尽，受到 4 点疲劳伤害。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        7
+      ],
+      "turn": 54,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 215,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击艾琳 · 破晓，造成 2 点伤害。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        2,
+        4
+      ],
+      "turn": 37,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 104,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「火越浪头」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        1,
+        1
+      ],
+      "turn": 17,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 205,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击维洛 · 赤烬，造成 3 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "rivergate",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        4,
+        2
+      ],
+      "turn": 35,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 272,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "月隙·希弥发动「精准射击」。",
+        "维洛 · 赤烬倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        5,
+        4
+      ],
+      "turn": 43,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 240,
+      "blue": "grove",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「同旗不同命」。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        5,
+        4
+      ],
+      "turn": 37,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 350,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "attack",
+      "last_events": [
+        "摇铃疾骑·莎恩攻击维洛 · 赤烬，造成 5 点伤害。",
+        "维洛 · 赤烬倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        5,
+        6
+      ],
+      "turn": 54,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    },
+    {
+      "actions": 296,
+      "blue": "pyromancer",
+      "deck": "glassroad_vanguard",
+      "final_action": "unit_skill",
+      "last_events": [
+        "澄弦·沐绮发动「精准射击」。",
+        "艾琳 · 破晓倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "warden",
+      "seed": 4793,
+      "skills": [
+        5,
+        5
+      ],
+      "turn": 53,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 233,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "play",
+      "last_events": [
+        "苍蓝军团使用了「同旗不同命」。",
+        "赛菈 · 月祷倒下了。",
+        "苍蓝军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "grove",
+      "seed": 4793,
+      "skills": [
+        4,
+        4
+      ],
+      "turn": 37,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 0
+    },
+    {
+      "actions": 307,
+      "blue": "warden",
+      "deck": "glassroad_vanguard",
+      "final_action": "end_turn",
+      "last_events": [
+        "苍蓝军团牌库耗尽，受到 3 点疲劳伤害。",
+        "艾琳 · 破晓倒下了。",
+        "赤曜军团取得胜利！"
+      ],
+      "map": "sunspire",
+      "red": "pyromancer",
+      "seed": 4793,
+      "skills": [
+        7,
+        3
+      ],
+      "turn": 55,
+      "weather": [
+        0,
+        0
+      ],
+      "winner": 1
+    }
+  ],
+  "shards_sha256": {
+    "balanced-4079-citadel": "f38a6fedb08b2c992a25e4f752c7563de1aa7ee716976f95443a7e7f9891e20b",
+    "balanced-4079-greenwood": "f38ae8650f2306603c4f4ee2c6516cf3184eb131a959a86896b927a62e836f22",
+    "balanced-4079-harbor": "1ca65170365ffcbe5a6c5e7f46c4f4c585e5c699272be903da9368053ae7e762",
+    "balanced-4079-ridgepass": "69cb8a6222342d4472ae0634d3ccfe029cd06ebdd185e223167be2694ab37b01",
+    "balanced-4079-rivergate": "a84cf61d34815c2e929362e5ff72adce4150fd683b48bedda1cb10acca271388",
+    "balanced-4079-sunspire": "aa5c863732c002d68a2c3ea858f03c7413c84530922c738ac4b1759d29bf3e64",
+    "balanced-4793-citadel": "b35ab9755f8ae026211546b5f143ec66319b156ad15645d2954f8fae8d5020e7",
+    "balanced-4793-greenwood": "ba3caa698af0e231d7db7b5b9a432989d566448f0ce031de4620fe7eb7c1d783",
+    "balanced-4793-harbor": "552a1297e9e421f308c500029baf77f13630c6839e1e8091bdcb241f9c4a32a0",
+    "balanced-4793-ridgepass": "4ca3ac9b46ed802a598f459ef9715d9f1e3dde18f4885f20e2b56c05e524f276",
+    "balanced-4793-rivergate": "22ed931a706c0b93f8ea9050b390d778f396b4a4057b35e8e93f5115773666f0",
+    "balanced-4793-sunspire": "0a98c050e77f902036351868ea08d78d0acc117df617fef4a0f434fe6709c31a",
+    "glassroad_ambush-4079-citadel": "236c9743a509d0b74afe3d17745156d057a1d38f13b6942eabb006faab464b18",
+    "glassroad_ambush-4079-greenwood": "bb35e6068abb924e07670804c536317266be0a91bea2bb70f73c40a76ee1032a",
+    "glassroad_ambush-4079-harbor": "d1f697e9468d0e315bbc492495328a7483ab7190bcb05adaeae11d4fca4e3e57",
+    "glassroad_ambush-4079-ridgepass": "e9b70a50f06556a0bbd84b43bf31252a4a45a24b0c752190d4c6a7bf87572ff6",
+    "glassroad_ambush-4079-rivergate": "ea178b62a33a05279daa3a9e9bf80e04fc5d0e7c32db7ff6d15d91dfa88161f3",
+    "glassroad_ambush-4079-sunspire": "77bfa5314078327e0bf1d535d9d90978a27a9376dd2a76b86f69d0d6cc689dc6",
+    "glassroad_ambush-4793-citadel": "a9733fc3f37bc303b67cda271376450cbb99e599584ff4ffeebd1016a39c2df9",
+    "glassroad_ambush-4793-greenwood": "df0fb45133b66edef5b5fdbac9df89a78ac69f12f04821e1cfbacefa8d57cc89",
+    "glassroad_ambush-4793-harbor": "b14e41ed936db43fbac428851678b17354742e9b0ec4da200638186c202700fd",
+    "glassroad_ambush-4793-ridgepass": "78b1bb76d49d4be06a4348404951b6f839e54335428dc06815de0ab81e54d09b",
+    "glassroad_ambush-4793-rivergate": "a491b568246e9c803ba3233982a0bad8fb7cc28d947a5908c07ac0f30515a4cb",
+    "glassroad_ambush-4793-sunspire": "dd7415a9f391162c0cbbc954ffd65aa49cc1fd355c46a707fb372bdc993c8ec2",
+    "glassroad_vanguard-4079-citadel": "c96bd03d674c999f1198a4040b2568ba287d551da3b66b84442dcc66bc87eee8",
+    "glassroad_vanguard-4079-greenwood": "154ecda8168cbf161706353a6a535ae22e1c65e23b1300ac087b9cc998f2b482",
+    "glassroad_vanguard-4079-harbor": "88b93879ee6fc5d862c760d3fab88b2e80ccc76e42e098198e501c8347163e22",
+    "glassroad_vanguard-4079-ridgepass": "01bb46f11d67390f9f0b3fb791d3f3fbbad865478aeba9a9aa359dd3ad4b6237",
+    "glassroad_vanguard-4079-rivergate": "2c2337f95f27f7cd7a132b0ba9f2fc7ed209e2fa12f51808e3d43c080e1ecc28",
+    "glassroad_vanguard-4079-sunspire": "8e99a6848a922c1ddba8d51596d57730fbbacb0151395af4d8c25dc0da09a5ce",
+    "glassroad_vanguard-4793-citadel": "9a7f5bfa636ac2f6b5c6b23347c673e4adcd3bcc5900c6297d3c0bff89d7f1d9",
+    "glassroad_vanguard-4793-greenwood": "8f313cf5e481a1bb7560d23dc70762c5fc530b2a35e7cc86d77b3a42659a6282",
+    "glassroad_vanguard-4793-harbor": "4cd076110a7011835e8cb66261bd2051cd3e954cd33f7faee589468f14fefb10",
+    "glassroad_vanguard-4793-ridgepass": "e3e0e3e430c0a8826f483a0a123d9cc78e92645728558c489c2f472959e6f911",
+    "glassroad_vanguard-4793-rivergate": "a3e707d4224670d31b3db99436d211eb2b6c8656c9a081b800635e2dfb5b54a3",
+    "glassroad_vanguard-4793-sunspire": "b81ebdc47b0478414590561ce53d6fa527c49e46076dfb21cb497d25fe0fae93"
+  },
+  "note": "Windows release PCK. Both sides use the same preset and heuristic AI. Winner 0 is blue (first), 1 red, 2 draw. Skills and weather are in blue, red order. Mirrored games share seeds. These are diagnostics, not independent playtests."
+}

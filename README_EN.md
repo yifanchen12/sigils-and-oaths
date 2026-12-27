@@ -5,13 +5,17 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.78.0-dev" src="https://img.shields.io/badge/version-0.78.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.78.1-dev" src="https://img.shields.io/badge/version-0.78.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.78.1-dev · Measured Strike** · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.1-dev) · [Two decisions on the battlefield](docs/release/v0781.md) · [216 paired games](docs/release/v0781-paired.json) · [Build and save checks](docs/release/qa-v0781.json)
+
+A wounded swordsman reaches F5. Should the Pyromancer spend a seven-mana spell on one target? The AI now considers a clean kill, the damage a defeated unit can deal, and whether spending its one-use mana boost would enable a useful commander action.
 
 **0.78.0-dev · Field Council** · [42 s campaign clip](docs/release/v078-field-council.mp4) · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev) · [Battle previews and loadouts](docs/release/v078.md) · [Windows checks](docs/release/qa-v078.json) · [216 match records](docs/release/v078-matchups.json)
 
