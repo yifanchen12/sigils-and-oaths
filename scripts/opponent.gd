@@ -96,7 +96,11 @@ static func _combat_value(battle: Battle, action: Dictionary, fields: Dictionary
 				"blessing": return 8.0 + mini(2, int(target.max_hp) - int(target.hp)) * 7.0 + mini(int(leader.amount), 5 - int(target.shield)) * 4.0
 				"firestrike":
 					var damage: int = battle.fire_damage(leader.amount)
-					return 30.0 + mini(damage, int(target.hp) + int(target.shield)) * 5.0 + (2000.0 if target.kind == "commander" and damage >= int(target.hp) + int(target.shield) else 0.0)
+					var remaining: int = int(target.hp) + int(target.shield)
+					var score: float = 30.0 + mini(damage, remaining) * 5.0
+					if damage >= remaining:
+						score += 2000.0 if target.kind == "commander" else 40.0 - _fall_risk(battle, target)
+					return score
 				"renewal":
 					var score: float = 0.0
 					for unit: Dictionary in battle.renewal_allies(side):
@@ -245,7 +249,10 @@ static func _combat_value(battle: Battle, action: Dictionary, fields: Dictionary
 					for other: Dictionary in battle.players[side].hand:
 						var option: Dictionary = battle.definition(other.card_id)
 						if option.cost == battle.players[side].mana + 1 and not battle.card_targets(other.uid, side).is_empty(): return 45.0
-					if battle.players[side].skill_cooldown == 0 and battle.hero(side).cost == battle.players[side].mana + 1: return 20.0
+					if battle.players[side].skill_cooldown == 0 and battle.hero(side).cost == battle.players[side].mana + 1:
+						# A legal kill can still defeat our own commander through a fall effect.
+						for cell: Vector2i in battle.hero_targets(side):
+							if _combat_value(battle, {"type": "hero", "target": cell}, fields, threats) > 0.0: return 20.0
 					return -1.0
 
 				"march": return 5.0 if battle.distance(target.pos, enemy_leader.pos) > int(target.range) else -1.0
