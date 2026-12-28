@@ -48,6 +48,8 @@ var enemy_reach_visible := false:
 var enemy_reach: Dictionary = {}
 var selected_unit: int = -1
 var predicted_losses: Dictionary = {}
+var fall_changes: Array = []
+var fall_blast: Array[Vector2i] = []
 var predicted_gains: Dictionary = {}
 var healing_preview := false
 var predicted_area: Array[Vector2i] = []
@@ -227,6 +229,8 @@ func reset_effects() -> void:
 	action_duration = 0.0
 	presentation_remaining = 0.0
 	predicted_losses.clear()
+	fall_changes = []
+	fall_blast.clear()
 	predicted_gains.clear()
 	predicted_area.clear()
 	motion_unit = -1
@@ -551,6 +555,17 @@ func _draw() -> void:
 				draw_line(rect.position + Vector2(6, tile - 5), rect.position + Vector2(tile - 6, tile - 5), Color(GOLD, 0.65), 2)
 			if cell == flash_cell and flash_alpha > 0:
 				draw_rect(rect.grow(-2), Color(GOLD, flash_alpha))
+	# One enclosing rim separates the blast from the spell's target squares.
+	for cell: Vector2i in fall_blast:
+		var center := cell_center(cell)
+		var half := tile * 0.5
+		draw_rect(Rect2(center - Vector2.ONE * half, Vector2.ONE * tile), Color("de503034"))
+		for direction: Vector2i in battle.DIRECTIONS:
+			if fall_blast.has(cell + direction): continue
+			var edge := center + Vector2(direction) * half
+			var offset := Vector2(direction).orthogonal() * half
+			draw_line(edge - offset, edge + offset, Color("501e21cc"), 4)
+			draw_line(edge - offset, edge + offset, Color("ffab81"), 2)
 	for order: Dictionary in battle.pending_orders:
 		var order_color: Color = BLUE if order.side == 0 else RED
 		for covered: Vector2i in battle.Orders.footprint(battle, order):
@@ -612,6 +627,16 @@ func _draw() -> void:
 	_draw_guard_links()
 	if not reduced_motion: _draw_weather(grid)
 	_draw_effects(tile)
+	for delta: Dictionary in fall_changes:
+		var danger: bool = delta.hp_after == 0
+		var ink := Color("ff8777") if danger or delta.net_loss > 0 else Color("8eddd8")
+		var point := cell_center(delta.position)
+		draw_rect(Rect2(point - Vector2.ONE * tile * 0.5, Vector2.ONE * tile).grow(-2), ink, false, 2.4)
+		if danger:
+			var badge := point + Vector2(tile * 0.29, -tile * 0.29)
+			draw_circle(badge, 10, Color("751f23"))
+			draw_arc(badge, 10, 0, TAU, 24, ink, 1.6, true)
+			_text("危", badge + Vector2(0, 4), 12, Color.WHITE)
 	if healing_preview:
 		for unit: Dictionary in battle.units:
 			var amount: int = predicted_gains.get(unit.id, {}).get("heal", 0)

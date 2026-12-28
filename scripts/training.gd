@@ -29,6 +29,8 @@ const WEST_POST := Vector2i(3, 5)
 const EAST_POST := Vector2i(8, 5)
 const FALLBACK := Vector2i(8, 6)
 const NORTH_SPEAR := Vector2i(8, 4)
+const EMBER_POST := Vector2i(5, 7)
+const CAIRN_POST := Vector2i(5, 5)
 const LESSONS: Array[Dictionary] = [
 	{"name": "部署、移动与克制", "steps": [
 		{"type": "play", "card": "spear", "target": DEPLOY, "text": "选中手牌「折锋·芙蕾」，部署到指挥官前方标出的空格。新部队必须贴着友军部署。"},
@@ -66,6 +68,10 @@ const LESSONS: Array[Dictionary] = [
 		{"type": "play", "card": "healer", "target": EAST_POST, "text": "驻守仍是 1/2。选「返灯·米芮」，借骑兵身旁的空格补上东桥。新兵上场就能驻守。"},
 		{"type": "end_turn", "target_hint": EAST_POST, "text": "西桥 D5 和东桥 I5 都有友军了。点「结束回合」，看米芮能否撑过敌方的进攻。"},
 	], "done": "双桥驻守 2/2。莉希活了下来，米芮也守住了桥。每次己方回合开始时两处都有友军，就能连续计数。"},
+	{"name": "最后一面盾", "steps": [
+		{"type": "play", "card": "ward", "target": EMBER_POST, "text": "维洛只剩 1 点生命。点「烈焰裁决」，悬停 F5 的托穆看反伤。按 Esc 取消，再用「石心未碎」保护维洛。"},
+		{"type": "hero", "target": CAIRN_POST, "text": "托穆倒下时会向上下左右各震两格，正好波及维洛。再点「烈焰裁决」，悬停 F5 查看护盾变化，然后点击托穆。"},
+	], "done": "托穆的阵亡效果对指挥官造成 1 点伤害，护盾替维洛挡下了这一击。"},
 ]
 
 var lesson: int = 0
@@ -82,6 +88,9 @@ func prepare(index: int) -> Battle:
 	bridge_target = ""
 	var defender: String = "warden" if lesson == 3 or LESSONS[lesson].get("relief", false) else "pyromancer"
 	var leader := "grove" if LESSONS[lesson].get("relief", false) else "warden"
+	if lesson == 7:
+		leader = "pyromancer"
+		defender = "warden"
 	var battle := Model.new(4211 + lesson, LESSONS[lesson].get("map", "greenwood"), leader, defender)
 	battle.set_commander_identity(1, "演练守军", defender)
 	battle.players[0].discard.append_array(battle.players[0].hand)
@@ -135,6 +144,13 @@ func prepare(index: int) -> Battle:
 			battle.turn = 9
 			_set_mana(battle, 5)
 			Model.ControlObjective.check_turn(battle)
+		7:
+			var commander := battle.commander(0)
+			commander.pos = EMBER_POST
+			commander.hp = 1
+			_supply(battle, "ward", 0)
+			_place(battle, "cairn_colossus", CAIRN_POST, 1).hp = 4
+			_set_mana(battle, 4)
 	return battle
 
 func current() -> Dictionary:
@@ -175,6 +191,9 @@ func announced_route(battle: Battle) -> Array[Vector2i]:
 
 func conclusion(battle: Battle) -> String:
 	var text: String = LESSONS[lesson].done
+	if lesson == 7:
+		var commander := battle.commander(0)
+		return "%s维洛还剩 %d 生命、%d 护盾。" % [text, commander.hp, commander.shield]
 	if LESSONS[lesson].get("archer_watch", false):
 		for site: Vector2i in MEDIC_SITES:
 			var medic := battle.unit_at(site)

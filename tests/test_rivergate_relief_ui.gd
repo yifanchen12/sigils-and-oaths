@@ -20,8 +20,10 @@ func run() -> void:
 	var index: int = game.council.map_options.find_custom(func(map: Dictionary) -> bool: return map.id == "rivergate")
 	check(index >= 0, "Rivergate is offered in the normal match setup")
 	if index >= 0:
+		await click(game.council.skirmish_tab.get_global_rect().get_center())
 		await click(game.council.map_buttons[index].get_global_rect().get_center())
 		await click(game.council.start_button.get_global_rect().get_center())
+		await accept_opening()
 		await verify_board()
 	print("RIVERGATE RELIEF UI: %d CHECKS | FAILURES: %d" % [checks, failures])
 	await finish_relief_test()

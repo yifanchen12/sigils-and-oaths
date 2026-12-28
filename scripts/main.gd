@@ -15,6 +15,7 @@ const MusterStore = preload("res://scripts/muster_store.gd")
 const MusterView = preload("res://scripts/muster_view.gd")
 const DeckEditorControl = preload("res://scripts/deck_editor.gd")
 const Effects = preload("res://scripts/effect_forecast.gd")
+const Fall = preload("res://scripts/fall_preview.gd")
 const LoreBook = preload("res://scripts/lore_book.gd")
 const CharacterArchiveView = preload("res://scripts/character_archive_view.gd")
 const CampaignSession = preload("res://scripts/campaign_session.gd")
@@ -48,6 +49,7 @@ var selected_unit: int = -1
 var inspected_card: int = -1
 var library_character_id: String = ""
 var hovered_cell := Vector2i(-1, -1)
+var fall_preview: Dictionary = {}
 var ai_running: bool = false
 var generation: int = 0
 var using_hero: bool = false
@@ -1726,9 +1728,7 @@ func _refresh() -> void:
 	_update_board()
 	_update_reach_legend()
 	_update_info()
-	var context_hint: Dictionary = _attack_context()
-	var effect_hint: Dictionary = _effect_context()
-	_show_hint(Effects.hint(effect_hint) if not effect_hint.is_empty() else (_attack_hint(context_hint) if not context_hint.is_empty() else message), error_message if context_hint.is_empty() and effect_hint.is_empty() else false)
+	if not _show_forecast_hint(): _show_hint(message, error_message)
 	if training == null and battle.winner != -1 and not story_view.visible:
 		if board.is_presenting():
 			%ResultOverlay.hide()
@@ -2062,12 +2062,29 @@ func _resolve_draw_warning(choice: StringName = &"") -> void:
 	if choice == &"proceed": _commit(pending.action, true)
 	else: _cancel()
 
-func _commit(action: Dictionary, accepted_fatigue: bool = false) -> void:
+func _warn_lethal_fall(action: Dictionary) -> bool:
+	# Keyboard input and clicks need not have hovered the intended target.
+	if battle.active_side != 0 or action.type not in ["attack", "unit_skill", "hero", "play"]: return false
+	var direct: Dictionary
+	var actor := battle.get_unit(action.get("unit_id", -1))
+	if action.type == "attack" or (action.type == "unit_skill" and actor.get("kind") == "archer"):
+		var target := battle.unit_at(action.target)
+		if target.is_empty() or actor.is_empty(): return false
+		direct = battle.attack_forecast(actor, target, 1 if action.type == "unit_skill" else 0)
+	else:
+		direct = Effects.predict(battle, action)
+	var result := Fall.predict(battle, action, direct)
+	if result.is_empty() or (not result.commander_falls and result.winner != 1 - result.side): return false
+	pending_draw = {"action": action.duplicate(), "turn": battle.turn, "generation": generation}
+	fatigue_warning.present_fall(battle, result)
+	return true
+
+func _commit(action: Dictionary, accepted_risk: bool = false) -> void:
 	if not pending_draw.is_empty(): return
 	if training != null and not training.allows(battle, action):
 		_show_hint("请先完成上方标出的练习步骤。", true)
 		return
-	if not accepted_fatigue and _warn_lethal_draw(action): return
+	if not accepted_risk and (_warn_lethal_draw(action) or _warn_lethal_fall(action)): return
 	var result: Dictionary = _apply_with_feedback(action)
 	error_message = not result.ok
 	message = str(result.message)
@@ -2192,17 +2209,41 @@ func _inspect_card(uid: int) -> void:
 func attack_prediction(attacker: Dictionary, target: Dictionary) -> Dictionary:
 	return battle.attack_forecast(attacker, target, 1 if using_unit_skill and attacker.kind == "archer" else 0)
 
-func _effect_context() -> Dictionary:
+func _pointed_action() -> Dictionary:
 	if not _player_can_act(): return {}
-	if _previewing_renewal(): return Effects.predict(battle, {"type":"hero", "target":Vector2i(-1, -1)})
+	if _previewing_renewal(): return {"type":"hero", "target":Vector2i(-1, -1)}
 	if not battle.inside(hovered_cell): return {}
 	var action: Dictionary = {"target": hovered_cell}
 	if using_unit_skill:
 		action.merge({"type": "unit_skill", "unit_id": selected_unit})
 	elif using_hero: action["type"] = "hero"
 	elif selected_card != -1: action.merge({"type": "play", "card_uid": selected_card})
+	elif board.attacks.has(hovered_cell): action.merge({"type": "attack", "unit_id": selected_unit})
 	else: return {}
-	return Effects.predict(battle, action)
+	return action
+
+func _effect_context() -> Dictionary:
+	var action := _pointed_action()
+	return {} if action.is_empty() or action.type == "attack" else Effects.predict(battle, action)
+
+func _with_falls(text: String) -> String:
+	if fall_preview.is_empty(): return text
+	if training != null and using_hero and not training.allows(battle, _pointed_action()):
+		text = text.trim_suffix("点击高亮目标确认。") + "按 Esc 取消，先为维洛加盾。"
+	return Fall.describe(fall_preview) + "\n\n" + text
+
+func _show_forecast_hint() -> bool:
+	if not fall_preview.is_empty():
+		_show_hint(Fall.hint(fall_preview), fall_preview.commander_falls or fall_preview.winner == 1 - fall_preview.side)
+		return true
+	var effect := _effect_context()
+	if not effect.is_empty():
+		_show_hint(Effects.hint(effect), false)
+		return true
+	var context := _attack_context()
+	if context.is_empty(): return false
+	_show_hint(_attack_hint(context), false)
+	return true
 
 func _attack_context() -> Dictionary:
 	if selected_card != -1 or using_hero or not _player_can_act() or not board.attacks.has(hovered_cell): return {}
@@ -2231,6 +2272,13 @@ func _update_attack_overlay() -> void:
 	var context: Dictionary = _attack_context()
 	if not context.is_empty():
 		board.predicted_losses = {context.attacker.id: context.prediction.attacker_loss, context.target.id: context.prediction.target_loss}
+	fall_preview = Fall.predict(battle, _pointed_action(), context.get("prediction", effect))
+	board.fall_changes = fall_preview.get("changes", [])
+	board.fall_blast.assign(fall_preview.get("blast", []))
+	for delta: Dictionary in board.fall_changes:
+		# Death effects can hit the original attacker again or restore damage.
+		board.predicted_losses[delta.unit_id] = maxi(0, delta.net_loss)
+		board.predicted_gains[delta.unit_id] = {"heal": maxi(0, -delta.net_loss), "shield": delta.net_shield}
 	board.queue_redraw()
 
 func _attack_forecast_text(context: Dictionary) -> String:
@@ -2271,14 +2319,9 @@ func _on_cell_hovered(cell: Vector2i) -> void:
 	_update_info()
 	var unit: Dictionary = battle.get_unit(selected_unit)
 	var target: Dictionary = battle.unit_at(cell)
-	var context: Dictionary = _attack_context()
-	var effect: Dictionary = _effect_context()
+	if _show_forecast_hint(): return
 	var orders: String = _orders_at(cell)
-	if not effect.is_empty():
-		_show_hint(Effects.hint(effect), false)
-	elif not context.is_empty():
-		_show_hint(_attack_hint(context), false)
-	elif not orders.is_empty():
+	if not orders.is_empty():
 		_show_hint(orders, false)
 	elif battle.inside(cell) and target.is_empty():
 		var terrain_name: String = battle.TERRAIN[battle.ground(cell)].name
@@ -2304,7 +2347,7 @@ func _update_info() -> void:
 	var effect: Dictionary = _effect_context()
 	if not effect.is_empty():
 		info_title.text = "效果预估 · " + str(effect.title)
-		info_body.text = Effects.describe(effect, battle)
+		info_body.text = _with_falls(Effects.describe(effect, battle))
 		return
 	if using_hero:
 		var chosen: Dictionary = battle.hero(0)
@@ -2314,7 +2357,7 @@ func _update_info() -> void:
 	var context: Dictionary = _attack_context()
 	if not context.is_empty():
 		info_title.text = "攻击预估 · " + str(context.target.name)
-		info_body.text = _attack_forecast_text(context)
+		info_body.text = _with_falls(_attack_forecast_text(context))
 		return
 	var uid: int = selected_card if selected_card != -1 else inspected_card
 	var instance: Dictionary = battle.hand_card(0, uid)
@@ -2445,18 +2488,18 @@ func _update_battle_peek() -> void:
 		var defender: Dictionary = context.target
 		var prediction: Dictionary = context.prediction
 		var asset: String = _portrait_for(defender)
-		battle_peek.present(Art.get_texture(asset), defender.name, "攻击预估 · " + ("可击杀" if prediction.target_loss >= defender.hp else "目标将存活"), _attack_forecast_text(context), RED, _portrait_focus(asset))
+		battle_peek.present(Art.get_texture(asset), defender.name, "攻击预估 · " + ("可击杀" if prediction.target_loss >= defender.hp else "目标将存活"), _with_falls(_attack_forecast_text(context)), RED, _portrait_focus(asset))
 	var effect: Dictionary = _effect_context()
 	if not effect.is_empty():
 		var target: Dictionary = battle.get_unit(effect.target_id)
 		if effect.effect == "renewal":
 			var portrait: String = _portrait_for(target) if effect.return_id.is_empty() else effect.return_id
-			battle_peek.present(Art.get_texture(portrait), effect.title, "效果预估 · %d 费" % battle.hero(0).cost, Effects.describe(effect, battle, true), TEAL, _portrait_focus(portrait))
+			battle_peek.present(Art.get_texture(portrait), effect.title, "效果预估 · %d 费" % battle.hero(0).cost, _with_falls(Effects.describe(effect, battle, true)), TEAL, _portrait_focus(portrait))
 		elif effect.has("cells") or target.is_empty():
-			battle_peek.present(Art.get_texture(str(effect.get("art", effect.effect))), effect.title, "范围预估 · " + battle.cell_name(hovered_cell), Effects.describe(effect, battle, true), RED if effect.amount > 0 else TEAL)
+			battle_peek.present(Art.get_texture(str(effect.get("art", effect.effect))), effect.title, "范围预估 · " + battle.cell_name(hovered_cell), _with_falls(Effects.describe(effect, battle, true)), RED if effect.amount > 0 else TEAL)
 		else:
 			var asset: String = _portrait_for(target)
-			battle_peek.present(Art.get_texture(asset), effect.title, "效果预估 · " + str(target.name), Effects.describe(effect, battle, true), TEAL if target.side == 0 else RED, _portrait_focus(asset))
+			battle_peek.present(Art.get_texture(asset), effect.title, "效果预估 · " + str(target.name), _with_falls(Effects.describe(effect, battle, true)), TEAL if target.side == 0 else RED, _portrait_focus(asset))
 	elif uid == -1 and not using_hero and context.is_empty():
 		for order: Dictionary in battle.pending_orders:
 			if order.pos != hovered_cell: continue

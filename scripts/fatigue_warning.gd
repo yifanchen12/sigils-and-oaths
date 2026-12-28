@@ -57,11 +57,34 @@ func _draw_badge() -> void:
 	badge.draw_arc(center, 38, 0, TAU, 64, Palette.GOLD, 2, true)
 
 func present(battle: Battle, order_name: String, risk: Dictionary) -> void:
+	title = "抽牌预警"
 	portrait = Art.get_texture(battle.commander_art_id(0))
 	badge.queue_redraw()
 	heading.text = "%s  ·  「%s」" % [battle.hero(0).name, order_name]
 	outcome.text = "生命 %d → %d     指挥官将倒下" % [risk.before, risk.after]
 	detail.text = "本次抽 %d 张，牌库还剩 %d 张。继续使用将输掉本场战斗。\n%s" % [
 		risk.draws, battle.players[0].deck.size(), EffectForecast.fatigue_text(risk, false)]
+	popup_centered()
+	get_ok_button().grab_focus()
+
+func present_fall(battle: Battle, result: Dictionary) -> void:
+	title = "阵亡效果预警"
+	portrait = Art.get_texture(battle.commander_art_id(0))
+	badge.queue_redraw()
+	heading.text = "%s  ·  %s" % [battle.hero(0).name, result.sources[0]]
+	outcome.text = "阵亡效果可能导致本战失利"
+	if result.winner == 2: outcome.text = "预计双方同时阵亡，平局"
+	elif result.commander_falls: outcome.text = "我方指挥官预计阵亡"
+	var change: Dictionary = result.changes[0]
+	if not result.commander_falls:
+		for casualty: Dictionary in result.changes:
+			if casualty.hp_after == 0 and battle.is_escort_unit(casualty.unit_id):
+				change = casualty
+				outcome.text = "护送目标预计阵亡，本战失利"
+				break
+	var target: String = "我方指挥官" if change.leader else change.name
+	var source: String = result.sources[0] if result.sources.size() == 1 else "%d 名部队" % result.sources.size()
+	detail.text = "%s倒下后，%s生命 %d → %d。" % [source, target, change.hp_before, change.hp_after]
+	detail.text += "\n" + ("预估未计入敌方隐藏陷阱。" if result.uncertain else "选择「仍然使用」才会执行这次行动。")
 	popup_centered()
 	get_ok_button().grab_focus()

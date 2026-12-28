@@ -26,8 +26,10 @@ func enter_map(id: String) -> bool:
 	var index: int = game.council.map_options.find_custom(func(item: Dictionary) -> bool: return item.id == id)
 	check(index >= 0, "selectable map " + id)
 	if index < 0: return false
+	await click(game.council.skirmish_tab.get_global_rect().get_center())
 	await click(game.council.map_buttons[index].get_global_rect().get_center())
 	await click(game.council.start_button.get_global_rect().get_center())
+	await accept_opening()
 	var model: Battle = game.battle
 	var painting := Artwork.texture(model)
 	check(model.map_definition.id == id and painting != null, "council opens " + id)

@@ -211,7 +211,55 @@ func resolve_relief_drill(suspended: Battle) -> void:
 	check(field.turn == turn + 2 and field.active_side == 0 and field.winner == 0 and field.objective.get("streak") == 2
 		and field.objective.get("last_check") == field.turn, "both posts score 2/2 only at the next friendly turn")
 	check(game.training.complete() and panel.instruction.text.contains("2/2") and panel.continue_button.is_visible_in_tree()
-		and panel.continue_button.text == "完成练习" and not overlay.visible and not game._player_can_act(), "lesson victory exposes only the training conclusion")
+		and panel.continue_button.text == "下一课" and not overlay.visible and not game._player_can_act(), "lesson victory exposes only the training conclusion")
+	await click(panel.continue_button.get_global_rect().get_center())
+
+func resolve_ward_drill() -> void:
+	var panel: Control = game.training_panel
+	check(game.training != null and game.training.lesson == 7 and panel.lesson_choice.text == "最后一面盾", "bridge relief leads to the eighth lesson")
+	if game.training == null or game.training.lesson != 7: return
+	await choose_lesson(0)
+	await choose_lesson(7)
+	var skill: Button = game.get_node("%ViewSkill")
+	check(skill.is_visible_in_tree() and skill.text.contains("烈焰裁决") and game.battle.commander(0).hp == 1, "the player controls the wounded pyromancer")
+	await click(skill.get_global_rect().get_center())
+	hover(game.board.global_position + game.board.cell_center(Course.CAIRN_POST))
+	await settle()
+	var target: Dictionary = game.battle.unit_at(Course.CAIRN_POST)
+	check(game.using_hero and game.board.spell_targets == [Course.CAIRN_POST]
+		and game.board.predicted_losses.get(target.id) == 4, "the lethal opening has a real spell target and damage preview")
+	check(game.fall_preview.get("commander_falls", false) and game.board.predicted_losses.get(game.battle.commander(0).id) == 1
+		and game.hint.text.contains("危险") and game.info_body.text.contains("生命 1 → 0"), "first hover warns about losing the commander before any commitment")
+	await cell(Course.CAIRN_POST)
+	check(game.training.step_index == 0 and game.battle.players[0].mana == 4 and game.battle.winner == -1
+		and game.battle.unit_at(Course.CAIRN_POST) == target and game.using_hero, "the guide blocks an accidental lethal cast without charging")
+	await key(KEY_ESCAPE)
+	check(not game.using_hero and game.board.predicted_losses.is_empty() and game.fall_preview.is_empty()
+		and game.board.fall_changes.is_empty() and game.training.step_index == 0, "the player can cancel the dangerous preview")
+	await select_hand("ward")
+	check(game.board.spell_targets == [Course.EMBER_POST], "ward can target the caster")
+	await cell(Course.EMBER_POST)
+	check(game.training.step_index == 1 and game.battle.commander(0).shield == 3 and game.battle.players[0].mana == 3, "one mana purchases the ward")
+	await click(panel.reset_button.get_global_rect().get_center())
+	var field: Battle = game.battle
+	var caster := field.commander(0)
+	check(game.training.step_index == 0 and caster.shield == 0 and field.players[0].mana == 4
+		and field.players[0].hand.size() == 1 and game.board.training_target == Course.EMBER_POST, "reset restores both the hand and the danger")
+	await select_hand("ward")
+	await cell(Course.EMBER_POST)
+	await click(skill.get_global_rect().get_center())
+	hover(game.board.global_position + game.board.cell_center(Course.CAIRN_POST))
+	await settle()
+	check(game.using_hero and game.board.training_target == Course.CAIRN_POST and game.board.spell_targets == [Course.CAIRN_POST], "firestrike now points to the colossus")
+	check(not game.fall_preview.get("commander_falls", true) and game.board.predicted_losses.get(caster.id, 0) == 0
+		and game.board.predicted_gains.get(caster.id, {}).get("shield") == -1 and caster.shield == 3
+		and game.hint.text.contains("护盾 3 → 2") and game.info_body.text.contains("护盾 3 → 2"), "the safe preview forecasts exactly one shield lost")
+	await cell(Course.CAIRN_POST)
+	check(game.training.complete() and field.unit_at(Course.CAIRN_POST).is_empty() and field.winner == -1
+		and caster.hp == 1 and caster.shield == 2 and field.players[0].mana == 0, "the final shot destroys the colossus and costs one shield")
+	check(game.fall_preview.is_empty() and game.board.fall_changes.is_empty(), "the committed cast clears both forecasts")
+	check(panel.instruction.text.contains("1 生命、2 护盾") and panel.continue_button.is_visible_in_tree()
+		and panel.continue_button.text == "完成练习" and not game.get_node("%ResultOverlay").visible and not game._player_can_act(), "the last exercise offers a safe return to the council")
 	await click(panel.continue_button.get_global_rect().get_center())
 
 func run() -> void:
@@ -381,6 +429,7 @@ func run() -> void:
 	await click(game.training_panel.reset_button.get_global_rect().get_center())
 	await resolve_bridge_drill(1)
 	await resolve_relief_drill(suspended)
+	await resolve_ward_drill()
 	check(game.council.visible and game.training == null and game.battle == suspended and Snapshot.capture(game.battle) == old_state, "completion resumes the identical suspended battle from its original menu")
 	check(not game.board.enemy_reach_visible, "return restores the suspended match's map layers")
 	check(is_equal_approx(game.board.zoom,former_zoom) and game.board.pan.is_equal_approx(former_pan), "leaving training restores the suspended match camera")
