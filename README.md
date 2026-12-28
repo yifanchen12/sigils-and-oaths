@@ -7,9 +7,13 @@
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**试玩 0.77.0-dev《双桥换防》**　莉希还剩 1 点生命。先让她退到岸上，再借她身旁的空格派医师上桥。从主界面的「实战教程」选第七课，亲手试一次换防。[Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev) · [实机影片](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-relief.mp4) · [第八章图解](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-story.md) · [本版说明](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/README.md) · [实机验收](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.77.0-dev/release-verification-v077.json)
+**[Windows 试玩下载 · 0.78.0-dev](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev)**　[查看全部公开版本](https://github.com/yifanchen12/sigils-and-oaths/releases)
 
-![双桥换防 · 补上东桥的空位](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-reinforce.png)
+**开发进展 · 0.79.2「阵地救援」**　当瑟薇独自守在南岸，按 T 就能找到隔壁的米芮。选择急救后，再点 F6 才会消耗法力。第十四章还有另一支队伍要跨河，抢下对岸的闸口。
+
+[本版源码](https://github.com/yifanchen12/sigils-and-oaths/tree/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e) · [双点驻守实战](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0792.md) · [首章 32 秒实机](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0791-first-march.mp4) · [第八课](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v079.md) · [完整玩法指南](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/README.md) · [Windows 验证](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/qa-v0792.json)
+
+![第十四章 · 米芮在南岸为瑟薇急救](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/steam/gameplay/65-first-aid.png)
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 

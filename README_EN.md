@@ -7,9 +7,13 @@
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
 <p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
-**Play 0.77.0-dev · Bridge Relief**　Withdraw a wounded rider, then send a medic onto the bridge. Select the seventh tutorial to try the maneuver. The game is in Simplified Chinese. [Windows downloads](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.77.0-dev) · [Story runs](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-story.md) · [Changes](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077.md) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/README_EN.md) · [Campaign and UI checks](https://github.com/yifanchen12/sigils-and-oaths/releases/download/v0.77.0-dev/release-verification-v077.json)
+**[Windows preview · 0.78.0-dev](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev)**　[All public releases](https://github.com/yifanchen12/sigils-and-oaths/releases)
 
-![Bridge Relief · Taking over the eastern bridge](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/f584268849c73ccbdc29e0bc92ffdf7efcbf7c50/docs/release/v077-reinforce.png)
+**In development · 0.79.2 Field Aid**　Press T to find a medic for a wounded defender. Confirm on the board to heal the southern guard while the second squad crosses the river. The game runs in Simplified Chinese.
+
+[Source](https://github.com/yifanchen12/sigils-and-oaths/tree/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e) · [Two-post defense](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0792.md) · [First March gameplay](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0791-first-march.mp4) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/README_EN.md) · [Windows checks](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/qa-v0792.json)
+
+![Chapter fourteen · Field aid on the southern bank](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/steam/gameplay/65-first-aid.png)
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
