@@ -59,6 +59,7 @@ func run() -> void:
 	await deadline(114, "最后机会", "last-small")
 	await deadline(125, "转攻敌将", "counter-small")
 	await current_relief()
+	await support_post()
 	await mount(Session.create_encounter(scenarios.c17_runner).battle)
 	await settle()
 	check(game.order_strip.pins.size() == 3 and game.order_strip.pins.back().is_visible_in_tree(), "three relay stations")
@@ -78,11 +79,62 @@ func run() -> void:
 	check(not game.order_strip.visible and not guide.visible, "skirmish has no mission UI")
 	root.size = Vector2i(1920, 1080)
 	game.settings.values.reading_size = 100
+	await support_post()
 	await bridge_opening(last_stand.bridge)
 	print("FIELD GUIDE UI: %d CHECKS | %d FAILURES | DISPLAY: %s" % [checks, failures, DisplayServer.get_name()])
 	game.queue_free()
 	await settle()
 	quit(0 if failures == 0 else 1)
+
+func support_post() -> void:
+	var field: Battle = Session.create_encounter(scenarios.c14_tower_channel).battle
+	var course := Course.new()
+	var cell := Vector2i(5, 6)
+	var guard := course._place(field, "sword", cell, 0)
+	var spear := course._place(field, "spear", cell + Vector2i.DOWN, 0)
+	var medic := course._place(field, "healer", cell + Vector2i.RIGHT, 0)
+	guard.hp = 1
+	course._set_mana(field, 5)
+	await mount(field)
+	game._show_hint("携带军备和军需出征。".repeat(16), false)
+	await settle()
+	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	check(screen.encloses(game.hint.get_global_rect()), "long resume text fits the screen")
+	check(game.hint.get_line_count() <= 2 and game.hint.tooltip_text == game.hint.text, "wrapped hint has its full tooltip")
+	var board_rect: Rect2 = game.board.get_global_rect()
+	game._show_hint("守住据点", false)
+	await settle()
+	check(game.board.get_global_rect() == board_rect, "long and short hints keep the board still")
+	var guide: Control = game.field_guide
+	var first_click := true
+	for member: Dictionary in [medic, medic, spear, guard]:
+		var before := Snapshot.capture(field)
+		await key(KEY_T)
+		await click(guide.point_buttons[0])
+		var actions := Guide.choices(field, cell)
+		var idx := actions.find_custom(func(item: Dictionary) -> bool: return item.kind == "support" and item.unit == member.id)
+		check(idx >= 0 and idx < guide.choices_box.get_child_count(), "legal aid button", member.kind)
+		if idx < 0 or idx >= guide.choices_box.get_child_count():
+			await key(KEY_ESCAPE)
+			return
+		var target: Vector2i = spear.pos if member == spear else cell
+		var button: Button = guide.choices_box.get_child(idx)
+		button.grab_focus()
+		await settle()
+		check(button.text.contains(field.cell_name(target)) and screen.encloses(button.get_global_rect()), "aid shows its clickable cell", member.kind)
+		await click(button)
+		check(game.using_unit_skill and game.selected_unit == member.id and not guide.visible, "arm support without casting", member.kind)
+		check(game.board.order_focus_cell == target and Snapshot.capture(field) == before, "only focus the skill target")
+		if first_click:
+			first_click = false
+			await key(KEY_ESCAPE)
+			check(not game.using_unit_skill and Snapshot.capture(field) == before, "cancel before spending mana")
+			continue
+		var mana: int = field.players[0].mana
+		await click_cell(target)
+		check(not game.error_message and not game.using_unit_skill and field.players[0].mana == mana - 1, "confirm once on the board", member.kind)
+		check(Guide.choices(field, cell).all(func(item: Dictionary) -> bool: return item.unit != member.id), "used action removed")
+	check(guard.hp == 4 and guard.shield == 3 and spear.guarding and field.objective.streak == 0, "heal, guard and shield without advancing objective")
 
 func current_relief() -> void:
 	# Use the seventh exercise's live position with the normal, unrestricted field guide.

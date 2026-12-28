@@ -44,17 +44,17 @@ static func retry_advice(setup: Dictionary) -> Dictionary:
 		"c12_joint_depot":
 			if supply.is_empty():
 				return {"picks": ARCHERS, "label": "北岸军备",
-					"brief": "北岸量轴 · 打开「军备建议」试配双弓。先把援兵送到 F9、K9 附近，弓手隔一格掩护。",
-					"tip": "测量位和装车口要同时守住两次。前排受伤时，从旁边增援换防。"}
+					"brief": "北岸量轴 · 打开「军备建议」试配双弓。想少换牌，可只在压阵位装「八响破阵弦」。",
+					"tip": "F9、K9 要同时守住两次。敌军并排挡路时，试用破阵弦清盾，再派兵补位。"}
 		"c14_upstream_channel":
-			if supply.is_empty(): return {"brief": "架桥夺闸 · 可在军需中选「无声弦·蓝铎」。把他派上桥或军道，能拆掉本格和相邻格的敌方陷阱。"}
-			if supply == "reed_watch": return {"brief": "蓝铎已随队。把他派到桥上，先为相邻友军加盾，再从他身旁增援北岸。"}
+			if supply.is_empty(): return {"brief": "架桥夺闸 · 军需可选「无声弦·蓝铎」，先遣位配「澄弦·沐绮」。把蓝铎部署在桥上，可拆陷阱、加盾。"}
+			if supply == "reed_watch": return {"brief": "蓝铎已随队，可让先遣位的沐绮掩护他过桥。先留人守 F6，再向 K9 增援。"}
 		"c14_tower_channel":
 			if supply == "reed_toll":
 				return {"picks": {"vanguard": "rook_pickets", "company": "breakline_sappers", "reserve": "silver_bulwark"},
-					"label": "护印军备", "brief": "护印夺闸 · 打开「军备建议」试配两名枪卫。让鸦珀站在守军身旁，替守军承受普攻。",
-					"tip": "洛珀能破除左右相邻敌兵的护盾。等瑟薇进场，让她给十字两格内的友军补血加盾。"}
-			return {"brief": "护印夺闸 · 军需选「暗中有人接应」后，可打开「军备建议」试配援护阵容。"}
+					"label": "护印军备", "brief": "护印夺闸 · 打开「军备建议」试配两名枪卫。先守 F6，再夺 K9，趁邻格有援兵时换防。",
+					"tip": "F6 守军负伤时，可让他退到邻格，派瑟薇换防。K9 一空，趁机派兵补位。"}
+			return {"brief": "护印夺闸 · 先守 F6，再夺 K9。军需选「暗中有人接应」后，可打开「军备建议」试配换防阵容。"}
 	return {}
 
 static func _fits(slot: Dictionary, card: Dictionary) -> bool:

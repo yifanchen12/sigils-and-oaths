@@ -1969,13 +1969,14 @@ func _accept_guide(cell: Vector2i, choice: Dictionary) -> void:
 	if not field_guide.visible or field_guide.field != battle: return
 	_close_guide()
 	if not _player_can_act() or not Guide.choices(battle, cell).has(choice): return
-	using_unit_skill = false
+	using_unit_skill = choice.kind == "support"
 	using_hero = false
 	inspected_card = -1
 	selected_unit = choice.get("unit", -1)
 	selected_card = choice.get("uid", -1)
 	if selected_card != -1: draw_presentation.dismiss_uid(selected_card)
 	var target := cell
+	if using_unit_skill: target = choice.target
 	if choice.kind == "approach": target = battle.get_unit(selected_unit).pos
 	elif choice.kind == "reinforce": target = battle.commander(0).pos
 	hovered_cell = target
@@ -2576,6 +2577,7 @@ func _unit_status(unit: Dictionary) -> String:
 func _show_hint(value: String, is_error: bool) -> void:
 	var save_failed: bool = campaign_active and campaign_session.unsaved
 	hint.text = "战役尚未保存 · " + campaign_session.notice + "（回战前页重试）" if save_failed else value
+	hint.tooltip_text = hint.text
 	hint.add_theme_color_override("font_color", RED if is_error or save_failed else Color("a1c4b6"))
 
 func _end_turn() -> void:

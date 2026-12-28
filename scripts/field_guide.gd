@@ -45,6 +45,7 @@ static func choices(battle: Battle, cell: Vector2i) -> Array[Dictionary]:
 		if entry.active and entry.cell == cell: point = entry
 		if entry.active and entry.state == "held": occupied.append(entry.cell)
 	if point.is_empty(): return direct
+	if status.kind == "hold" and point.state == "held": return _support_choices(battle, cell)
 	var rescue: bool = status.kind == "escort"
 	var advance: Array[Dictionary] = []
 	for unit: Dictionary in battle.units:
@@ -78,6 +79,27 @@ static func choices(battle: Battle, cell: Vector2i) -> Array[Dictionary]:
 			if can_land: direct.append(item)
 			else: advance.append(item)
 	return advance if direct.is_empty() else direct
+
+static func _support_choices(battle: Battle, cell: Vector2i) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for unit: Dictionary in battle.units:
+		if unit.side != 0 or unit.get("hidden", false): continue
+		# Spearmen activate guard on their own square, not on the adjacent defender.
+		var target: Vector2i = unit.pos
+		match unit.kind:
+			"healer": target = cell
+			"spear":
+				if battle.distance(unit.pos, cell) != 1: continue
+			"sword":
+				if unit.pos != cell: continue
+			_: continue
+		if target not in battle.skill_targets(unit): continue
+		var skill := battle.unit_skill(unit)
+		var at := battle.cell_name(unit.pos)
+		var aim := "点 " + at if target == unit.pos else at + " → " + battle.cell_name(target)
+		var text := "%s  %d费    %s    %s" % [skill.name, skill.cost, unit.name, aim]
+		result.append({"unit": unit.id, "text": text, "kind": "support", "target": target})
+	return result
 
 func _ready() -> void:
 	hide()
@@ -257,6 +279,7 @@ func _inspect(point: Dictionary) -> void:
 		caption.text = title + ("    已完成接应，可离开此处。" if point.state == "done" else "    请先接应前一站。")
 	elif point.state == "held" and report.kind != "escort":
 		caption.text = title + "    请守到下次己方回合开始。"
+		if not options.is_empty(): caption.text += "可就地支援，选中后到战场确认。"
 	elif options.is_empty():
 		caption.text = title + "    暂无可选部队，先查看战场和手牌。"
 	elif options[0].kind in ["approach", "reinforce"]:

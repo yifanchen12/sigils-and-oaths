@@ -68,6 +68,32 @@ func verify_loadout(id: String, supply: String, mode: String, aid: String, label
 	view.open(story.setup, supply, before, 8, story.view_token, 100)
 	check(not view.suggest_button.visible and not view.status.text.contains(advice.tip), "new briefing clears advice")
 
+func verify_field_options() -> void:
+	show_mission("c12_joint_depot", "", "standard")
+	var north: Dictionary = story.retry_advice
+	check(north.picks == Armory.ARCHERS and north.brief.contains("只在压阵位装「八响破阵弦」"), "single card alternative keeps the full preview intact")
+	check(north.tip.contains("F9、K9") and north.tip.contains("两次"), "north bank names both posts and checks")
+	var light := Armory.prepare(story.setup, "", {"reserve":"copper_boltline"}, true)
+	check(light.ok and light.swaps.size() == 1 and light.battle.opening.reserved_draws[0][0].draw == 8, "one reserve replacement is playable")
+	show_mission("c12_joint_depot", "ferry_pikeman", "standard")
+	check(story.retry_advice.is_empty(), "different north bank supply leaves the briefing alone")
+	show_mission("c14_tower_channel", "", "standard")
+	check(not story.retry_advice.has("picks") and story.text_body.text.contains("暗中有人接应"), "tower loadout awaits matching requisition")
+	show_mission("c14_tower_channel", "reed_toll", "standard")
+	var tower: Dictionary = story.retry_advice
+	check(tower.picks == {"vanguard":"rook_pickets", "company":"breakline_sappers", "reserve":"silver_bulwark"}, "tower preview retains both guards")
+	for line: String in [tower.brief, tower.tip]:
+		check(line.contains("F6") and line.contains("K9") and line.contains("换防"), "tower rotation remains visible after equipping")
+	for supply: String in ["", "reed_watch"]:
+		show_mission("c14_upstream_channel", supply, "standard")
+		var text: String = story.retry_advice.brief
+		check(text.contains("蓝铎") and text.contains("沐绮") and not story.retry_advice.has("picks"), "optional pairing, no loadout change")
+		check(text.contains("已随队") == (supply == "reed_watch"), "requisition status agrees with selection")
+	var paired := Armory.prepare(story.setup, "reed_watch", {"vanguard":"reedglass_bow"}, true)
+	check(paired.ok and paired.swaps.size() == 1 and paired.battle.opening.reserved_draws[0][0].draw == 2, "archers can be combined")
+	show_mission("c14_upstream_channel", "mud_sluice", "standard")
+	check(story.retry_advice.is_empty(), "other upstream requisition has no archer recommendation")
+
 func run() -> void:
 	story = StoryView.new()
 	root.add_child(story)
@@ -82,9 +108,7 @@ func run() -> void:
 	for variant: String in ["c12_split_depot", "c12_hold_depot", "c08_isolate", "c08_buffer"]:
 		show_mission(variant, "", "standard")
 		check(story.retry_advice.is_empty(), "wrong route or aid is excluded")
-	for supply: String in ["", "reed_watch"]:
-		show_mission("c14_upstream_channel", supply, "standard")
-		check(story.text_body.text.contains("蓝铎") and not story.retry_advice.has("picks"), "requisition only")
+	verify_field_options()
 	show_mission("c14_upstream_channel", "reed_watch", "story")
 	check(story.retry_advice.is_empty(), "standard tips disappear on difficulty change")
 	view.queue_free()
