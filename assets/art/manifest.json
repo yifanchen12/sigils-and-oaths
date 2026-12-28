@@ -3661,15 +3661,15 @@
       "id": "v063-full-ridge_courier",
       "path": "assets/art/characters/v3/full/ridge_courier.png",
       "size": [
-        545,
-        848
+        1005,
+        1565
       ],
       "mode": "RGBA",
-      "sha256": "86275208da0f201afccfecd2f9d8428d4fc68dfde3136feb261def0310d45fc2",
+      "sha256": "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac",
       "role": "Original adult full-body character illustration for card viewer and narrative profiles.",
       "prompt_file": "assets/art/characters/v3/production.json",
-      "processing": "Native image generation; deterministic alpha cleanup, component separation and atlas packing with tools/prepare_character_redraw.py. Full-body and chibi designs generated separately.",
-      "status": "Active in Windows 0.64.0-dev"
+      "processing": "Original ImageGen revision from the earlier in-game portrait. The full-body illustration uses the transparent output directly.",
+      "status": "Active in Windows 0.79.3-dev"
     },
     {
       "id": "v063-full-ridge_listener",
@@ -3801,15 +3801,15 @@
       "id": "v063-full-shale_lancer",
       "path": "assets/art/characters/v3/full/shale_lancer.png",
       "size": [
-        497,
-        965
+        1024,
+        1536
       ],
       "mode": "RGBA",
-      "sha256": "cfa9bd9d389e2176670fb8c98a16b6ac686a25e0fea7c760472bebe0519635b4",
+      "sha256": "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f",
       "role": "Original adult full-body character illustration for card viewer and narrative profiles.",
       "prompt_file": "assets/art/characters/v3/production.json",
-      "processing": "Native image generation; deterministic alpha cleanup, component separation and atlas packing with tools/prepare_character_redraw.py. Full-body and chibi designs generated separately.",
-      "status": "Active in Windows 0.64.0-dev"
+      "processing": "Original ImageGen revision from the earlier in-game portrait. The full-body illustration uses the transparent output directly.",
+      "status": "Active in Windows 0.79.3-dev"
     },
     {
       "id": "v063-full-shoal_arbalest",
@@ -4071,11 +4071,11 @@
         512
       ],
       "mode": "RGBA",
-      "sha256": "edf32b889f0e62b1f40f5b65af101ba16278440b9fbf52effccc1459afb145db",
+      "sha256": "ed6a69d90e10313dd6f0069b1eca413547297d14578e9d258bba1c31bcc76c86",
       "role": "Adult character portrait atlas, in the production record slot order.",
       "prompt_file": "assets/art/characters/v3/production.json",
-      "processing": "Native image generation; deterministic alpha cleanup, component separation and atlas packing with tools/prepare_character_redraw.py. Full-body and chibi designs generated separately.",
-      "status": "Active in Windows 0.64.0-dev"
+      "processing": "Only ridge_courier was replaced. Top square packed at 512 px using Godot Lanczos, other two atlas slots are pixel-identical to 0.79.2.",
+      "status": "Active in Windows 0.79.3-dev"
     },
     {
       "id": "v063-expansion-cast-04",
@@ -4309,11 +4309,11 @@
         512
       ],
       "mode": "RGBA",
-      "sha256": "92e8f9124bca1cb5a8c60e2a209e286376145bec0c6ef9396fc37d9788ce4693",
+      "sha256": "53affb335ac048fed0367e4c7eb2103ad734fd632ff7ed8af7dd41e3e18ae479",
       "role": "Adult character portrait atlas, in the production record slot order.",
       "prompt_file": "assets/art/characters/v3/production.json",
-      "processing": "Native image generation; deterministic alpha cleanup, component separation and atlas packing with tools/prepare_character_redraw.py. Full-body and chibi designs generated separately.",
-      "status": "Active in Windows 0.64.0-dev"
+      "processing": "Only shale_lancer was replaced. Top square packed at 512 px using Godot Lanczos, other two atlas slots are pixel-identical to 0.79.2.",
+      "status": "Active in Windows 0.79.3-dev"
     },
     {
       "id": "v063-expansion-cast-21",

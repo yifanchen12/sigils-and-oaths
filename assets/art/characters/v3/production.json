@@ -1,5 +1,5 @@
 {
-  "version": "0.64.0-dev",
+  "version": "0.79.3-dev",
   "target_identities": 84,
   "adult_policy": "Every character is an adult. Narrative identity and gameplay IDs are preserved; appearances are newly designed.",
   "style_reference": "User-approved original crimson parasol diviner. Thin hand-drawn contours, matte cel colors, lavender shadows, varied poses.",
@@ -99,6 +99,22 @@
           "prompt": "Create a game-ready CHIBI battlefield sprite atlas, redrawing the adult fantasy characters from IMAGE 1 in compact 3.2-head-tall proportions. IMAGE 1 is the EXACT identity guide: keep the left-to-right characters' genders, adult ages, hairstyles, hair colors, main costume colors, distinctive weapons and ornaments. IMAGE 2 is ONLY the target miniature proportions and clean cel rendering guide, not the identities. These are stylized representations of ADULT warriors, not children. Simplify their costumes into fully opaque practical battle tunics, trousers/tights and boots, with covered torsos; no sexy pose or exposed cleavage on the miniatures. Each figure in a readable neutral action-ready three-quarter front pose angled slightly right, both feet on a shared baseline. Remove chairs, stools, scroll seats, plinths, crates, branches and purely presentation props. Retain character weapons, staffs, shields, medical lanterns and signature gear. Horse riders MUST remain mounted on a complete little horse with all four legs. Crisp confident fine dark contours, two-tone matte cel shading, no gradients or 3D plastic shine. Clean solid local colors, large clear faces, lavender shadow shapes. True transparent alpha; no text, no labels, no ground, no backdrop, no circular bases. Exactly THREE separate independent full-body miniatures in one horizontal row in the SAME LEFT-TO-RIGHT ORDER as the first image. Keep each complete weapon and horse inside its own column. At least 6% blank exterior margins and generous blank gutters; no overlapping or touching silhouettes.",
           "native_file": "exec-49f41cd5-aa52-40cb-afef-a92fc59ed0aa.png",
           "sha256": "abe1e0009cbae3651c1422a9b6137978c66efe0bcc5783727ca3add748de2c43"
+        }
+      },
+      "adult_overrides": {
+        "ridge_courier": "assets/art/characters/v3/sources/ridge_courier-v0793.png"
+      },
+      "redraw_0793": {
+        "ridge_courier": {
+          "tool": "image_gen",
+          "reference_commit": "91a5d210b056fc3239ad8208dc786822177a89a3",
+          "reference_file": "assets/art/characters/v3/full/ridge_courier.png",
+          "reference_sha256": "86275208da0f201afccfecd2f9d8428d4fc68dfde3136feb261def0310d45fc2",
+          "brief": "Keep the adult rose-haired courier in a white and navy uniform, black horse, loose envelope, teal mailbag and curved saber. Separate raised forelegs and preserve all four hooves. Fine ink, restrained cel shading, transparent sprite.",
+          "original_png_sha256": "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac",
+          "full_body": "Direct transparent output. Retains original padding.",
+          "card_slot": "Upper square packed with Godot 4.7.2, Lanczos filter.",
+          "miniature": "Unchanged"
         }
       }
     },
@@ -547,6 +563,22 @@
           "native_file": "exec-556e4387-d512-460a-bccc-fee6bdc18b5b.png",
           "sha256": "d963d5d7de2383f101cddbd04e03f8b22735e8f462b2f8ec31a875b988abb230"
         }
+      },
+      "adult_overrides": {
+        "shale_lancer": "assets/art/characters/v3/sources/shale_lancer-v0793.png"
+      },
+      "redraw_0793": {
+        "shale_lancer": {
+          "tool": "image_gen",
+          "reference_commit": "91a5d210b056fc3239ad8208dc786822177a89a3",
+          "reference_file": "assets/art/characters/v3/full/shale_lancer.png",
+          "reference_sha256": "cfa9bd9d389e2176670fb8c98a16b6ac686a25e0fea7c760472bebe0519635b4",
+          "brief": "Preserve the silver-haired adult captain, amber eyes, double spear and green floral silk sleeves. Separate both legs and pointed boots in the airborne lunge. Keep pale lavender ribbons behind the legs, matching linework and genuine alpha.",
+          "original_png_sha256": "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f",
+          "full_body": "Direct transparent output. Retains original padding.",
+          "card_slot": "Upper square packed with Godot 4.7.2, Lanczos filter.",
+          "miniature": "Unchanged"
+        }
       }
     },
     {
@@ -821,7 +853,7 @@
       "full": "assets/art/characters/v3/full/ridge_courier.png",
       "sheet": "cast-03",
       "slot": 2,
-      "full_sha256": "86275208da0f201afccfecd2f9d8428d4fc68dfde3136feb261def0310d45fc2"
+      "full_sha256": "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac"
     },
     {
       "id": "ridge_archer",
@@ -1171,7 +1203,7 @@
       "full": "assets/art/characters/v3/full/shale_lancer.png",
       "sheet": "cast-20",
       "slot": 1,
-      "full_sha256": "cfa9bd9d389e2176670fb8c98a16b6ac686a25e0fea7c760472bebe0519635b4"
+      "full_sha256": "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f"
     },
     {
       "id": "bracken_hussar",
