@@ -5,13 +5,19 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.2-dev" src="https://img.shields.io/badge/version-0.79.2--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.3-dev" src="https://img.shields.io/badge/version-0.79.3--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.79.3-dev · Courier and Lancer** · [Gallery walkthrough](docs/release/v0793.md) · [Windows checks](docs/release/qa-v0793.json) · [Asset review sheet](docs/release/rights-v0793.csv)
+
+Open the card library (军团牌库) and search for 西珀 or 芙缇. Both have revised full illustrations. The library detail panel now follows the same focal point as the corresponding card and armory preview.
+
+![The courier and his rearing horse in the Windows gallery](docs/release/v0793/ridge_courier-full.png)
 
 **0.79.2-dev · Field Aid** · [A two-post defense](docs/release/v0792.md) · [Windows checks](docs/release/qa-v0792.json) · [Asset review sheet](docs/release/rights-v0792.csv)
 

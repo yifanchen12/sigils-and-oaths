@@ -5,13 +5,19 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.2-dev" src="https://img.shields.io/badge/version-0.79.2--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.3-dev" src="https://img.shields.io/badge/version-0.79.3--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
 卡牌决定你手里有什么，棋盘决定它们能做什么。新部队可以部署在任意友军的上下左右相邻格，包括刚召唤的部队。你可以沿着阵线连续增援，抢桥、占领高地，也要防止突进过深，让对手找到反击的空隙。
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
+
+**0.79.3-dev · 驿骑与碎岩** · [牌库实机与查验方法](docs/release/v0793.md) · [Windows 验证](docs/release/qa-v0793.json) · [资源核验表](docs/release/rights-v0793.csv)
+
+从首页打开「军团牌库」，搜「西珀」或「芙缇」，点右上角「查看完整立绘」。西珀的黑马扬起双蹄，芙缇在半空转枪，双脚一收一放。卡牌下方的详情图也跟随每位角色的脸部位置取景。
+
+![西珀与黑马的完整立绘，取自 Windows 牌库](docs/release/v0793/ridge_courier-full.png)
 
 **0.79.2-dev · 阵地救援** · [第十四章双点驻守图解](docs/release/v0792.md) · [Windows 实测](docs/release/qa-v0792.json) · [资源核验表](docs/release/rights-v0792.csv)
 

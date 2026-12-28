@@ -1,0 +1,408 @@
+{
+  "version": "0.79.3-dev",
+  "source_commit": "dc7269af0929b558b97cb6f97e83318530927ebe",
+  "status": "passed",
+  "coverage": "Windows local build checks only. External playtesting, commercial rights and public downloads are separate. Prior campaign replay results are documented in 0.79.2.",
+  "windows_files": {
+    "sigils-and-oaths-0.79.3-dev-windows-x64.zip": {
+      "sha256": "db86ea47124893e2fadabe6c1ff4e1e2c324fc2988ebc2b649cf2c63912085c9",
+      "bytes": 432307927
+    },
+    "sigils-and-oaths-0.79.3-dev-windows-x64.msi": {
+      "sha256": "b4dc77de76aa07ec2bf590b9a3f9af4143a84b8ed7e90371f330b0a8eafc9e48",
+      "bytes": 425099264
+    }
+  },
+  "pck_sha256": "a23bce06f9c5ca6275c30f9d251aabad89fe5bbdc51eeb15f1d2ce2624a65c06",
+  "resources": 344,
+  "package_members": 813,
+  "local_launch": "passed",
+  "zip_and_staged_files_matched": 8,
+  "msi": {
+    "previous": "0.79.2-dev",
+    "current": "0.79.3-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "rules": {
+    "warfront_cards": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "WARFRONT CARDS: 148 CHECKS | FAILURES: 0"
+      ]
+    },
+    "pilgrim_cards": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "PILGRIM CARDS: 254 CHECKS | FAILURES: 0"
+      ]
+    },
+    "field_aid": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "FIELD AID CHECKS: 45 | FAILURES: 0"
+      ]
+    },
+    "field_orders": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "FIELD ORDERS CHECKS: 942 | FAILURES: 0"
+      ]
+    },
+    "character_archive": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "CHARACTER ARCHIVE: 8330 CHECKS | 0 FAILURES"
+      ]
+    },
+    "deck_search": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "DECK SEARCH CHECKS: 61 | FAILURES: 0"
+      ]
+    },
+    "retry_advice": {
+      "code": 0,
+      "clean": true,
+      "summary": [
+        "RETRY ADVICE: 110 checks, 0 failures"
+      ]
+    }
+  },
+  "pack_ui": {
+    "test_card_discovery_ui": "CARD DISCOVERY UI: 61 checks, 0 failures",
+    "test_field_guide_ui": "FIELD GUIDE UI: 242 CHECKS | 0 FAILURES | DISPLAY: Windows",
+    "test_ui": "UI CHECKS: 623 | FAILURES: 0 | DISPLAY: Windows"
+  },
+  "gallery": {
+    "version": "0.79.3-dev",
+    "sha256": "a23bce06f9c5ca6275c30f9d251aabad89fe5bbdc51eeb15f1d2ce2624a65c06",
+    "reports": {
+      "1008x672": {
+        "checks": 99,
+        "details": {
+          "ridge_courier": {
+            "focus": [
+              0.5,
+              0.119999997317791
+            ],
+            "screen_rect": [
+              145.15199804306,
+              491.903993368149,
+              120.959998369217,
+              73.9199990034103
+            ]
+          },
+          "shale_lancer": {
+            "focus": [
+              0.5,
+              0.419999986886978
+            ],
+            "screen_rect": [
+              145.15199804306,
+              491.903993368149,
+              120.959998369217,
+              73.9199990034103
+            ]
+          }
+        },
+        "display": "Windows",
+        "failures": 0,
+        "journey": [
+          "军团牌库",
+          "输入 西珀",
+          "远驿·西珀",
+          "查看完整立绘",
+          "返回牌库",
+          "返回",
+          "军团牌库",
+          "输入 芙缇",
+          "碎岩之枪·芙缇",
+          "查看完整立绘",
+          "返回牌库",
+          "返回"
+        ],
+        "shots": {
+          "ridge_courier-full": "97c2254426f737d9cf17ba9fca749fc709693fe094e149b3665c20d26be3627e",
+          "ridge_courier-library": "87decf676bdd39b18d8e6db057d6509b5d1d6986c266d134eca3321901e5e5fd",
+          "shale_lancer-full": "b060ddccf1428568beb4df3baccb4972bb19f56ad36d1ca01fe2561826762a40",
+          "shale_lancer-library": "764752590cb4ffea81ff8705dc02051aacd80e09d709f8207cdf1986f3b5231e"
+        },
+        "textures": {
+          "assets/art/characters/v3/full/ridge_courier.png": {
+            "height": 1565,
+            "mismatch": 0,
+            "samples": 62913,
+            "source_sha256": "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac",
+            "visible": 32193,
+            "width": 1005
+          },
+          "assets/art/characters/v3/full/shale_lancer.png": {
+            "height": 1536,
+            "mismatch": 0,
+            "samples": 63140,
+            "source_sha256": "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f",
+            "visible": 22481,
+            "width": 1024
+          },
+          "assets/art/expansion/cast-03.png": {
+            "height": 512,
+            "mismatch": 0,
+            "samples": 31724,
+            "source_sha256": "ed6a69d90e10313dd6f0069b1eca413547297d14578e9d258bba1c31bcc76c86",
+            "visible": 19168,
+            "width": 1536
+          },
+          "assets/art/expansion/cast-20.png": {
+            "height": 512,
+            "mismatch": 0,
+            "samples": 31724,
+            "source_sha256": "53affb335ac048fed0367e4c7eb2103ad734fd632ff7ed8af7dd41e3e18ae479",
+            "visible": 18379,
+            "width": 1536
+          }
+        },
+        "version": "0.79.3-dev"
+      },
+      "1920x1080": {
+        "checks": 99,
+        "details": {
+          "ridge_courier": {
+            "focus": [
+              0.5,
+              0.119999997317791
+            ],
+            "screen_rect": [
+              382.487338542938,
+              790.560031414032,
+              194.485087394714,
+              118.800004720688
+            ]
+          },
+          "shale_lancer": {
+            "focus": [
+              0.5,
+              0.419999986886978
+            ],
+            "screen_rect": [
+              382.487338542938,
+              790.560031414032,
+              194.485087394714,
+              118.800004720688
+            ]
+          }
+        },
+        "display": "Windows",
+        "failures": 0,
+        "journey": [
+          "军团牌库",
+          "输入 西珀",
+          "远驿·西珀",
+          "查看完整立绘",
+          "返回牌库",
+          "返回",
+          "军团牌库",
+          "输入 芙缇",
+          "碎岩之枪·芙缇",
+          "查看完整立绘",
+          "返回牌库",
+          "返回"
+        ],
+        "shots": {
+          "ridge_courier-full": "ce4d7b2416ca7415fa5b5af3a9119fa8e7a6a7878f421ce4f931989728bcb17e",
+          "ridge_courier-library": "9a361b1c577c8b1408f042b3180ef253abaed08223af2b347360145fc1cbb318",
+          "shale_lancer-full": "dba5974f3eca63c3c2fe0e533cd16125c8aaa1fcbc014d994d0de2fc6f46f115",
+          "shale_lancer-library": "8bf9f622aeddb8e18fb9c8f6ad741dfbc963c1756a7f36ccd85dc465359a3950"
+        },
+        "textures": {
+          "assets/art/characters/v3/full/ridge_courier.png": {
+            "height": 1565,
+            "mismatch": 0,
+            "samples": 62913,
+            "source_sha256": "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac",
+            "visible": 32193,
+            "width": 1005
+          },
+          "assets/art/characters/v3/full/shale_lancer.png": {
+            "height": 1536,
+            "mismatch": 0,
+            "samples": 63140,
+            "source_sha256": "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f",
+            "visible": 22481,
+            "width": 1024
+          },
+          "assets/art/expansion/cast-03.png": {
+            "height": 512,
+            "mismatch": 0,
+            "samples": 31724,
+            "source_sha256": "ed6a69d90e10313dd6f0069b1eca413547297d14578e9d258bba1c31bcc76c86",
+            "visible": 19168,
+            "width": 1536
+          },
+          "assets/art/expansion/cast-20.png": {
+            "height": 512,
+            "mismatch": 0,
+            "samples": 31724,
+            "source_sha256": "53affb335ac048fed0367e4c7eb2103ad734fd632ff7ed8af7dd41e3e18ae479",
+            "visible": 18379,
+            "width": 1536
+          }
+        },
+        "version": "0.79.3-dev"
+      }
+    }
+  },
+  "face_regression": {
+    "current": "a23bce06f9c5ca6275c30f9d251aabad89fe5bbdc51eeb15f1d2ce2624a65c06",
+    "previous": "8ca774140ecf61f96c50f8d1925c593449d24d102317e13af960a8519c2340ec",
+    "comparisons": {
+      "1008x672/ridge_courier": {
+        "previous": {
+          "correlation": 0.236,
+          "offset": [
+            2,
+            -2
+          ],
+          "samples": 567
+        },
+        "current": {
+          "correlation": 0.9562,
+          "offset": [
+            0,
+            -1
+          ],
+          "samples": 567
+        }
+      },
+      "1008x672/shale_lancer": {
+        "previous": {
+          "correlation": 0.3181,
+          "offset": [
+            1,
+            -2
+          ],
+          "samples": 600
+        },
+        "current": {
+          "correlation": 0.9087,
+          "offset": [
+            0,
+            -1
+          ],
+          "samples": 600
+        }
+      },
+      "1920x1080/ridge_courier": {
+        "previous": {
+          "correlation": 0.216,
+          "offset": [
+            2,
+            -2
+          ],
+          "samples": 567
+        },
+        "current": {
+          "correlation": 0.9681,
+          "offset": [
+            0,
+            0
+          ],
+          "samples": 567
+        }
+      },
+      "1920x1080/shale_lancer": {
+        "previous": {
+          "correlation": 0.2671,
+          "offset": [
+            2,
+            -1
+          ],
+          "samples": 600
+        },
+        "current": {
+          "correlation": 0.9306,
+          "offset": [
+            0,
+            0
+          ],
+          "samples": 600
+        }
+      }
+    }
+  },
+  "atlas_changes": {
+    "ridge_courier": {
+      "ridge_courier.png": [
+        "86275208da0f201afccfecd2f9d8428d4fc68dfde3136feb261def0310d45fc2",
+        "533c0bb1d275106c12fa8c563e83027c851fe53353a0c782f70feeff3e46fbac"
+      ],
+      "cast-03.png": [
+        "edf32b889f0e62b1f40f5b65af101ba16278440b9fbf52effccc1459afb145db",
+        "ed6a69d90e10313dd6f0069b1eca413547297d14578e9d258bba1c31bcc76c86"
+      ],
+      "changed_cells_zero_based": [
+        2
+      ]
+    },
+    "shale_lancer": {
+      "shale_lancer.png": [
+        "cfa9bd9d389e2176670fb8c98a16b6ac686a25e0fea7c760472bebe0519635b4",
+        "4e354a932c6046aba18758d5fd651abecd6e0846ce05be9355373a95ce93327f"
+      ],
+      "cast-20.png": [
+        "92e8f9124bca1cb5a8c60e2a209e286376145bec0c6ef9396fc37d9788ce4693",
+        "53affb335ac048fed0367e4c7eb2103ad734fd632ff7ed8af7dd41e3e18ae479"
+      ],
+      "changed_cells_zero_based": [
+        1
+      ]
+    }
+  },
+  "offline_audit_page": {
+    "source_sha256": "02986c6a3b2e0bf578a3764834b98ab9be6401248615c15d0288afb7f74b2d58",
+    "assets": 344,
+    "portraits_and_slots_tested": 84,
+    "browsing": "offline",
+    "test_sizes": [
+      "1008x672",
+      "1280x720",
+      "1440x940",
+      "1920x1080"
+    ],
+    "checks": [
+      "export",
+      "import",
+      "invalid input retained prior state",
+      "image decode",
+      "atlas slot",
+      "search",
+      "audio metadata"
+    ],
+    "scope": "Display checks only. No commercial rights or visual identity certified."
+  }
+}
