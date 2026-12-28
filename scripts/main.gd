@@ -1358,7 +1358,7 @@ func _on_deck_saved(_definition: Dictionary) -> void:
 func _library_details(card: Dictionary, copies: int) -> void:
 	library_character_id = str(card.id) if card.type == "unit" else ""
 	%LibraryArtButton.disabled = library_character_id.is_empty()
-	%LibraryPortrait.texture = Art.get_texture(str(card.id))
+	%LibraryPortrait.present(card)
 	%LibraryPortrait.visible = %LibraryPortrait.texture != null
 	%LibraryDetails.text = "[font_size=21][color=#d0b579]%s[/color][/font_size]  ·  %d 费  ·  %s  ·  当前 %d 张\n%s" % [card.name, card.cost, card.tag, copies, card.text]
 	if card.has("combo"): %LibraryDetails.text += "\n本回合先从手牌用出另一张牌，即可触发连携。"

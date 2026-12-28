@@ -81,6 +81,12 @@ func run() -> void:
 	await settle()
 	check(ids().size() == 249, "opening library includes every collectible and generated card")
 	check(node("LibrarySearch").has_focus(), "library opens with a focused search field")
+	for id: String in ["ridge_courier", "shale_lancer", "ash_notary", "heal"]:
+		var definition: Dictionary = Catalog.find(id)
+		game._library_details(definition, 0)
+		var portrait = node("LibraryPortrait")
+		check(portrait.visible and portrait.texture != null and portrait.focus == CardView.art_focus(definition), "details match card framing for " + id)
+	check(CardView.art_focus(Catalog.find("ridge_courier")).y < 0.2, "the mounted courier's face stays at the top of the detail crop")
 	# Dispatch real Unicode key input through the embedded window.
 	await key(KEY_NONE, "绯".unicode_at(0))
 	await key(KEY_NONE, "璃".unicode_at(0))

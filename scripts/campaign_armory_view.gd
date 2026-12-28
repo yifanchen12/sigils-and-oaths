@@ -11,13 +11,8 @@ const MUTED := Color("b0c5cc")
 const GOLD := Color("dfc68e")
 const RED := Color("ffa494")
 
-class CardPicture extends Control:
-	var texture: Texture2D
-	var focus := Vector2(0.5, 0.5)
+const CardPicture = preload("res://scripts/card_picture.gd")
 
-	func _draw() -> void:
-		if texture and size.x > 0 and size.y > 0:
-			Art.draw_cover(self, texture, Rect2(Vector2.ZERO, size), focus)
 var advice: Dictionary = {}
 
 var backdrop: Texture2D
@@ -242,13 +237,14 @@ func _update_draft() -> void:
 		row.choice.tooltip_text = row.choice.get_item_text(row.choice.selected)
 		var pick: String = draft.get(slot.id, "")
 		var card: Dictionary = Armory.Model.CATALOG.find(pick)
-		row.picture.texture = null if card.is_empty() else Art.get_texture(pick)
-		row.picture.focus = Vector2(0.5, 0.38) if card.is_empty() else CardView.art_focus(card)
-		row.picture.queue_redraw()
-		row.picture.modulate = Color.WHITE
 		if card.is_empty():
 			row.picture.texture = backdrop
+			row.picture.focus = Vector2(0.5, 0.38)
 			row.picture.modulate = Color(0.53, 0.61, 0.66) if row.choice.disabled else Color(0.72, 0.78, 0.81)
+			row.picture.queue_redraw()
+		else:
+			row.picture.present(card)
+			row.picture.modulate = Color.WHITE
 		row.swap.text = ""
 		if not change.is_empty():
 			var outgoing: Dictionary = Armory.Model.CATALOG.find(change.outgoing)
