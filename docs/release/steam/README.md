@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.79.1-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.79.2-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -48,7 +48,9 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 62 张游戏画面（本版 3 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 65 张游戏画面（本版 3 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+
+[守军支援](gameplay/64-support.png)、[米芮急救](gameplay/65-first-aid.png)和[南北两岸](gameplay/66-hold.png)记录了 0.79.2 第十四章的同一场战斗。第一张是按 T 选择据点后的战术指引，第二张是回到棋盘确认急救后的效果，第三张可以看到两个据点都已有友军驻守。三张均取自 Windows 发行包。
 
 [首章起手](gameplay/61-march.png)、[调压院前的破阵军备](gameplay/62-counterline.png)和[护印夺闸的双枪卫](gameplay/63-guard.png)来自 0.79.1 Windows 包。[军道扣车 32 秒实机](../v0791-first-march.mp4)连续展示洛恩、芙蕾和希弥的部署。第一张展示如何用第一回合部署的洛恩为下回合开路。后两张记录战败后试配军备的过程，按下「保存编成」才会装备。三张均为游戏原生画面。
 

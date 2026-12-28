@@ -1,0 +1,1764 @@
+{
+  "version": "0.79.2-dev",
+  "source_commit": "91a5d210b056fc3239ad8208dc786822177a89a3",
+  "engine": "Godot 4.7.2 stable, Windows x64",
+  "smoke": "passed",
+  "local_exe_startup": "passed",
+  "portable": {
+    "name": "sigils-and-oaths-0.79.2-dev-windows-x64.zip",
+    "bytes": 430232404,
+    "sha256": "05c5337f4a149e216bc536be382d27fb3f047a2a2d55f012a9ae824a307c0838"
+  },
+  "installer": {
+    "name": "sigils-and-oaths-0.79.2-dev-windows-x64.msi",
+    "bytes": 423018496,
+    "sha256": "acae2c4fa2d09cbe0bbb35a3b0fbb78f9c4a56057e9fb6ccf9b8b9367b49bd6f"
+  },
+  "verified_portable_desktop_stage": {
+    "LICENSE.txt": "e763af5dd85bf30b82a56b7e7aa57712672afefbd86c2fe43efc87e9799996a0",
+    "RELEASE_INFO.json": "5f14d83e0cd3ae83634c4fde2aec2652946c46e3928c1bd49b1ba52b0903bdca",
+    "SigilsAndOaths.exe": "e92ff11bd2d7ac29dcd97ddbc1ebea802dfbe196034feed97e6e6b9885c98802",
+    "SigilsAndOaths.pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "licenses/Godot-COPYRIGHT.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "licenses/Godot-LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "licenses/MUSIC-CREDITS.txt": "1f200f0b710215cae6016572add4ecff8e7d7fa142682354acfc3be3bfc02a82",
+    "licenses/SourceHanSerif-LICENSE.txt": "9ff5bb567e1b92c801fc1069e5fbf992ff8efccacb9db94e5959a5b3ba9bb903"
+  },
+  "resource_count": 344,
+  "installation": {
+    "previous": "0.79.1-dev",
+    "current": "0.79.2-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "source_tests": {
+    "first_march": "FIRST MARCH 126 CHECKS 0 FAILURES",
+    "retry_advice": "RETRY ADVICE: 110 checks, 0 failures",
+    "field_aid": "FIELD AID CHECKS: 45 | FAILURES: 0",
+    "field_orders": "FIELD ORDERS CHECKS: 942 | FAILURES: 0",
+    "battle_save": "FULL BATTLE SAVE CHECKS: 45 | FAILURES: 0 | DISPLAY: headless",
+    "battle_snapshot": "BATTLE SNAPSHOT CHECKS: 879 | FAILURES: 0 | DISPLAY: headless",
+    "campaign_armory": "CAMPAIGN ARMORY 59983 CHECKS | 0 FAILURES | 7418 EQUIPPED OPENINGS",
+    "campaign_chapters": "CAMPAIGN CHAPTER CHECKS: 394 | FAILURES: 0 | ROUTES: 32 | TEXTS: 82 | DISPLAY: headless",
+    "campaign_difficulty": "CAMPAIGN DIFFICULTY 335 CHECKS | 0 FAILURES",
+    "campaign_field": "CAMPAIGN FIELD 35 CHECKS | 0 FAILURES",
+    "campaign_requisition": "REQUISITION RULES 456 CHECKS | 0 FAILURES",
+    "campaign_session": "CAMPAIGN SESSION CHECKS: 218 | FAILURES: 0 | DISPLAY: headless",
+    "campaign_store": "CAMPAIGN STORE CHECKS: 63 | FAILURES: 0 | DISPLAY: headless",
+    "saltlane_campaign": "SALTLANE 212 CHECKS | 0 FAILURES | {\"kiln\":{\"actions\":60,\"escort_min_hp\":4,\"exit\":\"N3\",\"reload_at_action\":8,\"turn\":13},\"school\":{\"actions\":26,\"escort_min_hp\":2,\"exit\":\"C3\",\"reload_at_action\":8,\"turn\":7}}"
+  },
+  "windows_main_pack": {
+    "test_escort_warning_ui": "ESCORT WARNING UI: 59 checks, 0 failures",
+    "test_fall_warning_ui": "FALL WARNING UI: 19 checks, 0 failures",
+    "test_field_aid": "FIELD AID CHECKS: 45 | FAILURES: 0",
+    "test_field_guide_ui": "FIELD GUIDE UI: 242 CHECKS | 0 FAILURES | DISPLAY: Windows",
+    "test_first_march": "FIRST MARCH 126 CHECKS 0 FAILURES",
+    "test_onboarding_ui": "ONBOARDING UI: 152 CHECKS | FAILURES: 0 | DISPLAY: Windows",
+    "test_opening_hand_view": "OPENING HAND VIEW: 291 CHECKS | 0 FAILURES",
+    "test_retry_advice": "RETRY ADVICE: 110 checks, 0 failures",
+    "test_ui": "UI CHECKS: 621 | FAILURES: 0 | DISPLAY: Windows"
+  },
+  "native_campaign_stages": {
+    "test_campaign_armory_ui/legacy": "ARMORY NATIVE 5 CHECKS | 0 FAILURES | --legacy",
+    "test_campaign_armory_ui/read": "ARMORY NATIVE 18 CHECKS | 0 FAILURES | --read",
+    "test_campaign_armory_ui/resume": "ARMORY NATIVE 5 CHECKS | 0 FAILURES | --resume",
+    "test_campaign_armory_ui/write": "ARMORY NATIVE 29 CHECKS | 0 FAILURES | --write",
+    "test_campaign_difficulty_ui/launch": "DIFFICULTY NATIVE 14 CHECKS | 0 FAILURES | --launch",
+    "test_campaign_difficulty_ui/legacy": "DIFFICULTY NATIVE 8 CHECKS | 0 FAILURES | --legacy",
+    "test_campaign_difficulty_ui/prepare": "DIFFICULTY NATIVE 25 CHECKS | 0 FAILURES | --prepare",
+    "test_campaign_difficulty_ui/resume": "DIFFICULTY NATIVE 7 CHECKS | 0 FAILURES | --resume",
+    "test_campaign_requisition_ui/launch": "REQUISITION NATIVE 13 CHECKS | 0 FAILURES | --launch,--no-screenshots",
+    "test_campaign_requisition_ui/prepare": "REQUISITION NATIVE 196 CHECKS | 0 FAILURES | --prepare,--no-screenshots",
+    "test_campaign_requisition_ui/resume": "REQUISITION NATIVE 4 CHECKS | 0 FAILURES | --resume,--no-screenshots"
+  },
+  "manual_review": {
+    "records": 344,
+    "categories": 10,
+    "cleared": 0,
+    "sha256": "e579ca5ba940b551f489a0036c566714913d18155fff14fb9a2786712c691fe3"
+  },
+  "campaign_replay": {
+    "reference_build": "0.79.0-dev",
+    "reference_pck": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "reference_summary": "1faccaf2a45166c3dfdd1e8e1d9d7c5b5bf2c339e87db4fdc731c449fc7e0aa3",
+    "target_pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "reports": {
+      "hold": "399b3dffcbe1275b6ae29c923789dafa6cdc6111aeb76efd995d31bb58c8d77f",
+      "joint": "d83270a596712daf9a885a71dda8e6a6f43826d73915e68aebcfa92ef73b69f6",
+      "split": "814681fa899a8e346aa059528cd1f1162bffdf3642073e1cf49b7e169f232a02"
+    },
+    "strict": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 117 | ACTIONS 27890 | RELOADS 117 | WINS 48 | LOSSES 69 | DRAWS 0 | LEGACY HEADERS 0",
+    "all_attempts": {
+      "games": 117,
+      "wins": 48,
+      "losses": 69,
+      "draws": 0,
+      "actions": 27890.0,
+      "median_turn": 38.0,
+      "reached_turn_60": 9,
+      "fatigue_games": 17,
+      "scenarios": 23
+    },
+    "unique_identical_battles_collapsed": {
+      "games": 67,
+      "wins": 29,
+      "losses": 38,
+      "draws": 0,
+      "actions": 15312.0,
+      "median_turn": 33,
+      "reached_turn_60": 4,
+      "fatigue_games": 8,
+      "scenarios": 23
+    }
+  },
+  "save_upgrade_and_legacy_reading": {
+    "status": "passed",
+    "backend": "Godot 4.7.2 stable official, Windows native off-screen, audio Dummy, isolated profiles",
+    "gameplay": "0.79.1 PCK writes standard chapter 1 and earned Story chapter 8 turn 5 checkpoints via legal actions. Target UI resumes copied saves from council via simulated pointer, ends turn, waits for opponent, saves and reloads in fresh processes. Three freshly earned 0.79.1 standard ending saves were independently copied and reopened in history and via council.",
+    "before": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "after": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "mode": "pck",
+    "save_pairs": [
+      {
+        "before": {
+          "actions": 11,
+          "board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "cards_played": 5,
+          "chapter": "road",
+          "checks": 40,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.79.1-dev"
+        },
+        "after": {
+          "autosave_sha256": "cfc4ca1551deeb5e1ed4f271a14c856cd0b8e54b4f2aa13c561a607309dce375",
+          "board": "17578e91914ceeca6497375bd5e8b58af5c180b416c86f38b6df93e5a7b8b029",
+          "chapter": "road",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.2-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "17578e91914ceeca6497375bd5e8b58af5c180b416c86f38b6df93e5a7b8b029",
+          "chapter": "road",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.2-dev"
+        },
+        "original_sha256": "34a22395f73485776a29ff52ef48c01a2334b916a470c41ed830c3639df47d04",
+        "continued_sha256": "2908f9195c8efb8bec3d15cceb1f573ac50286a3223fbc912720bb9517bc7898",
+        "screenshots": {
+          "replied": "3658b3a4656f27c506f660e88a34814e6a8bb78d28402f0ef3b4af9c3bef2182",
+          "resumed": "2024158740377abd9f81e70ef829253a31aef84c208d3d7068c9cb2c42d5f981"
+        }
+      },
+      {
+        "before": {
+          "actions": 12,
+          "board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "cards_played": 6,
+          "chapter": "platform",
+          "checks": 19,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.79.1-dev"
+        },
+        "after": {
+          "autosave_sha256": "3253e71288daf0b8e710a0ae5018ad7ef1a835eb3ff31f1190b50e8424afbe8b",
+          "board": "2d6f3ffe46beeaabe152831d5e740dbe9f77291186cd91094f6f46a69f9ff390",
+          "chapter": "platform",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.2-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "2d6f3ffe46beeaabe152831d5e740dbe9f77291186cd91094f6f46a69f9ff390",
+          "chapter": "platform",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.2-dev"
+        },
+        "original_sha256": "d47df2952a67655529804f8d3a0ac8f5cc2a72101bfc0294efc9fcacdf4bc7c8",
+        "continued_sha256": "d8e4ebe61f766bdce814de388f032e980ace2f473a9c5319fe90ac7369532c7e",
+        "screenshots": {
+          "replied": "94432dab8e5409945e9f2dce7066c2b41fbdf6532b25009b0c72cca5bb218a50",
+          "resumed": "82766d882b22fa8bc0ae0bd013a6061a775c54bbfa28497a253ad3452d524da6"
+        }
+      }
+    ],
+    "reading": {
+      "checks": 9850,
+      "failures": 0,
+      "routes": [
+        {
+          "ending": "c18.hold_end.text",
+          "han": 87481,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5541,
+              "percent": 100,
+              "shown_entries": 1569,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6309,
+              "percent": 130,
+              "shown_entries": 1569,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1569,
+          "save_sha256": "5dc9a862b05d57370aed945f70659d999a1fa937bbb51ab9ec275f1bc973d2a8"
+        },
+        {
+          "ending": "c18.joint_end.text",
+          "han": 87276,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5531,
+              "percent": 100,
+              "shown_entries": 1568,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6295,
+              "percent": 130,
+              "shown_entries": 1568,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1568,
+          "save_sha256": "cb03db7a72ee14618dce9810167a549d581568efed7411edeaa1c8b20a418173"
+        },
+        {
+          "ending": "c18.split_end.text",
+          "han": 87994,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5581,
+              "percent": 100,
+              "shown_entries": 1579,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6340,
+              "percent": 130,
+              "shown_entries": 1579,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1579,
+          "save_sha256": "66cd1ea560bbd7e602410171df59ab44a36fbb3dc4e9a3763671c07ca2141601"
+        }
+      ],
+      "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+      "sentence_han": 107291,
+      "unique_han": 107558,
+      "unique_paragraphs": 1920,
+      "unique_sentences": 6077
+    },
+    "home_endings": [
+      {
+        "body_hash": "ecc7cfd05820464e9392b2aed3227f90be7d63e580eb3690674b9265689f0903",
+        "checks": 12,
+        "ending": "c18.hold_end.text",
+        "failures": 0,
+        "save_sha256": "5dc9a862b05d57370aed945f70659d999a1fa937bbb51ab9ec275f1bc973d2a8",
+        "version": "0.79.2-dev"
+      },
+      {
+        "body_hash": "1cb317a060a91b7996691cdf4d03c8a63c1a2bde5b1fa16027114f795c3f75ea",
+        "checks": 12,
+        "ending": "c18.joint_end.text",
+        "failures": 0,
+        "save_sha256": "cb03db7a72ee14618dce9810167a549d581568efed7411edeaa1c8b20a418173",
+        "version": "0.79.2-dev"
+      },
+      {
+        "body_hash": "acf2ba10e747115ccb871a83847d78b56bec835da2b8db9a07c9941413d9bcc0",
+        "checks": 12,
+        "ending": "c18.split_end.text",
+        "failures": 0,
+        "save_sha256": "66cd1ea560bbd7e602410171df59ab44a36fbb3dc4e9a3763671c07ca2141601",
+        "version": "0.79.2-dev"
+      }
+    ],
+    "reading_screenshots": {
+      "c18.hold_end.text-100": "3c361e7a27bad1eb7bffaaec18f5dd3cf80d5a5d360367f5df0af9b9bcdc4562",
+      "c18.hold_end.text-130": "cc1936da1ec2ed6d5bf89e4c70f1c76181708bb7b90bd89080e337128aaddbb1",
+      "c18.joint_end.text-100": "609b427fc123b65ce7c05f21b61947804d2b4f9b7cfd96d3ea463ca2b5a5620a",
+      "c18.joint_end.text-130": "d2cfdb7f5e9a2038c453ed16683c605933ebd445cf1ff0cf329d7cf4bc871754",
+      "c18.split_end.text-100": "07bdd7ba4b5b5ec52a1e0989c072aafd04ba3e06cdfa84a4abed18aa7492a7b7",
+      "c18.split_end.text-130": "43c44b692d7241407121b5d5e9a35b6550370cdbce0f15ec24c7f86650a3f77c",
+      "school-history": "94be75d19a8bcb9f92b30367e5174234c28826a3b1af6bc239dc694cab879693"
+    }
+  },
+  "prose_reuse": {
+    "scope": "Earned main story dialogue and endings. Exact Han-only sentence deduplication, then remove all characters in any repeated within-sentence window, even the first copy and overlaps. No semantic analysis. Check native reading evidence separately.",
+    "routes": {
+      "c18.hold_end.text": {
+        "entries": 1569,
+        "paragraph_han": 87481
+      },
+      "c18.joint_end.text": {
+        "entries": 1568,
+        "paragraph_han": 87276
+      },
+      "c18.split_end.text": {
+        "entries": 1579,
+        "paragraph_han": 87994
+      }
+    },
+    "unique_sentences": 6077,
+    "sentence_han": 107291,
+    "retained_by_window": {
+      "6": 105717,
+      "8": 106839,
+      "10": 107125,
+      "12": 107227,
+      "16": 107257
+    }
+  },
+  "store_screenshots": {
+    "gameplay/64-support.png": "41a38031e504b4134857a874a755933920d585e01dab4bb8bbe189e5f7f52a59",
+    "gameplay/65-first-aid.png": "5f7e35b6428caf7dd2f1f02db913e89944bc141253916d1335c998bb6e4798a3",
+    "gameplay/66-hold.png": "c268d09482131195b33bf69a662db62a4efa47ad2df986fd87b208650a0a1201"
+  },
+  "scope": "Automated local regression and delivery verification. Windows native UI tests use external Godot scripts with the release PCK. Reading coverage uses three earned 0.79.1 standard endings. It is a union, not one playthrough. No Steam submission or independent human playtest.",
+  "hud-checks": {
+    "passed": true,
+    "pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "reference": {
+      "mode": "old",
+      "driver": "f5f3458739d20d93e11aa92a58f7bb52cd0706ef7cb2a251f298f4d272e1c7a0",
+      "archive": "fc5047ed85ec834635638003f8f0207c3bb0c84496f925497d0bc64b189f5c22",
+      "engine": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+      "pack": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+      "commit": "5c11dd5c9bd3e00b72fa7ff15d86abda0c30a2d1"
+    },
+    "candidate": {
+      "mode": "new",
+      "driver": "ed212a2eb6e33e9fb3565a09db3ada23a33be3454b955a09036bbe321a8ca7e8",
+      "archive": "fc5047ed85ec834635638003f8f0207c3bb0c84496f925497d0bc64b189f5c22",
+      "engine": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643",
+      "pack": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+      "commit": "91a5d210b056fc3239ad8208dc786822177a89a3"
+    },
+    "loads": 9,
+    "original_overflows": 8,
+    "candidate_overflows": 0,
+    "unmodified_hints": 9,
+    "fully_readable_hover_checks": 18,
+    "identical_terminal_battles": 9,
+    "distinct_trials": 3,
+    "rows": [
+      {
+        "resolution": "1920x1080",
+        "key": "tower-7-4",
+        "scenario": "第十四章 · 塔内先查",
+        "round": 15,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -112.5,
+          960.0,
+          2002.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1725.0,
+          44.0
+        ],
+        "popup": [
+          898.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          1150.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 194,
+        "actions_total": 211,
+        "old_still": "5244c2b4718acef7fbe32942fbf57e5a3c82e41b6e92904950cd7561d9a247d1",
+        "new_still": "1c8417797bb7ebd41fa12a18129182af55534007aa0fa327a3f59110f36059d8",
+        "hover": "05e30c10170935bb7b0e75844c03b72b051e2b39767c139680726bc6a648713b",
+        "edge": "e552be496df6d46cb660600e694518a9ce3e4f7556e252cdd8f73f23a8ba602c"
+      },
+      {
+        "resolution": "1920x1080",
+        "key": "joint-4-0",
+        "scenario": "第十二章 · 北岸量轴",
+        "round": 10,
+        "body_lines": 1,
+        "popup_lines": 4,
+        "old_outside": false,
+        "old_hint": [
+          26.0,
+          960.0,
+          1725.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1725.0,
+          44.0
+        ],
+        "popup": [
+          898.0,
+          820.0,
+          588.0,
+          134.0
+        ],
+        "edge_popup": [
+          1150.0,
+          839.0,
+          588.0,
+          134.0
+        ],
+        "actions_before": 104,
+        "actions_total": 114,
+        "old_still": "b48a84d390e351a95bdf0c37a4458aee1ec0af7e1b7c4905a9a332a7008ef91d",
+        "new_still": "e65647b537c87672f017b78eb03cf6011c0ebed1a528dc14d5de3823b9865f64",
+        "hover": "f47a2a4065173f934b649ff5ca205468a8a5126be5b81540a55a9d073ae98c86",
+        "edge": "f23ef0052f7e412b6f9a17fab7d06725b41f673a75487fe5cf0568afc4073b6f"
+      },
+      {
+        "resolution": "1920x1080",
+        "key": "light-1-4",
+        "scenario": "第十四章 · 上游先查",
+        "round": 9,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -107.5,
+          960.0,
+          1992.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1725.0,
+          44.0
+        ],
+        "popup": [
+          898.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          1150.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 85,
+        "actions_total": 103,
+        "old_still": "fa7d0b38f3b66b824ef3a8755d3ecec2364a8c51382875fc4ccfba30cd4c8131",
+        "new_still": "5273ce20e076f2ac8daa42a4eb04405c1ac9d6e3e9a7bc1e3c0e36b1d6ef969a",
+        "hover": "48ca2de0780d54b24208ffc85073fdf531c535795e8f9b2ba057a49a682fc174",
+        "edge": "2ce6ae2a4ba0a25a400c5677e6169a6b087ebd856984289d3ede0896d945a081"
+      },
+      {
+        "resolution": "1008x672",
+        "key": "tower-7-4",
+        "scenario": "第十四章 · 塔内先查",
+        "round": 15,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -251.0,
+          960.0,
+          2002.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1448.0,
+          44.0
+        ],
+        "popup": [
+          760.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          873.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 194,
+        "actions_total": 211,
+        "old_still": "6ee8afed3ab5d1a274ebe427f520e9f320757351893c1dc374033548342f72fd",
+        "new_still": "a2bb4fdb6b89529a85f80083d359ba071cc0ce98294de7e494f2fedb883a6447",
+        "hover": "2eef08a441a70b05ba60bb9bec0c0664eadfc6567053946da0b18d96e4fa6c02",
+        "edge": "dfc327aae0c87e707628afb80781265916ac964de30772e9774936cdb30df1f3"
+      },
+      {
+        "resolution": "1008x672",
+        "key": "joint-4-0",
+        "scenario": "第十二章 · 北岸量轴",
+        "round": 10,
+        "body_lines": 2,
+        "popup_lines": 4,
+        "old_outside": true,
+        "old_hint": [
+          -70.5,
+          960.0,
+          1641.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1448.0,
+          44.0
+        ],
+        "popup": [
+          760.0,
+          820.0,
+          588.0,
+          134.0
+        ],
+        "edge_popup": [
+          873.0,
+          839.0,
+          588.0,
+          134.0
+        ],
+        "actions_before": 104,
+        "actions_total": 114,
+        "old_still": "f685424feea7be5ea0fd90000a436370ed713c84aaa45a52e7e5a315a5a95061",
+        "new_still": "3667063c524c404472441bc45ea27eaf0b5ebd86038bc5051445f9c5389f7a51",
+        "hover": "fb464714b1c1fc18c237f119a752688ce37d72e66c0da5f921606272da38492e",
+        "edge": "27ee7c91f598759db4b7e214ae5064ac12a35fa7c2f3fe1f7726089aca33c2ea"
+      },
+      {
+        "resolution": "1008x672",
+        "key": "light-1-4",
+        "scenario": "第十四章 · 上游先查",
+        "round": 9,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -246.0,
+          960.0,
+          1992.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1448.0,
+          44.0
+        ],
+        "popup": [
+          760.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          873.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 85,
+        "actions_total": 103,
+        "old_still": "3a53c6f19cfa9cf75f0863644afdf9ef8a39dfafe46ea6e51e818c2c1056c175",
+        "new_still": "9a4d5543b3c0252c6e5254e1cd1a23078ca9010db024cf9b8123dcfa2edb8704",
+        "hover": "afcc06d572d95c2e1ec74d9eac0e7074c926c580891652744a77689320d1069e",
+        "edge": "8cf07e58981c57c0f9471d958969627c7aa02d19c09c4058d82b3105674f2ef8"
+      },
+      {
+        "resolution": "1440x1000",
+        "key": "tower-7-4",
+        "scenario": "第十四章 · 塔内先查",
+        "round": 15,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -281.0,
+          960.0,
+          2002.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1388.0,
+          44.0
+        ],
+        "popup": [
+          730.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          813.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 194,
+        "actions_total": 211,
+        "old_still": "96687e3a1ae7e24e5555d7536c5de802df04b63114bbcb74840b6d8c8025e605",
+        "new_still": "cb78acb7f124a084b6a0440d79cc8349e814a9807fc5012bd52bca46e3385729",
+        "hover": "c3fddc9919d6b6c321a93694578b1320b926258ab3a0c7905f8af0a85f43c504",
+        "edge": "b7ad473be809d509fb4df49608d7b6dc99ef40dce4e37bd85446fa281b3ced50"
+      },
+      {
+        "resolution": "1440x1000",
+        "key": "joint-4-0",
+        "scenario": "第十二章 · 北岸量轴",
+        "round": 10,
+        "body_lines": 2,
+        "popup_lines": 4,
+        "old_outside": true,
+        "old_hint": [
+          -100.5,
+          960.0,
+          1641.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1388.0,
+          44.0
+        ],
+        "popup": [
+          730.0,
+          820.0,
+          588.0,
+          134.0
+        ],
+        "edge_popup": [
+          813.0,
+          839.0,
+          588.0,
+          134.0
+        ],
+        "actions_before": 104,
+        "actions_total": 114,
+        "old_still": "c00fc9ad1e876a2c56febc59366adf2fa532832f811585866fbc1f35b6a910ba",
+        "new_still": "04ea4d1ecd6f3e8a522054a06edf2258c348a8dfe4439924ebc77c29e30574b1",
+        "hover": "1d78f6c0df844aa2738717f7ab22e15566e633287dd17b4b6de609dfeb63a7ea",
+        "edge": "b96ad7ef223d85124cbc55b09b87c6d3312f23602055d1cee8703c2b87e2990a"
+      },
+      {
+        "resolution": "1440x1000",
+        "key": "light-1-4",
+        "scenario": "第十四章 · 上游先查",
+        "round": 9,
+        "body_lines": 2,
+        "popup_lines": 5,
+        "old_outside": true,
+        "old_hint": [
+          -276.0,
+          960.0,
+          1992.0,
+          26.0
+        ],
+        "new_hint": [
+          26.0,
+          942.0,
+          1388.0,
+          44.0
+        ],
+        "popup": [
+          730.0,
+          794.0,
+          588.0,
+          160.0
+        ],
+        "edge_popup": [
+          813.0,
+          813.0,
+          588.0,
+          160.0
+        ],
+        "actions_before": 85,
+        "actions_total": 103,
+        "old_still": "f921ef92133a7e1503b54c4dea83ec0bc6656d9d36c66ce0dc9ebfb96daad96b",
+        "new_still": "0003cf604a989cb07783756f5d8de86eb4e7fbfda1a342ed4823df815f6e2b20",
+        "hover": "c5cd03e14fe219f689dde50b8508bc1167090a80dfb264cf77bbb600daa126a8",
+        "edge": "d24c34185b99e81a6b6408994d5d8ecb5e388395b722954362e0da48d9e892c2"
+      }
+    ],
+    "source_capture_sha256_matches": 27,
+    "source_capture_count": 27
+  },
+  "live-checks": {
+    "passed": true,
+    "pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "attempts": {
+      "197": {
+        "mode": "91a5d210b056fc3239ad8208dc786822177a89a3",
+        "opening_from": "tower-7-4",
+        "package": {
+          "commit": "91a5d210b056fc3239ad8208dc786822177a89a3",
+          "version": "0.79.2-dev",
+          "pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+          "archive": "05c5337f4a149e216bc536be382d27fb3f047a2a2d55f012a9ae824a307c0838",
+          "label": "sigils-and-oaths-0.79.2-dev-windows-x64.zip"
+        },
+        "driver": "dbd56c5ea01ad1d384df5a1941c9c7a8d9a924ec3376807c305db1cd3d252fa1",
+        "source_save": "f268df55373b3b5970b393c67ebf9e67afee08cbbf5005012539d37c3da1dfb4",
+        "source_trace": "f36365f136d8470191bd414875476a4874a770200562fe139011501d90b21b3f",
+        "confirm": 197,
+        "sizes": {
+          "1920x1080": {
+            "report": {
+              "actions": 211,
+              "aid": "战地急救  1费    返灯·米芮    G6 → F6",
+              "caption": "F6    银城终盾·瑟薇    请守到下次己方回合开始。可就地支援，选中后到战场确认。",
+              "display": "Windows",
+              "effect_frames": 34,
+              "prefix": 196,
+              "result": "两处据点连续驻守达标，本次驻守任务完成。",
+              "size": "(1920, 1080)",
+              "stages": {
+                "confirmed": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 8,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "guide": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.30000000000007,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "resume": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.56666666666672,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "selected": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战地急救预估 · 1个目标 · 恢复3生命 · 点击确认，右键取消。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": true
+                },
+                "settled": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 8,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 86.56666666666683,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                }
+              },
+              "steps": [
+                {
+                  "input": "继续主线  →",
+                  "x": 329.9110107421875,
+                  "y": 431.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 776.5,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 754.9000244140625,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 729.4119873046875,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 699.336181640625,
+                  "y": 521.5
+                },
+                {
+                  "input": "Key T"
+                },
+                {
+                  "input": "F6    友军",
+                  "x": 1009.5,
+                  "y": 272.0
+                },
+                {
+                  "input": "战地急救  1费    返灯·米芮    G6 → F6",
+                  "x": 1150.0,
+                  "y": 514.0
+                },
+                {
+                  "dy": 109.0250015258789,
+                  "input": "middle drag below F6 to show both posts",
+                  "x": 663.8466796875,
+                  "y": 490.5
+                },
+                {
+                  "input": "F6",
+                  "x": 663.8466796875,
+                  "y": 599.5250244140625
+                }
+              ],
+              "suffix": 14,
+              "turn": 31,
+              "winner": 0,
+              "zoom": 1.9387777599999998,
+              "isolated": true,
+              "state_hash_no_clock": {
+                "before": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "resume": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "guide": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "selected": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "reference": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25",
+                "confirmed": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25",
+                "settled": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25"
+              }
+            },
+            "clocks": {
+              "before": 89.30000000000001,
+              "resume": 88.56666666666672,
+              "guide": 88.30000000000007,
+              "selected": 87.93333333333342,
+              "reference": 88.95000000000002,
+              "confirmed": 87.93333333333342,
+              "settled": 86.56666666666683,
+              "final": 90.0
+            },
+            "images": {
+              "01-guide.png": "89d40219d38a5102abcf047b704318b6c2d511de23f41da1cdf3ec4a6ad485de",
+              "02-selected.png": "c268d09482131195b33bf69a662db62a4efa47ad2df986fd87b208650a0a1201",
+              "03-settled.png": "029b9ebe35cf0e0a02e202ac6ff0865848842111b135c9eb6c208bcbd3f27338",
+              "motion-06.png": "4b3e541b246c5d57016f522930063d63958bc31f2c1466a09a5429506e96b181",
+              "motion-11.png": "17ccaa29cf170df29816e076da7299094484c7a0d3ca045ac7781528db2528d7",
+              "motion-16.png": "0b7ada921d0001fe733e58950b8d2c0107f4948f01c5a4a881dd43c455fd46c0",
+              "motion-21.png": "a1e37bf174a9c38ff71bf05a9fc14a038870d7c878a81bafbc1593532328adb9",
+              "motion-26.png": "2553543ffa9e254dba08af474f39b3197d7be785c6d1202b46f86ee82adfacf7",
+              "motion-31.png": "fc6c54c6ee2d29a7d7ee8ba9299bea1f20bcddc9ff0c61b7f93e9b4afd995cd6"
+            },
+            "snapshots": {
+              "before": "39c693c0b4e45310297bdfe9b212cbc8704dbdec41e98b1569aaca6d18acdc90",
+              "resume": "8e542cd7784acdc21a02f07bc0c9f09fff12a6a1c78834fa0eae66dc4f25f3d1",
+              "guide": "b47179935b114c6a0e6b42bc7930e50018039e12cf6c95b425e5b719b6a4ce3e",
+              "selected": "5a17c72b0146c4e7bc41a8f806473f90769a8c024330fa88562609e78dd33e7a",
+              "reference": "690a6a591f086c8c6447871a4cbe04d8a88cf46485d21c2d35fe5cf27f67429d",
+              "confirmed": "295c05b8c9959d6dbc30a4554826ce201fa20fef4004e98aab9d0063fbde1e9c",
+              "settled": "f1660828be88bd8673911ea1b76846e91112ab4c8057f4b9c648d227a36b8a29",
+              "final": "e177d144c5c0836b78e61325d12e6e1df73d10c8edd1cc675960efe92ce49a0e"
+            }
+          },
+          "1008x672": {
+            "report": {
+              "actions": 211,
+              "aid": "战地急救  1费    返灯·米芮    G6 → F6",
+              "caption": "F6    银城终盾·瑟薇    请守到下次己方回合开始。可就地支援，选中后到战场确认。",
+              "display": "Windows",
+              "effect_frames": 34,
+              "prefix": 196,
+              "result": "两处据点连续驻守达标，本次驻守任务完成。",
+              "size": "(1008, 672)",
+              "stages": {
+                "confirmed": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 8,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "guide": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.30000000000007,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "resume": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.56666666666672,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                },
+                "selected": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战地急救预估 · 1个目标 · 恢复3生命 · 点击确认，右键取消。",
+                  "hp": 5,
+                  "last_log": "星算·伊瑟倒下了。",
+                  "mana": 10,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": true
+                },
+                "settled": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 8,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 86.56666666666683,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 1,
+                  "turn": 29,
+                  "using_skill": false
+                }
+              },
+              "steps": [
+                {
+                  "input": "继续主线  →",
+                  "x": 270.0,
+                  "y": 431.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 638.0,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 616.4000244140625,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 590.9119873046875,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 560.836181640625,
+                  "y": 521.5
+                },
+                {
+                  "input": "Key T"
+                },
+                {
+                  "input": "F6    友军",
+                  "x": 871.5,
+                  "y": 272.0
+                },
+                {
+                  "input": "战地急救  1费    返灯·米芮    G6 → F6",
+                  "x": 1012.0,
+                  "y": 514.0
+                },
+                {
+                  "dy": 109.0250015258789,
+                  "input": "middle drag below F6 to show both posts",
+                  "x": 575.8373413085938,
+                  "y": 490.5
+                },
+                {
+                  "input": "F6",
+                  "x": 575.8373413085938,
+                  "y": 599.5250244140625
+                }
+              ],
+              "suffix": 14,
+              "turn": 31,
+              "winner": 0,
+              "zoom": 1.9387777599999998,
+              "isolated": true,
+              "state_hash_no_clock": {
+                "before": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "resume": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "guide": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "selected": "0a3e3ad5ee02041153d685ccb0ec2d8d4afa49f6616d0b49805c19e6acdf4405",
+                "reference": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25",
+                "confirmed": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25",
+                "settled": "98c642bdbc41bdcefc9b291d96c24199942021c81d3050ab747c1b4ca8f4cd25"
+              }
+            },
+            "clocks": {
+              "before": 89.30000000000001,
+              "resume": 88.56666666666672,
+              "guide": 88.30000000000007,
+              "selected": 87.93333333333342,
+              "reference": 88.95000000000002,
+              "confirmed": 87.93333333333342,
+              "settled": 86.56666666666683,
+              "final": 90.0
+            },
+            "images": {
+              "01-guide.png": "cbc4200516cf57520ed846b39cc69a48e5af045c37aa9c2324ab613e81e1db6a",
+              "02-selected.png": "6893bd11ee2c5ad7be21d7d19c82ee6751e9866feb22fca75e926170b3fe0b3e",
+              "03-settled.png": "ab8043cb49e05357dec0850a62d0bacc78be678a83fc60edc5c446eaa898c990",
+              "motion-06.png": "21ef508a97af787982a60d8bd10e7091f962d83e4af758e179f2c01a8f933424",
+              "motion-11.png": "274a2a27529c10ebf6ed7289a033aa6a98c01765d3e33f0354830119c99b7696",
+              "motion-16.png": "fd08417c52638e0556a3ea3359eceb521c65046fd979ac78d3de13bbfa463e8d",
+              "motion-21.png": "3cafcde9dd11840437098a81545d55c33e33e1f88c3a50832fb4d48b049650e5",
+              "motion-26.png": "73a1cd2b6955f86b93a3c3922492d7c8ff370dcf9fa7b00cfad38491d48bbe8b",
+              "motion-31.png": "a122879b826b80a3905edec5ca2d31dcd97eb817207181f133fe6ec15ee8077d"
+            },
+            "snapshots": {
+              "before": "39c693c0b4e45310297bdfe9b212cbc8704dbdec41e98b1569aaca6d18acdc90",
+              "resume": "8e542cd7784acdc21a02f07bc0c9f09fff12a6a1c78834fa0eae66dc4f25f3d1",
+              "guide": "b47179935b114c6a0e6b42bc7930e50018039e12cf6c95b425e5b719b6a4ce3e",
+              "selected": "5a17c72b0146c4e7bc41a8f806473f90769a8c024330fa88562609e78dd33e7a",
+              "reference": "690a6a591f086c8c6447871a4cbe04d8a88cf46485d21c2d35fe5cf27f67429d",
+              "confirmed": "295c05b8c9959d6dbc30a4554826ce201fa20fef4004e98aab9d0063fbde1e9c",
+              "settled": "f1660828be88bd8673911ea1b76846e91112ab4c8057f4b9c648d227a36b8a29",
+              "final": "e177d144c5c0836b78e61325d12e6e1df73d10c8edd1cc675960efe92ce49a0e"
+            }
+          }
+        },
+        "engine": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+      },
+      "126": {
+        "mode": "91a5d210b056fc3239ad8208dc786822177a89a3",
+        "opening_from": "tower-7-4",
+        "package": {
+          "commit": "91a5d210b056fc3239ad8208dc786822177a89a3",
+          "version": "0.79.2-dev",
+          "pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+          "archive": "05c5337f4a149e216bc536be382d27fb3f047a2a2d55f012a9ae824a307c0838",
+          "label": "sigils-and-oaths-0.79.2-dev-windows-x64.zip"
+        },
+        "driver": "dbd56c5ea01ad1d384df5a1941c9c7a8d9a924ec3376807c305db1cd3d252fa1",
+        "source_save": "f268df55373b3b5970b393c67ebf9e67afee08cbbf5005012539d37c3da1dfb4",
+        "source_trace": "f36365f136d8470191bd414875476a4874a770200562fe139011501d90b21b3f",
+        "confirm": 126,
+        "sizes": {
+          "1920x1080": {
+            "report": {
+              "actions": 211,
+              "aid": "战地急救  1费    返灯·米芮    G6 → F6",
+              "caption": "F6    银城终盾·瑟薇    请守到下次己方回合开始。可就地支援，选中后到战场确认。",
+              "display": "Windows",
+              "effect_frames": 34,
+              "prefix": 125,
+              "result": "两处据点连续驻守达标，本次驻守任务完成。",
+              "size": "(1920, 1080)",
+              "stages": {
+                "confirmed": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 10,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 8,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "guide": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.30000000000007,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "resume": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.56666666666672,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "selected": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战地急救预估 · 1个目标 · 恢复3生命 · 点击确认，右键取消。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": true
+                },
+                "settled": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 10,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 8,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 86.56666666666683,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                }
+              },
+              "steps": [
+                {
+                  "input": "继续主线  →",
+                  "x": 329.9110107421875,
+                  "y": 431.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 776.5,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 754.9000244140625,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 729.4119873046875,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 699.336181640625,
+                  "y": 521.5
+                },
+                {
+                  "input": "Key T"
+                },
+                {
+                  "input": "F6    友军",
+                  "x": 1009.5,
+                  "y": 272.0
+                },
+                {
+                  "input": "战地急救  1费    返灯·米芮    G6 → F6",
+                  "x": 1150.0,
+                  "y": 514.0
+                },
+                {
+                  "dy": 109.0250015258789,
+                  "input": "middle drag below F6 to show both posts",
+                  "x": 663.8466796875,
+                  "y": 490.5
+                },
+                {
+                  "input": "F6",
+                  "x": 663.8466796875,
+                  "y": 599.5250244140625
+                }
+              ],
+              "suffix": 85,
+              "turn": 31,
+              "winner": 0,
+              "zoom": 1.9387777599999998,
+              "isolated": true,
+              "state_hash_no_clock": {
+                "before": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "resume": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "guide": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "selected": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "reference": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded",
+                "confirmed": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded",
+                "settled": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded"
+              }
+            },
+            "clocks": {
+              "before": 89.30000000000001,
+              "resume": 88.56666666666672,
+              "guide": 88.30000000000007,
+              "selected": 87.93333333333342,
+              "reference": 88.95000000000002,
+              "confirmed": 87.93333333333342,
+              "settled": 86.56666666666683,
+              "final": 90.0
+            },
+            "images": {
+              "01-guide.png": "41a38031e504b4134857a874a755933920d585e01dab4bb8bbe189e5f7f52a59",
+              "02-selected.png": "b8324d8828a2f4573f2a0bc5bf322d3f321210b4cd19652644d88044154913a6",
+              "03-settled.png": "9a2e96121a9013074274ba271ca2a3eb27ddb9647aa323bef2d356911f568d23",
+              "motion-06.png": "6c56643ff127cc04e25d6fefed88cc805021ed19214af371e7f885e9cb3f0ec0",
+              "motion-11.png": "9dd2d3e1b1174aeb6350a13d1dc89f3a659e090eca4de0bf93153d0adae635ea",
+              "motion-16.png": "5f7e35b6428caf7dd2f1f02db913e89944bc141253916d1335c998bb6e4798a3",
+              "motion-21.png": "087a201801a6ab5c57f418322246f02f18e93234450b3a0f5b801488dfd6291c",
+              "motion-26.png": "597b149dafa35140f9090c7b0b50adfaae0851e7f6466eecf9ce16e9c55d779d",
+              "motion-31.png": "f21344b79a34e1923acf8f448598b49c09c9914c567d90ebf648df64e766e76a"
+            },
+            "snapshots": {
+              "before": "a764edfaf0c10a0589f170175e331d45b1fa77a2815ba20bd4c5c975ccb07ae1",
+              "resume": "f9e6721552ec81e77091002557c29d6951d1faa1b1f20210b90242a5d44405a5",
+              "guide": "81c51e4be3ee59ee4ba18b71547665aac89fd75fe979b710e8044845dd7d2b83",
+              "selected": "524a563bd8fbfe8553f7b1eecff882b48353171202b414d53846efc3e40d78df",
+              "reference": "a123f3691062dd3cde6e67868b4eb4c48237dabed8be7a56061b95cbf0063c7f",
+              "confirmed": "67d82d325bc1f30b53f7be3ef2c272b7c36bd9859f345435fa5a81aca4064415",
+              "settled": "d290892a6c2e1b30b7cad55898ca15f36df4e88aafd931266698caeff19956bd",
+              "final": "e177d144c5c0836b78e61325d12e6e1df73d10c8edd1cc675960efe92ce49a0e"
+            }
+          },
+          "1008x672": {
+            "report": {
+              "actions": 211,
+              "aid": "战地急救  1费    返灯·米芮    G6 → F6",
+              "caption": "F6    银城终盾·瑟薇    请守到下次己方回合开始。可就地支援，选中后到战场确认。",
+              "display": "Windows",
+              "effect_frames": 34,
+              "prefix": 125,
+              "result": "两处据点连续驻守达标，本次驻守任务完成。",
+              "size": "(1008, 672)",
+              "stages": {
+                "confirmed": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 10,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 8,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "guide": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.30000000000007,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "resume": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战前军需 · 「暗中有人接应」随军出征。 携带军备 3 张 · 塔内先查 · 护印夺闸 · 己方新回合开始时，南岸量槽与北岸闸位都有友军，连续两次即胜；开局不计。22个完整轮次结束仍未达标则败，达标与期限同时发生算胜。击退敌指挥官也胜，己方指挥官倒下则败。守住两处作业位只取得检查与封漏机会，不能擅自全面开闸。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 88.56666666666672,
+                  "selected": -1,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                },
+                "selected": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "战地急救预估 · 1个目标 · 恢复3生命 · 点击确认，右键取消。",
+                  "hp": 7,
+                  "last_log": "折锋·芙蕾发动「铁壁援护」。",
+                  "mana": 9,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 87.93333333333342,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": false,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": true
+                },
+                "settled": {
+                  "defender": "银城终盾·瑟薇",
+                  "healer": "返灯·米芮",
+                  "hint": "返灯·米芮发动「战地急救」。",
+                  "hp": 10,
+                  "last_log": "返灯·米芮发动「战地急救」。",
+                  "mana": 8,
+                  "max_hp": 10,
+                  "max_mana": 10,
+                  "remaining": 86.56666666666683,
+                  "selected": 68,
+                  "shield": 0,
+                  "skill_used": true,
+                  "streak": 0,
+                  "turn": 21,
+                  "using_skill": false
+                }
+              },
+              "steps": [
+                {
+                  "input": "继续主线  →",
+                  "x": 270.0,
+                  "y": 431.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 638.0,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 616.4000244140625,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 590.9119873046875,
+                  "y": 521.5
+                },
+                {
+                  "input": "zoom at F6",
+                  "x": 560.836181640625,
+                  "y": 521.5
+                },
+                {
+                  "input": "Key T"
+                },
+                {
+                  "input": "F6    友军",
+                  "x": 871.5,
+                  "y": 272.0
+                },
+                {
+                  "input": "战地急救  1费    返灯·米芮    G6 → F6",
+                  "x": 1012.0,
+                  "y": 514.0
+                },
+                {
+                  "dy": 109.0250015258789,
+                  "input": "middle drag below F6 to show both posts",
+                  "x": 575.8373413085938,
+                  "y": 490.5
+                },
+                {
+                  "input": "F6",
+                  "x": 575.8373413085938,
+                  "y": 599.5250244140625
+                }
+              ],
+              "suffix": 85,
+              "turn": 31,
+              "winner": 0,
+              "zoom": 1.9387777599999998,
+              "isolated": true,
+              "state_hash_no_clock": {
+                "before": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "resume": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "guide": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "selected": "5742ec1e5fdaf6190bc4abf1fcf0c25aeaa0c85223049d9d762e5541f63d186b",
+                "reference": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded",
+                "confirmed": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded",
+                "settled": "f7e2a29c5f2365f88c9535727402927d200856c8575ab9ca7e9fe2e28e57dded"
+              }
+            },
+            "clocks": {
+              "before": 89.30000000000001,
+              "resume": 88.56666666666672,
+              "guide": 88.30000000000007,
+              "selected": 87.93333333333342,
+              "reference": 88.95000000000002,
+              "confirmed": 87.93333333333342,
+              "settled": 86.56666666666683,
+              "final": 90.0
+            },
+            "images": {
+              "01-guide.png": "1006168de1cd84aeac33f68758aed2eac3a3db0fa447750054529811cb50c00b",
+              "02-selected.png": "98915f385e748521ffe0ff6da5e5bc3836dd003f41c5814a618c66b7a9da5ec5",
+              "03-settled.png": "c8dd9453c85fd6d9437c2988d777a7844efcdd765a4d1634e996ff6ed26c3c71",
+              "motion-06.png": "b3fcfc92b00efcca00802a3aac8f1ba8fe4f9cf46df88658f62730a56bd56c79",
+              "motion-11.png": "0bed53a2d46f85c48d7d184e9e6ea95444d767f4c188f3b3196db1c70f5b290e",
+              "motion-16.png": "6f57b43b07e0fc0ca1185d00ee3b7b3f6cc94fb4eb883820272d5bee1b029083",
+              "motion-21.png": "de3c6758081519e77eac58b5f320a2af93e04a14e401b0f0efc59e52890db87f",
+              "motion-26.png": "d72f09a75d57a0dda970baf8efa7590ad0a10cbaff95e484d9379aa0f0c53e34",
+              "motion-31.png": "32f1a1663e9624460c070b308d8fc164ab42ea6c96f64ac44481ccf11e4fd34a"
+            },
+            "snapshots": {
+              "before": "a764edfaf0c10a0589f170175e331d45b1fa77a2815ba20bd4c5c975ccb07ae1",
+              "resume": "f9e6721552ec81e77091002557c29d6951d1faa1b1f20210b90242a5d44405a5",
+              "guide": "81c51e4be3ee59ee4ba18b71547665aac89fd75fe979b710e8044845dd7d2b83",
+              "selected": "524a563bd8fbfe8553f7b1eecff882b48353171202b414d53846efc3e40d78df",
+              "reference": "a123f3691062dd3cde6e67868b4eb4c48237dabed8be7a56061b95cbf0063c7f",
+              "confirmed": "67d82d325bc1f30b53f7be3ef2c272b7c36bd9859f345435fa5a81aca4064415",
+              "settled": "d290892a6c2e1b30b7cad55898ca15f36df4e88aafd931266698caeff19956bd",
+              "final": "e177d144c5c0836b78e61325d12e6e1df73d10c8edd1cc675960efe92ce49a0e"
+            }
+          }
+        },
+        "engine": "c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643"
+      }
+    }
+  },
+  "loadout-checks": {
+    "passed": true,
+    "pck": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+    "tests": {
+      "preview": {
+        "sha256": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+        "fixtures": {
+          "upper.save": "93bc2a24879e3b92d3c767cff3c6312a1ac9f09154583c9c94c65cb622b6f067",
+          "joint.save": "13e8bfe0a5310a8c42095bffa8a85b6d4f103626d0aa4e8effb27081afa6057d",
+          "tower.save": "f268df55373b3b5970b393c67ebf9e67afee08cbbf5005012539d37c3da1dfb4"
+        },
+        "reports": {
+          "1008x672": {
+            "checks": 101,
+            "failures": 0,
+            "results": {
+              "joint": {
+                "brief": "北岸量轴 · 打开「军备建议」试配双弓。想少换牌，可只在压阵位装「八响破阵弦」。",
+                "preview": "预览中 · 保存后生效。 F9、K9 要同时守住两次。敌军并排挡路时，试用破阵弦清盾，再派兵补位。",
+                "saved": "已装备北岸军备 · F9、K9 要同时守住两次。敌军并排挡路时，试用破阵弦清盾，再派兵补位。"
+              },
+              "tower": {
+                "brief": "护印夺闸 · 打开「军备建议」试配两名枪卫。先守 F6，再夺 K9，趁邻格有援兵时换防。",
+                "preview": "预览中 · 保存后生效。 F6 守军负伤时，可让他退到邻格，派瑟薇换防。K9 一空，趁机派兵补位。",
+                "saved": "已装备护印军备 · F6 守军负伤时，可让他退到邻格，派瑟薇换防。K9 一空，趁机派兵补位。"
+              },
+              "upper": {
+                "brief": "架桥夺闸 · 军需可选「无声弦·蓝铎」，先遣位配「澄弦·沐绮」。把蓝铎部署在桥上，可拆陷阱、加盾。",
+                "supplied": "蓝铎已随队，可让先遣位的沐绮掩护他过桥。先留人守 F6，再向 K9 增援。"
+              }
+            },
+            "screenshots": {
+              "joint-brief": "e2ebba8d8ae2324deb5f62b8ae0d18525a4a4b9b22bc0b98bf4c1684381ec331",
+              "joint-equipped": "e3fb23927a823da3a3388551c3e4fcfa96b17503e2aafe781fa8cd2e7fc34c24",
+              "joint-preview": "288dd5c8f16c80426703f6e342befed004858a444f24a9473afaba6e503a2b4f",
+              "tower-brief": "08addcd1b07b80d507f2e3a0f0005f117033217117e14ca5ed992fa45fc896cd",
+              "tower-equipped": "99b59631d553c85ecd434c9baa092e8d7c5eb3453bda1b6142433bcc5657bdf1",
+              "tower-preview": "61c883cb4af131a0bc1e76d8ad8c4d8d184f58b1d59c5b88b57619acd7920381",
+              "upper-archer": "4a493ed3b246ee985d5ec36491eb4091f940c1b04bdde8eeada1ace008c846be",
+              "upper-brief": "a9283a64e6b11cb642b895f936d18b3adbf11a0fe68135c4e5f40550b8c530fc",
+              "upper-manual": "f524a6920cfb57ad0254fde0097eb5fc15a5cbe88242aa55b14e2c4c3fc53748"
+            },
+            "version": "0.79.2-dev"
+          },
+          "1920x1080": {
+            "checks": 101,
+            "failures": 0,
+            "results": {
+              "joint": {
+                "brief": "北岸量轴 · 打开「军备建议」试配双弓。想少换牌，可只在压阵位装「八响破阵弦」。",
+                "preview": "预览中 · 保存后生效。 F9、K9 要同时守住两次。敌军并排挡路时，试用破阵弦清盾，再派兵补位。",
+                "saved": "已装备北岸军备 · F9、K9 要同时守住两次。敌军并排挡路时，试用破阵弦清盾，再派兵补位。"
+              },
+              "tower": {
+                "brief": "护印夺闸 · 打开「军备建议」试配两名枪卫。先守 F6，再夺 K9，趁邻格有援兵时换防。",
+                "preview": "预览中 · 保存后生效。 F6 守军负伤时，可让他退到邻格，派瑟薇换防。K9 一空，趁机派兵补位。",
+                "saved": "已装备护印军备 · F6 守军负伤时，可让他退到邻格，派瑟薇换防。K9 一空，趁机派兵补位。"
+              },
+              "upper": {
+                "brief": "架桥夺闸 · 军需可选「无声弦·蓝铎」，先遣位配「澄弦·沐绮」。把蓝铎部署在桥上，可拆陷阱、加盾。",
+                "supplied": "蓝铎已随队，可让先遣位的沐绮掩护他过桥。先留人守 F6，再向 K9 增援。"
+              }
+            },
+            "screenshots": {
+              "joint-brief": "a9046d271716d964f830ea14fa03b8e4fa11a32887257953325b62ff68bf3d85",
+              "joint-equipped": "cb35c095002b0f44a219ec0cc1b47e64e11042973fb575cc61a25efc0d94a184",
+              "joint-preview": "caedf543672ee4edc32fb05330bb56276b26865dfdaf8c2f55b0001cd25fa3c0",
+              "tower-brief": "e9fda9db4ce9440962ebb009163fa7eb8d47aa9270ac1d6e231103ff9a0bd48e",
+              "tower-equipped": "57a2300c9b2bd68ea59919de61d8731db471fa8b31f7a59d291b0037f19fbc73",
+              "tower-preview": "759ca7388264050fa031de72ce52e5e26e18338d675f559fbb49eb9b57cdaf5c",
+              "upper-archer": "89f0ede0ed32c379f2a97f3b3f6e19ab45a1bb636a71d91dc177fd8849e157b4",
+              "upper-brief": "4f181f9b4b13e0f5c0ae69bd369775ee13a170a44e3a11dcac0b39b86052f5f3",
+              "upper-manual": "aa2262d7f3c6f666ee02c879f1d8da992f21c664fa1ed5589d6837b97e20154a"
+            },
+            "version": "0.79.2-dev"
+          }
+        }
+      },
+      "single-": {
+        "sha256": "019b8111f27d5e85aa424d7f30b784ca3aa647ecf94d5c5c6c306aad8914facb",
+        "fixtures": {
+          "upper.save": "93bc2a24879e3b92d3c767cff3c6312a1ac9f09154583c9c94c65cb622b6f067",
+          "joint.save": "13e8bfe0a5310a8c42095bffa8a85b6d4f103626d0aa4e8effb27081afa6057d",
+          "tower.save": "f268df55373b3b5970b393c67ebf9e67afee08cbbf5005012539d37c3da1dfb4"
+        },
+        "reports": {
+          "1008x672": {
+            "checks": 94,
+            "failures": 0,
+            "results": {
+              "joint": {
+                "armory": {
+                  "reserve": "copper_boltline"
+                },
+                "draw": 8,
+                "pairing": "",
+                "reserved": "copper_boltline"
+              },
+              "upper": {
+                "armory": {
+                  "vanguard": "reedglass_bow"
+                },
+                "draw": 2,
+                "pairing": "reed_watch",
+                "reserved": "reedglass_bow"
+              }
+            },
+            "screenshots": {
+              "joint-battle": "8d0fd9caac8f9cfacd0a664c8d146f0a16da82f4b4dcfb9a54bc5feb5eec1e29",
+              "joint-brief": "e2ebba8d8ae2324deb5f62b8ae0d18525a4a4b9b22bc0b98bf4c1684381ec331",
+              "joint-manual": "c3df84a6378e610a2ec966cd411c5c8fc700315c6f321e442ac83a66f55cab27",
+              "joint-opening": "c8181e570a9d2e11648747420a9abe6b01b98814d8a642f688101d2825a7f4e4",
+              "joint-saved": "dceeb85d6205be2638951f2fdb7574cebf12f397f1e09907881ad863eb801254",
+              "upper-battle": "51719b58bdd89d32fba0e6efa9710482455b4eae1bc7bd2b83532ba9d0d8b7b2",
+              "upper-brief": "a9283a64e6b11cb642b895f936d18b3adbf11a0fe68135c4e5f40550b8c530fc",
+              "upper-manual": "bf3f1053ec5589c347f08b1ee18a45247a741b3cbcf241b28b382e36ec13afdb",
+              "upper-opening": "e6434cd120a2f8923976f66d01c2168abac52044eada686729166191d171e5b8",
+              "upper-saved": "7cc86cf811881ecf47d4217ff011ec1e37886496e2be42aebb49bf299cb9140b"
+            },
+            "version": "0.79.2-dev"
+          },
+          "1920x1080": {
+            "checks": 94,
+            "failures": 0,
+            "results": {
+              "joint": {
+                "armory": {
+                  "reserve": "copper_boltline"
+                },
+                "draw": 8,
+                "pairing": "",
+                "reserved": "copper_boltline"
+              },
+              "upper": {
+                "armory": {
+                  "vanguard": "reedglass_bow"
+                },
+                "draw": 2,
+                "pairing": "reed_watch",
+                "reserved": "reedglass_bow"
+              }
+            },
+            "screenshots": {
+              "joint-battle": "a4e05c67278233251a5d6b4c7b464acd2a94aa0455c9a8c58747f98bae4f1431",
+              "joint-brief": "a9046d271716d964f830ea14fa03b8e4fa11a32887257953325b62ff68bf3d85",
+              "joint-manual": "f901a1cb57e947cbde35697bb7862c4bf828947da59c8572a1b279cabb733e6a",
+              "joint-opening": "80e9512ef649478da6280f70384e2bf5afa51a8ab026c587e1fc24792c0f0afe",
+              "joint-saved": "65a8c15b4f14e694be53b65fe303e9625d666bc2d2e920da6bb1577b6d80a7ec",
+              "upper-battle": "18ab2277b7898d293924ea0c662c804eeb6a16acfe5f8f23732ac44f50c10872",
+              "upper-brief": "4f181f9b4b13e0f5c0ae69bd369775ee13a170a44e3a11dcac0b39b86052f5f3",
+              "upper-manual": "d87b05253476278d6e2a9526324361f0a0b19bf511d8fa9313b0667daaec3c39",
+              "upper-opening": "1560e1fd4ce4181140f553c5a9811ecc715b0ab67b8db81d8fca5510e35fd7a4",
+              "upper-saved": "4c48cab4e2967bf4cecc9b1611b94c69fdade1713467b63a40d0a23cbe812df4"
+            },
+            "version": "0.79.2-dev"
+          }
+        }
+      }
+    }
+  },
+  "status": "passed"
+}

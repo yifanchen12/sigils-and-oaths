@@ -1,5 +1,5 @@
 {
-  "version": "0.79.1-dev",
+  "version": "0.79.2-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -181,6 +181,42 @@
       "bytes": 1663054,
       "sha256": "1287fad1b495c8dfb356c5cd861e4f68dc7bccccc785a46b918f241b0ba3cd99",
       "capture": "0.79.0 Windows PCK, lesson eight after playing the ward. Hovering the same target shows three shield dropping to two, leaving one HP."
+    },
+    {
+      "path": "gameplay/64-support.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1195363,
+      "sha256": "41a38031e504b4134857a874a755933920d585e01dab4bb8bbe189e5f7f52a59",
+      "capture": "0.79.2 Windows PCK, chapter fourteen tower route. The occupied F6 post offers a legal heal from the medic on G6."
+    },
+    {
+      "path": "gameplay/65-first-aid.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 2606358,
+      "sha256": "5f7e35b6428caf7dd2f1f02db913e89944bc141253916d1335c998bb6e4798a3",
+      "capture": "0.79.2 Windows PCK, the player confirms field aid at F6. The defender recovers from seven to ten HP while the other post is contested."
+    },
+    {
+      "path": "gameplay/66-hold.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 2613122,
+      "sha256": "c268d09482131195b33bf69a662db62a4efa47ad2df986fd87b208650a0a1201",
+      "capture": "0.79.2 Windows PCK, the same chapter fourteen battle with friendly units at F6 and K9 after one successful check."
     },
     {
       "path": "gameplay/61-march.png",
@@ -867,6 +903,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 62,
+  "viewport_screenshots": 65,
   "store_and_library_graphics_including_icons": 10
 }
