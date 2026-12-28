@@ -1,0 +1,1542 @@
+{
+  "version": "0.79.1-dev",
+  "source_commit": "5c11dd5c9bd3e00b72fa7ff15d86abda0c30a2d1",
+  "engine": "Godot 4.7.2 stable, Windows x64",
+  "smoke": "passed",
+  "local_exe_startup": "passed",
+  "portable": {
+    "name": "sigils-and-oaths-0.79.1-dev-windows-x64.zip",
+    "bytes": 430220032,
+    "sha256": "a57050ad3e2e7950f24d9967ecad94cbc72e4ad3694ba519b72a4d5dc69094ad"
+  },
+  "installer": {
+    "name": "sigils-and-oaths-0.79.1-dev-windows-x64.msi",
+    "bytes": 422993920,
+    "sha256": "881821d053069ac22113db623d1c1692913ea5d2a8abbfd7a9b8935bbaf2ed26"
+  },
+  "verified_portable_desktop_stage": {
+    "LICENSE.txt": "e763af5dd85bf30b82a56b7e7aa57712672afefbd86c2fe43efc87e9799996a0",
+    "RELEASE_INFO.json": "69717cf8efa335408f209008c0867f4aa1ac29863de77a55be511d020edecc4f",
+    "SigilsAndOaths.exe": "aa4c72f75b100083c2614e15e11bd3357d0ec5865852f4e2f649f11a860bc9b7",
+    "SigilsAndOaths.pck": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "licenses/Godot-COPYRIGHT.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "licenses/Godot-LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "licenses/MUSIC-CREDITS.txt": "1f200f0b710215cae6016572add4ecff8e7d7fa142682354acfc3be3bfc02a82",
+    "licenses/SourceHanSerif-LICENSE.txt": "9ff5bb567e1b92c801fc1069e5fbf992ff8efccacb9db94e5959a5b3ba9bb903"
+  },
+  "resource_count": 344,
+  "installation": {
+    "previous": "0.79.0-dev",
+    "current": "0.79.1-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "source_tests": {
+    "retry_advice": "RETRY ADVICE: 98 checks, 0 failures",
+    "first_march": "FIRST MARCH 126 CHECKS 0 FAILURES",
+    "battle_save": "FULL BATTLE SAVE CHECKS: 45 | FAILURES: 0 | DISPLAY: headless",
+    "battle_snapshot": "BATTLE SNAPSHOT CHECKS: 879 | FAILURES: 0 | DISPLAY: headless",
+    "campaign_armory": "CAMPAIGN ARMORY 59983 CHECKS | 0 FAILURES | 7418 EQUIPPED OPENINGS",
+    "campaign_chapters": "CAMPAIGN CHAPTER CHECKS: 394 | FAILURES: 0 | ROUTES: 32 | TEXTS: 82 | DISPLAY: headless",
+    "campaign_difficulty": "CAMPAIGN DIFFICULTY 335 CHECKS | 0 FAILURES",
+    "campaign_field": "CAMPAIGN FIELD 35 CHECKS | 0 FAILURES",
+    "campaign_requisition": "REQUISITION RULES 456 CHECKS | 0 FAILURES",
+    "campaign_session": "CAMPAIGN SESSION CHECKS: 218 | FAILURES: 0 | DISPLAY: headless",
+    "campaign_store": "CAMPAIGN STORE CHECKS: 63 | FAILURES: 0 | DISPLAY: headless",
+    "saltlane_campaign": "SALTLANE 212 CHECKS | 0 FAILURES | {\"kiln\":{\"actions\":60,\"escort_min_hp\":4,\"exit\":\"N3\",\"reload_at_action\":8,\"turn\":13},\"school\":{\"actions\":26,\"escort_min_hp\":2,\"exit\":\"C3\",\"reload_at_action\":8,\"turn\":7}}"
+  },
+  "windows_main_pack": {
+    "test_escort_warning_ui": "ESCORT WARNING UI: 59 checks, 0 failures",
+    "test_fall_warning_ui": "FALL WARNING UI: 19 checks, 0 failures",
+    "test_field_guide_ui": "FIELD GUIDE UI: 188 CHECKS | 0 FAILURES | DISPLAY: Windows",
+    "test_first_march": "FIRST MARCH 126 CHECKS 0 FAILURES",
+    "test_onboarding_ui": "ONBOARDING UI: 152 CHECKS | FAILURES: 0 | DISPLAY: Windows",
+    "test_opening_hand_view": "OPENING HAND VIEW: 291 CHECKS | 0 FAILURES",
+    "test_retry_advice": "RETRY ADVICE: 98 checks, 0 failures",
+    "test_ui": "UI CHECKS: 623 | FAILURES: 0 | DISPLAY: Windows"
+  },
+  "native_campaign_stages": {
+    "test_campaign_armory_ui/legacy": "ARMORY NATIVE 5 CHECKS | 0 FAILURES | --legacy",
+    "test_campaign_armory_ui/read": "ARMORY NATIVE 18 CHECKS | 0 FAILURES | --read",
+    "test_campaign_armory_ui/resume": "ARMORY NATIVE 5 CHECKS | 0 FAILURES | --resume",
+    "test_campaign_armory_ui/write": "ARMORY NATIVE 29 CHECKS | 0 FAILURES | --write",
+    "test_campaign_difficulty_ui/launch": "DIFFICULTY NATIVE 14 CHECKS | 0 FAILURES | --launch",
+    "test_campaign_difficulty_ui/legacy": "DIFFICULTY NATIVE 8 CHECKS | 0 FAILURES | --legacy",
+    "test_campaign_difficulty_ui/prepare": "DIFFICULTY NATIVE 25 CHECKS | 0 FAILURES | --prepare",
+    "test_campaign_difficulty_ui/resume": "DIFFICULTY NATIVE 7 CHECKS | 0 FAILURES | --resume",
+    "test_campaign_requisition_ui/launch": "REQUISITION NATIVE 13 CHECKS | 0 FAILURES | --launch,--no-screenshots",
+    "test_campaign_requisition_ui/prepare": "REQUISITION NATIVE 196 CHECKS | 0 FAILURES | --prepare,--no-screenshots",
+    "test_campaign_requisition_ui/resume": "REQUISITION NATIVE 4 CHECKS | 0 FAILURES | --resume,--no-screenshots"
+  },
+  "openings": {
+    "source_commit": "5c11dd5c9bd3e00b72fa7ff15d86abda0c30a2d1",
+    "pck_sha256": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "version": "0.79.1-dev",
+    "games": "games-1agjymw1",
+    "ui": "pack-4dhxjydy",
+    "profile": "off-screen isolated Windows",
+    "screens": {
+      "1008x672": {
+        "report_sha256": "3c13522b9cd80e18b246d6cc9d3bed5110f6c55b93b786a2f98913566646145f",
+        "screenshots": 13,
+        "checks": 215
+      },
+      "1920x1080": {
+        "report_sha256": "21280272fc669916af90d712625a6bd6c3f81dc1baa107d7c1e4612e93db30c7",
+        "screenshots": 13,
+        "checks": 215
+      }
+    },
+    "game_records": 17,
+    "actions": 3081,
+    "game_checks": 3482,
+    "comparison_sha256": "c0ddd3c1be0bacb9c3f1691ca00e93d454a29b77d332eaa57dc4e27aef5cc6ef"
+  },
+  "retry": {
+    "c08_buffer/1920x1080": {
+      "checks": 125,
+      "identical_hand_and_rng": true,
+      "outside_changed_pixels": 0,
+      "preview_sha256": "a85e7db06144352626d6dc3205a7e160191ae8c27af995e715545759de618846"
+    },
+    "c08_buffer/1008x672": {
+      "checks": 125,
+      "identical_hand_and_rng": true,
+      "outside_changed_pixels": 0,
+      "preview_sha256": "2a7906c8c2f559a7ea8d015b99eec91a37fad15287e9fe3ea7c9174019748d3f"
+    },
+    "c14_tower_channel/1920x1080": {
+      "checks": 127,
+      "identical_hand_and_rng": true,
+      "outside_changed_pixels": 0,
+      "preview_sha256": "603076564943dc4134a756837a2fdf8a1879a65bd2966419413686b1540fc48b"
+    },
+    "c14_tower_channel/1008x672": {
+      "checks": 127,
+      "identical_hand_and_rng": true,
+      "outside_changed_pixels": 0,
+      "preview_sha256": "9735f4bbdcd33f972ffc63f25b815205615e01ca59768a1aa948823d6097c841"
+    }
+  },
+  "manual_review": {
+    "records": 344,
+    "categories": 10,
+    "cleared": 0,
+    "sha256": "9a1f7b596a61c9c6559f0efdbbf0eff0d2ab7d12f68482db69edf8d684ff5587"
+  },
+  "campaign_replay": {
+    "reference_build": "0.79.0-dev",
+    "reference_pck": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "reference_summary": "1faccaf2a45166c3dfdd1e8e1d9d7c5b5bf2c339e87db4fdc731c449fc7e0aa3",
+    "target_pck": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "reports": {
+      "hold": "399b3dffcbe1275b6ae29c923789dafa6cdc6111aeb76efd995d31bb58c8d77f",
+      "joint": "d83270a596712daf9a885a71dda8e6a6f43826d73915e68aebcfa92ef73b69f6",
+      "split": "814681fa899a8e346aa059528cd1f1162bffdf3642073e1cf49b7e169f232a02"
+    },
+    "strict": "CONTINUOUS REPLAY | REPORTS 3 | GAMES 117 | ACTIONS 27890 | RELOADS 117 | WINS 48 | LOSSES 69 | DRAWS 0 | LEGACY HEADERS 0",
+    "all_attempts": {
+      "games": 117,
+      "wins": 48,
+      "losses": 69,
+      "draws": 0,
+      "actions": 27890.0,
+      "median_turn": 38.0,
+      "reached_turn_60": 9,
+      "fatigue_games": 17,
+      "scenarios": 23
+    },
+    "unique_identical_battles_collapsed": {
+      "games": 67,
+      "wins": 29,
+      "losses": 38,
+      "draws": 0,
+      "actions": 15312.0,
+      "median_turn": 33,
+      "reached_turn_60": 4,
+      "fatigue_games": 8,
+      "scenarios": 23
+    }
+  },
+  "save_upgrade_and_legacy_reading": {
+    "status": "passed",
+    "backend": "Godot 4.7.2 stable official, Windows native off-screen, audio Dummy, isolated profiles",
+    "gameplay": "0.79.0 PCK writes standard chapter 1 and earned Story chapter 8 turn 5 checkpoints via legal actions. Target UI resumes copied saves from council via simulated pointer, ends turn, waits for opponent, saves and reloads in fresh processes. Three freshly earned 0.79.0 standard ending saves were independently copied and reopened in history and via council.",
+    "before": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "after": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "mode": "pck",
+    "save_pairs": [
+      {
+        "before": {
+          "actions": 11,
+          "board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "cards_played": 5,
+          "chapter": "road",
+          "checks": 40,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.79.0-dev"
+        },
+        "after": {
+          "autosave_sha256": "cfc4ca1551deeb5e1ed4f271a14c856cd0b8e54b4f2aa13c561a607309dce375",
+          "board": "d5d58404f44d69dbcbbbf20b0666feccf4768399d94405cf6024fbcf743f656a",
+          "chapter": "road",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.1-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "d5d58404f44d69dbcbbbf20b0666feccf4768399d94405cf6024fbcf743f656a",
+          "chapter": "road",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.1-dev"
+        },
+        "original_sha256": "34a22395f73485776a29ff52ef48c01a2334b916a470c41ed830c3639df47d04",
+        "continued_sha256": "9975c670f74582a0cb26e5ffde9c7aa8b49fef02f6c2082bd2fe87f69aa4a31e",
+        "screenshots": {
+          "replied": "43f0960fed633bf5a5e525518ee6caccecd4c507027b0c9bd9c0351535a3d889",
+          "resumed": "164063a887931feecd0a5d01f7ffa7916d7bb04a1441299c4fef675b9e0795fa"
+        }
+      },
+      {
+        "before": {
+          "actions": 12,
+          "board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "cards_played": 6,
+          "chapter": "platform",
+          "checks": 19,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.79.0-dev"
+        },
+        "after": {
+          "autosave_sha256": "3253e71288daf0b8e710a0ae5018ad7ef1a835eb3ff31f1190b50e8424afbe8b",
+          "board": "27f1b91e1590ccb88efaca83138425ab488e5865033a93f5364df4332495372d",
+          "chapter": "platform",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.1-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "27f1b91e1590ccb88efaca83138425ab488e5865033a93f5364df4332495372d",
+          "chapter": "platform",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.1-dev"
+        },
+        "original_sha256": "d47df2952a67655529804f8d3a0ac8f5cc2a72101bfc0294efc9fcacdf4bc7c8",
+        "continued_sha256": "c35f06e98ae0119f6aba334268ff1a3241ff1cc4118f82014c9d8d77821ba3a4",
+        "screenshots": {
+          "replied": "65a3e5c4505696301e7e34fd58c809b24c5c360e474f8fa9affa2a826365ec73",
+          "resumed": "3921a6ca74d2124ca0ee78250a1ec1288c292425b0943fa5bc67dbf3eccd2934"
+        }
+      }
+    ],
+    "reading": {
+      "checks": 9850,
+      "failures": 0,
+      "routes": [
+        {
+          "ending": "c18.hold_end.text",
+          "han": 87481,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5541,
+              "percent": 100,
+              "shown_entries": 1569,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6309,
+              "percent": 130,
+              "shown_entries": 1569,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1569,
+          "save_sha256": "5dc9a862b05d57370aed945f70659d999a1fa937bbb51ab9ec275f1bc973d2a8"
+        },
+        {
+          "ending": "c18.joint_end.text",
+          "han": 87276,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5531,
+              "percent": 100,
+              "shown_entries": 1568,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6295,
+              "percent": 130,
+              "shown_entries": 1568,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1568,
+          "save_sha256": "cb03db7a72ee14618dce9810167a549d581568efed7411edeaa1c8b20a418173"
+        },
+        {
+          "ending": "c18.split_end.text",
+          "han": 87994,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5581,
+              "percent": 100,
+              "shown_entries": 1579,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6340,
+              "percent": 130,
+              "shown_entries": 1579,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1579,
+          "save_sha256": "66cd1ea560bbd7e602410171df59ab44a36fbb3dc4e9a3763671c07ca2141601"
+        }
+      ],
+      "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+      "sentence_han": 107291,
+      "unique_han": 107558,
+      "unique_paragraphs": 1920,
+      "unique_sentences": 6077
+    },
+    "home_endings": [
+      {
+        "body_hash": "ecc7cfd05820464e9392b2aed3227f90be7d63e580eb3690674b9265689f0903",
+        "checks": 12,
+        "ending": "c18.hold_end.text",
+        "failures": 0,
+        "save_sha256": "5dc9a862b05d57370aed945f70659d999a1fa937bbb51ab9ec275f1bc973d2a8",
+        "version": "0.79.1-dev"
+      },
+      {
+        "body_hash": "1cb317a060a91b7996691cdf4d03c8a63c1a2bde5b1fa16027114f795c3f75ea",
+        "checks": 12,
+        "ending": "c18.joint_end.text",
+        "failures": 0,
+        "save_sha256": "cb03db7a72ee14618dce9810167a549d581568efed7411edeaa1c8b20a418173",
+        "version": "0.79.1-dev"
+      },
+      {
+        "body_hash": "acf2ba10e747115ccb871a83847d78b56bec835da2b8db9a07c9941413d9bcc0",
+        "checks": 12,
+        "ending": "c18.split_end.text",
+        "failures": 0,
+        "save_sha256": "66cd1ea560bbd7e602410171df59ab44a36fbb3dc4e9a3763671c07ca2141601",
+        "version": "0.79.1-dev"
+      }
+    ],
+    "reading_screenshots": {
+      "c18.hold_end.text-100": "3c361e7a27bad1eb7bffaaec18f5dd3cf80d5a5d360367f5df0af9b9bcdc4562",
+      "c18.hold_end.text-130": "cc1936da1ec2ed6d5bf89e4c70f1c76181708bb7b90bd89080e337128aaddbb1",
+      "c18.joint_end.text-100": "609b427fc123b65ce7c05f21b61947804d2b4f9b7cfd96d3ea463ca2b5a5620a",
+      "c18.joint_end.text-130": "d2cfdb7f5e9a2038c453ed16683c605933ebd445cf1ff0cf329d7cf4bc871754",
+      "c18.split_end.text-100": "07bdd7ba4b5b5ec52a1e0989c072aafd04ba3e06cdfa84a4abed18aa7492a7b7",
+      "c18.split_end.text-130": "43c44b692d7241407121b5d5e9a35b6550370cdbce0f15ec24c7f86650a3f77c",
+      "school-history": "94be75d19a8bcb9f92b30367e5174234c28826a3b1af6bc239dc694cab879693"
+    }
+  },
+  "prose_reuse": {
+    "scope": "Earned main story dialogue and endings. Exact Han-only sentence deduplication, then remove all characters in any repeated within-sentence window, even the first copy and overlaps. No semantic analysis. Check native reading evidence separately.",
+    "routes": {
+      "c18.hold_end.text": {
+        "entries": 1569,
+        "paragraph_han": 87481
+      },
+      "c18.joint_end.text": {
+        "entries": 1568,
+        "paragraph_han": 87276
+      },
+      "c18.split_end.text": {
+        "entries": 1579,
+        "paragraph_han": 87994
+      }
+    },
+    "unique_sentences": 6077,
+    "sentence_han": 107291,
+    "retained_by_window": {
+      "6": 105717,
+      "8": 106839,
+      "10": 107125,
+      "12": 107227,
+      "16": 107257
+    }
+  },
+  "armory_portrait_review": {
+    "1920x1080": {
+      "count": 35,
+      "sheet_exact": 35,
+      "overflow": []
+    },
+    "1008x672": {
+      "count": 35,
+      "sheet_exact": 35,
+      "overflow": []
+    }
+  },
+  "film": {
+    "build": "5c11dd5c9bd3e00b72fa7ff15d86abda0c30a2d1",
+    "pck_sha256": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "engine_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "script_sha256": "18da9c9bf1ee0d5e78b62b1cab4f9bba0401423fc27eb9d49d1c2b6671a4e977",
+    "capture": "Windows PCK, Godot Movie Maker, continuous in-engine viewport and game audio",
+    "audio_processing": "atrim=start=1.133333333:duration=32.266666667,asetpts=PTS-STARTPTS,volume=5.0dB,afade=t=in:d=0.24,afade=t=out:st=31.616666667:d=0.65",
+    "file": "Sigils-and-Oaths-First-March.mp4",
+    "sha256": "b2166e32db10ee60c6a4e3e74e2ddfc776dd57c27077f229a0e690b97ba27204",
+    "bytes": 7225771,
+    "source_avi_sha256": "bbeddc21be598e38d7ae7c1183c36d566fe7d3058371ca099b9a02cddf742cf1",
+    "start_frame": 34,
+    "frames": 968,
+    "decoded_frames": 968,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "video_codec": "h264",
+    "video_seconds": 32.266667,
+    "audio_seconds": 32.266667,
+    "channels": 2,
+    "rate": 48000,
+    "audio_codec": "aac",
+    "audio_db": {
+      "max": -5.9,
+      "mean": -23.9
+    },
+    "decoded_audio_frames": 1513,
+    "motion_distinct_frames": {
+      "setup": 297,
+      "preview": 299,
+      "resolution": 284
+    },
+    "selection": [
+      32,
+      113,
+      193,
+      274,
+      355,
+      435,
+      516,
+      596,
+      677,
+      757,
+      838,
+      919
+    ],
+    "recording": {
+      "audio": "Original in-game mix from release PCK, no external sound",
+      "battle": "c01_road",
+      "checks": 88,
+      "cues": [
+        {
+          "frame": 229,
+          "sound": "deploy"
+        },
+        {
+          "frame": 286,
+          "sound": "cast"
+        },
+        {
+          "frame": 311,
+          "sound": "deploy"
+        },
+        {
+          "frame": 336,
+          "sound": "turn"
+        },
+        {
+          "frame": 440,
+          "sound": "move"
+        },
+        {
+          "frame": 531,
+          "sound": "deploy"
+        },
+        {
+          "frame": 588,
+          "sound": "deploy"
+        },
+        {
+          "frame": 613,
+          "sound": "move"
+        },
+        {
+          "frame": 627,
+          "sound": "cast"
+        },
+        {
+          "frame": 652,
+          "sound": "move"
+        },
+        {
+          "frame": 666,
+          "sound": "attack"
+        },
+        {
+          "frame": 686,
+          "sound": "turn"
+        },
+        {
+          "frame": 793,
+          "sound": "deploy"
+        },
+        {
+          "frame": 858,
+          "sound": "guard"
+        }
+      ],
+      "difficulty": "standard",
+      "events": [
+        {
+          "event": "洛恩",
+          "frame": 0
+        },
+        {
+          "event": "read F2 to F4",
+          "frame": 40
+        },
+        {
+          "event": "芙蕾",
+          "frame": 64
+        },
+        {
+          "event": "opening draw",
+          "frame": 115
+        },
+        {
+          "event": "read 旧港之盾·洛恩",
+          "frame": 171
+        },
+        {
+          "event": "legal tiles",
+          "frame": 201
+        },
+        {
+          "event": "target F2",
+          "frame": 210
+        },
+        {
+          "event": "deploy 旧港之盾·洛恩",
+          "frame": 233
+        },
+        {
+          "event": "hold F2",
+          "frame": 259
+        },
+        {
+          "event": "end turn",
+          "frame": 268
+        },
+        {
+          "event": "opponent",
+          "frame": 280
+        },
+        {
+          "event": "round 2",
+          "frame": 375
+        },
+        {
+          "event": "walk range",
+          "frame": 389
+        },
+        {
+          "event": "forest F4",
+          "frame": 412
+        },
+        {
+          "event": "move",
+          "frame": 444
+        },
+        {
+          "event": "forward deployment",
+          "frame": 460
+        },
+        {
+          "event": "read 折锋·芙蕾",
+          "frame": 473
+        },
+        {
+          "event": "legal tiles",
+          "frame": 503
+        },
+        {
+          "event": "target F5",
+          "frame": 512
+        },
+        {
+          "event": "deploy 折锋·芙蕾",
+          "frame": 535
+        },
+        {
+          "event": "hold F5",
+          "frame": 561
+        },
+        {
+          "event": "end turn",
+          "frame": 570
+        },
+        {
+          "event": "opponent",
+          "frame": 582
+        },
+        {
+          "event": "round 3",
+          "frame": 725
+        },
+        {
+          "event": "read 月隙·希弥",
+          "frame": 735
+        },
+        {
+          "event": "legal tiles",
+          "frame": 765
+        },
+        {
+          "event": "target G5",
+          "frame": 774
+        },
+        {
+          "event": "deploy 月隙·希弥",
+          "frame": 797
+        },
+        {
+          "event": "hold G5",
+          "frame": 823
+        },
+        {
+          "event": "誓约坚守",
+          "frame": 836
+        },
+        {
+          "event": "shield",
+          "frame": 862
+        },
+        {
+          "event": "front line",
+          "frame": 899
+        },
+        {
+          "event": "archer support",
+          "frame": 941
+        }
+      ],
+      "failures": 0,
+      "frames": 968,
+      "movie": true,
+      "result": true,
+      "seed": 1317,
+      "shots": [
+        {
+          "at": 40,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ]
+          ],
+          "file": "opening.png",
+          "hint": "军道扣车 · 击败敌方指挥官，打开军道检查站。",
+          "mana": 1,
+          "sha256": "e54f8196c3c43c298676d9664495e01281e0f43fcbfaf4b0c602e57a7ebacf0e",
+          "turn": 1
+        },
+        {
+          "at": 229,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ]
+          ],
+          "file": "target-sword.png",
+          "hint": "F2 · 军道：移动费用 1；从军道出发的骑兵移动力 +1。",
+          "mana": 1,
+          "sha256": "d75d5c2c0d53f849696b23fac74a33f50ce6a1b93142de18188106545c1be557",
+          "turn": 1
+        },
+        {
+          "at": 268,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F2",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ]
+          ],
+          "file": "field-sword.png",
+          "hint": "苍蓝军团使用了「旧港之盾·洛恩」。",
+          "mana": 0,
+          "sha256": "a183e9612b40db735506d9f79ed1075568715673cf458b9408c44c80bd045465",
+          "turn": 1
+        },
+        {
+          "at": 440,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F2",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ]
+          ],
+          "file": "move-preview.png",
+          "hint": "F4 · 森林：防御 +1；步/枪费用 1，其他步行单位 2，骑兵 3。 当前部队进入费用 1。",
+          "mana": 2,
+          "sha256": "734fbf8bb51d6327167a7d91b8668af5adb53f29f6e99c39e910c3672bdab72a",
+          "turn": 3
+        },
+        {
+          "at": 531,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F4",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ]
+          ],
+          "file": "target-spear.png",
+          "hint": "F5 · 平地：基础移动费用 1。",
+          "mana": 2,
+          "sha256": "223835d9780ccae135cbe791a6ca8f97e0bc29a225e15664c2590ba64a0dd981",
+          "turn": 3
+        },
+        {
+          "at": 570,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F4",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ],
+            [
+              "F5",
+              "折锋·芙蕾",
+              7,
+              0
+            ]
+          ],
+          "file": "field-spear.png",
+          "hint": "苍蓝军团使用了「折锋·芙蕾」。",
+          "mana": 0,
+          "sha256": "c354ff8eaed45aa56f9e51d78a15a6121620d88a0e2ea77236c98cab70995b56",
+          "turn": 3
+        },
+        {
+          "at": 793,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F4",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ],
+            [
+              "F5",
+              "折锋·芙蕾",
+              6,
+              0
+            ]
+          ],
+          "file": "target-archer.png",
+          "hint": "G5 · 高地：防御 +1，攻击非高地目标伤害 +1，远程射程 +1；进入费用 2。",
+          "mana": 3,
+          "sha256": "56821464b22d0483b99e2bd7679954d7cfd956db9387b983e9c5fdd525b1dfa9",
+          "turn": 5
+        },
+        {
+          "at": 832,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F4",
+              "旧港之盾·洛恩",
+              5,
+              0
+            ],
+            [
+              "F5",
+              "折锋·芙蕾",
+              6,
+              0
+            ],
+            [
+              "G5",
+              "月隙·希弥",
+              4,
+              0
+            ]
+          ],
+          "file": "field-archer.png",
+          "hint": "苍蓝军团使用了「月隙·希弥」。",
+          "mana": 1,
+          "sha256": "832f75a8c1cc664c5e35525df5073f2ff7e22edfce9f868da7d7534afaa6635e",
+          "turn": 5
+        },
+        {
+          "at": 899,
+          "blue": [
+            [
+              "F1",
+              "艾琳 · 破晓",
+              20,
+              0
+            ],
+            [
+              "F4",
+              "旧港之盾·洛恩",
+              5,
+              3
+            ],
+            [
+              "F5",
+              "折锋·芙蕾",
+              6,
+              0
+            ],
+            [
+              "G5",
+              "月隙·希弥",
+              4,
+              0
+            ]
+          ],
+          "file": "line-held.png",
+          "hint": "旧港之盾·洛恩发动「誓约坚守」。",
+          "mana": 0,
+          "sha256": "dce7fca9ccb8f4adbcf751e35068cf738a331302b2d2e44fc77b0d0633270ac1",
+          "turn": 5
+        }
+      ],
+      "start": 34
+    }
+  },
+  "store_screenshots": {
+    "gameplay/61-march.png": "d02c9ac12269800764709cd389bf864eb163f32b3d9584d7c800da95f5a025ba",
+    "gameplay/62-counterline.png": "a85e7db06144352626d6dc3205a7e160191ae8c27af995e715545759de618846",
+    "gameplay/63-guard.png": "603076564943dc4134a756837a2fdf8a1879a65bd2966419413686b1540fc48b"
+  },
+  "scope": "Automated local regression and delivery verification. Windows native UI tests use external Godot scripts with the release PCK. Reading coverage uses three earned 0.79.0 standard endings. It is a union, not one playthrough. No Steam submission or independent human playtest.",
+  "loadout_study": {
+    "pack": "f65950359d5eaf194114229e550661d012e23f3189a04eec80aa5ea5e70afd86",
+    "source_commit": "5c11dd5c9bd3e00b72fa7ff15d86abda0c30a2d1",
+    "trials": 130,
+    "actions": 30732,
+    "wins": 47,
+    "losses": 83,
+    "different_battles": 77,
+    "strict_replays": 130,
+    "original_matches": 24,
+    "recovery_matches": 4,
+    "blue_hand_changes": 20,
+    "red_hand_changes": 0,
+    "pilot_codes": [
+      "opponent",
+      "bridge_focus_pilot",
+      "harbor_court_pilot",
+      "campaign_pilot",
+      "channel_push_pilot",
+      "sunspire_focus_pilot"
+    ],
+    "stats": {
+      "joint": {
+        "0": {
+          "armory": {},
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "1": {
+          "armory": {
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 3,
+          "wins": 5,
+          "by_objective": 0,
+          "by_commander": 5,
+          "winning_turns": [
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "median_winning_turn": 19
+        },
+        "2": {
+          "armory": {
+            "company": "shoal_arbalest"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 5,
+          "by_objective": 0,
+          "by_commander": 5,
+          "winning_turns": [
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "median_winning_turn": 19
+        },
+        "3": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 5,
+          "by_objective": 0,
+          "by_commander": 5,
+          "winning_turns": [
+            19,
+            25,
+            25,
+            25,
+            25
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "median_winning_turn": 25
+        },
+        "4": {
+          "armory": {
+            "reserve": "copper_boltline"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 6,
+          "by_objective": 1,
+          "by_commander": 5,
+          "winning_turns": [
+            21,
+            25,
+            25,
+            23,
+            25,
+            25
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "median_winning_turn": 25.0
+        },
+        "5": {
+          "armory": {
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 3,
+          "wins": 5,
+          "by_objective": 0,
+          "by_commander": 5,
+          "winning_turns": [
+            21,
+            19,
+            19,
+            19,
+            19
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "median_winning_turn": 19
+        },
+        "6": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 3,
+          "wins": 6,
+          "by_objective": 0,
+          "by_commander": 6,
+          "winning_turns": [
+            19,
+            21,
+            21,
+            21,
+            31,
+            21
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "median_winning_turn": 21.0
+        },
+        "7": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 5,
+          "by_objective": 0,
+          "by_commander": 5,
+          "winning_turns": [
+            19,
+            25,
+            25,
+            25,
+            25
+          ],
+          "winning_pilots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "median_winning_turn": 25
+        }
+      },
+      "tower": {
+        "0": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "1": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "rook_pickets"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            45
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 45
+        },
+        "2": {
+          "armory": {
+            "company": "breakline_sappers",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "3": {
+          "armory": {
+            "company": "breakline_sappers",
+            "reserve": "copper_boltline",
+            "vanguard": "rook_pickets"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "4": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "silver_bulwark",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "5": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "silver_bulwark",
+            "vanguard": "rook_pickets"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "6": {
+          "armory": {
+            "company": "breakline_sappers",
+            "reserve": "silver_bulwark",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "7": {
+          "armory": {
+            "company": "breakline_sappers",
+            "reserve": "silver_bulwark",
+            "vanguard": "rook_pickets"
+          },
+          "supply": "reed_toll",
+          "games": 6,
+          "unique": 4,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            31
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 31
+        }
+      },
+      "river": {
+        "0": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "1": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_watch",
+          "games": 6,
+          "unique": 4,
+          "wins": 2,
+          "by_objective": 2,
+          "by_commander": 0,
+          "winning_turns": [
+            33,
+            21
+          ],
+          "winning_pilots": [
+            0,
+            4
+          ],
+          "median_winning_turn": 27.0
+        },
+        "2": {
+          "armory": {},
+          "supply": "",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "3": {
+          "armory": {},
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        }
+      },
+      "upper": {
+        "0": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "",
+          "games": 6,
+          "unique": 4,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "1": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_watch",
+          "games": 6,
+          "unique": 4,
+          "wins": 2,
+          "by_objective": 2,
+          "by_commander": 0,
+          "winning_turns": [
+            33,
+            21
+          ],
+          "winning_pilots": [
+            0,
+            4
+          ],
+          "median_winning_turn": 27.0
+        },
+        "2": {
+          "armory": {},
+          "supply": "",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "3": {
+          "armory": {},
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        }
+      },
+      "light": {
+        "1": {
+          "armory": {
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            19
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 19
+        },
+        "2": {
+          "armory": {
+            "company": "shoal_arbalest"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            23
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 23
+        },
+        "3": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        },
+        "4": {
+          "armory": {
+            "reserve": "copper_boltline"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            23
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 23
+        },
+        "5": {
+          "armory": {
+            "reserve": "copper_boltline",
+            "vanguard": "reedglass_bow"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 1,
+          "by_objective": 1,
+          "by_commander": 0,
+          "winning_turns": [
+            33
+          ],
+          "winning_pilots": [
+            4
+          ],
+          "median_winning_turn": 33
+        },
+        "6": {
+          "armory": {
+            "company": "shoal_arbalest",
+            "reserve": "copper_boltline"
+          },
+          "supply": "reed_watch",
+          "games": 1,
+          "unique": 1,
+          "wins": 0,
+          "by_objective": 0,
+          "by_commander": 0,
+          "winning_turns": [],
+          "winning_pilots": [],
+          "median_winning_turn": null
+        }
+      }
+    },
+    "evidence_zip": "1199aaa9a48216071689a238f8066e5e7a4b0f95f0199e40252fbeae84710bfb"
+  },
+  "known_issues": [
+    "A long chapter 14 resume notice can push side panels outside the viewport.",
+    "Some mounted portrait previews crop part of the mount."
+  ],
+  "status": "passed"
+}

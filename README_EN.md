@@ -5,13 +5,19 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.0-dev" src="https://img.shields.io/badge/version-0.79.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.1-dev" src="https://img.shields.io/badge/version-0.79.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.79.1-dev · First March** · [32 seconds of gameplay](docs/release/v0791-first-march.mp4) · [First turns and retry options](docs/release/v0791.md) · [Windows checks](docs/release/qa-v0791.json) · [Asset review sheet](docs/release/rights-v0791.csv)
+
+On the road, spend your first mana on Lorn at F2. Next turn move him to F4 and deploy a spear guard beside him at F5. Your opening hint changes with the route, difficulty and visible hand. Selected defeats in chapters 8, 12 and 14 now offer optional loadout previews. Inspect each swap and save only if it fits your plan.
+
+![Chapter fourteen loadout preview](docs/release/steam/gameplay/63-guard.png)
 
 **0.79.0-dev · The Last Shield** · [25 seconds of gameplay](docs/release/v079-last-shield.mp4) · [Lesson eight and map fixes](docs/release/v079.md) · [Windows checks](docs/release/qa-v079.json)
 

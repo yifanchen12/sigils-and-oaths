@@ -1,5 +1,5 @@
 {
-  "version": "0.79.0-dev",
+  "version": "0.79.1-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -181,6 +181,42 @@
       "bytes": 1663054,
       "sha256": "1287fad1b495c8dfb356c5cd861e4f68dc7bccccc785a46b918f241b0ba3cd99",
       "capture": "0.79.0 Windows PCK, lesson eight after playing the ward. Hovering the same target shows three shield dropping to two, leaving one HP."
+    },
+    {
+      "path": "gameplay/61-march.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1743928,
+      "sha256": "d02c9ac12269800764709cd389bf864eb163f32b3d9584d7c800da95f5a025ba",
+      "capture": "0.79.1 Windows PCK, the road opening in standard difficulty. The hint explains how Lorn can move up to F4 and make room for a spear deployment at F5."
+    },
+    {
+      "path": "gameplay/62-counterline.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1933838,
+      "sha256": "a85e7db06144352626d6dc3205a7e160191ae8c27af995e715545759de618846",
+      "capture": "0.79.1 Windows PCK, previewing three optional swaps after a chapter eight defeat. The original formation remains intact until saved."
+    },
+    {
+      "path": "gameplay/63-guard.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1757551,
+      "sha256": "603076564943dc4134a756837a2fdf8a1879a65bd2966419413686b1540fc48b",
+      "capture": "0.79.1 Windows PCK, chapter fourteen tower route. Two guards and a shield breaker in the armory preview with the same portrait framing as their cards."
     },
     {
       "path": "gameplay/60-paving.png",
@@ -831,6 +867,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 59,
+  "viewport_screenshots": 62,
   "store_and_library_graphics_including_icons": 10
 }
