@@ -20,6 +20,7 @@ const LoreBook = preload("res://scripts/lore_book.gd")
 const CharacterArchiveView = preload("res://scripts/character_archive_view.gd")
 const CampaignSession = preload("res://scripts/campaign_session.gd")
 const ChapterReplay = preload("res://scripts/chapter_replay_view.gd")
+const FirstMarch = preload("res://scripts/first_march.gd")
 const ArmoryView = preload("res://scripts/campaign_armory_view.gd")
 const StoryView = preload("res://scripts/story_view.gd")
 const SettingsStore = preload("res://scripts/settings_store.gd")
@@ -1079,6 +1080,7 @@ func _show_story(focus_requisition: bool = false) -> void:
 		setup["difficulty"] = campaign_session.campaign.difficulty
 		setup["armory_slots"] = CampaignSession.Campaign.Armory.unlocked_count(campaign_session.campaign.completed.size())
 		setup["armory_equipped"] = campaign_session.campaign.armory.size()
+		setup["equipped"] = campaign_session.campaign.armory.duplicate()
 		if not campaign_session.last_attempt.is_empty():
 			var replay: Dictionary = campaign_session.inspect_field(campaign_session.token(), true)
 			if replay.ok: setup["last_summary"] = _review(replay.battle)
@@ -1106,7 +1108,7 @@ func _open_armory(expected: Dictionary) -> void:
 	if not story_view.armory_button.is_visible_in_tree() or expected != campaign_session.token(): return
 	var campaign: RefCounted = campaign_session.campaign
 	story_view.hide()
-	armory_view.open(campaign.scenario(), campaign.requisition, campaign.armory, campaign.completed.size(), expected, settings.values.reading_size, story_view.offer_platform_loadout)
+	armory_view.open(campaign.scenario(), campaign.requisition, campaign.armory, campaign.completed.size(), expected, settings.values.reading_size, story_view.retry_advice)
 	_refresh()
 
 func _save_armory(picks: Dictionary, expected: Dictionary) -> void:
@@ -1499,7 +1501,9 @@ func _show_opening_preparation(token: int) -> void:
 	var context: String = "%s · %s" % [battle.map_definition.name, battle.hero(0).name]
 	if campaign_active and campaign_session.encounter == battle and not battle.opening.confirmed[0]:
 		var scenario := str(campaign_session.current().get("scenario", ""))
-		if scenario == "c01_bridge":
+		var tip := FirstMarch.opening_tip(battle, scenario, campaign_session.campaign.difficulty, cards)
+		if not tip.is_empty(): context += " · " + tip
+		elif scenario == "c01_bridge":
 			var early := 0
 			for entry: Dictionary in cards:
 				if entry.definition.type == "unit" and entry.definition.cost <= 3: early += 1

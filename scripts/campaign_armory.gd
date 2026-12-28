@@ -2,6 +2,8 @@ extends RefCounted
 ## Campaign loadouts replace stock deck instances after the authored opener.
 
 const Model = preload("res://scripts/battle.gd")
+const Difficulty = preload("res://scripts/campaign_difficulty.gd")
+const ARCHERS := {"vanguard": "reedglass_bow", "company": "shoal_arbalest", "reserve": "copper_boltline"}
 const Requisition = preload("res://scripts/campaign_requisition.gd")
 const SLOTS: Array[Dictionary] = [
 	{"id": "vanguard", "name": "先遣补给", "min_cost": 1, "max_cost": 3, "unlock_after": 2, "draw": 2},
@@ -14,6 +16,46 @@ static func unlocked_count(completed: int) -> int:
 	for slot: Dictionary in SLOTS:
 		if completed >= int(slot.unlock_after): count += 1
 	return count
+
+## Only offer tested loadouts on the matching route. Never change the player's requisition.
+static func retry_advice(setup: Dictionary) -> Dictionary:
+	if setup.get("armory_slots", 0) != SLOTS.size(): return {}
+	var variant: String = setup.get("variant_id", "")
+	var supply: String = setup.get("selected_requisition", "")
+	if setup.get("difficulty") == Difficulty.STORY:
+		if variant == "c08_isolate" and setup.get("bonus_card") == "lantern_stretcher":
+			return {"picks": ARCHERS, "label": "外台军备",
+				"brief": "学堂援助 · 打开「军备建议」预览外台配装。友军走到 E5 和 H4 后，再派新兵驻守 E6 和 H5。",
+				"tip": "起手只换走米芮，留下两名伊瑟。借 E5、H4 的友军增援两座外台。" if supply.is_empty() else "已保留当前军需。若要按建议换走米芮，请在简报中选「沿用原定军势」。"}
+		return {}
+	if setup.get("difficulty") != Difficulty.STANDARD: return {}
+	match variant:
+		"c08_buffer":
+			if setup.get("commander_shield") != 3: return {}
+			if supply == "severed_pullcord":
+				return {"picks": {"vanguard": "page_of_ash", "company": "shoal_arbalest", "reserve": "copper_boltline"},
+					"label": "破阵军备", "brief": "调压院 · 打开「军备建议」试配瑟雅和八响破阵弦。想少换一张，可以只在压阵位装上破阵弦。",
+					"tip": "先用灰页护住前排。敌军排成一横列时，用破阵弦清盾再打伤害。"}
+			if supply == "first_wake":
+				return {"picks": ARCHERS, "label": "双弓军备",
+					"brief": "调压院 · 打开「军备建议」试配双弓。保留「拉你一把」，给前排留条退路。",
+					"tip": "沐绮先到，瑟雅随后。把瑟雅派到敌军同一横列的两格内，进场就能打伤害。"}
+			return {"brief": "敌军在院门口并排举盾时，试试横列破盾。军需选「悬刃失手」后，可在「军备建议」预览破阵配装。"}
+		"c12_joint_depot":
+			if supply.is_empty():
+				return {"picks": ARCHERS, "label": "北岸军备",
+					"brief": "北岸量轴 · 打开「军备建议」试配双弓。先把援兵送到 F9、K9 附近，弓手隔一格掩护。",
+					"tip": "测量位和装车口要同时守住两次。前排受伤时，从旁边增援换防。"}
+		"c14_upstream_channel":
+			if supply.is_empty(): return {"brief": "架桥夺闸 · 可在军需中选「无声弦·蓝铎」。把他派上桥或军道，能拆掉本格和相邻格的敌方陷阱。"}
+			if supply == "reed_watch": return {"brief": "蓝铎已随队。把他派到桥上，先为相邻友军加盾，再从他身旁增援北岸。"}
+		"c14_tower_channel":
+			if supply == "reed_toll":
+				return {"picks": {"vanguard": "rook_pickets", "company": "breakline_sappers", "reserve": "silver_bulwark"},
+					"label": "护印军备", "brief": "护印夺闸 · 打开「军备建议」试配两名枪卫。让鸦珀站在守军身旁，替守军承受普攻。",
+					"tip": "洛珀能破除左右相邻敌兵的护盾。等瑟薇进场，让她给十字两格内的友军补血加盾。"}
+			return {"brief": "护印夺闸 · 军需选「暗中有人接应」后，可打开「军备建议」试配援护阵容。"}
+	return {}
 
 static func _fits(slot: Dictionary, card: Dictionary) -> bool:
 	return (card.get("set_id", "") in ["moorings", "pilgrim", "glassroad"] and not card.get("generated_only", false)

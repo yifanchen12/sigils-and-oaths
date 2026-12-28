@@ -7,13 +7,6 @@ const Campaign = preload("res://scripts/campaign.gd")
 const LEGACY := "res://tests/fixtures/v047-court-encounter.json"
 const PATH := "res://.tools/v048-native-requisition.json"
 
-func find_button(parent: Node, caption: String) -> Button:
-	if parent is Button and parent.text == caption: return parent
-	for child: Node in parent.get_children():
-		var found: Button = find_button(child, caption)
-		if found != null: return found
-	return null
-
 func run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if not args.has("--prepare") and not args.has("--launch") and not args.has("--resume"):
@@ -34,7 +27,7 @@ func run() -> void:
 	root.add_child(game)
 	current_scene = game
 	await settle()
-	var resume: Button = find_button(game.council, "继续战役")
+	var resume: Button = game.council.campaign_button
 	check(resume != null and resume.is_visible_in_tree(), "standard continue button available")
 	if failures > 0: quit(1); return
 	await click(resume.get_global_rect().get_center())
@@ -77,6 +70,7 @@ func launch_after_restart() -> void:
 	if failures > 0: return
 	var start: Button = view.actions.get_child(0)
 	await click(start.get_global_rect().get_center())
+	if game.battle.opening_pending(): await accept_opening()
 	check(not view.visible and game.battle.turn == 1 and game.battle.players[0].mana == 1, "normal battle button launches at the actual first turn")
 	check(has_card("dawn_weir") and not has_card("exchange") and game.battle.players[0].hand.size() == 5, "ten-mana card is in the displayed hand in place of the exchange")
 	if failures > 0: return

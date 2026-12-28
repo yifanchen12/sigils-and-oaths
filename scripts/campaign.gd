@@ -197,6 +197,7 @@ func _scenario_at(cursor: RefCounted) -> Dictionary:
 	if scenario_id == "c12_depot": scenario_id = DEPOT_VARIANTS.get(str(cursor.state.flags.get("governance_plan", "")), "")
 	if scenario_id == "c14_channel": scenario_id = CHANNEL_VARIANTS.get(str(cursor.state.flags.get("night_watch", "")), "")
 	var setup: Dictionary = index.scenarios.get(scenario_id, {}).duplicate(true)
+	if not setup.is_empty(): setup["variant_id"] = scenario_id
 	if scenario_id in ["c08_isolate", "c08_buffer"]:
 		var aid_text: String = ""
 		match String(cursor.state.flags.get("saltlane_result", "none")):

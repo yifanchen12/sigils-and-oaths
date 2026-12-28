@@ -96,7 +96,7 @@ func _build() -> void:
 	heading.add_child(_label("出 征 准 备   /   OPENING HAND",12,GOLD))
 	title_label=_label("起手筹划",34)
 	heading.add_child(title_label)
-	context_label=_label("",15,Color("c2d0d7"))
+	context_label=_label("",19,Color("ffe0a6"))
 	context_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(context_label)
 	var right := VBoxContainer.new()

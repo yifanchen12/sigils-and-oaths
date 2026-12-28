@@ -10,7 +10,7 @@ const INK := Color("e8e7df")
 const MUTED := Color("b0c5cc")
 const GOLD := Color("dfc68e")
 const RED := Color("ffa494")
-const PLATFORM_PICKS := {"vanguard": "reedglass_bow", "company": "shoal_arbalest", "reserve": "copper_boltline"}
+var advice: Dictionary = {}
 
 var backdrop: Texture2D
 var mission: Label
@@ -164,14 +164,15 @@ func _step_button(picker: HBoxContainer, slot_id: String, direction: int) -> But
 	picker.add_child(button)
 	return button
 
-func open(setup: Dictionary, requisition: String, selected: Dictionary, completed: int, expected: Dictionary, reading_size: int, offer_platform_loadout: bool = false) -> void:
+func open(setup: Dictionary, requisition: String, selected: Dictionary, completed: int, expected: Dictionary, reading_size: int, retry_advice: Dictionary = {}) -> void:
 	briefing = setup.duplicate(true)
 	selected_requisition = requisition
 	starting = selected.duplicate()
 	draft = selected.duplicate()
 	view_token = expected.duplicate()
 	unlocked = Armory.unlocked_count(completed)
-	suggest_button.visible = offer_platform_loadout and Armory.validate(PLATFORM_PICKS, completed).is_empty()
+	advice = retry_advice
+	suggest_button.visible = advice.has("picks") and Armory.validate(advice.picks, completed).is_empty()
 	previous_draft = draft.duplicate()
 	mission.text = briefing.title
 	for index: int in range(Armory.SLOTS.size()):
@@ -201,12 +202,12 @@ func open(setup: Dictionary, requisition: String, selected: Dictionary, complete
 	elif unlocked > 0: slots[Armory.SLOTS[0].id].choice.grab_focus()
 
 func _toggle_preview() -> void:
-	if not suggest_button.visible: return
-	if draft == PLATFORM_PICKS:
+	if not suggest_button.visible or suggest_button.disabled: return
+	if draft == advice.picks:
 		draft = previous_draft.duplicate()
 	else:
 		previous_draft = draft.duplicate()
-		draft = PLATFORM_PICKS.duplicate()
+		draft = advice.picks.duplicate()
 	for slot_id: String in slots:
 		var choice: OptionButton = slots[slot_id].choice
 		for index: int in range(choice.item_count):
@@ -222,9 +223,10 @@ func _change(index: int, slot_id: String) -> void:
 	_update_draft()
 
 func _update_draft() -> void:
-	var suggested: bool = suggest_button.visible and draft == PLATFORM_PICKS
+	var suggested: bool = suggest_button.visible and draft == advice.picks
 	suggest_button.disabled = suggested and previous_draft == draft
-	suggest_button.text = "已装备外台军备" if suggest_button.disabled else ("撤销预览" if suggested else "预览外台军备")
+	if suggest_button.visible:
+		suggest_button.text = "已装备" + advice.label if suggest_button.disabled else ("撤销预览" if suggested else "预览" + advice.label)
 	var result: Dictionary = Armory.prepare(briefing, selected_requisition, draft)
 	save_button.disabled = not result.ok or draft == starting
 	var changes: Dictionary = result.get("swaps", {})
@@ -251,7 +253,7 @@ func _update_draft() -> void:
 		row.rules.scroll_to_line(0)
 	if result.ok:
 		if suggested:
-			var tip := "起手只换走米芮，留下两名伊瑟。借 E5、H4 的友军增援两座外台。" if selected_requisition.is_empty() else "已保留当前军需。若要按建议换走米芮，请在简报中选「沿用原定军势」。"
+			var tip: String = advice.tip
 			set_status(("预览中 · 保存后生效。 " if draft != starting else "") + tip)
 		else:
 			set_status("将携带 %d / %d 张军备 · 牌组共 30 张%s" % [draft.size(), unlocked, " · 有待保存的修改" if draft != starting else ""])
