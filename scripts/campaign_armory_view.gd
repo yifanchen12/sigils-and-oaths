@@ -10,6 +10,14 @@ const INK := Color("e8e7df")
 const MUTED := Color("b0c5cc")
 const GOLD := Color("dfc68e")
 const RED := Color("ffa494")
+
+class CardPicture extends Control:
+	var texture: Texture2D
+	var focus := Vector2(0.5, 0.5)
+
+	func _draw() -> void:
+		if texture and size.x > 0 and size.y > 0:
+			Art.draw_cover(self, texture, Rect2(Vector2.ZERO, size), focus)
 var advice: Dictionary = {}
 
 var backdrop: Texture2D
@@ -131,11 +139,9 @@ func _build_slot(rack: HBoxContainer, slot: Dictionary) -> void:
 	choice.item_selected.connect(_change.bind(str(slot.id)))
 	picker.add_child(choice)
 	var next := _step_button(picker, slot.id, 1)
-	var picture := TextureRect.new()
+	var picture := CardPicture.new()
 	picture.custom_minimum_size.y = 138
 	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.add_child(picture)
 	var swap: Label = _label("", 17, GOLD)
@@ -237,6 +243,8 @@ func _update_draft() -> void:
 		var pick: String = draft.get(slot.id, "")
 		var card: Dictionary = Armory.Model.CATALOG.find(pick)
 		row.picture.texture = null if card.is_empty() else Art.get_texture(pick)
+		row.picture.focus = Vector2(0.5, 0.38) if card.is_empty() else CardView.art_focus(card)
+		row.picture.queue_redraw()
 		row.picture.modulate = Color.WHITE
 		if card.is_empty():
 			row.picture.texture = backdrop

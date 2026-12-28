@@ -45,6 +45,13 @@ func verify_loadout(id: String, supply: String, mode: String, aid: String, label
 	view.suggest_button.pressed.emit()
 	check(view.draft == advice.picks and view.selected_requisition == supply and not view.save_button.disabled, "preview keeps supply")
 	check(view.status.text.contains(advice.tip) and view.suggest_button.text == "撤销预览", "preview is explained and undoable")
+	for slot: String in advice.picks:
+		var pick: String = advice.picks[slot]
+		var picture: Control = view.slots[slot].picture
+		var card: Dictionary = Armory.Model.CATALOG.find(pick)
+		check(picture.texture != null and picture.focus == CardView.art_focus(card), "preview uses card framing: " + pick)
+		if pick == "silver_bulwark":
+			check(is_equal_approx(picture.focus.y, 0.14), "keep Sevi's face in the wide preview")
 	var result: Dictionary = Armory.prepare(story.setup, supply, view.draft, true)
 	check(result.ok and result.swaps.size() == 3, "all three cards can really be equipped")
 	if result.ok:
@@ -52,6 +59,7 @@ func verify_loadout(id: String, supply: String, mode: String, aid: String, label
 		check(reserved.size() == 3 and [reserved[0].draw, reserved[1].draw, reserved[2].draw] == [2, 5, 8], "draw reservations")
 	view.suggest_button.pressed.emit()
 	check(view.draft == before and before.size() == 1 and view.save_button.disabled, "undo restores original without mutations")
+	check(view.slots.reserve.picture.focus == Vector2(0.5, 0.38), "undo also resets framing")
 	view.open(story.setup, supply, advice.picks, 8, story.view_token, 100, advice)
 	check(view.suggest_button.disabled and view.save_button.disabled and view.suggest_button.text == "已装备" + label, "already equipped")
 	story.setup["equipped"] = advice.picks.duplicate()
