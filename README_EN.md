@@ -9,11 +9,13 @@
 
 **[Windows preview · 0.78.0-dev](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.0-dev)**　[All public releases](https://github.com/yifanchen12/sigils-and-oaths/releases)
 
-**In development · 0.79.2 Field Aid**　Press T to find a medic for a wounded defender. Confirm on the board to heal the southern guard while the second squad crosses the river. The game runs in Simplified Chinese.
+**In development · 0.79.3 Courier and Lancer**　[See the gallery](https://github.com/yifanchen12/sigils-and-oaths/blob/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/docs/release/v0793.md) for two new illustrations and the updated library framing.
 
-[Source](https://github.com/yifanchen12/sigils-and-oaths/tree/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e) · [Two-post defense](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0792.md) · [First March gameplay](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/v0791-first-march.mp4) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/README_EN.md) · [Windows checks](https://github.com/yifanchen12/sigils-and-oaths/blob/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/qa-v0792.json)
+**0.79.2 Field Aid**　Press T to find a medic for a wounded defender. Confirm on the board to heal the southern guard while the second squad crosses the river. The game runs in Simplified Chinese.
 
-![Chapter fourteen · Field aid on the southern bank](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/b7adc824ae4cf13a6ddb1869c7700e9d1242af8e/docs/release/steam/gameplay/65-first-aid.png)
+[Source](https://github.com/yifanchen12/sigils-and-oaths/tree/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0) · [Two-post defense](https://github.com/yifanchen12/sigils-and-oaths/blob/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/docs/release/v0792.md) · [First March gameplay](https://github.com/yifanchen12/sigils-and-oaths/blob/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/docs/release/v0791-first-march.mp4) · [Full guide](https://github.com/yifanchen12/sigils-and-oaths/blob/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/README_EN.md) · [Windows checks](https://github.com/yifanchen12/sigils-and-oaths/blob/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/docs/release/qa-v0793.json)
+
+![Chapter fourteen · Field aid on the southern bank](https://raw.githubusercontent.com/yifanchen12/sigils-and-oaths/f6d954d5eae892a5fe2953ee451a1f49e8df7fb0/docs/release/steam/gameplay/65-first-aid.png)
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
