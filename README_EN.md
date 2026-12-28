@@ -5,13 +5,19 @@
 
 <p align="center"><strong>Play your cards onto the battlefield. Make every deployment reshape the front line.</strong></p>
 <p align="center">An original single-player card tactics game built with Godot. Summon beside friendly units and fight for position with unit counters, terrain, commanders and weather.</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.78.1-dev" src="https://img.shields.io/badge/version-0.78.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.0-dev" src="https://img.shields.io/badge/version-0.79.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 If you enjoy deckbuilding and tactical positioning, a ⭐ Star is welcome. Follow for future updates. This README does not display a star count.
 
 Your hand determines what you can field; the board determines what those cards can achieve. Deploy a new unit in an empty, passable cell orthogonally adjacent to any friendly unit, including one you just summoned. Chain reinforcements, contest bridges and claim high ground while keeping your advancing force covered.
 
 The design studies Hearthstone's mana curve and card pacing, Duel Links' concealed card play, and Langrisser's terrain, unit counters and commanders. Characters, card effects, illustrations and maps are original. This Chinese-language Windows game has an eighteen-chapter solo campaign, three endings, 248 collectible cards, twenty-three preset decks and six Blender-rendered skirmish boards. The library retains all 249 named cards and complete troop-art browsing.
+
+**0.79.0-dev · The Last Shield** · [25 seconds of gameplay](docs/release/v079-last-shield.mp4) · [Lesson eight and map fixes](docs/release/v079.md) · [Windows checks](docs/release/qa-v079.json)
+
+Four mana, one hit point, one shot. Aim at F5 and the blast will reach your commander on F3. Spend one mana on a ward first and the same shot leaves you alive with two shield. The eighth drill teaches the order. In a regular battle you can cancel the risky move for free or commit to it.
+
+![Lesson eight · a lethal blast reaches F3](docs/release/steam/gameplay/58-blast.png)
 
 **0.78.1-dev · Measured Strike** · [Windows download](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.1-dev) · [Two decisions on the battlefield](docs/release/v0781.md) · [216 paired games](docs/release/v0781-paired.json) · [Build and save checks](docs/release/qa-v0781.json)
 
@@ -315,7 +321,7 @@ The gold frame marks the stretcher crew. The teal square marks the kiln evacuati
 | Lead with a commander | Ailin protects the front, Velo strengthens fire, and Sera supports healing and woodland recovery; each has active and passive abilities |
 | Change the next exchange | Rain, fog, sun, snow, tailwind and lantern weather affect both sides. Replace or dispel weather, build roads and forts, push, root or reposition units |
 | Act under a clock | 90-second action turns; targeted spells require a friendly unit within 3 cells, or a mage within 4; weather is global |
-| Learn and adjust | Seven untimed drills. F10 opens display, reading size, motion, music and effects settings |
+| Learn and adjust | Eight untimed drills. F10 opens display, reading size, motion, music and effects settings |
 
 ## 0.61 · Bridgewatch
 

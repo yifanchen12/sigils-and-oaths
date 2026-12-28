@@ -5,13 +5,19 @@
 
 <p align="center"><strong>把卡牌打进战场，让每一次部署都改变阵线。</strong></p>
 <p align="center">用 Godot 制作的原创单机卡牌战棋：在友军身旁召唤部队，以站位、兵种克制、地形与天气争夺优势。</p>
-<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.78.1-dev" src="https://img.shields.io/badge/version-0.78.1--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
+<p align="center"><img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478CBF"> <img alt="Version 0.79.0-dev" src="https://img.shields.io/badge/version-0.79.0--dev-blue"> <img alt="Tested on Windows" src="https://img.shields.io/badge/tested-Windows-0078D4"> <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-yellow"></p>
 
 如果你也喜欢卡牌构筑与棋盘上的阵线博弈，欢迎点亮 ⭐ Star，也欢迎 Follow 关注后续更新。仓库暂不展示星数。
 
 卡牌决定你手里有什么，棋盘决定它们能做什么。新部队可以部署在任意友军的上下左右相邻格，包括刚召唤的部队。你可以沿着阵线连续增援，抢桥、占领高地，也要防止突进过深，让对手找到反击的空隙。
 
 玩法设计参考《炉石传说》的费用曲线与卡牌节奏、《决斗链接》的伏设与反制思路，以及《梦幻模拟战》的地形、兵种和指挥官博弈。角色、卡牌效果、图片和地图均为本项目制作。Windows 版提供十八章单人战役、三个结局、248 种可构筑牌、二十三套预组和六张立体建模的平面战场。牌库保留 249 张已命名卡牌及部队完整立绘浏览。
+
+**0.79.0-dev · 最后一面盾** · [25 秒实机](docs/release/v079-last-shield.mp4) · [第八课与地图修复](docs/release/v079.md) · [Windows 实测](docs/release/qa-v079.json)
+
+维洛只剩 1 点生命，敌军就在两格外。手里的 4 点法力，够打一发「烈焰裁决」，还够先给自己套一面盾。第八课可以先预览直接出手的后果，再练习安全的出牌顺序。普通战斗里，瞄准敌军时能看见阵亡反伤的范围。危险行动会先暂停倒计时，等你确认。
+
+![最后一面盾 · F5 的爆震能打到 F3 的维洛](docs/release/steam/gameplay/58-blast.png)
 
 **0.78.1-dev · 审慎一击** · [Windows 下载](https://github.com/yifanchen12/sigils-and-oaths/releases/tag/v0.78.1-dev) · [维洛的两次选择](docs/release/v0781.md) · [216 局同局对照](docs/release/v0781-paired.json) · [实测与存档](docs/release/qa-v0781.json)
 
@@ -316,7 +322,7 @@
 | 选一个指挥官带队 | 艾琳保护阵线，维洛强化火焰，赛菈治疗与林地恢复；各有主动技能和被动能力 |
 | 改变下一轮战局 | 暴雨、浓雾、烈日、寒潮、疾风和灯夜影响双方。可替换或驱散天气，也可铺路、筑垒、击退、定身与换位 |
 | 在有限时间内决策 | 每个行动回合90秒；定向法术限定在友军3格内、法师4格内，天气影响全场 |
-| 熟悉操作和调整体验 | 七节不限时实战教程。F10 调整全屏、剧情字号、战斗动效、音乐和音效 |
+| 熟悉操作和调整体验 | 八节不限时实战教程。F10 调整全屏、剧情字号、战斗动效、音乐和音效 |
 
 ## 0.61 · 桥头射界
 

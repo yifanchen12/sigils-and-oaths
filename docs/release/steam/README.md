@@ -1,6 +1,6 @@
 # 《纹章与誓约》Steam 商店素材候选包
 
-当前 Windows 预览为 0.78.1-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
+当前 Windows 预览为 0.79.0-dev。界面和剧情为简体中文，以下中英文文案供商店语言版本使用。本目录保留高分辨率游戏画面、商店及库用图片和内容披露底稿。
 
 ## 中文简介
 
@@ -18,7 +18,7 @@
 - 可在战役出征前选择标准或剧情难度。剧情难度增加开局支援，在桥头、港口和部分关卡提供可争夺的驻守目标。战役可退出后继续，已通过的章节可从独立存档重走。
 - 攻下桥头、在盐布巷护送担架队，或按序接应撤离处。六种兵种各有主动技能，指挥官也有独立的主动与被动。
 - 在河门来信开始十八章单人战役。故事记录关于救济、修渠和同伴去留的选择，通向三个结局。随战役推进开放三个军备位，战前挑选哪几张牌随军。第四章起有 20 场简报可另选一张起手军需。
-- 从七节不限时教程入门。自由对战使用 90 秒行动回合。按 T 暂停查看驻守、接应或护送目标。战役可在战斗中存档，可调阅读字号，能用 Ctrl+F 搜索读过的对白，也能用独立存档重走已完成章节。
+- 从八节不限时教程入门。自由对战使用 90 秒行动回合。按 T 暂停查看驻守、接应或护送目标。战役可在战斗中存档，可调阅读字号，能用 Ctrl+F 搜索读过的对白，也能用独立存档重走已完成章节。
 
 ## English store copy
 
@@ -36,7 +36,7 @@ Every ally can call in reinforcements, even one you just played. Forests and hil
 - Select Standard or Story difficulty before a campaign battle. Story difficulty offers extra opening resources and alternative objectives in several encounters. Resume saved battles or revisit a completed chapter in a separate save.
 - Fight over crossings, escort a stretcher crew across Saltcloth Lane, and reach evacuation points in order. Six unit roles have their own active abilities, and each commander has active and passive powers.
 - Begin with a letter from Rivergate and finish one of three endings in the eighteen-chapter solo campaign. Your choices affect relief, repairs, and the future of the company. Unlock three armory slots to bring chosen cards into upcoming battles. Requisition one opening-hand replacement in twenty engagements from chapter four onward.
-- Practice in seven untimed drills. Skirmishes use ninety-second turns. Press T to pause and inspect defense, relay or escort objectives. Save mid-battle, search dialogue you have read with Ctrl+F, adjust the type size and replay completed chapters in a separate save.
+- Practice in eight untimed drills. Skirmishes use ninety-second turns. Press T to pause and inspect defense, relay or escort objectives. Save mid-battle, search dialogue you have read with Ctrl+F, adjust the type size and replay completed chapters in a separate save.
 
 Game interface and story text are in Simplified Chinese.
 
@@ -48,7 +48,9 @@ Game interface and story text are in Simplified Chinese.
 | 库封面、库横幅、库英雄图 | 600×900、920×430、3840×1240 | [graphics](graphics) |
 | 透明库字标 | 1280×390 RGBA | [library-logo.png](graphics/library-logo.png) |
 | 快捷方式、应用图标 | 512×512 PNG、184×184 JPG | [shortcut-icon.png](graphics/shortcut-icon.png) · [app-icon.jpg](graphics/app-icon.jpg) |
-| 56 张游戏画面（本版 3 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+| 59 张游戏画面（本版 3 张，其余为历史版本） | 全部 1920×1080，16:9 | [gameplay](gameplay) |
+
+[托穆的反击范围](gameplay/58-blast.png)和[加盾后的预估](gameplay/59-shield.png)来自 0.79.0 第八课。维洛在 F3 只剩一点生命，先花一点法力给自己加盾，再击杀 F5 的托穆，才能活下来。[古堡棋庭](gameplay/60-paving.png)记录了第十一轮的战场。G7 已铺成军道，左侧的 F7 仍是工事。[第八课连续实机录像](../v079-last-shield.mp4)从选择课程一直录到挑战完成，保留游戏界面、音乐和音效。
 
 [医师接防](gameplay/55-east-watch.png)展示米芮守住东桥后，为什么还得等到下一轮才算驻守成功。[瞄准 F5](gameplay/56-fire-target.png)和[烈焰裁决命中](gameplay/57-measured-strike.png)来自日陨遗城第 12 轮。双方使用镜道先骑，种子为 4793。重走前 116 次行动后，在 Windows 游戏界面选中技能，点选同一目标。后两张分别在全图和 116% 缩放下截取。
 

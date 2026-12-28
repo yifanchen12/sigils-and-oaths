@@ -1,0 +1,534 @@
+{
+  "version": "0.79.0-dev",
+  "source_commit": "e6da6399ba94c1f04cedcfc88ecdd80788c46c3d",
+  "engine": "Godot 4.7.2 stable, Windows x64",
+  "smoke": "passed",
+  "local_exe_startup": "passed",
+  "portable": {
+    "name": "sigils-and-oaths-0.79.0-dev-windows-x64.zip",
+    "bytes": 430223801,
+    "sha256": "78a2e57c4c9a32c23490273ca5aee29076a937db903fcc65fc3cd84120401f57"
+  },
+  "installer": {
+    "name": "sigils-and-oaths-0.79.0-dev-windows-x64.msi",
+    "bytes": 423018496,
+    "sha256": "cce3347956fe66e8f971bc8a164abec981e0028997701461830416e7193ffe2b"
+  },
+  "verified_portable_desktop_stage": {
+    "LICENSE.txt": "e763af5dd85bf30b82a56b7e7aa57712672afefbd86c2fe43efc87e9799996a0",
+    "RELEASE_INFO.json": "cddc673dfc92e57b007f88395c85a42a3b8c1c3f6651036dc41f93326cb430d0",
+    "SigilsAndOaths.exe": "77ed79ddea5a0910ff8b8ec6c7365c7c2363080a687d171fafd07c24ff29ef55",
+    "SigilsAndOaths.pck": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "licenses/Godot-COPYRIGHT.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "licenses/Godot-LICENSE.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "licenses/MUSIC-CREDITS.txt": "1f200f0b710215cae6016572add4ecff8e7d7fa142682354acfc3be3bfc02a82",
+    "licenses/SourceHanSerif-LICENSE.txt": "9ff5bb567e1b92c801fc1069e5fbf992ff8efccacb9db94e5959a5b3ba9bb903"
+  },
+  "resource_count": 344,
+  "installation": {
+    "previous": "0.78.1-dev",
+    "current": "0.79.0-dev",
+    "non_elevated": true,
+    "language": "zh-CN",
+    "fresh_install": true,
+    "native_starts": 3,
+    "current_installed_files": 8,
+    "start_menu": true,
+    "upgraded_in_place": true,
+    "downgrade_blocked": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "preserved_profile_files": [
+      "campaign_autosave.json",
+      "custom_deck.json",
+      "settings.cfg",
+      "campaign_autosave_branch.json",
+      "campaign_autosave_personal_lorn_01.json",
+      "muster.json"
+    ],
+    "retired_product_removed": true,
+    "unrelated_file_preserved": true,
+    "status": "passed"
+  },
+  "source_tests": {
+    "forecast": "FORECAST CHECKS: 109 | FAILURES: 0",
+    "effect_forecast": "EFFECT FORECAST CHECKS: 171 | FAILURES: 0",
+    "battle": "CHECKS: 79 | FAILURES: 0 | COMPLETE AI MATCHES: 12",
+    "ai_lethal_plan": "AI LETHAL PLAN CHECKS: 109 | FAILURES: 0",
+    "control_objective": "CONTROL OBJECTIVE CHECKS: 43 | FAILURES: 0 | DISPLAY: headless",
+    "unit_skills": "UNIT SKILL CHECKS: 54 | FAILURES: 0",
+    "battle_save": "FULL BATTLE SAVE CHECKS: 45 | FAILURES: 0 | DISPLAY: headless",
+    "battle_snapshot": "BATTLE SNAPSHOT CHECKS: 879 | FAILURES: 0 | DISPLAY: headless",
+    "terrain_repair": "TERRAIN REPAIR: 83 checks, 0 failures, pixels=false",
+    "fall_preview": "FALL PREVIEW: 24 cases, 256 checks, 0 failures",
+    "fall_warning_ui": "FALL WARNING UI: 19 checks, 0 failures",
+    "escort_warning_ui": "ESCORT WARNING UI: 59 checks, 0 failures",
+    "training_ward": "WARD TRAINING: 19 checks, 0 failures",
+    "training_relief": "RELIEF TRAINING: 23 checks, 0 failures",
+    "ai_hero_choices": "AI HERO CHOICES: 68 checks, 0 failures",
+    "onboarding_ui": "ONBOARDING UI: 141 CHECKS | FAILURES: 0 | DISPLAY: headless",
+    "card_draw_ui": "CARD DRAW UI: 170 checks, 0 failures"
+  },
+  "windows_main_pack": {
+    "test_card_draw_ui": "CARD DRAW UI: 204 checks, 0 failures",
+    "test_escort_warning_ui": "ESCORT WARNING UI: 59 checks, 0 failures",
+    "test_fall_warning_ui": "FALL WARNING UI: 19 checks, 0 failures",
+    "test_field_guide_ui": "FIELD GUIDE UI: 188 CHECKS | 0 FAILURES | DISPLAY: Windows",
+    "test_onboarding_ui": "ONBOARDING UI: 152 CHECKS | FAILURES: 0 | DISPLAY: Windows",
+    "test_ui": "UI CHECKS: 621 | FAILURES: 0 | DISPLAY: Windows",
+    "test_unit_skills_ui": "UNIT SKILL UI CHECKS: 44 | FAILURES: 0 | DISPLAY: Windows"
+  },
+  "lesson_8": {
+    "1008x672": {
+      "checks": 70,
+      "shots": [
+        {
+          "commander_falls": true,
+          "hp": 1,
+          "mana": 4,
+          "name": "01-danger",
+          "sha256": "d5059b66b081f0ccc9203aa84ee953e1d4f136a808019cc6bd8481ae7f310907",
+          "shield": 0
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 4,
+          "name": "02-ward",
+          "sha256": "d2ed6bff1fba297f47120d5e5ba353c3a6ca5a41a32438bdb4953e76f09c83b5",
+          "shield": 0
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 3,
+          "name": "03-safe",
+          "sha256": "fb4c6c7bd519922929c2055a6101210137d60b69cd79e1fd89c6c3020419d921",
+          "shield": 3
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 0,
+          "name": "04-complete",
+          "sha256": "4e58160d756f8cb7d5b4d2fd836fc97b475c4e759645aa50e1d3e6085897f9c6",
+          "shield": 2
+        }
+      ]
+    },
+    "1920x1080": {
+      "checks": 70,
+      "shots": [
+        {
+          "commander_falls": true,
+          "hp": 1,
+          "mana": 4,
+          "name": "01-danger",
+          "sha256": "eb782b30b43c624cecc9da90b816c11b3ab3a4e93481a607144f716f4ffb5132",
+          "shield": 0
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 4,
+          "name": "02-ward",
+          "sha256": "51d33af328ae08a3934fa9e9bfbc445f4351f6c8ad7679267f596c36df8708e2",
+          "shield": 0
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 3,
+          "name": "03-safe",
+          "sha256": "1287fad1b495c8dfb356c5cd861e4f68dc7bccccc785a46b918f241b0ba3cd99",
+          "shield": 3
+        },
+        {
+          "commander_falls": false,
+          "hp": 1,
+          "mana": 0,
+          "name": "04-complete",
+          "sha256": "487e0f9a0d551956baebfc3709d8765b7f2bcad548924bf7f043d1ef6d1c6067",
+          "shield": 2
+        }
+      ]
+    }
+  },
+  "citadel_4793": {
+    "trace": "45a5f3713b156065fee1e3bdd0bfd8f24211ebfddf518dbd686ed0cae5f5ad76",
+    "actions": 312,
+    "turn": 49,
+    "winner": 0,
+    "terrain": [
+      "CHANGED G10 fort",
+      "CHANGED G7 road"
+    ],
+    "checks": {
+      "test_terrain_repair": "TERRAIN REPAIR: 139 checks, 0 failures, pixels=true",
+      "edges": "BENCH Edges 135 comparisons 0 failures",
+      "test_map_art": "MAP ART CHECKS: 59 | FAILURES: 0",
+      "test_rivergate_relief_ui": "RIVERGATE RELIEF UI: 136 CHECKS | FAILURES: 0",
+      "test_frontier_relief_ui": "FRONTIER RELIEF UI: 283 CHECKS | FAILURES: 0",
+      "test_highlands_relief_ui": "HIGHLANDS RELIEF UI: 400 CHECKS | FAILURES: 0"
+    }
+  },
+  "save_upgrade_and_legacy_reading": {
+    "status": "passed",
+    "backend": "Godot 4.7.2 stable official, Windows native off-screen, audio Dummy, isolated profiles",
+    "gameplay": "0.78.1 PCK writes standard chapter 1 and earned Story chapter 8 turn 5 checkpoints via legal actions. Target UI resumes copied saves from council via simulated pointer, ends turn, waits for opponent, saves and reloads in fresh processes. Three 0.77 earned ending saves were independently copied and reopened in history and via council.",
+    "before": "be3bea3bf0bb194de05a47bc744c5b07aed875515e640cd2ce42f4cfb1849f44",
+    "after": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "mode": "pck",
+    "save_pairs": [
+      {
+        "before": {
+          "actions": 11,
+          "board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "cards_played": 5,
+          "chapter": "road",
+          "checks": 40,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.78.1-dev"
+        },
+        "after": {
+          "autosave_sha256": "cfc4ca1551deeb5e1ed4f271a14c856cd0b8e54b4f2aa13c561a607309dce375",
+          "board": "8cb818ddf912eed0cc0ae81ad059cdd73a514dc7309335047ebeef5913105256",
+          "chapter": "road",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "85c494334176e5a6df50da541c0e91f4668fceec20bb3bd25a3e2b8981160f4c",
+          "rng": "-1219236312173231099",
+          "scenario": "c01_road",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.0-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "8cb818ddf912eed0cc0ae81ad059cdd73a514dc7309335047ebeef5913105256",
+          "chapter": "road",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "-1219236312173231099",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.0-dev"
+        },
+        "original_sha256": "34a22395f73485776a29ff52ef48c01a2334b916a470c41ed830c3639df47d04",
+        "continued_sha256": "e6a8c5c3a1fffd588b41069f80d98a401f877ac2321a29ef90d9c9ce3ca8b403",
+        "screenshots": {
+          "replied": "43f0960fed633bf5a5e525518ee6caccecd4c507027b0c9bd9c0351535a3d889",
+          "resumed": "164063a887931feecd0a5d01f7ffa7916d7bb04a1441299c4fef675b9e0795fa"
+        }
+      },
+      {
+        "before": {
+          "actions": 12,
+          "board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "cards_played": 6,
+          "chapter": "platform",
+          "checks": 19,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 5,
+          "units": 6,
+          "version": "0.78.1-dev"
+        },
+        "after": {
+          "autosave_sha256": "3253e71288daf0b8e710a0ae5018ad7ef1a835eb3ff31f1190b50e8424afbe8b",
+          "board": "23c7da2f13f70166dcf12b3f6de3bd06c6808b492d1e50312e681b8ad4571896",
+          "chapter": "platform",
+          "checks": 24,
+          "continued_from_council": true,
+          "display": "Windows",
+          "failures": 0,
+          "old_board": "94d0f0434bdbc1d259f1213596607203a1a8de0bac2b8defc722d0b53b0ec959",
+          "rng": "6787173603433456189",
+          "scenario": "c08_isolate",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.0-dev",
+          "viewport": [
+            1008,
+            672
+          ]
+        },
+        "reopened": {
+          "board": "23c7da2f13f70166dcf12b3f6de3bd06c6808b492d1e50312e681b8ad4571896",
+          "chapter": "platform",
+          "checks": 5,
+          "display": "Windows",
+          "failures": 0,
+          "rng": "6787173603433456189",
+          "status": true,
+          "turn": 7,
+          "version": "0.79.0-dev"
+        },
+        "original_sha256": "d47df2952a67655529804f8d3a0ac8f5cc2a72101bfc0294efc9fcacdf4bc7c8",
+        "continued_sha256": "0098c9e9d2e0bad33de92017cc9e7f083e9a5ba9ccbcd2f6867b940317949c54",
+        "screenshots": {
+          "replied": "65a3e5c4505696301e7e34fd58c809b24c5c360e474f8fa9affa2a826365ec73",
+          "resumed": "3921a6ca74d2124ca0ee78250a1ec1288c292425b0943fa5bc67dbf3eccd2934"
+        }
+      }
+    ],
+    "reading": {
+      "checks": 9850,
+      "failures": 0,
+      "routes": [
+        {
+          "ending": "c18.hold_end.text",
+          "han": 87481,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5541,
+              "percent": 100,
+              "shown_entries": 1569,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6309,
+              "percent": 130,
+              "shown_entries": 1569,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1569,
+          "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0"
+        },
+        {
+          "ending": "c18.joint_end.text",
+          "han": 87276,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5531,
+              "percent": 100,
+              "shown_entries": 1568,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6295,
+              "percent": 130,
+              "shown_entries": 1568,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1568,
+          "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa"
+        },
+        {
+          "ending": "c18.split_end.text",
+          "han": 87994,
+          "layouts": [
+            {
+              "chapters": 18,
+              "height": 1080,
+              "lines": 5581,
+              "percent": 100,
+              "shown_entries": 1579,
+              "width": 1920
+            },
+            {
+              "chapters": 18,
+              "height": 672,
+              "lines": 6340,
+              "percent": 130,
+              "shown_entries": 1579,
+              "width": 1008
+            }
+          ],
+          "paragraphs": 1579,
+          "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974"
+        }
+      ],
+      "scope": "Ordered exact matches against the in-game RichTextLabel after opening read history. Only dialogue and ending body text. Han-only normalization before exact deduplication. Sentence boundary sensitivity uses Chinese sentence terminators and newlines.",
+      "sentence_han": 107291,
+      "unique_han": 107558,
+      "unique_paragraphs": 1920,
+      "unique_sentences": 6077
+    },
+    "home_endings": [
+      {
+        "body_hash": "ecc7cfd05820464e9392b2aed3227f90be7d63e580eb3690674b9265689f0903",
+        "checks": 12,
+        "ending": "c18.hold_end.text",
+        "failures": 0,
+        "save_sha256": "edeb2d68d994ad623055547f87f6356367b712694bc382a138d7f4e7c6b5a2a0",
+        "version": "0.79.0-dev"
+      },
+      {
+        "body_hash": "1cb317a060a91b7996691cdf4d03c8a63c1a2bde5b1fa16027114f795c3f75ea",
+        "checks": 12,
+        "ending": "c18.joint_end.text",
+        "failures": 0,
+        "save_sha256": "fdc64fab2fca31c3823301b759098cc5b38bd32ed3a8f3b7aadd1c52c17bcefa",
+        "version": "0.79.0-dev"
+      },
+      {
+        "body_hash": "acf2ba10e747115ccb871a83847d78b56bec835da2b8db9a07c9941413d9bcc0",
+        "checks": 12,
+        "ending": "c18.split_end.text",
+        "failures": 0,
+        "save_sha256": "24d78392d57722c08a03525bc511b79cce10177d2cc73cfe19cd8e5a9d273974",
+        "version": "0.79.0-dev"
+      }
+    ],
+    "reading_screenshots": {
+      "c18.hold_end.text-100": "3c361e7a27bad1eb7bffaaec18f5dd3cf80d5a5d360367f5df0af9b9bcdc4562",
+      "c18.hold_end.text-130": "cc1936da1ec2ed6d5bf89e4c70f1c76181708bb7b90bd89080e337128aaddbb1",
+      "c18.joint_end.text-100": "609b427fc123b65ce7c05f21b61947804d2b4f9b7cfd96d3ea463ca2b5a5620a",
+      "c18.joint_end.text-130": "d2cfdb7f5e9a2038c453ed16683c605933ebd445cf1ff0cf329d7cf4bc871754",
+      "c18.split_end.text-100": "07bdd7ba4b5b5ec52a1e0989c072aafd04ba3e06cdfa84a4abed18aa7492a7b7",
+      "c18.split_end.text-130": "43c44b692d7241407121b5d5e9a35b6550370cdbce0f15ec24c7f86650a3f77c",
+      "school-history": "94be75d19a8bcb9f92b30367e5174234c28826a3b1af6bc239dc694cab879693"
+    }
+  },
+  "film": {
+    "build": "e6da6399ba94c1f04cedcfc88ecdd80788c46c3d",
+    "pck_sha256": "e710c3298127f42874ebd1c9fdcc0565bbff55adf1a6c7f0de84dccc52988532",
+    "engine_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "script_sha256": "316bc9a224ce3bc7f2ce081049c13a61b637f694a49f41dbc6dafb4f34b457b1",
+    "capture": "Windows PCK, Godot Movie Maker, continuous in-engine viewport and game audio",
+    "audio_processing": "atrim=start=0.533333333:duration=25.433333333,asetpts=PTS-STARTPTS,volume=6.0dB,afade=t=in:d=0.24,afade=t=out:st=24.783333333:d=0.65",
+    "file": "Sigils-and-Oaths-Last-Shield.mp4",
+    "sha256": "ca27b70e3bf93db2d1b404f27417d12ea8ea7a2d8439e6b29dac66ace7344e10",
+    "bytes": 3256087,
+    "source_avi_sha256": "27c6e04c90112311e61c35ba497995ce272d91d0c565ff272df7c88497283d7a",
+    "start_frame": 16,
+    "frames": 763,
+    "decoded_frames": 763,
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "video_codec": "h264",
+    "video_seconds": 25.433333,
+    "audio_seconds": 25.433333,
+    "channels": 2,
+    "rate": 48000,
+    "audio_codec": "aac",
+    "audio_db": {
+      "max": -7.5,
+      "mean": -23.7
+    },
+    "decoded_audio_frames": 1193,
+    "motion_distinct_frames": {
+      "setup": 177,
+      "preview": 169,
+      "resolution": 148
+    },
+    "selection": [
+      25,
+      89,
+      152,
+      216,
+      279,
+      343,
+      406,
+      470,
+      533,
+      597,
+      660,
+      724
+    ],
+    "recording": {
+      "checks": 71,
+      "cues": [
+        {
+          "frame": 422,
+          "sound": "guard"
+        },
+        {
+          "frame": 628,
+          "sound": "comet"
+        }
+      ],
+      "events": [
+        {
+          "event": "home",
+          "frame": 0
+        },
+        {
+          "event": "drill",
+          "frame": 49
+        },
+        {
+          "event": "choose",
+          "frame": 81
+        },
+        {
+          "event": "one hp",
+          "frame": 121
+        },
+        {
+          "event": "casting",
+          "frame": 191
+        },
+        {
+          "event": "01-danger",
+          "frame": 223
+        },
+        {
+          "event": "cancel",
+          "frame": 319
+        },
+        {
+          "event": "02-ward",
+          "frame": 357
+        },
+        {
+          "event": "barrier",
+          "frame": 473
+        },
+        {
+          "event": "casting",
+          "frame": 512
+        },
+        {
+          "event": "03-safe",
+          "frame": 544
+        },
+        {
+          "event": "04-complete",
+          "frame": 693
+        }
+      ],
+      "failures": 0,
+      "frames": 763,
+      "movie": true,
+      "result": true,
+      "start": 16
+    }
+  },
+  "store_screenshots": {
+    "gameplay/58-blast.png": "eb782b30b43c624cecc9da90b816c11b3ab3a4e93481a607144f716f4ffb5132",
+    "gameplay/59-shield.png": "1287fad1b495c8dfb356c5cd861e4f68dc7bccccc785a46b918f241b0ba3cd99",
+    "gameplay/60-paving.png": "bee06cad2f6378147e33b2693ecd5d4067093fd7cd73053f5669db7c460e2bcf"
+  },
+  "scope": "Automated local regression and delivery verification. Windows native UI tests use external Godot scripts with the release PCK. Reading coverage uses three earned 0.77 endings. It is a union, not one playthrough. No Steam submission or independent human playtest.",
+  "status": "passed"
+}

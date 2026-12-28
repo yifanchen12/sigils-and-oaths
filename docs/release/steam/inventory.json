@@ -1,5 +1,5 @@
 {
-  "version": "0.78.1-dev",
+  "version": "0.79.0-dev",
   "images": [
     {
       "path": "key-art-v1.png",
@@ -157,6 +157,42 @@
       "bytes": 2128695,
       "sha256": "de7473d14a5e626193b11cf8cdc54d82c2dc88bdb7f710d026f46efed047e36f",
       "capture": "0.78.1 Windows PCK, same position as 56. The chosen commander skill is committed on F5 through the game UI. Native combat feedback after 15 steps of 1/30 s, map zoom 116%."
+    },
+    {
+      "path": "gameplay/58-blast.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1688521,
+      "sha256": "eb782b30b43c624cecc9da90b816c11b3ab3a4e93481a607144f716f4ffb5132",
+      "capture": "0.79.0 Windows PCK, lesson eight. With one HP at F3, the commander would die to the blast from the unit at F5. The coral outline shows the cross-shaped footprint."
+    },
+    {
+      "path": "gameplay/59-shield.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 1663054,
+      "sha256": "1287fad1b495c8dfb356c5cd861e4f68dc7bccccc785a46b918f241b0ba3cd99",
+      "capture": "0.79.0 Windows PCK, lesson eight after playing the ward. Hovering the same target shows three shield dropping to two, leaving one HP."
+    },
+    {
+      "path": "gameplay/60-paving.png",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "bytes": 2206706,
+      "sha256": "bee06cad2f6378147e33b2693ecd5d4067093fd7cd73053f5669db7c460e2bcf",
+      "capture": "0.79.0 Windows PCK, Citadel seed 4793 after 111 legal actions. G7 has become a road while F7 is still a fort. Fire Verdict is aimed at F4 before committing the attack."
     },
     {
       "path": "gameplay/53-council.png",
@@ -795,6 +831,6 @@
       "capture": "The same ferryman moves from G1 to H1 after 16 legal actions in the Rivergate match. The native movement tween is captured before reaching the destination."
     }
   ],
-  "viewport_screenshots": 56,
+  "viewport_screenshots": 59,
   "store_and_library_graphics_including_icons": 10
 }
